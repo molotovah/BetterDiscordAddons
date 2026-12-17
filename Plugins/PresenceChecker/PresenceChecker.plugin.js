@@ -460,7 +460,9 @@ const CSS = `
 .pc-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
 .pc-stat-list{display:flex;flex-direction:column;gap:10px}
 .pc-stat-row{display:flex;align-items:center;gap:10px}
-.pc-stat-rank{flex:none;width:20px;height:20px;border-radius:50%;background:var(--background-tertiary,#1e1f22);color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pc-guild{border-radius:8px}
+.pc-stat-row .pc-avatar{width:28px;height:28px}
+.pc-hrow .pc-avatar{width:24px;height:24px}
 .pc-stat-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .pc-stat-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .pc-stat-name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1673,15 +1675,14 @@ module.exports = class PresenceChecker {
       const renderStats = () => {
         const st = this.stats;
         const total = (o) => o.join + o.leave;
-        const top = (obj) => Object.values(obj).sort((a, b) => total(b) - total(a)).slice(0, 5);
-        const tops = (obj) => { const l = top(obj); const m = Math.max(1, ...l.map(total)); return { l, m }; };
-        const list = (obj) => {
-          const { l, m } = tops(obj);
-          return h("div", { class: "pc-stat-list" }, l.map((o, i) => {
+        const list = (obj, icon) => {
+          const entries = Object.entries(obj).sort(([, x], [, y]) => total(y) - total(x)).slice(0, 5);
+          const m = Math.max(1, ...entries.map(([, o]) => total(o)));
+          return h("div", { class: "pc-stat-list" }, entries.map(([id, o]) => {
             const fill = h("i");
             fill.style.width = `${Math.max(4, Math.round((total(o) / m) * 100))}%`;
             return h("div", { class: "pc-stat-row" },
-              h("span", { class: "pc-stat-rank", textContent: String(i + 1) }),
+              icon(id),
               h("div", { class: "pc-stat-main" },
                 h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("span", { class: "pc-desc", textContent: t("stats.count", { join: o.join, leave: o.leave }) })),
                 h("div", { class: "pc-stat-track" }, fill)));
@@ -1705,7 +1706,7 @@ module.exports = class PresenceChecker {
           h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
           ...(hasData
             ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN"))),
-               h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser)), section(t("stats.channels"), list(st.byChannel))),
+               h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
                section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) }))]
             : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
       };
@@ -1846,6 +1847,7 @@ module.exports = class PresenceChecker {
         for (const e of this.history) {
           const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
           list.append(h("div", { class: `pc-hrow ${e.type}` },
+            e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
             h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
             h("span", { class: "pc-hrow-msg", textContent: msg }),
             e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
@@ -1866,6 +1868,17 @@ module.exports = class PresenceChecker {
         if (url) return h("img", { class: cls, src: url, alt: "" });
         // no avatar known: a neutral disc with the initial instead of a broken image
         const d = h("div", { class: `${cls} pc-initial`, textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
+        d.style.width = d.style.height = `${size - 6}px`;
+        return d;
+      };
+      // server icon for a voice channel (rounded square); initial of the server or channel name when there is none
+      const channelEl = (cid, size = 34) => {
+        const ch = this.ChannelStore?.getChannel(cid);
+        const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
+        let url = null;
+        try { url = g?.getIconURL?.(64, false) ?? (g?.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64` : null); } catch {}
+        if (url) return h("img", { class: "pc-avatar pc-guild", src: url, alt: "" });
+        const d = h("div", { class: "pc-avatar pc-guild pc-initial", textContent: (g?.name || ch?.name || "?").slice(0, 1).toUpperCase() });
         d.style.width = d.style.height = `${size - 6}px`;
         return d;
       };
