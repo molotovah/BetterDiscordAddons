@@ -21,6 +21,20 @@ setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitc
 
 > Looking for a *true black Discord theme*, an *AMOLED Discord theme* or a *dark mode with automatic light/dark switching*? That is exactly what this is.
 
+## 🖼️ Screenshots
+
+<div align="center">
+
+![Eclipse at night: true black with floating rounded panels](screenshots/eclipse-night-chat.png)
+
+| ☀️ Day | 🎨 Rose accent |
+| :---: | :---: |
+| ![Eclipse in day mode](screenshots/eclipse-day-chat.png) | ![Eclipse with the rose accent](screenshots/eclipse-night-rose.png) |
+
+<sub>Names, avatars, servers and messages in these pictures are invented.</sub>
+
+</div>
+
 ## ✨ What you get
 
 | | 🌙 Night | ☀️ Day |
@@ -42,7 +56,7 @@ setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitc
 ## 🔀 Day / night switch
 
 Eclipse hooks into Discord's own theme setting. A theme has no way to show a switch or read the clock, so the switch itself comes from
-the companion plugin, **[EclipseSwitch](../../Plugins/EclipseSwitch/README.md)**: a title bar button (Schedule → Day → Night → System) and an
+the companion plugin, **[EclipseSwitch](../../Plugins/EclipseSwitch/README.md)**: a title bar button with a compact mode menu (Schedule, Sun, Day, Night, System) and an
 automatic day/night schedule. Its settings even have an **Install** button that downloads Eclipse for you. Set its night theme to **Midnight** for pure black, and you are done.
 
 Without the plugin you can still switch by hand in **Settings → Appearance → Theme**:

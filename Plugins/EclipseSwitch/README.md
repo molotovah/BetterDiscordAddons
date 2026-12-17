@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.3.4-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.4.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -18,10 +18,22 @@ A theme cannot hold a switch or read the clock, so this plugin does it: it chang
 makes any theme with a light and a dark variant follow along. Handy for an **automatic dark mode at night**, a **light theme during the day**,
 or just a quick **manual theme toggle** without opening the settings.
 
+## 🖼️ Screenshots
+
+<div align="center">
+
+![The title bar menu: one icon per mode, a tooltip explains each](screenshots/eclipseswitch-menu.png)
+
+| Options | Eclipse look |
+| :---: | :---: |
+| ![EclipseSwitch options](screenshots/eclipseswitch-settings.png) | ![Accent, density and burn-in options](screenshots/eclipseswitch-look.png) |
+
+</div>
+
 ## ✨ Features
 
 - **One-click theme install** — a button in the plugin settings downloads the [Eclipse](../../Themes/Eclipse/README.md) theme from this repository straight into your BetterDiscord themes folder and enables it (and updates it later). Nothing is downloaded until you click.
-- **Title bar button** — one click cycles **Schedule → Sun → Day → Night → System**; the icon shows the current mode and a **right-click** opens the plugin options right there, without going through Settings → Plugins.
+- **Title bar button** — one click opens a compact menu with one icon per mode (**Schedule, Sun, Day, Night, System**); hover an icon to see what it does. The button shows the current mode and a **right-click** (or the options icon in the menu) opens the plugin options right there, without going through Settings → Plugins.
 - **Sunrise / sunset mode** — day and night follow the real sun. Type a city name and pick it from the live suggestions (about 35 big cities answer instantly, any other city comes from the free open-meteo.com geocoder), with optional offsets. The times are computed on your PC; only the text you type in the city box is sent.
 - **Keyboard shortcut** — `Ctrl+Alt+D` (changeable) toggles day/night while Discord is focused.
 - **Smooth fade** — colours cross-fade when the theme changes instead of flashing.
@@ -39,7 +51,7 @@ or just a quick **manual theme toggle** without opening the settings.
 
 1. Enable the plugin in **Settings → Plugins**.
 2. Open the plugin settings (⚙) and press **Install** in the *Eclipse theme* card to get the OLED theme, then set the night theme to **Midnight**.
-3. Click the sun/moon button in the title bar, or set the mode and the times in the settings.
+3. Click the sun/moon button in the title bar and pick a mode, or set the mode and the times in the settings.
 
 ## 🖥 OLED care
 

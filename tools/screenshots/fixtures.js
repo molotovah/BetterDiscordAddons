@@ -1,0 +1,59 @@
+// Fills a started VoiceRadar instance with invented follows, squads, habits, stats and history. Nothing is saved.
+(() => {
+  const { users, uids, channels, chanList, guilds, live } = window.__fake;
+  const inst = window.__inst;
+  for (const k of ["save", "flush", "saveStats", "saveHistory", "scheduleFlush"]) inst[k] = () => {};
+  inst.current = new Map(Object.entries(live).flatMap(([cid, us]) => us.map((u) => [u, cid])));
+  const cfg = inst.cfg;
+  cfg.language = "en";
+  cfg.users = {
+    [uids[0]]: { join: true, leave: false },
+    [uids[1]]: { join: true, leave: true, vip: true, color: "#f0b232" },
+    [uids[3]]: { join: true, leave: false, onlyChannel: chanList[2][0] },
+    [uids[5]]: { join: true, leave: false },
+  };
+  cfg.channels = {
+    [chanList[0][0]]: inst.newChannelRule({ join: true, leave: true }),
+    [chanList[2][0]]: inst.newChannelRule({ join: true, filterMode: "deny", filterUsers: [uids[6]], minUsers: 2 }),
+    [chanList[3][0]]: inst.newChannelRule({ join: true }),
+  };
+  cfg.squads = {
+    sqdemo1: { name: "Raid crew", color: "#5865f2", members: [uids[1], uids[3], uids[4], uids[6]], minPresent: 3, sound: "", enabled: true, scope: "channel" },
+    sqdemo2: { name: "Night owls", color: "#23a55a", members: [uids[0], uids[2], uids[5]], minPresent: 2, sound: "", enabled: true, scope: "server" },
+  };
+  cfg.watchOnce = {};
+
+  // habits: evening players (deterministic pseudo-random numbers, so the picture is stable)
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const hab = { users: {} };
+  [uids[0], uids[1], uids[3], uids[5]].forEach((uid, i) => {
+    const slots = {}; let total = 0;
+    for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) {
+      const peak = d === 5 || d === 6 || d === 0 ? 21 + (i % 2) : 20;
+      const base = Math.max(0, 6 - Math.abs(h - peak) * 2);
+      const n = base > 0 ? Math.round((base + (d >= 5 ? 2 : 0)) * (0.6 + rnd()) * (i === 3 ? 0.5 : 1)) : 0;
+      if (n > 0) { slots[`${d}-${h}`] = n; total += n; }
+    }
+    hab.users[uid] = { name: users[uid].globalName, since: Date.now() - 45 * 864e5, total, slots, last: {}, lastSeen: Date.now() - 3600e3 };
+  });
+  hab.users[uids[5]].total = 3; hab.users[uids[5]].slots = { "3-21": 2, "5-22": 1 };
+  inst.habits = hab;
+
+  const st = inst.emptyStats();
+  st.since = Date.now() - 30 * 864e5;
+  [[0, 34, 31, 41], [1, 28, 27, 33], [2, 17, 15, 19], [3, 22, 20, 26], [4, 12, 12, 9], [6, 8, 7, 6]]
+    .forEach(([i, j, l, hrs]) => { st.byUser[uids[i]] = { name: users[uids[i]].globalName, join: j, leave: l, ms: hrs * 3600e3 }; });
+  chanList.forEach(([id, name], i) => { st.byChannel[id] = { name, join: [41, 12, 52, 28][i], leave: [38, 11, 49, 27][i], ms: 3600e3 * [60, 14, 48, 12][i] }; });
+  st.byHour = [1, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4, 3, 3, 4, 5, 8, 14, 22, 31, 36, 28, 12];
+  st.byDay = [22, 11, 9, 12, 14, 28, 31];
+  st.time = { ms: 3600e3 * 134, n: 121 };
+  st.together = { [uids[1]]: { name: "Okami", join: 0, leave: 0, ms: 3600e3 * 22 }, [uids[3]]: { name: "Pixel", join: 0, leave: 0, ms: 3600e3 * 17 }, [uids[2]]: { name: "Juno", join: 0, leave: 0, ms: 3600e3 * 9 } };
+  inst.stats = st;
+
+  const ev = (mins, uid, cid, type, dur) => ({ ts: Date.now() - mins * 60e3, uid, name: users[uid].globalName, cid, channel: channels[cid].name, guild: guilds[channels[cid].guild_id].name, type, dur });
+  inst.history = [ev(4, uids[2], chanList[0][0], "join"), ev(11, uids[4], chanList[2][0], "join"), ev(18, uids[3], chanList[2][0], "join"),
+    ev(35, uids[6], chanList[1][0], "leave", 52 * 60e3), ev(52, uids[1], chanList[2][0], "join"), ev(74, uids[0], chanList[0][0], "join"),
+    ev(130, uids[5], chanList[3][0], "leave", 95 * 60e3), ev(190, uids[6], chanList[1][0], "join"), ev(260, uids[3], chanList[2][0], "leave", 118 * 60e3)];
+  inst.ui = undefined;
+})();

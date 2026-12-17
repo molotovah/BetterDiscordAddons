@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.17.0
+ * @version 0.17.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/VoiceRadar
@@ -1047,7 +1047,12 @@ module.exports = class VoiceRadar {
     this.RelationshipStore = Webpack.getStore("RelationshipStore");
     this.LocaleStore = Webpack.getStore("LocaleStore");
     this.ChannelActions = Webpack.getModule((m) => typeof m?.selectVoiceChannel === "function", { searchExports: true });
-    this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true });
+    this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true }) ?? (() => {
+      // recent Discord builds export the router function from a minified module: find it by its log message
+      const mod = Webpack.getBySource?.("transitionTo - Transitioning to");
+      const fn = mod && Object.values(mod).find((f) => typeof f === "function" && String(f).includes("transitionTo - Transitioning"));
+      return fn ? { transitionTo: fn } : undefined;
+    })();
     this.soundMod = undefined;
 
     BdApi.DOM.addStyle("VoiceRadar", CSS);

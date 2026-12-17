@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.4
+ * @version 1.4.0
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -19,7 +19,13 @@ const I18N = {
     "mode.system": "System",
     "mode.day": "Day",
     "mode.night": "Night",
-    "tip": "Eclipse: {mode} (click to change, right-click for options)",
+    "tip": "Eclipse: {mode} (click for the menu, right-click for options)",
+    "pop.auto": "Schedule: day from {day}, night from {night}",
+    "pop.sun": "Sun: day and night follow the real sunrise and sunset",
+    "pop.day": "Day: always the light theme",
+    "pop.night": "Night: always the dark theme",
+    "pop.system": "System: follows your operating system",
+    "pop.options": "Options",
     "modal.title": "EclipseSwitch options",
     "modal.close": "Close",
     "toast.day": "Day theme enabled",
@@ -30,7 +36,7 @@ const I18N = {
     "mode.title": "Mode",
     "mode.desc": "Schedule uses the fixed times, Sun follows real sunrise and sunset, System follows your OS, Day and Night are fixed.",
     "button.title": "Title bar button",
-    "button.desc": "Click to cycle Schedule → Sun → Day → Night → System, right-click for these options.",
+    "button.desc": "Click for a compact menu (Schedule, Sun, Day, Night, System), right-click for these options.",
     "night.title": "Night theme",
     "night.desc": "Which Discord dark theme to use at night. Midnight is the pure black one.",
     "night.dark": "Dark",
@@ -107,7 +113,13 @@ const I18N = {
     "mode.system": "Système",
     "mode.day": "Jour",
     "mode.night": "Nuit",
-    "tip": "Eclipse : {mode} (clic pour changer, clic droit pour les options)",
+    "tip": "Eclipse : {mode} (clic pour le menu, clic droit pour les options)",
+    "pop.auto": "Horaire : jour dès {day}, nuit dès {night}",
+    "pop.sun": "Soleil : le jour et la nuit suivent le vrai lever et coucher du soleil",
+    "pop.day": "Jour : toujours le thème clair",
+    "pop.night": "Nuit : toujours le thème sombre",
+    "pop.system": "Système : suit le réglage de ton système",
+    "pop.options": "Options",
     "modal.title": "Options d'EclipseSwitch",
     "modal.close": "Fermer",
     "toast.day": "Thème jour activé",
@@ -118,7 +130,7 @@ const I18N = {
     "mode.title": "Mode",
     "mode.desc": "Horaire utilise les heures fixes, Soleil suit le vrai lever et coucher du soleil, Système suit ton OS, Jour et Nuit sont fixes.",
     "button.title": "Bouton de la barre de titre",
-    "button.desc": "Un clic change : Horaire → Soleil → Jour → Nuit → Système, clic droit pour ces options.",
+    "button.desc": "Un clic ouvre un menu compact (Horaire, Soleil, Jour, Nuit, Système), clic droit pour ces options.",
     "night.title": "Thème de nuit",
     "night.desc": "Le thème sombre de Discord utilisé la nuit. Minuit est le noir pur.",
     "night.dark": "Sombre",
@@ -284,6 +296,14 @@ const CSS = `
   border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .es-btn svg{width:20px;height:20px}
+.es-modes{position:fixed;z-index:10000;display:flex;gap:2px;padding:4px;background:var(--background-floating,#111214);border:1px solid var(--border-subtle,rgba(255,255,255,.1));border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.es-modes button{position:relative;width:32px;height:30px;display:flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer}
+.es-modes button:hover{background:var(--background-modifier-hover,rgba(255,255,255,.08));color:var(--interactive-hover,#fff)}
+.es-modes button.on{background:var(--brand-500,#5865f2);color:#fff}
+.es-modes svg{width:18px;height:18px}
+.es-modes i{width:1px;margin:4px 2px;background:var(--border-subtle,rgba(255,255,255,.12))}
+.es-modes button::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;width:max-content;max-width:230px;padding:6px 9px;border-radius:7px;background:var(--background-floating,#111214);border:1px solid var(--border-subtle,rgba(255,255,255,.1));color:var(--text-normal,#fff);font-size:12px;font-weight:500;line-height:1.35;text-align:left;white-space:normal;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s;z-index:1}
+.es-modes button:hover::after{opacity:1;transform:none;transition-delay:.15s}
 .es-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
 .es-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .es-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
@@ -332,6 +352,7 @@ const ICONS = {
   system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.5 10.5l2 2M19.5 10.5l-2 2M2 14h2M20 14h2"/></svg>',
   day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  options: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
   night: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a8.5 8.5 0 1 0 10.9 10.9z"/></svg>',
 };
 
@@ -558,10 +579,41 @@ module.exports = class EclipseSwitch {
       title: this.t("tip", { mode: this.t(`mode.${mode}`) }),
       innerHTML: ICONS[mode],
       oncontextmenu: (e) => { e.preventDefault(); this.openOptions(); },
-      onclick: () => this.setMode(MODES[(MODES.indexOf(this.cfg.mode) + 1) % MODES.length]),
+      onclick: () => this.togglePopup(),
     });
     getToolbar().append(this.button);
     this.button.style.order = "1";
+  }
+
+  /** Compact menu under the title bar button: one icon per mode, a hover tooltip explains each one. */
+  togglePopup() {
+    if (this.pop) return this.closePopup();
+    const { dayStart, nightStart } = this.cfg;
+    const tip = (m) => this.t(`pop.${m}`, { day: dayStart, night: nightStart });
+    const pick = (mode) => { this.closePopup(); this.setMode(mode); };
+    const pop = h("div", { class: "es-modes", role: "menu" },
+      MODES.map((m) => h("button", { class: m === this.cfg.mode ? "on" : "", role: "menuitemradio", "aria-checked": String(m === this.cfg.mode),
+        "aria-label": this.t(`mode.${m}`), innerHTML: ICONS[m], onclick: () => pick(m) }, null)),
+      h("i"),
+      h("button", { "aria-label": this.t("pop.options"), innerHTML: ICONS.options, onclick: () => { this.closePopup(); this.openOptions(); } }));
+    [...pop.querySelectorAll("button")].forEach((b, i) => { b.dataset.tip = i < MODES.length ? tip(MODES[i]) : this.t("pop.options"); });
+    document.body.append(pop);
+    const r = this.button.getBoundingClientRect();
+    pop.style.top = `${r.bottom + 6}px`;
+    pop.style.right = `${Math.max(8, innerWidth - r.right - 4)}px`;
+    this.pop = pop;
+    this.popAway = (e) => { if (!pop.contains(e.target) && !this.button.contains(e.target)) this.closePopup(); };
+    this.popKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); this.closePopup(); } };
+    document.addEventListener("mousedown", this.popAway, true);
+    document.addEventListener("keydown", this.popKey, true);
+  }
+
+  closePopup() {
+    if (!this.pop) return;
+    document.removeEventListener("mousedown", this.popAway, true);
+    document.removeEventListener("keydown", this.popKey, true);
+    this.pop.remove();
+    this.pop = null;
   }
 
   setMode(mode) {
@@ -656,6 +708,7 @@ module.exports = class EclipseSwitch {
     this.clearLook();
     this.modal?.remove();
     this.modal = null;
+    this.closePopup();
     this.button?.remove();
     this.button = null;
     releaseToolbar();

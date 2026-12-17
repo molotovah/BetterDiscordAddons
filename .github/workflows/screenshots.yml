@@ -1,0 +1,52 @@
+name: Screenshots
+
+# Re-renders the VoiceRadar pictures whenever the plugin, the theme it is drawn on or the renderer changes.
+# The renderer (tools/screenshots) runs the plugin in headless Chromium against invented data: no Discord, no account.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Plugins/VoiceRadar/VoiceRadar.plugin.js"
+      - "Themes/Eclipse/Eclipse.theme.css"
+      - "tools/screenshots/**"
+      - ".github/workflows/screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install renderer
+        working-directory: tools/screenshots
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter
+
+      - name: Render
+        working-directory: tools/screenshots
+        run: node capture.mjs
+
+      - name: Commit
+        run: |
+          if [ -n "$(git status --porcelain Plugins/VoiceRadar/screenshots)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Plugins/VoiceRadar/screenshots
+            git commit -m "docs: update VoiceRadar screenshots"
+            git pull --rebase
+            git push
+          fi
