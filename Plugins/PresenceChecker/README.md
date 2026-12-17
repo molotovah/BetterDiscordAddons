@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.8.2-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.9.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -20,6 +20,7 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 ## ✨ Features
 
 - **Follow voice channels** — right-click any voice or stage channel → **PresenceChecker** → notify on joins and/or leaves.
+- **Search by name** — the add boxes accept a username/display name (live suggestions, friends first) or a channel name as well as an ID.
 - **Follow people** — right-click a user → follow their connections/disconnections across *every* voice channel.
 - **Per-channel user filter** — notify for *everyone*, *only some users* or *everyone except some users*.
 - **Two notification styles, or both** — an in-app toast with a **Join** button, and/or a native Windows notification.

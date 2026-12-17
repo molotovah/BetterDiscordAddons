@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.8.2
+ * @version 0.9.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -120,15 +120,16 @@ const I18N = {
     "filter.allow": "Only some users",
     "filter.deny": "Everyone except some users",
     "filter.empty": "Empty list",
-    "ph.filterUser": "User ID to add to the list",
-    "ph.channelId": "Voice channel ID",
+    "ph.filterUser": "Name or ID of a user to add",
+    "search.none": "No match: type a name or paste an ID",
+    "ph.channelId": "Voice channel name or ID",
 
     "sec.users": "Followed people",
     "users.desc": "Notifies when the person joins or leaves any voice channel. Right-click a user to add them.",
     "users.empty": "Nobody followed.",
     "chip.connects": "Connections",
     "chip.disconnects": "Disconnections",
-    "ph.userId": "User ID",
+    "ph.userId": "User name or ID",
 
     "sec.history": "Recent activity",
     "history.desc": "Last events matching your rules (kept even if a notification was muted).",
@@ -250,15 +251,16 @@ const I18N = {
     "filter.allow": "Seulement certains",
     "filter.deny": "Tous sauf certains",
     "filter.empty": "Liste vide",
-    "ph.filterUser": "ID utilisateur à ajouter à la liste",
-    "ph.channelId": "ID du salon vocal",
+    "ph.filterUser": "Pseudo ou ID d'un utilisateur à ajouter",
+    "search.none": "Aucun résultat : tape un pseudo ou colle un ID",
+    "ph.channelId": "Nom ou ID du salon vocal",
 
     "sec.users": "Personnes suivies",
     "users.desc": "Notifie quand la personne rejoint ou quitte n'importe quel vocal. Clic droit sur un utilisateur pour l'ajouter.",
     "users.empty": "Personne n'est suivi.",
     "chip.connects": "Connexions",
     "chip.disconnects": "Déconnexions",
-    "ph.userId": "ID de l'utilisateur",
+    "ph.userId": "Pseudo ou ID de l'utilisateur",
 
     "sec.history": "Activité récente",
     "history.desc": "Derniers évènements correspondant à tes règles (conservés même si la notification était coupée).",
@@ -346,6 +348,11 @@ const CSS = `
 .pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
 .pc-input[type=number]{width:72px}
 .pc-grow{flex:1;min-width:0}
+.pc-combo{position:relative}
+.pc-combo .pc-input{width:100%;box-sizing:border-box}
+.pc-pop{position:fixed;max-height:260px;overflow:auto;z-index:3000;background:var(--background-floating,#111214);border:1px solid var(--background-modifier-accent,#4e5058);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pc-opt{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+.pc-opt:hover{background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--background-modifier-accent,#4e5058)}
 .pc-card input[type=range]{accent-color:var(--brand-500,#5865f2);width:150px}
 .pc-num{display:flex;align-items:center;gap:8px}
@@ -499,6 +506,7 @@ module.exports = class PresenceChecker {
     this.SelectedChannelStore = Webpack.getStore("SelectedChannelStore");
     this.VoiceStateStore = Webpack.getStore("VoiceStateStore");
     this.PresenceStore = Webpack.getStore("PresenceStore");
+    this.RelationshipStore = Webpack.getStore("RelationshipStore");
     this.LocaleStore = Webpack.getStore("LocaleStore");
     this.ChannelActions = Webpack.getModule((m) => typeof m?.selectVoiceChannel === "function", { searchExports: true });
     this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true });
@@ -1062,15 +1070,67 @@ module.exports = class PresenceChecker {
     };
     const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
     const isId = (v) => /^\d{15,22}$/.test(v);
-    const addRow = (placeholder, onAdd) => {
-      const input = h("input", { class: "pc-input pc-grow", placeholder });
+    const norm = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    /** Text input that accepts an ID, or a name with live suggestions when `search(query)` is given. */
+    const addRow = (placeholder, onAdd, search) => {
+      const input = h("input", { class: "pc-input pc-grow", placeholder, autocomplete: "off", spellcheck: false });
+      const pop = h("div", { class: "pc-pop", style: "display:none" });
+      let items = [];
+      const choose = (id) => { pop.style.display = "none"; input.value = ""; onAdd(id); };
+      const refresh = () => {
+        const q = norm(input.value.trim());
+        items = q.length >= 1 && !isId(q) && search ? search(q).slice(0, 8) : [];
+        pop.replaceChildren(...items.map((i) => h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id); } },
+          i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : null,
+          h("div", { style: "min-width:0" }, h("div", { textContent: i.label }), i.sub ? h("div", { class: "pc-desc", textContent: i.sub }) : null))));
+        pop.style.display = items.length ? "" : "none";
+        if (!items.length) return;
+        // fixed positioning escapes the scrolling modal/panel that would otherwise clip the list
+        const r = input.getBoundingClientRect();
+        const below = innerHeight - r.bottom;
+        pop.style.left = `${r.left}px`;
+        pop.style.width = `${r.width}px`;
+        pop.style.top = below >= Math.min(260, pop.scrollHeight + 8) ? `${r.bottom + 4}px` : "auto";
+        pop.style.bottom = below >= Math.min(260, pop.scrollHeight + 8) ? "auto" : `${innerHeight - r.top + 4}px`;
+      };
       const go = () => {
         const v = input.value.trim();
-        if (!isId(v)) return BdApi.UI.showToast(t("invalidId"), { type: "error" });
-        onAdd(v);
+        if (isId(v)) return choose(v);
+        if (items.length) return choose(items[0].id);
+        BdApi.UI.showToast(search ? t("search.none") : t("invalidId"), { type: "error" });
       };
-      input.onkeydown = (e) => e.key === "Enter" && go();
-      return h("div", { class: "pc-sub" }, input, btn(t("add"), "", go));
+      input.oninput = refresh;
+      input.onblur = () => { pop.style.display = "none"; };
+      // no `&&` shortcut here: a handler returning false cancels the keystroke and nothing could be typed
+      input.onkeydown = (e) => { if (e.key === "Enter") go(); };
+      return h("div", { class: "pc-sub" }, h("div", { class: "pc-grow pc-combo" }, input, pop), btn(t("add"), "", go));
+    };
+    // suggestions come from what Discord already holds in memory: friends first, then every user it has seen
+    const searchUsers = (q) => {
+      const friends = new Set(this.RelationshipStore?.getFriendIDs?.() ?? []);
+      const out = [];
+      for (const u of Object.values(this.UserStore?.getUsers?.() ?? {})) {
+        if (u.bot) continue;
+        const hay = norm(`${u.globalName ?? ""} ${u.username ?? ""}`);
+        if (!hay.includes(q)) continue;
+        let avatar = null;
+        try { avatar = u.getAvatarURL?.(undefined, 32, false); } catch {}
+        const starts = hay.startsWith(q) || norm(u.username).startsWith(q);
+        out.push({ id: u.id, label: u.globalName || u.username, sub: `@${u.username}${friends.has(u.id) ? " ★" : ""}`, avatar, rank: (friends.has(u.id) ? 0 : 2) + (starts ? 0 : 1) });
+      }
+      return out.sort((a, b) => a.rank - b.rank);
+    };
+    const searchVoiceChannels = (q) => {
+      const out = [];
+      try {
+        for (const g of Object.values(this.GuildStore?.getGuilds?.() ?? {})) {
+          const chans = this.ChannelStore?.getMutableGuildChannelsForGuild?.(g.id) ?? {};
+          for (const c of Object.values(chans)) {
+            if ((c.type === 2 || c.type === 13) && norm(c.name).includes(q)) out.push({ id: c.id, label: c.name, sub: g.name, rank: norm(c.name).startsWith(q) ? 0 : 1 });
+          }
+        }
+      } catch (e) { console.warn("[PresenceChecker] channel search failed", e); }
+      return out.sort((a, b) => a.rank - b.rank);
     };
     const labelled = (ids, prefix) => Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
 
@@ -1233,14 +1293,14 @@ module.exports = class PresenceChecker {
             item.append(tags, addRow(t("ph.filterUser"), (v) => {
               if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v);
               this.save(); renderChannels();
-            }));
+            }, searchUsers));
           }
           channelsHost.append(item);
         }
         channelsHost.append(addRow(t("ph.channelId"), (v) => {
           cfg.channels[v] ??= this.newChannelRule({ join: true });
           this.save(); renderChannels();
-        }));
+        }, searchVoiceChannels));
       };
 
       // ── followed people ──
@@ -1280,7 +1340,7 @@ module.exports = class PresenceChecker {
         usersHost.append(addRow(t("ph.userId"), (v) => {
           cfg.users[v] ??= { join: true, leave: false };
           this.save(); renderUsers();
-        }));
+        }, searchUsers));
       };
 
       // ── history ──
