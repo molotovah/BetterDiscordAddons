@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.0
+ * @version 1.3.1
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -56,10 +56,12 @@ const I18N = {
     "mode.sun": "Sun",
     "card.sun": "Sunrise and sunset",
     "sun.city": "City",
-    "sun.cityDesc": "Used by the Sun mode. Computed on your PC, nothing is sent anywhere.",
-    "sun.custom": "Custom coordinates",
-    "sun.lat": "Latitude",
-    "sun.lon": "Longitude",
+    "sun.cityDesc": "Used by the Sun mode. Type a city name and pick it. The sun times are computed on your PC; only the text you type is sent to open-meteo.com to find the city.",
+    "sun.search": "Search a city…",
+    "sun.searching": "Searching…",
+    "sun.noResult": "No city found",
+    "sun.offline": "Search unavailable, showing built-in cities only",
+    "sun.chosen": "Selected: {name}",
     "sun.riseOffset": "Day starts after sunrise (minutes)",
     "sun.setOffset": "Night starts after sunset (minutes)",
     "sun.today": "Today",
@@ -87,8 +89,8 @@ const I18N = {
     "density.airy": "Airy",
     "hide.title": "Immersive mode",
     "hide.desc": "Hide parts of the interface for a cleaner view.",
-    "hide.rail": "Server list",
-    "hide.members": "Member list",
+    "hide.rail": "Hide the server list",
+    "hide.members": "Hide the member list",
     "burnin.title": "OLED burn-in guard",
     "burnin.desc": "Drifts static areas by 1 px every few minutes and dims them after a while without input.",
     "burnin.idle": "Dim after (minutes without input)",
@@ -142,10 +144,12 @@ const I18N = {
     "mode.sun": "Soleil",
     "card.sun": "Lever et coucher du soleil",
     "sun.city": "Ville",
-    "sun.cityDesc": "Utilisé par le mode Soleil. Calculé sur ton PC, rien n'est envoyé nulle part.",
-    "sun.custom": "Coordonnées personnalisées",
-    "sun.lat": "Latitude",
-    "sun.lon": "Longitude",
+    "sun.cityDesc": "Utilisé par le mode Soleil. Tape le nom d'une ville et choisis-la. Les heures du soleil sont calculées sur ton PC ; seul le texte tapé est envoyé à open-meteo.com pour trouver la ville.",
+    "sun.search": "Rechercher une ville…",
+    "sun.searching": "Recherche…",
+    "sun.noResult": "Aucune ville trouvée",
+    "sun.offline": "Recherche indisponible, villes intégrées seulement",
+    "sun.chosen": "Sélection : {name}",
     "sun.riseOffset": "Le jour commence après le lever (minutes)",
     "sun.setOffset": "La nuit commence après le coucher (minutes)",
     "sun.today": "Aujourd'hui",
@@ -173,8 +177,8 @@ const I18N = {
     "density.airy": "Aéré",
     "hide.title": "Mode immersif",
     "hide.desc": "Masque des parties de l'interface pour une vue plus épurée.",
-    "hide.rail": "Liste des serveurs",
-    "hide.members": "Liste des membres",
+    "hide.rail": "Masquer la liste des serveurs",
+    "hide.members": "Masquer la liste des membres",
     "burnin.title": "Protection anti-burn-in OLED",
     "burnin.desc": "Décale les zones fixes de 1 px toutes les quelques minutes et les atténue après un moment sans activité.",
     "burnin.idle": "Atténuer après (minutes sans activité)",
@@ -213,6 +217,7 @@ const DEFAULTS = {
   dayStart: "07:00",
   nightStart: "19:00",
   city: "paris", // key of CITIES or "custom"
+  cityName: "", // display name of a searched city (when city is "custom")
   lat: 48.85,
   lon: 2.35,
   riseOffset: 0, // minutes added to sunrise
@@ -304,6 +309,13 @@ const CSS = `
 .es-dot.on{border-color:var(--text-normal,#fff);box-shadow:0 0 0 2px var(--background-secondary,#2b2d31) inset}
 .es-color{width:30px;height:26px;padding:0;border:0;background:none;cursor:pointer}
 .es-mini{color:var(--text-muted,#949ba4);font-size:13px}
+.es-city{position:relative;width:260px;flex:none}
+.es-city .es-in{width:100%;box-sizing:border-box}
+.es-pop{position:absolute;right:0;top:100%;margin-top:4px;width:100%;max-height:220px;overflow:auto;z-index:5;background:var(--background-floating,#111214);border:1px solid var(--border-subtle,rgba(255,255,255,.1));border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.es-opt{padding:7px 10px;cursor:pointer;font-size:14px;color:var(--text-normal,#dbdee1)}
+.es-opt:hover,.es-opt.on{background:var(--background-modifier-hover,rgba(255,255,255,.08))}
+.es-opt small{display:block;color:var(--text-muted,#949ba4);font-size:12px}
+.es-note{padding:7px 10px;font-size:13px;color:var(--text-muted,#949ba4)}
 .es-switch{position:relative;width:40px;height:24px;flex:none}
 .es-switch input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
 .es-switch span{position:absolute;inset:0;border-radius:12px;background:var(--background-modifier-accent,#4e5058);transition:background .15s}
@@ -371,7 +383,7 @@ module.exports = class EclipseSwitch {
   }
 
   coords() {
-    const c = CITIES[this.cfg.city];
+    const c = this.cfg.city === "custom" ? null : CITIES[this.cfg.city];
     return c ? { lat: c[1], lon: c[2] } : { lat: Number(this.cfg.lat) || 0, lon: Number(this.cfg.lon) || 0 };
   }
 
@@ -426,22 +438,15 @@ module.exports = class EclipseSwitch {
     if (!this.settingsUtils) this.settingsUtils = BdApi.Webpack.getModule((m) => typeof m?.updateTheme === "function", { searchExports: true });
   }
 
-  /** Briefly animate colours so the change fades instead of flashing. */
-  fadeColours() {
-    if (!this.cfg.fade) return;
-    BdApi.DOM.removeStyle("EclipseSwitch-fade");
-    BdApi.DOM.addStyle("EclipseSwitch-fade", "*{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease !important}");
-    clearTimeout(this.fadeTimer);
-    this.fadeTimer = setTimeout(() => BdApi.DOM.removeStyle("EclipseSwitch-fade"), 900);
-  }
-
   async applyTheme(target) {
     this.findSetters();
     const name = target === "day" ? "light" : this.cfg.nightTheme;
     try {
       if (this.settingsUtils) {
-        this.fadeColours();
-        this.settingsUtils.updateTheme(name);
+        // cross-fade through a GPU snapshot (cheap); a global `* { transition }` rule made the switch crawl
+        const change = () => this.settingsUtils.updateTheme(name);
+        if (this.cfg.fade && document.startViewTransition) document.startViewTransition(change);
+        else change();
         return true;
       }
     } catch (err) {
@@ -459,7 +464,7 @@ module.exports = class EclipseSwitch {
     if (alreadyRight && !force) return;
     const ok = await this.applyTheme(target);
     if (!ok) BdApi.UI.showToast(this.t("toast.fail"), { type: "error", timeout: 6000 });
-    else if (announce) BdApi.UI.showToast(this.t(target === "day" ? "toast.day" : "toast.night"), { type: "success" });
+    else if (announce) BdApi.UI.showToast(`${this.t(`mode.${this.cfg.mode}`)} · ${this.t(target === "day" ? "toast.day" : "toast.night")}`, { type: "success" });
   }
 
   // ── companion theme ──
@@ -607,7 +612,6 @@ module.exports = class EclipseSwitch {
 
   stop() {
     clearInterval(this.timer);
-    clearTimeout(this.fadeTimer);
     this.mql?.removeEventListener("change", this.onScheme);
     document.removeEventListener("keydown", this.onKey, true);
     for (const ev of ["mousemove", "mousedown", "keydown", "wheel"]) window.removeEventListener(ev, this.onActivity);
@@ -617,7 +621,6 @@ module.exports = class EclipseSwitch {
     this.button?.remove();
     this.button = null;
     releaseToolbar();
-    BdApi.DOM.removeStyle("EclipseSwitch-fade");
     BdApi.DOM.removeStyle("EclipseSwitch");
   }
 
@@ -699,7 +702,54 @@ module.exports = class EclipseSwitch {
       if (sun.polar) return t(sun.polar === "day" ? "sun.polarDay" : "sun.polarNight");
       return t("sun.range", { rise: fmtMin(sun.rise), set: fmtMin(sun.set) });
     };
-    const cities = Object.fromEntries([...Object.entries(CITIES).map(([k, v]) => [k, v[0]]), ["custom", t("sun.custom")]]);
+    // city search box: built-in cities answer instantly, open-meteo's geocoder completes the list
+    const normalize = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const cityBox = () => {
+      const current = cfg.city === "custom" ? (cfg.cityName || `${Number(cfg.lat).toFixed(2)}, ${Number(cfg.lon).toFixed(2)}`) : (CITIES[cfg.city]?.[0] ?? "");
+      const input = h("input", { class: "es-in", placeholder: t("sun.search"), value: current, autocomplete: "off", spellcheck: false });
+      const pop = h("div", { class: "es-pop", style: "display:none" });
+      const box = h("div", { class: "es-city" }, input, pop);
+      let timer = null, seq = 0;
+      const pick = (name, lat, lon, key) => {
+        if (key) { cfg.city = key; cfg.cityName = ""; } else { cfg.city = "custom"; cfg.cityName = name; cfg.lat = lat; cfg.lon = lon; }
+        this.save(); this.sync(false, true); rerender();
+      };
+      const show = (items, note) => {
+        pop.replaceChildren(...items.map((i) => h("div", { class: "es-opt", onmousedown: (e) => { e.preventDefault(); i.pick(); } }, i.label, i.sub ? h("small", { textContent: i.sub }) : null)),
+          ...(note ? [h("div", { class: "es-note", textContent: note })] : []));
+        pop.style.display = items.length || note ? "" : "none";
+      };
+      const local = (q) => Object.entries(CITIES).filter(([k, v]) => normalize(v[0]).includes(q) || k.includes(q)).slice(0, 5)
+        .map(([k, v]) => ({ label: v[0], lat: v[1], lon: v[2], pick: () => pick(v[0], v[1], v[2], k) }));
+      const search = async (raw) => {
+        const q = normalize(raw.trim());
+        if (q.length < 2) return show([]);
+        const mine = ++seq;
+        const base = local(q);
+        show(base, t("sun.searching"));
+        try {
+          const res = await BdApi.Net.fetch(`https://geocoding-api.open-meteo.com/v1/search?count=8&format=json&language=${this.lang()}&name=${encodeURIComponent(raw.trim())}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (mine !== seq) return; // a newer keystroke superseded this answer
+          const remote = (data.results ?? []).map((r) => {
+            const sub = [r.admin1, r.country].filter(Boolean).join(", ");
+            return { label: r.name, sub, lat: r.latitude, lon: r.longitude, pick: () => pick(sub ? `${r.name}, ${r.country ?? r.admin1}` : r.name, r.latitude, r.longitude) };
+          });
+          // a built-in city and its geocoder twin (same name, within ~0.5°) are one entry
+          const twin = (r) => base.some((b) => normalize(b.label) === normalize(r.label) && Math.abs(b.lat - r.lat) < 0.5 && Math.abs(b.lon - r.lon) < 0.5);
+          const all = [...base, ...remote.filter((r) => !twin(r))].slice(0, 9);
+          show(all, all.length ? "" : t("sun.noResult"));
+        } catch (err) {
+          if (mine === seq) show(base, t("sun.offline"));
+        }
+      };
+      input.oninput = () => { clearTimeout(timer); timer = setTimeout(() => search(input.value), 300); };
+      input.onfocus = () => input.select();
+      input.onblur = () => { clearTimeout(timer); seq++; pop.style.display = "none"; input.value = current; };
+      input.onkeydown = (e) => { if (e.key === "Enter") pop.querySelector(".es-opt")?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true })); };
+      return box;
+    };
 
     // accent swatches
     const swatch = (id, color) => {
@@ -728,9 +778,7 @@ module.exports = class EclipseSwitch {
         row(t("night.start"), null, time(cfg.nightStart, set("nightStart", () => { this.sync(false, true); rerender(); }))),
         row(t("now"), null, h("div", { class: "es-row-title", textContent: t(`now.${this.target()}`) }))),
       card(t("card.sun"),
-        row(t("sun.city"), t("sun.cityDesc"), select(cities, cfg.city, (v) => { cfg.city = v; this.save(); this.sync(false, true); rerender(); })),
-        cfg.city === "custom" && row(t("sun.lat"), null, num(cfg.lat, set("lat", () => rerender()), 0.01)),
-        cfg.city === "custom" && row(t("sun.lon"), null, num(cfg.lon, set("lon", () => rerender()), 0.01)),
+        row(t("sun.city"), t("sun.cityDesc"), cityBox()),
         row(t("sun.riseOffset"), null, num(cfg.riseOffset, set("riseOffset", () => this.sync(false, true)))),
         row(t("sun.setOffset"), null, num(cfg.setOffset, set("setOffset", () => this.sync(false, true)))),
         row(t("sun.today"), null, h("div", { class: "es-row-title", textContent: sunText() }))),

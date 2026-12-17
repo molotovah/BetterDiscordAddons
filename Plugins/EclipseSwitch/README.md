@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.3.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.3.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -22,7 +22,7 @@ or just a quick **manual theme toggle** without opening the settings.
 
 - **One-click theme install** — a button in the plugin settings downloads the [Eclipse](../../Themes/Eclipse/README.md) theme from this repository straight into your BetterDiscord themes folder and enables it (and updates it later). Nothing is downloaded until you click.
 - **Title bar button** — one click cycles **Schedule → Sun → Day → Night → System**; the icon shows the current mode and a **right-click** opens the plugin options right there, without going through Settings → Plugins.
-- **Sunrise / sunset mode** — day and night follow the real sun, computed locally from a city (about 35 built in) or your own latitude/longitude, with optional offsets. No network request, no location permission.
+- **Sunrise / sunset mode** — day and night follow the real sun. Type a city name and pick it from the live suggestions (about 35 big cities answer instantly, any other city comes from the free open-meteo.com geocoder), with optional offsets. The times are computed on your PC; only the text you type in the city box is sent.
 - **Keyboard shortcut** — `Ctrl+Alt+D` (changeable) toggles day/night while Discord is focused.
 - **Smooth fade** — colours cross-fade when the theme changes instead of flashing.
 - **Smart rules** — force night while you are in a voice channel, or while a game is running.
@@ -47,7 +47,7 @@ or just a quick **manual theme toggle** without opening the settings.
 
 **Does it work without Eclipse?** Yes, with any theme: it only changes Discord's light/dark setting. The theme download is optional.
 
-**What does the Install button do exactly?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks that it really is the Eclipse theme, and saves it as `Eclipse.theme.css` in your themes folder. That is the only network request the plugin makes, and only when you press the button.
+**What does the Install button do exactly?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks that it really is the Eclipse theme, and saves it as `Eclipse.theme.css` in your themes folder. Besides the city search, that is the only network request the plugin makes, and only when you press the button.
 
 **Does the shortcut work when Discord is in the background?** No. It is a window-level shortcut, not an OS-global one.
 
