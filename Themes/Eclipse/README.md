@@ -106,7 +106,7 @@ EclipseSwitch's *Eclipse look* options set attributes on `<html>`, which you can
 
 **Does it work with Vencord?** It is plain CSS on Discord's own variables, so it may, but only BetterDiscord is tested.
 
-**Some corners are not black.** Discord changes its markup regularly and a new element can slip through: [open an issue](../../../../issues) with a screenshot.
+**Some corners are not black.** Discord changes its markup regularly and a new element can slip through: [open an issue](https://github.com/molotovah/BetterDiscordAddons/issues) with a screenshot.
 
 ---
 

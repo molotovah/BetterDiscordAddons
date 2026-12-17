@@ -45,6 +45,7 @@ const shots = [
   ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
   ["voiceradar-settings-smart", "settings", { cat: "smart" }],
   ["voiceradar-settings-general", "settings", { cat: "general" }],
+  ["voiceradar-about", "about", { about: "changelog", clv: "0.18.0", clf: "all" }],
 ];
 for (const [name, tab, ui, open = [], typed] of shots) {
   await page.evaluate(([tab, ui, open]) => {

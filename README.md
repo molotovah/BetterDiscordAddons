@@ -34,7 +34,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button an
 
 ## 📦 Install
 
-1. Install [BetterDiscord](https://betterdiscord.app/download).
+1. Install [BetterDiscord](https://betterdiscord.app).
 2. Download the addon file with its **⬇ Download** link (right-click → *Save link as…*, keep the file name).
 3. Put it in the BetterDiscord folder (*Settings → Plugins → Open Plugins Folder* opens it):
 
@@ -50,7 +50,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button an
 
 ## 💬 Feedback & support
 
-Bug reports and ideas: open an [issue](../../issues). Everything here is free; if an addon saves you time you can support me on [Patreon](https://www.patreon.com/molotovah) or [PayPal](https://paypal.me/molotovah).
+Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscordAddons/issues). Everything here is free; if an addon saves you time you can support me on [Patreon](https://www.patreon.com/molotovah) or [PayPal](https://paypal.me/molotovah).
 
 ## 🛠️ For contributors
 
