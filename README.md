@@ -7,6 +7,7 @@
 [![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
+[![Patreon](https://img.shields.io/badge/Support-Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/molotovah)
 
 [Addons](#-addons) · [Install](#-install) · [Feedback & support](#-feedback--support)
 
@@ -47,7 +48,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button an
 
 ## 💬 Feedback & support
 
-Bug reports and ideas: open an [issue](../../issues). Everything here is free; if an addon saves you time you can [buy me a coffee](https://paypal.me/molotovah).
+Bug reports and ideas: open an [issue](../../issues). Everything here is free; if an addon saves you time you can support me on [Patreon](https://www.patreon.com/molotovah) or [PayPal](https://paypal.me/molotovah).
 
 ## 🛠️ For contributors
 
