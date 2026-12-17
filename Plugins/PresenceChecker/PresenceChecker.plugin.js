@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.13.0
+ * @version 0.13.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -1846,7 +1846,28 @@ module.exports = class PresenceChecker {
       h("input", { class: "pc-input", type: "number", min, max, value, style: "width:80px",
         onchange: (e) => { const v = Math.min(max, Math.max(min, Number(e.target.value) || 0)); e.target.value = v; onChange(v); } });
     const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:120px", onchange: (e) => e.target.value && onChange(e.target.value) });
-    const soundPick = (value, onChange) => select({ "": t("rule.soundDefault"), ...Object.fromEntries(SOUND_IDS.map((id) => [id, t(`snd.${id}`)])) }, value || "", onChange);
+    // one test button per sound: Test starts it, the same button then reads Stop (call rings are long and loop)
+    const testBtn = (type, getSound = () => "") => {
+      const b = h("button", { class: "pc-btn ghost sm", textContent: t("sound.test") });
+      let playing = false, timer = null;
+      const idle = () => { playing = false; clearTimeout(timer); b.textContent = t("sound.test"); b.classList.remove("danger"); b.classList.add("ghost"); };
+      b.onclick = () => {
+        if (playing) { this.stopSounds(); idle(); return; }
+        this.stopSounds();
+        const r = this.playSound(type, getSound());
+        BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
+        if (r === "none") return;
+        playing = true; b.textContent = `■ ${t("sound.stop")}`; b.classList.remove("ghost"); b.classList.add("danger");
+        if (r !== "discord") timer = setTimeout(idle, 600); // the built-in chime ends by itself
+      };
+      return b;
+    };
+    const soundPick = (value, onChange) => {
+      let cur = value || "";
+      return h("div", { class: "pc-sub" },
+        select({ "": t("rule.soundDefault"), ...Object.fromEntries(SOUND_IDS.map((id) => [id, t(`snd.${id}`)])) }, cur, (v) => { cur = v; onChange(v); }),
+        testBtn("join", () => cur));
+    };
     const chip = (label, on, onClick) => {
       const b = h("button", { class: "pc-chip" + (on ? " on" : ""), textContent: label });
       b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); onClick(now); };
@@ -1952,22 +1973,6 @@ module.exports = class PresenceChecker {
           hasUpdate && updBtn(t("upd.install"), "", () => this.installPluginUpdate(), "upd.fail"))));
 
       // ── notifications ──
-      // one test button per sound: Test starts it, the same button then reads Stop (call rings are long and loop)
-      const testBtn = (type) => {
-        const b = h("button", { class: "pc-btn ghost sm", textContent: t("sound.test") });
-        let playing = false, timer = null;
-        const idle = () => { playing = false; clearTimeout(timer); b.textContent = t("sound.test"); b.classList.remove("danger"); b.classList.add("ghost"); };
-        b.onclick = () => {
-          if (playing) { this.stopSounds(); idle(); return; }
-          this.stopSounds();
-          const r = this.playSound(type);
-          BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
-          if (r === "none") return;
-          playing = true; b.textContent = `■ ${t("sound.stop")}`; b.classList.remove("ghost"); b.classList.add("danger");
-          if (r !== "discord") timer = setTimeout(idle, 600); // the built-in chime ends by itself
-        };
-        return b;
-      };
       const sounds = labelled(SOUND_IDS, "snd");
       const cardNotif = h("div", { class: "pc-card" },
         h("h3", { textContent: t("sec.notif") }),

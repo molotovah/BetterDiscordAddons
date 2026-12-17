@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.13.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.13.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -51,7 +51,7 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 
 1. Enable the plugin in **Settings → Plugins**.
 2. Right-click a voice channel → **PresenceChecker** → tick **Notify on joins**.
-3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests have a **Stop** button for long sounds.
+3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests (also on each channel, person and squad sound) have a **Stop** button for long sounds.
 
 > The toast only connects you when you press **Join**. Clicking a Windows notification opens the channel
 > without joining it (web notifications can't carry buttons).
