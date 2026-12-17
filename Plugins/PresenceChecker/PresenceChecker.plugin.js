@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.13.2
+ * @version 0.13.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -161,6 +161,10 @@ const I18N = {
     "vip.label": "Priority",
     "vip.desc": "Always alert, even during quiet hours, focus mode or Do Not Disturb.",
     "vip.color": "Colour",
+    "vip.chip": "★ Priority",
+    "watch.chip": "🔔 Once",
+    "rule.onlyShort": "Only in channel (ID)",
+    "rule.minShort": "Min. people",
     "sec.smart": "Smart alerts",
     "absence.on": "Absence alert",
     "absence.desc": "Warn when someone you follow regularly has not been in voice for a while.",
@@ -397,6 +401,10 @@ const I18N = {
     "vip.label": "Prioritaire",
     "vip.desc": "Alerte toujours, même pendant les heures calmes, le mode concentration ou Ne pas déranger.",
     "vip.color": "Couleur",
+    "vip.chip": "★ Prioritaire",
+    "watch.chip": "🔔 Une fois",
+    "rule.onlyShort": "Seulement dans le salon (ID)",
+    "rule.minShort": "Min. de personnes",
     "sec.smart": "Alertes intelligentes",
     "absence.on": "Alerte d'absence",
     "absence.desc": "Prévient quand une personne suivie régulièrement n'est pas venue en vocal depuis un moment.",
@@ -680,7 +688,7 @@ const CSS = `
 .pc-btn.danger{background:var(--status-danger,#da373c)}
 .pc-btn.sm{padding:4px 10px;font-size:12px}
 .pc-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pc-item{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pc-item{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .pc-item-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .pc-item-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--background-modifier-accent,#4e5058)}
@@ -2211,17 +2219,18 @@ module.exports = class PresenceChecker {
             h("div", { style: "min-width:0" },
               h("div", { class: "pc-item-title", textContent: lbl.title }),
               h("div", { class: "pc-desc", textContent: lbl.sub })),
-            btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; this.save(); renderChannels(); }));
+            btn("✕", "ghost sm", () => { delete cfg.channels[id]; this.save(); renderChannels(); }));
+          head.lastChild.title = t("remove");
           const flags = h("div", { class: "pc-sub" },
             chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }),
             chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); }));
-          const filter = h("div", { class: "pc-sub" },
-            select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; this.save(); renderChannels(); }));
-
-          const extras = h("div", { class: "pc-opts" },
-            row(t("rule.minUsers"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; this.save(); })),
-            row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })));
-          const item = h("div", { class: "pc-item" }, head, flags, filter, extras);
+          const minBox = h("label", { class: "pc-sub", style: "gap:6px", title: `${t("rule.minUsers")} — ${t("rule.minUsersDesc")}` },
+            h("span", { class: "pc-desc", textContent: t("rule.minShort") }), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; this.save(); }));
+          const controls = h("div", { class: "pc-sub" },
+            select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; this.save(); renderChannels(); }),
+            minBox,
+            soundPick(rule.sound, (v) => { rule.sound = v; this.save(); }));
+          const item = h("div", { class: "pc-item" }, head, flags, controls);
           if (rule.filterMode !== "off") {
             const tags = h("div", { class: "pc-sub" });
             if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
@@ -2260,31 +2269,31 @@ module.exports = class PresenceChecker {
             if (url) avatar = h("img", { class: "pc-avatar", src: url });
           } catch {}
           const head = h("div", { class: "pc-item-head" },
-            h("div", { class: "pc-sub", style: "min-width:0" }, avatar,
+            h("div", { class: "pc-sub", style: "min-width:0;flex-wrap:nowrap" }, avatar,
               h("div", { style: "min-width:0" },
                 h("div", { class: "pc-item-title", textContent: this.userName(id) }),
-                h("div", { class: "pc-desc", textContent: id }))),
-            btn(t("remove"), "danger sm", () => { delete cfg.users[id]; this.save(); renderUsers(); }));
-          const onlyInput = h("input", { class: "pc-input", placeholder: "ID", value: rule.onlyChannel ?? "", style: "width:190px",
+                h("div", { class: "pc-desc", textContent: id, style: "font-size:11px" }))),
+            btn("✕", "ghost sm", () => { delete cfg.users[id]; this.save(); renderUsers(); }));
+          head.lastChild.title = t("remove");
+          const onlyInput = h("input", { class: "pc-input", placeholder: t("rule.onlyShort"), title: t("rule.only"), value: rule.onlyChannel ?? "", style: "width:170px",
             onchange: (e) => {
               const v = e.target.value.trim();
               if (v && !isId(v)) { e.target.value = rule.onlyChannel ?? ""; return BdApi.UI.showToast(t("invalidId"), { type: "error" }); }
               rule.onlyChannel = v; this.save();
             } });
+          const withTip = (el, tip) => { el.title = tip; return el; };
+          const swatches = h("div", { class: "pc-sub", style: "gap:5px;flex-wrap:nowrap", title: t("vip.color") }, ["", ...SQUAD_COLORS].map((c) => {
+            const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, onclick: () => { rule.color = c; this.save(); renderUsers(); } });
+            if (c) d.style.background = c;
+            return d;
+          }));
           usersHost.append(h("div", { class: "pc-item" }, head,
             h("div", { class: "pc-sub" },
               chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }),
-              chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })),
-            h("div", { class: "pc-opts" },
-              row(t("rule.only"), null, onlyInput),
-              row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })),
-              row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, (v) => { rule.vip = v; this.save(); })),
-              row(t("vip.color"), null, h("div", { class: "pc-sub" }, ["", ...SQUAD_COLORS].map((c) => {
-                const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, title: c || "—", onclick: () => { rule.color = c; this.save(); renderUsers(); } });
-                if (c) d.style.background = c;
-                return d;
-              }))),
-              row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(id), () => this.toggleWatch(id))))));
+              chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); }),
+              withTip(chip(t("vip.chip"), !!rule.vip, (v) => { rule.vip = v; this.save(); }), t("vip.desc")),
+              withTip(chip(t("watch.chip"), this.watchActive(id), () => this.toggleWatch(id)), t("watch.rowDesc"))),
+            h("div", { class: "pc-sub" }, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); }), onlyInput, swatches)));
         }
         usersHost.append(addRow(t("ph.userId"), (v) => {
           cfg.users[v] ??= { join: true, leave: false };
