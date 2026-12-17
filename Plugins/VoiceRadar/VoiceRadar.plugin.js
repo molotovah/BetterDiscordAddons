@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.17.2
+ * @version 0.17.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -2543,8 +2543,8 @@ module.exports = class VoiceRadar {
           h("span", { class: "pc-grow" }),
           btn(t("stats.reset"), "ghost sm", () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
         ...(hasData
-          ? [h("div", { class: "pc-kpis" }, kpi(sum("join"), t("stats.joins"), "join"), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "—", t("stats.time")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
-             h("div", { class: "pc-desc", textContent: t("stats.summary", { leaves: sum("leave"), avg: avgMs ? this.fmtDur(avgMs) : "—" }) }),
+          ? [h("div", { class: "pc-kpis" }, kpi(sum("join"), t("stats.joins"), "join"), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
+             h("div", { class: "pc-desc", textContent: t("stats.summary", { leaves: sum("leave"), avg: avgMs ? this.fmtDur(avgMs) : "-" }) }),
              seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }),
              h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
              ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true))] : []),
@@ -2631,7 +2631,7 @@ module.exports = class VoiceRadar {
         body: [
           h("div", { class: "pc-fields" },
             field(t("rule.filter"), select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; upd(); })),
-            field(t("rule.minShort"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; upd(); }), `${t("rule.minUsers")} — ${t("rule.minUsersDesc")}`),
+            field(t("rule.minShort"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; upd(); }), `${t("rule.minUsers")}: ${t("rule.minUsersDesc")}`),
             field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); }))),
           ...(rule.filterMode !== "off" ? [tags, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); upd(); }, searchUsers)] : []),
           h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; upd(); }))],

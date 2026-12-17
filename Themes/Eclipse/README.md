@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌑 Eclipse — OLED / AMOLED Discord theme
+# 🌑 Eclipse: OLED / AMOLED Discord theme
 
 **True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
 

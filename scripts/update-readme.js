@@ -47,7 +47,7 @@ function english(desc) {
 
 /** One table for every addon: themes first, then plugins. */
 function table(items) {
-  if (!items.length) return "_Nothing here yet — stay tuned!_";
+  if (!items.length) return "_Nothing here yet, stay tuned!_";
   const rows = items.map(({ folder, meta, ext, type }) => {
     const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${folder}/${meta.name}${ext}`;
     return `| [**${meta.name}**](${folder}) | ${type} | ${english(meta.description ?? "")} | \`${meta.version}\` | [⬇ Download](${raw}) |`;

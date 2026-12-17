@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌗 EclipseSwitch — Discord day/night theme switch
+# 🌗 EclipseSwitch: Discord day/night theme switch
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
