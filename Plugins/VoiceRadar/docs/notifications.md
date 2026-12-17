@@ -1,0 +1,45 @@
+# Notifications
+
+## Two styles, or both
+
+In *Settings → Notifications* choose **In Discord**, **Windows** or **Both**.
+
+![Notification settings](../screenshots/voiceradar-settings-notifications.png)
+
+- **In Discord** shows a toast in the corner of the app, with **Join** and **Join muted** buttons.
+- **Windows** shows a native notification. Clicking it opens the channel **without** joining it (a web notification cannot carry buttons).
+
+The toast never connects you by itself: you join only when you press the button.
+
+![Toasts](../screenshots/voiceradar-toast.png)
+
+## Join and Join muted
+
+- **Join** connects you to the channel.
+- **Join muted** connects you with your microphone already muted.
+
+Squad toasts show a small stack of the members' avatars. Leave alerts have no Join button.
+
+## Join shortcut
+
+A keyboard shortcut joins the latest alert from anywhere in Discord. The default is `Ctrl+Shift+J`. Change it in *Settings → Smart alerts → Join shortcut*: click the box, then press the new keys. The shortcut only works for alerts of the last 30 minutes.
+
+## Sounds
+
+![Sound settings](../screenshots/voiceradar-settings-sounds.png)
+
+- **Play a sound**: master switch.
+- **Sound source**: a Discord sound, or a **built-in beep** (use it if the Discord sound stays silent).
+- **Join sound / Leave sound**: different sounds for connections and disconnections, each with a **Test** button.
+- **Volume**: one slider for all alerts.
+
+Any followed person, channel or squad can have its own sound in its row.
+
+## Smart muting
+
+In *Settings → Notifications*:
+
+- **Ignore my current voice channel**: no alert for the channel you are already in.
+- **Ignore while on "Do Not Disturb"**: nothing pops up while your status is DND (except [priority people](quiet-and-focus.md#priority-people)).
+
+Next: [Quiet hours, focus and anti-spam](quiet-and-focus.md).

@@ -2604,7 +2604,7 @@ module.exports = class VoiceRadar {
         body: [
           h("div", { class: "pc-fields" },
             field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); })),
-            field(t("rule.onlyShort"), onlyInput, t("rule.only")),
+            field(t("rule.onlyShort"), onlyInput, t("rule.only"), "wide"),
             field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
             field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
             field(t("vip.color"), swatches, null, "wide")),

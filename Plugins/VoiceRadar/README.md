@@ -9,7 +9,7 @@
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
 
-[Overview](#-overview) · [Screenshots](#-screenshots) · [Install](#-install) · [Features](#-features) · [Usage](#-usage) · [FAQ](#-faq)
+[Overview](#-overview) · [Screenshots](#-screenshots) · [Install](#-install) · [Features](#-features) · [📚 Guide](docs/README.md) · [Usage](#-usage) · [FAQ](#-faq)
 
 </div>
 
@@ -34,10 +34,14 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 | ![Following list filtered by "raid"](screenshots/voiceradar-search.png) | ![Statistics](screenshots/voiceradar-activity.png) |
 | **Habits** | **History** |
 | ![Habits heatmap](screenshots/voiceradar-habits.png) | ![History](screenshots/voiceradar-history.png) |
+| **Squads** | **Alerts** |
+| ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
 
 <sub>These pictures are rendered automatically by GitHub Actions from the plugin itself, with invented people and channels.</sub>
 
 </div>
+
+> 📚 **New here?** The [**VoiceRadar guide**](docs/README.md) walks through every feature with pictures.
 
 ## 📦 Install
 

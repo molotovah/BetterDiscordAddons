@@ -1,0 +1,40 @@
+# Quiet hours, focus and anti-spam
+
+## Anti-spam
+
+At the bottom of *Settings → Notifications*:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Repeat delay** | 30 s | The same person, channel and event does not alert again within this delay |
+| **Grouping** | 2 s | Events that arrive close together become one alert: "A, B and 2 others joined …" |
+| **Discord toast duration** | 8 s | How long a toast stays; 0 keeps it until you close it |
+
+## Quiet hours and focus mode
+
+![Quiet hours and focus mode](../screenshots/voiceradar-settings-quiet.png)
+
+**Quiet hours**: between the two times (a night running past midnight works), events are still **recorded** in the history, but nothing pops up. Turn on *Different hours on weekends* for separate Saturday and Sunday hours. *During quiet hours* chooses between **No notification** and a **Silent toast** (shown without sound).
+
+**Focus mode** stops alerts while you are:
+
+- **playing a game** (Discord shows a game activity), and/or
+- **in a voice channel**.
+
+*Focus action* works like the quiet hours action: no notification, or a silent toast.
+
+## Priority people
+
+Mark a followed person as **Priority** (on their row). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
+
+## Smart alerts
+
+![Smart alerts](../screenshots/voiceradar-settings-smart.png)
+
+- **Absence alert**: a warning when someone you follow regularly has not been in voice for a number of days (once per absence).
+- **Activity summary**: an optional daily or weekly notification with the joins, time in voice, most active person and busiest slot since the last summary.
+- **Join shortcut**: see [Notifications](notifications.md#join-shortcut).
+
+Per channel you can also require a minimum number of people (*Min. people*), and per person restrict alerts to one channel (*Only in channel*); see [Following](following.md).
+
+Next: [Activity](activity.md).

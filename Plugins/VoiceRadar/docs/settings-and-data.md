@@ -1,0 +1,35 @@
+# Settings, backup and updates
+
+## General
+
+![General settings](../screenshots/voiceradar-settings-general.png)
+
+- **Language**: follow Discord's language, or force English or French.
+- **Title bar button**: the bell that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
+- **Check for updates automatically**: see below.
+
+## Updates
+
+<a id="updates"></a>
+
+The published version number is read at startup and every 6 hours (switch it off in General). Only that number is read: the plugin file itself is downloaded **only when you click** *Update*. When a newer version exists:
+
+- a **red dot** appears on the bell,
+- the window shows an **Update to vX** button, and
+- *General → Plugin update* has the same button.
+
+One click installs the update.
+
+## Backup and export
+
+In *General → Backup*:
+
+- **Export (copy)** copies your followed channels and people to the clipboard; **Import…** restores them, for example on another PC.
+- **Stats (CSV)** and **History (CSV)** copy the statistics or the history as CSV, ready to paste into a spreadsheet.
+
+## Privacy
+
+- Habits, statistics and history are computed and stored locally in BetterDiscord's data for the plugin.
+- The only network request is the optional update check (the version number), plus the file download when you press *Update*.
+
+[← Back to the guide](README.md)

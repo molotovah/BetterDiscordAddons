@@ -22,6 +22,8 @@
     sqdemo2: { name: "Night owls", color: "#23a55a", members: [uids[0], uids[2], uids[5]], minPresent: 2, sound: "", enabled: true, scope: "server" },
   };
   cfg.watchOnce = {};
+  // switch on a few options so their sub-settings show up in the pictures
+  Object.assign(cfg, { quietOn: true, quietWeekend: true, focusGame: true, focusVoice: true, absenceOn: true, digest: "weekly" });
 
   // habits: evening players (deterministic pseudo-random numbers, so the picture is stable)
   let seed = 7;

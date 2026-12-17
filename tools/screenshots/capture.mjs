@@ -20,20 +20,33 @@ const page = await context.newPage();
 // a fixed clock keeps the pictures identical from one run to the next
 await page.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
 await page.setContent(`<!doctype html><html class="theme-dark" lang="en"><head><style>${theme}</style><style>html,body{margin:0;background:#000;font-family:"gg sans",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e9ee}</style></head><body></body></html>`);
+await page.evaluate((v) => { window.__version = v; }, /@version\s+(\S+)/.exec(plugin)[1]);
 await page.addScriptTag({ content: read("tools", "screenshots", "bd-mock.js") });
 await page.addScriptTag({ content: `const module = { exports: {} }; ${plugin}\nwindow.__inst = new module.exports(); window.__inst.start();` });
 await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") });
-await page.evaluate(() => { document.querySelectorAll(".pc-toasts").forEach((e) => e.remove()); });
 
+// ids of the invented data (see bd-mock.js)
+const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
+const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
+
+// [file name, tab, ui state, rows to open, optional text typed in the add box]
 const shots = [
   ["voiceradar-following", "follow", { act: "overview", q: "", filter: "all" }],
   ["voiceradar-search", "follow", { q: "raid", filter: "all" }],
+  ["voiceradar-add", "follow", { q: "", filter: "all" }, [], "mi"],
+  ["voiceradar-squad", "follow", { q: "", filter: "squads" }, ["ssqdemo1"]],
+  ["voiceradar-person", "follow", { q: "", filter: "users" }, [`u${U(3)}`]],
+  ["voiceradar-channel", "follow", { q: "", filter: "channels" }, [`c${CH.raid}`]],
   ["voiceradar-activity", "activity", { act: "overview" }],
-  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, ["h300000000000000017"]],
+  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [`h${U(0)}`]],
   ["voiceradar-history", "activity", { act: "history", hiq: "" }],
-  ["voiceradar-settings", "settings", { cat: "notif" }],
+  ["voiceradar-settings-notifications", "settings", { cat: "notif" }],
+  ["voiceradar-settings-sounds", "settings", { cat: "sound" }],
+  ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
+  ["voiceradar-settings-smart", "settings", { cat: "smart" }],
+  ["voiceradar-settings-general", "settings", { cat: "general" }],
 ];
-for (const [name, tab, ui, open = []] of shots) {
+for (const [name, tab, ui, open = [], typed] of shots) {
   await page.evaluate(([tab, ui, open]) => {
     const i = window.__inst;
     i.modal?.remove(); i.modal = null;
@@ -42,8 +55,40 @@ for (const [name, tab, ui, open = []] of shots) {
     i.openRows.clear(); open.forEach((k) => i.openRows.add(k));
     i.openSettingsModal(tab);
   }, [tab, ui, open]);
+  if (open.length) await page.evaluate(() => document.querySelector(".pc-modal .pc-li.open")?.scrollIntoView({ block: "start" }));
+  if (typed) {
+    const box = page.locator(".pc-modal .pc-add input").first();
+    await box.focus();
+    await box.pressSequentially(typed);
+  }
   await page.waitForTimeout(400);
-  await page.locator(".pc-modal").screenshot({ path: path.join(out, `${name}.png`), animations: "disabled" });
+  const file = path.join(out, `${name}.png`);
+  if (typed) { // the suggestion list floats outside the window box: take the whole area
+    const r = await page.locator(".pc-modal").boundingBox();
+    await page.screenshot({ path: file, clip: { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, 520) }, animations: "disabled" });
+  } else {
+    await page.locator(".pc-modal").screenshot({ path: file, animations: "disabled" });
+  }
   console.log("wrote", `${name}.png`);
 }
+
+// toasts: a person joining, a squad alert and a leave, shown on a plain backdrop
+await page.evaluate(([lounge, raid, u]) => {
+  const i = window.__inst;
+  i.modal?.remove(); i.modal = null;
+  document.body.style.background = "#14151a";
+  i.cfg.toastSecs = 0;
+  i.toastHost.replaceChildren();
+  i.showToast("Mira joined Lounge (Night Owls)", lounge, "join", u[0], { title: "VoiceRadar" });
+  i.showToast("Raid crew: Okami, Pixel, Rook in Raid Room (3/4)", raid, "join", u[1], { title: "★ Raid crew", avatars: [u[1], u[3], u[4]], color: "#5865f2" });
+  i.showToast("Juno left Lounge (Night Owls)", lounge, "leave", u[2], { title: "VoiceRadar", noJoin: true });
+}, [CH.lounge, CH.raid, [0, 1, 2, 3, 4].map(U)]);
+await page.waitForTimeout(400);
+const box = await page.evaluate(() => {
+  const r = [...document.querySelectorAll(".pc-toast")].map((e) => e.getBoundingClientRect());
+  const x = Math.min(...r.map((b) => b.left)), y = Math.min(...r.map((b) => b.top));
+  return { x: x - 16, y: y - 16, width: Math.max(...r.map((b) => b.right)) - x + 32, height: Math.max(...r.map((b) => b.bottom)) - y + 32 };
+});
+await page.screenshot({ path: path.join(out, "voiceradar-toast.png"), clip: box, animations: "disabled" });
+console.log("wrote voiceradar-toast.png");
 await browser.close();

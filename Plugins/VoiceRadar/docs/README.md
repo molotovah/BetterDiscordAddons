@@ -1,0 +1,23 @@
+# VoiceRadar guide
+
+VoiceRadar tells you when people join or leave voice channels you care about, even when you are not in them.
+This guide explains every part of the plugin. All pictures are rendered from the plugin itself with invented people and channels.
+
+| Page | What it covers |
+| --- | --- |
+| [Getting started](getting-started.md) | Install, first follow, the window and the bell |
+| [Following people and channels](following.md) | Add boxes, search by name or ID, per-person and per-channel options |
+| [Squads](squads.md) | One alert when enough friends are together |
+| [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |
+| [Quiet hours, focus and anti-spam](quiet-and-focus.md) | Keep alerts useful and silent when you need it |
+| [Activity: statistics, habits and history](activity.md) | What the plugin learns and shows |
+| [Settings, backup and updates](settings-and-data.md) | General settings, export/import, CSV, privacy, updating |
+
+## Quick answers
+
+- **Nothing happens right after enabling the plugin.** Events during the first 5 seconds are ignored on purpose, so a burst of false alerts does not appear while Discord loads voice states.
+- **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
+- **I only want alerts from some people in a channel.** Use the channel's [user filter](following.md#only-some-people-in-a-channel).
+- **I want to be alerted only in one channel for a person.** Use *Only in channel* on the person's row, see [Following](following.md#a-person).
+
+[← Back to the plugin page](../README.md)
