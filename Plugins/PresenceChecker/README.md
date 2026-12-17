@@ -32,7 +32,7 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 - **Quiet hours** — events are still recorded, but nothing pops up; separate weekday and weekend ranges, with a "silent toast" option.
 - **Custom sounds** — pick a different sound for any followed channel or person.
 - **Join muted** — a second button on the toast joins the channel with your microphone already muted.
-- **Statistics** (panel, *Activity* tab) — most active people, busiest channels and joins by hour of the day.
+- **Statistics** (panel, *Activity* tab) — most active people, busiest channels, joins by hour of the day and by day of the week.
 - **Backup** — export your followed channels and people to the clipboard and import them on another PC.
 - **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
 - **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.

@@ -95,6 +95,8 @@ const I18N = {
     "stats.people": "Most active people",
     "stats.channels": "Busiest channels",
     "stats.hours": "Joins by hour of the day",
+    "stats.days": "Joins by day of the week",
+    "stats.peakDay": "Busiest day: {day}",
     "stats.empty": "Nothing yet: stats fill up as followed events happen.",
     "stats.reset": "Reset",
     "stats.joins": "Joins",
@@ -288,6 +290,8 @@ const I18N = {
     "stats.people": "Personnes les plus actives",
     "stats.channels": "Salons les plus fréquentés",
     "stats.hours": "Connexions par heure de la journée",
+    "stats.days": "Connexions par jour de la semaine",
+    "stats.peakDay": "Jour le plus actif : {day}",
     "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
     "stats.reset": "Réinitialiser",
     "stats.joins": "Connexions",
@@ -483,6 +487,9 @@ const CSS = `
 .pc-bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2);opacity:.55}
 .pc-bar.peak{opacity:1}
+.pc-bars.pc-days{height:70px;gap:10px;padding:0 6px}
+.pc-axis.pc-days{gap:10px;padding:0 6px}
+.pc-axis.pc-days span{text-align:center;overflow:hidden;text-transform:capitalize}
 .pc-axis{display:flex;gap:3px;margin-top:4px;font-size:10px;color:var(--text-muted,#949ba4)}
 .pc-axis span{flex:1;text-align:left;white-space:nowrap;overflow:visible}
 .pc-card.pc-act{border:1px solid var(--border-subtle,rgba(255,255,255,.08))}
@@ -637,7 +644,8 @@ module.exports = class PresenceChecker {
     this.dirty = new Set();
     this.habits = load("habits") ?? { users: {} };
     this.cfg.squads = { ...(saved.squads ?? {}) };
-    this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) };
+    this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0) };
+    this.stats.byDay ??= Array(7).fill(0); // added in 0.12.0: stats saved by older versions have no day counters
 
     // migrate settings from older versions
     if (!load("cfg")) {
@@ -930,7 +938,7 @@ module.exports = class PresenceChecker {
     const c = (st.byChannel[channelId] ??= { name: channel?.name ?? channelId, join: 0, leave: 0 });
     c.name = channel?.name ?? c.name;
     c[type]++;
-    if (type === "join") st.byHour[new Date().getHours()]++;
+    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; }
     this.saveStats();
   }
 
@@ -1698,16 +1706,30 @@ module.exports = class PresenceChecker {
           return h("div", { class: "pc-bar-col" }, bar);
         }));
         const axis = h("div", { class: "pc-axis" }, st.byHour.map((_, hr) => h("span", { textContent: hr % 3 === 0 ? String(hr) : "" })));
+        // days of the week, Monday first (Date#getDay is 0 for Sunday)
+        const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+        const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+        const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
+        const dmax = Math.max(1, ...st.byDay);
+        const peakDay = st.byDay.indexOf(Math.max(...st.byDay));
+        const dayBars = h("div", { class: "pc-bars pc-days" }, dayOrder.map((d) => {
+          const n = st.byDay[d];
+          const bar = h("div", { class: `pc-bar${n && d === peakDay ? " peak" : ""}`, title: `${dayName(d)}: ${n}` });
+          bar.style.height = n ? `${Math.max(6, Math.round((n / dmax) * 100))}%` : "2px";
+          return h("div", { class: "pc-bar-col" }, bar);
+        }));
+        const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
         const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
         const hasData = Object.keys(st.byUser).length > 0;
         statsHost.replaceChildren(
           h("div", { class: "pc-item-head" }, h("h3", { textContent: t("sec.stats"), style: "margin:0;font-size:16px;font-weight:700" }),
-            btn(t("stats.reset"), "ghost sm", () => { this.stats = { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) }; this.saveStats(); renderStats(); })),
+            btn(t("stats.reset"), "ghost sm", () => { this.stats = { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0) }; this.saveStats(); renderStats(); })),
           h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
           ...(hasData
             ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN"))),
                h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
-               section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) }))]
+               section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) })),
+               section(t("stats.days"), h("div", { class: "pc-chart" }, dayBars, dayAxis), ...(st.byDay.some(Boolean) ? [h("div", { class: "pc-desc", textContent: t("stats.peakDay", { day: dayName(peakDay) }) })] : []))]
             : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
       };
 
