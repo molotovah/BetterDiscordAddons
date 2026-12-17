@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.3
+ * @version 1.2.4
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -337,6 +337,18 @@ section[class*="panels_"] {
 [class*="embedWrapper_"] {
   border-radius: 12px;
   border-color: var(--eclipse-line);
+}
+
+/* ───────────── readable role colours on the light theme ─────────────
+   Server owners pick role colours for a dark background; pale ones (white, cream, yellow) vanish on ivory.
+   Names inherit the role colour, so cap its lightness while keeping its hue. Fallback: darken it by mixing with black. */
+.theme-light :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
+  color: color-mix(in srgb, currentcolor 62%, #000);
+}
+@supports (color: oklch(from red l c h)) {
+  .theme-light :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
+    color: oklch(from currentcolor min(l, 0.52) c h);
+  }
 }
 
 /* ───────────── polish ───────────── */
