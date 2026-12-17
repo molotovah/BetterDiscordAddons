@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.14.0
+ * @version 0.14.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -644,6 +644,11 @@ const CSS = `
 .pc-sec-head h3{margin:0;font-size:16px;font-weight:700;color:var(--header-primary,#fff)}
 .pc-count{background:var(--background-tertiary,#1e1f22);color:var(--text-muted,#949ba4);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
 .pc-list{display:flex;flex-direction:column;gap:6px}
+.pc-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
+.pc-list.grid .pc-li.open{grid-column:1/-1}
+.pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
+.pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding-left:44px}
+.pc-list.grid .pc-li-extra:empty{display:none}
 .pc-li{--ac:transparent;background:var(--background-tertiary,#1e1f22);border-radius:10px;border-left:3px solid var(--ac);overflow:hidden;transition:opacity .15s}
 .pc-li.off{opacity:.55}
 .pc-li-head{display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:40px;cursor:pointer}
@@ -2264,7 +2269,7 @@ module.exports = class PresenceChecker {
             this.save(); renderChannels();
           }, searchVoiceChannels));
         if (!entries.length) channelsHost.append(h("div", { class: "pc-empty", textContent: t("channels.empty") }));
-        const list = h("div", { class: "pc-list" });
+        const list = h("div", { class: "pc-list grid" });
         for (const [id, rule] of entries) {
           const lbl = this.channelLabel(id);
           const upd = () => { this.save(); renderChannels(); };
@@ -2303,7 +2308,7 @@ module.exports = class PresenceChecker {
             this.save(); renderUsers();
           }, searchUsers));
         if (!entries.length) usersHost.append(h("div", { class: "pc-empty", textContent: t("users.empty") }));
-        const list = h("div", { class: "pc-list" });
+        const list = h("div", { class: "pc-list grid" });
         for (const [id, rule] of entries) {
           const upd = () => { this.save(); renderUsers(); };
           const only = rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "";
@@ -2478,7 +2483,7 @@ module.exports = class PresenceChecker {
                 h("div", { class: "pc-desc", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }))))
           : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
 
-        const list = h("div", { class: "pc-list" });
+        const list = h("div", { class: "pc-list grid" });
         for (const uid of tracked) {
           const u = this.habits.users[uid];
           const inVoice = this.current.has(uid);
