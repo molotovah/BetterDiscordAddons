@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.0.1
+ * @version 1.0.2
  * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js
@@ -83,11 +83,11 @@ const DEFAULTS = {
 };
 
 const CSS = `
-#molotovah-toolbar{position:fixed;top:0;right:252px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
-.es-btn{height:32px;width:32px;display:flex;align-items:center;justify-content:center;
+#molotovah-toolbar{position:fixed;top:4px;right:219px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
+.es-btn{height:32px;width:36px;display:flex;align-items:center;justify-content:center;
   border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
-.es-btn svg{width:18px;height:18px}
+.es-btn svg{width:20px;height:20px}
 .es-wrap{display:flex;flex-direction:column;gap:14px;padding:4px 0 12px}
 .es-card{background:var(--background-secondary,#2b2d31);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:12px;padding:6px 16px}
 .es-card-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--header-secondary,#b5bac1);padding:12px 0 4px}

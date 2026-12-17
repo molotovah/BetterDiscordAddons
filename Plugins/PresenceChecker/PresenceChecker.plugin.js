@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.6.1
+ * @version 0.6.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
@@ -223,11 +223,11 @@ const DEFAULTS = {
 };
 
 const CSS = `
-#molotovah-toolbar{position:fixed;top:0;right:252px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
-.pc-bar-btn{height:32px;width:32px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
+#molotovah-toolbar{position:fixed;top:4px;right:219px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
+.pc-bar-btn{height:32px;width:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .pc-bar-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
-.pc-bar-btn svg{width:18px;height:18px}
-.pc-modal-back{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
+.pc-bar-btn svg{width:20px;height:20px}
+.pc-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
 .pc-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-modal-body{overflow:auto;padding:16px 18px}
@@ -648,6 +648,7 @@ module.exports = class PresenceChecker {
     if (this.soundMod !== undefined) return this.soundMod;
     const { Webpack } = BdApi;
     this.soundMod =
+      Webpack.getModule((m) => typeof m?.playNotificationSound === "function", { searchExports: true }) ??
       Webpack.getByKeys("playSound", "createSound") ??
       Webpack.getModule((m) => typeof m?.playSound === "function", { searchExports: true }) ??
       Webpack.getByKeys("playSound") ??
@@ -661,6 +662,8 @@ module.exports = class PresenceChecker {
     const m = this.getSoundModule();
     if (!m) return false;
     try {
+      // current Discord builds expose playNotificationSound(name, volume); older ones playSound / createSound
+      if (typeof m.playNotificationSound === "function") { m.playNotificationSound(name, this.cfg.volume); return true; }
       if (typeof m.playSound === "function") { m.playSound(name, this.cfg.volume); return true; }
       if (typeof m.createSound === "function") { m.createSound(name, this.cfg.volume)?.play?.(); return true; }
     } catch (e) {
