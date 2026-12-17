@@ -17,7 +17,7 @@
 **Eclipse** is a free **BetterDiscord theme** built for **OLED and AMOLED displays**. At night it paints Discord in real
 `#000000` black so the pixels are switched off (deeper contrast, lower power draw, less glare); during the day it switches
 to a warm ivory light mode instead of harsh blue-white. It works with Discord's own **Dark / Light / Sync with computer**
-setting, so you get a **manual dark/light switch** and an **automatic day/night mode** with zero scripts.
+setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitch/README.md) adds a one-click **day/night button** and an **automatic schedule**.
 
 > Looking for a *true black Discord theme*, an *AMOLED Discord theme* or a *dark mode with automatic light/dark switching*? That is exactly what this is.
 
@@ -40,9 +40,11 @@ setting, so you get a **manual dark/light switch** and an **automatic day/night 
 
 ## 🔀 Day / night switch
 
-Eclipse hooks into Discord's own theme setting, so there is nothing extra to learn:
+Eclipse hooks into Discord's own theme setting. A theme has no way to show a switch or read the clock, so the switch itself comes from
+the companion plugin, **[EclipseSwitch](../../Plugins/EclipseSwitch/README.md)**: a title bar button (Schedule → Day → Night → System) and an
+automatic day/night schedule. Install it, set its night theme to **Midnight** for pure black, and you are done.
 
-**Settings → Appearance → Theme**
+Without the plugin you can still switch by hand in **Settings → Appearance → Theme**:
 
 | Choice in Discord | What you get |
 | --- | --- |
@@ -50,9 +52,7 @@ Eclipse hooks into Discord's own theme setting, so there is nothing extra to lea
 | **Light** | ☀️ Eclipse Day |
 | **Sync with computer** | 🔄 **Automatic** — follows your OS. Use Windows/macOS/Linux scheduled dark mode for a sunset-to-sunrise switch |
 
-That is both the **manual switch** and the **automatic switch**.
-
-> A stylesheet cannot read the clock by itself, which is why the schedule is delegated to your operating system.
+> A stylesheet cannot read the clock by itself, which is why the schedule lives in the plugin (or in your operating system's scheduled dark mode).
 
 ## 🎨 Make it yours
 

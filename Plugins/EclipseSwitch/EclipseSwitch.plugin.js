@@ -1,0 +1,311 @@
+/**
+ * @name EclipseSwitch
+ * @author molotovah
+ * @authorLink https://github.com/molotovah
+ * @version 1.0.0
+ * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
+ * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
+ * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js
+ */
+
+// ───────────────────────── translations ─────────────────────────
+
+const I18N = {
+  en: {
+    "lang.label": "Language",
+    "lang.auto": "Auto (Discord)",
+    "mode.auto": "Schedule",
+    "mode.system": "System",
+    "mode.day": "Day",
+    "mode.night": "Night",
+    "tip": "Eclipse: {mode} (click to change)",
+    "toast.day": "Day theme enabled",
+    "toast.night": "Night theme enabled",
+    "toast.fail": "EclipseSwitch could not change Discord's theme (Discord was updated?). Use Settings → Appearance.",
+    "card.general": "General",
+    "card.schedule": "Schedule",
+    "mode.title": "Mode",
+    "mode.desc": "Schedule follows the times below, System follows your OS light/dark setting, Day and Night are fixed.",
+    "button.title": "Title bar button",
+    "button.desc": "Click to cycle Schedule → Day → Night → System.",
+    "night.title": "Night theme",
+    "night.desc": "Which Discord dark theme to use at night. Midnight is the pure black one.",
+    "night.dark": "Dark",
+    "night.darker": "Darker",
+    "night.midnight": "Midnight",
+    "day.start": "Day starts at",
+    "night.start": "Night starts at",
+    "schedule.desc": "Used by the Schedule mode. Checked every 30 seconds.",
+    "now": "Right now",
+    "now.day": "Day",
+    "now.night": "Night",
+  },
+  fr: {
+    "lang.label": "Langue",
+    "lang.auto": "Auto (Discord)",
+    "mode.auto": "Horaire",
+    "mode.system": "Système",
+    "mode.day": "Jour",
+    "mode.night": "Nuit",
+    "tip": "Eclipse : {mode} (clic pour changer)",
+    "toast.day": "Thème jour activé",
+    "toast.night": "Thème nuit activé",
+    "toast.fail": "EclipseSwitch n'a pas pu changer le thème de Discord (mise à jour de Discord ?). Utilise Paramètres → Apparence.",
+    "card.general": "Général",
+    "card.schedule": "Horaire",
+    "mode.title": "Mode",
+    "mode.desc": "Horaire suit les heures ci-dessous, Système suit le réglage clair/sombre de ton OS, Jour et Nuit sont fixes.",
+    "button.title": "Bouton de la barre de titre",
+    "button.desc": "Un clic change : Horaire → Jour → Nuit → Système.",
+    "night.title": "Thème de nuit",
+    "night.desc": "Le thème sombre de Discord utilisé la nuit. Minuit est le noir pur.",
+    "night.dark": "Sombre",
+    "night.darker": "Plus sombre",
+    "night.midnight": "Minuit",
+    "day.start": "Le jour commence à",
+    "night.start": "La nuit commence à",
+    "schedule.desc": "Utilisé par le mode Horaire. Vérifié toutes les 30 secondes.",
+    "now": "En ce moment",
+    "now.day": "Jour",
+    "now.night": "Nuit",
+  },
+};
+
+// Discord's Theme enum (appearance.theme in the user settings proto)
+const THEME = { dark: 1, light: 2, darker: 3, midnight: 4 };
+const MODES = ["auto", "day", "night", "system"];
+
+const DEFAULTS = {
+  language: "auto", // "auto" | "en" | "fr"
+  mode: "auto", // "auto" | "system" | "day" | "night"
+  dayStart: "07:00",
+  nightStart: "19:00",
+  nightTheme: "midnight", // "dark" | "darker" | "midnight"
+  showButton: true,
+};
+
+const CSS = `
+.es-btn{position:fixed;top:0;right:196px;height:32px;width:32px;z-index:9999;display:flex;align-items:center;justify-content:center;
+  -webkit-app-region:no-drag;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
+.es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
+.es-btn svg{width:18px;height:18px}
+.es-wrap{display:flex;flex-direction:column;gap:14px;padding:4px 0 12px}
+.es-card{background:var(--background-secondary,#2b2d31);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:12px;padding:6px 16px}
+.es-card-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--header-secondary,#b5bac1);padding:12px 0 4px}
+.es-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
+.es-card-title + .es-row{border-top:0}
+.es-row-title{color:var(--header-primary,#fff);font-size:15px;font-weight:500}
+.es-desc{color:var(--text-muted,#949ba4);font-size:13px;margin-top:2px;line-height:1.35}
+.es-seg{display:flex;background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:3px;gap:2px}
+.es-seg button{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+.es-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
+.es-select,.es-time{background:var(--background-tertiary,#1e1f22);color:var(--text-normal,#dbdee1);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:8px;padding:6px 10px;font-size:14px}
+.es-switch{position:relative;width:40px;height:24px;flex:none}
+.es-switch input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.es-switch span{position:absolute;inset:0;border-radius:12px;background:var(--background-modifier-accent,#4e5058);transition:background .15s}
+.es-switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.es-switch input:checked + span{background:var(--status-positive,#23a55a)}
+.es-switch input:checked + span::after{transform:translateX(16px)}
+`;
+
+const ICONS = {
+  auto: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  night: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.5A8.5 8.5 0 0 1 9.5 3.6a8.5 8.5 0 1 0 10.9 10.9z"/></svg>',
+};
+
+// tiny DOM builder
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else e[k] = v;
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+};
+
+const toMinutes = (hhmm) => {
+  const [hh, mm] = String(hhmm).split(":").map(Number);
+  return (hh || 0) * 60 + (mm || 0);
+};
+
+module.exports = class EclipseSwitch {
+  constructor() {
+    this.cfg = { ...DEFAULTS, ...(BdApi.Data.load("EclipseSwitch", "cfg") ?? {}) };
+    this.lastTarget = null; // last "day"/"night" we applied: we only act when it changes
+    this.listeners = [];
+  }
+
+  // ── helpers ──
+
+  save() { BdApi.Data.save("EclipseSwitch", "cfg", this.cfg); }
+
+  lang() {
+    if (this.cfg.language !== "auto") return this.cfg.language;
+    const loc = document.documentElement.lang || navigator.language || "en";
+    return String(loc).toLowerCase().startsWith("fr") ? "fr" : "en";
+  }
+
+  t(key, vars = {}) {
+    let s = I18N[this.lang()]?.[key] ?? I18N.en[key] ?? key;
+    for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+    return s;
+  }
+
+  /** What the current mode says the theme should be right now. */
+  target() {
+    const { mode, dayStart, nightStart } = this.cfg;
+    if (mode === "day" || mode === "night") return mode;
+    if (mode === "system") return window.matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+    const now = new Date();
+    const m = now.getHours() * 60 + now.getMinutes();
+    const d = toMinutes(dayStart), n = toMinutes(nightStart);
+    const isDay = d <= n ? m >= d && m < n : m >= d || m < n; // also handles a night shift past midnight
+    return isDay ? "day" : "night";
+  }
+
+  isLightNow() {
+    return document.documentElement.classList.contains("theme-light");
+  }
+
+  // ── changing Discord's theme ──
+
+  /** Look up the helpers lazily: they only exist once Discord has loaded them. */
+  findSetters() {
+    const W = BdApi.Webpack;
+    if (!this.protoUtils) {
+      this.protoUtils = W.getModule((m) => m?.updateAsync && m?.ProtoClass?.typeName?.endsWith?.(".PreloadedUserSettings"), { searchExports: true });
+    }
+    if (!this.legacy) this.legacy = W.getByKeys("saveClientTheme");
+  }
+
+  async applyTheme(target) {
+    this.findSetters();
+    const name = target === "day" ? "light" : this.cfg.nightTheme;
+    const value = THEME[name] ?? THEME.dark;
+    try {
+      if (this.protoUtils) {
+        await this.protoUtils.updateAsync("appearance", (a) => { a.theme = value; }, 0);
+        return true;
+      }
+      if (this.legacy?.saveClientTheme) {
+        await this.legacy.saveClientTheme({ theme: name === "light" ? "light" : name });
+        return true;
+      }
+    } catch (err) {
+      console.error("[EclipseSwitch] could not set the theme", err);
+    }
+    return false;
+  }
+
+  /** Make Discord match the target. `force` re-applies even if we already did. */
+  async sync(force = false, announce = false) {
+    const target = this.target();
+    if (!force && target === this.lastTarget) return;
+    this.lastTarget = target;
+    const alreadyRight = target === "day" ? this.isLightNow() : !this.isLightNow();
+    if (alreadyRight && !force) return;
+    const ok = await this.applyTheme(target);
+    if (!ok) BdApi.UI.showToast(this.t("toast.fail"), { type: "error", timeout: 6000 });
+    else if (announce) BdApi.UI.showToast(this.t(target === "day" ? "toast.day" : "toast.night"), { type: "success" });
+  }
+
+  // ── title bar button ──
+
+  renderButton() {
+    this.button?.remove();
+    this.button = null;
+    if (!this.cfg.showButton) return;
+    const mode = this.cfg.mode;
+    this.button = h("button", {
+      class: "es-btn",
+      title: this.t("tip", { mode: this.t(`mode.${mode}`) }),
+      innerHTML: ICONS[mode],
+      onclick: () => {
+        this.cfg.mode = MODES[(MODES.indexOf(this.cfg.mode) + 1) % MODES.length];
+        this.save();
+        this.renderButton();
+        this.sync(true, true);
+      },
+    });
+    document.body.append(this.button);
+  }
+
+  // ── lifecycle ──
+
+  start() {
+    BdApi.DOM.addStyle("EclipseSwitch", CSS);
+    this.renderButton();
+    this.sync(false, false);
+    this.timer = setInterval(() => this.sync(false, true), 30000);
+    // in System mode, react immediately to the OS changing its colour scheme
+    this.mql = window.matchMedia("(prefers-color-scheme: light)");
+    this.onScheme = () => { if (this.cfg.mode === "system") this.sync(true, true); };
+    this.mql.addEventListener("change", this.onScheme);
+  }
+
+  stop() {
+    clearInterval(this.timer);
+    this.mql?.removeEventListener("change", this.onScheme);
+    this.button?.remove();
+    this.button = null;
+    BdApi.DOM.removeStyle("EclipseSwitch");
+  }
+
+  // ── settings panel ──
+
+  getSettingsPanel() {
+    BdApi.DOM.addStyle("EclipseSwitch", CSS);
+    const cfg = this.cfg;
+    const t = (k, v) => this.t(k, v);
+    const set = (k, after) => (v) => { cfg[k] = v; this.save(); after?.(); };
+
+    const sw = (checked, onChange) =>
+      h("label", { class: "es-switch" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), h("span"));
+    const row = (title, desc, control) =>
+      h("div", { class: "es-row" },
+        h("div", {}, h("div", { class: "es-row-title", textContent: title }), desc && h("div", { class: "es-desc", textContent: desc })),
+        control);
+    const select = (opts, value, onChange) => {
+      const s = h("select", { class: "es-select", onchange: () => onChange(s.value) },
+        Object.entries(opts).map(([v, l]) => h("option", { value: v, textContent: l })));
+      s.value = value;
+      return s;
+    };
+    const seg = (opts, value, onChange) => {
+      const box = h("div", { class: "es-seg" });
+      const paint = (v) => [...box.children].forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+      for (const [v, l] of Object.entries(opts)) {
+        box.append(h("button", { textContent: l, onclick: () => { paint(v); onChange(v); } }, null));
+        box.lastChild.dataset.v = v;
+      }
+      paint(value);
+      return box;
+    };
+    const time = (value, onChange) => h("input", { class: "es-time", type: "time", value, onchange: (e) => e.target.value && onChange(e.target.value) });
+    const card = (title, ...rows) => h("div", { class: "es-card" }, h("div", { class: "es-card-title", textContent: title }), rows);
+
+    const rerender = () => { const p = root.parentElement; if (p) { p.replaceChildren(this.getSettingsPanel()); } };
+    const apply = () => { this.renderButton(); this.sync(true, true); };
+    const nowLabel = () => t(`now.${this.target()}`);
+
+    const root = h("div", { class: "es-wrap" },
+      card(t("card.general"),
+        row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
+        row(t("mode.title"), t("mode.desc"), seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { cfg.mode = v; this.save(); apply(); })),
+        row(t("night.title"), t("night.desc"), select({ dark: t("night.dark"), darker: t("night.darker"), midnight: t("night.midnight") }, cfg.nightTheme, (v) => { cfg.nightTheme = v; this.save(); this.sync(true, false); })),
+        row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
+      ),
+      card(t("card.schedule"),
+        row(t("day.start"), t("schedule.desc"), time(cfg.dayStart, set("dayStart", () => this.sync(false, true)))),
+        row(t("night.start"), null, time(cfg.nightStart, set("nightStart", () => this.sync(false, true)))),
+        row(t("now"), null, h("div", { class: "es-row-title", textContent: nowLabel() })),
+      ),
+    );
+    return root;
+  }
+};
