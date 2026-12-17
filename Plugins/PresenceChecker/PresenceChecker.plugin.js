@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.16.0
+ * @version 0.16.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -177,7 +177,8 @@ const I18N = {
     "quiet.weRange": "Weekend hours",
     "unit.d": "days",
     "btn.tipUpdate": "Followed channels and people · update available (v{version})",
-    "upd.pill": "Update v{version}",
+    "upd.pill": "Update to v{version}",
+    "upd.pillTip": "Download and install the new version now",
     "upd.auto": "Check for updates automatically",
     "upd.autoDesc": "Once at startup, then every 6 hours. Only the published version number is read.",
     "stats.time": "Time in voice",
@@ -456,7 +457,8 @@ const I18N = {
     "quiet.weRange": "Plage du week-end",
     "unit.d": "jours",
     "btn.tipUpdate": "Salons et personnes suivis · mise à jour disponible (v{version})",
-    "upd.pill": "Mise à jour v{version}",
+    "upd.pill": "Mettre à jour vers v{version}",
+    "upd.pillTip": "Télécharger et installer la nouvelle version maintenant",
     "upd.auto": "Vérifier les mises à jour automatiquement",
     "upd.autoDesc": "Une fois au démarrage, puis toutes les 6 heures. Seul le numéro de version publié est lu.",
     "stats.time": "Temps en vocal",
@@ -1168,12 +1170,18 @@ module.exports = class PresenceChecker {
       bar.append(b);
     }
     const title = h("span", { class: "pc-modal-title" });
-    const pill = h("button", { class: "pc-pill", onclick: () => { (this.ui ??= {}).cat = "general"; show("settings"); } });
+    // one click installs the update: BetterDiscord reloads the plugin once the file is written
+    const pill = h("button", { class: "pc-pill", onclick: async () => {
+      pill.disabled = true; pill.textContent = this.t("upd.busy");
+      try { await this.installPluginUpdate(); }
+      catch (err) { BdApi.UI.showToast(this.t("upd.fail", { error: err.message }), { type: "error", timeout: 6000 }); pill.disabled = false; this.refreshModal?.(); }
+    } });
     const closeBtn = h("button", { class: "pc-toast-x", onclick: close }, icon("x", 16));
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
       title.textContent = "PresenceChecker";
       const upd = this.updateAvailable();
+      pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
       pill.style.display = upd ? "" : "none";
       closeBtn.title = this.t("toast.close");
