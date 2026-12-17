@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.15.0
+ * @version 0.16.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -196,6 +196,11 @@ const I18N = {
     "vip.chip": "★ Priority",
     "rule.filter": "Filter",
     "squads.name": "Name",
+    "squads.part": "{n} in {where}",
+    "squads.scope": "Count members",
+    "squads.scope.channel": "In the same channel",
+    "squads.scope.guild": "On the same server",
+    "squads.scopeDesc": "On the same server: members in different voice channels of one server count together; the Join button goes to the fullest channel.",
     "watch.chip": "🔔 Once",
     "rule.onlyShort": "Only in channel (ID)",
     "rule.minShort": "Min. people",
@@ -470,6 +475,11 @@ const I18N = {
     "vip.chip": "★ Prioritaire",
     "rule.filter": "Filtre",
     "squads.name": "Nom",
+    "squads.part": "{n} dans {where}",
+    "squads.scope": "Compter les membres",
+    "squads.scope.channel": "Dans le même salon",
+    "squads.scope.guild": "Sur le même serveur",
+    "squads.scopeDesc": "Sur le même serveur : les membres répartis dans plusieurs salons vocaux d'un même serveur comptent ensemble ; le bouton Rejoindre va vers le salon le plus peuplé.",
     "watch.chip": "🔔 Une fois",
     "rule.onlyShort": "Seulement dans le salon (ID)",
     "rule.minShort": "Min. de personnes",
@@ -1384,9 +1394,30 @@ module.exports = class PresenceChecker {
 
   // ───────────────────────── squads ─────────────────────────
 
-  /** Members of a squad currently connected to `channelId`. */
+  /** Server of a voice channel, or null (DM / group call). */
+  guildOf(channelId) {
+    return this.ChannelStore?.getChannel(channelId)?.guild_id ?? null;
+  }
+
+  /** What a squad counts together: one channel, or (scope "guild") every channel of one server. */
+  squadScopeKey(squad, channelId) {
+    return squad.scope === "guild" ? (this.guildOf(channelId) ?? channelId) : channelId;
+  }
+
+  /** Members of a squad currently connected inside the scope of `channelId`. */
   squadPresent(squad, channelId) {
-    return squad.members.filter((m) => this.current.get(m) === channelId);
+    const key = this.squadScopeKey(squad, channelId);
+    return squad.members.filter((m) => { const c = this.current.get(m); return c && this.squadScopeKey(squad, c) === key; });
+  }
+
+  /** Where the squad stands right now: its members per channel, and the gathering that counts (if any). */
+  squadStatus(squad) {
+    const byChannel = new Map();
+    for (const m of squad.members) { const c = this.current.get(m); if (c) (byChannel.get(c) ?? byChannel.set(c, []).get(c)).push(m); }
+    const groups = [...byChannel.entries()].map(([cid, members]) => ({ cid, members, scoped: this.squadPresent(squad, cid).length }))
+      .sort((a, b) => b.scoped - a.scoped || b.members.length - a.members.length);
+    const best = groups[0] ?? null;
+    return { groups, best, hot: !!best && best.scoped >= squad.minPresent };
   }
 
   squadsOf(uid) {
@@ -1398,14 +1429,14 @@ module.exports = class PresenceChecker {
     this.squadActive = new Set();
     for (const [id, sq] of Object.entries(this.cfg.squads)) {
       for (const cid of new Set(sq.members.map((m) => this.current.get(m)).filter(Boolean))) {
-        if (this.squadPresent(sq, cid).length >= sq.minPresent) this.squadActive.add(`${id}|${cid}`);
+        if (this.squadPresent(sq, cid).length >= sq.minPresent) this.squadActive.add(`${id}|${this.squadScopeKey(sq, cid)}`);
       }
     }
   }
 
   squadLeft(channelId) {
     for (const [id, sq] of Object.entries(this.cfg.squads)) {
-      const key = `${id}|${channelId}`;
+      const key = `${id}|${this.squadScopeKey(sq, channelId)}`;
       if (this.squadActive.has(key) && this.squadPresent(sq, channelId).length < sq.minPresent) this.squadActive.delete(key);
     }
   }
@@ -1413,7 +1444,7 @@ module.exports = class PresenceChecker {
   squadJoined(uid, channelId) {
     for (const [id, sq] of this.squadsOf(uid)) {
       const present = this.squadPresent(sq, channelId);
-      const key = `${id}|${channelId}`;
+      const key = `${id}|${this.squadScopeKey(sq, channelId)}`;
       if (present.length < sq.minPresent || this.squadActive.has(key)) continue;
       this.squadActive.add(key);
       // a gathering that keeps breaking up and re-forming must not flood: reuse the anti-repeat delay
@@ -1421,12 +1452,17 @@ module.exports = class PresenceChecker {
       if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) continue;
       this.lastNotif.set(key, now);
 
-      const channel = this.ChannelStore.getChannel(channelId);
+      // members may be spread over several channels of one server: name them all, and join the fullest one
+      const perChannel = new Map();
+      for (const m of present) { const c = this.current.get(m); (perChannel.get(c) ?? perChannel.set(c, []).get(c)).push(m); }
+      const target = [...perChannel.entries()].sort((a, b) => b[1].length - a[1].length || (b[0] === channelId) - (a[0] === channelId))[0][0];
+      const channel = this.ChannelStore.getChannel(target);
       const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
-      const where = `${channel?.name ?? channelId}${guild ? ` (${guild.name})` : ""}`;
+      const names = [...perChannel.keys()].map((c) => this.ChannelStore.getChannel(c)?.name ?? c).join(" + ");
+      const where = `${names}${guild ? ` (${guild.name})` : ""}`;
       const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
-      this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: channelId, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
-      this.deliver(present, channelId, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present });
+      this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
+      this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present });
     }
   }
 
@@ -1885,7 +1921,7 @@ module.exports = class PresenceChecker {
     this.cfg.squads[id] = {
       name: this.t("squads.defaultName", { n: n + 1 }),
       color: SQUAD_COLORS[n % SQUAD_COLORS.length],
-      members: [...members], minPresent: 2, sound: "", enabled: true,
+      members: [...members], minPresent: 2, sound: "", enabled: true, scope: "channel",
     };
     this.save();
     this.seedSquads();
@@ -2570,16 +2606,17 @@ module.exports = class PresenceChecker {
       const ringed = (m, size) => { const av = avatarEl(m, "pc-avatar sm", size); rings.push([m, av]); return av; };
       const joinSlot = h("span", { class: "pc-sub", style: "gap:6px;flex-wrap:nowrap" });
       const updateLive = () => {
-        const by = new Map();
-        for (const m of sq.members) { const c = this.current.get(m); if (c) by.set(c, (by.get(c) ?? 0) + 1); }
+        const st = this.squadStatus(sq);
         for (const [m, el] of rings) { const c = this.current.get(m); el.classList.toggle("live", !!c); el.title = c ? `${this.userName(m)} · ${this.ChannelStore.getChannel(c)?.name ?? ""}` : this.userName(m); }
-        const best = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
-        if (!best) { row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); row_.metaEl.className = "pc-li-meta"; joinSlot.replaceChildren(); return; }
-        const [cid, n] = best;
-        const name = this.ChannelStore.getChannel(cid)?.name ?? cid;
-        row_.metaEl.className = `pc-li-meta live${n >= sq.minPresent ? " hot" : ""}`;
-        row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveAt", { n, total: sq.members.length, where: name }));
-        joinSlot.replaceChildren(btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)));
+        if (!st.best) { row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); row_.metaEl.className = "pc-li-meta"; joinSlot.replaceChildren(); return; }
+        const name = (cid) => this.ChannelStore.getChannel(cid)?.name ?? cid;
+        // one place: "2/3 in Wardogs"; spread out: "2 in Wardogs · 1 in General"
+        const text = st.groups.length === 1
+          ? t("squads.liveAt", { n: st.best.members.length, total: sq.members.length, where: name(st.best.cid) })
+          : st.groups.map((g) => t("squads.part", { n: g.members.length, where: name(g.cid) })).join(" · ");
+        row_.metaEl.className = `pc-li-meta live${st.hot ? " hot" : ""}`;
+        row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), text);
+        joinSlot.replaceChildren(btn(t("toast.join"), "sm", () => this.joinChannel(st.best.cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(st.best.cid, true, true)));
       };
       const palette = h("div", { class: "pc-sub", style: "gap:6px" }, SQUAD_COLORS.map((c) => {
         const d = h("button", { class: `pc-swatch${c === sq.color ? " on" : ""}`, onclick: () => { sq.color = c; this.save(); renderFollow(); } });
@@ -2613,6 +2650,7 @@ module.exports = class PresenceChecker {
               onchange: (e) => { sq.name = e.target.value.trim() || sq.name; e.target.value = sq.name; row_.titleEl.textContent = sq.name; this.save(); } })),
             field(t("squads.color"), palette),
             field(t("squads.threshold"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) })), t("squads.thresholdUnit")),
+            field(t("squads.scope"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", (v) => { sq.scope = v; touch(); updateLive(); }), t("squads.scopeDesc")),
             field(t("rule.sound"), soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))),
           h("div", { class: "pc-sect-title", textContent: t("squads.members", { n: sq.members.length }) }),
           members,

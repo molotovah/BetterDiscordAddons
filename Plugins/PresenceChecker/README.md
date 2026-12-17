@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.15.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.16.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -21,7 +21,7 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 
 - **One window, three views** — *Following* (one search box for people and channels, filters, a live "in voice now" strip with Join buttons, and one compact list of people, channels and squads: click a row to open its options), *Activity* (overview, habits, history) and *Settings* (five categories, sub-options shown only when their switch is on). Press `/` to jump to the add box.
 - **Follow voice channels** — right-click any voice or stage channel → **PresenceChecker** → notify on joins and/or leaves.
-- **Squads** — group friends and get a single alert when enough of them are in the same voice channel ("Les potes: A, B in Wardogs (2/4)"), with a live status, Join / Join muted buttons, a colour and a sound per squad. Add people from the context menu, by name search, or from your followed list.
+- **Squads** — group friends and get a single alert when enough of them are in the same voice channel ("Les potes: A, B in Wardogs (2/4)"), with a live status, Join / Join muted buttons, a colour and a sound per squad. Add people from the context menu, by name search, or from your followed list. Members spread over several voice channels are shown on the squad row ("2 in Wardogs · 1 in General"); each squad can count members **in the same channel** (default) or **on the same server**, in which case the alert names every channel and Join goes to the fullest one.
 - **Habits & forecast** — learns locally when your followed people and squad members usually join voice (weekday × hour heatmap), lists who is *likely soon*, and flags a join at an *unusual* time with a badge. Nothing leaves your PC, and it only learns while Discord is open.
 - **Search by name or ID** — the add boxes accept a username/display name or a voice channel name (live suggestions, friends first), a partial ID (matched against known users and channels), or a full ID.
 - **In-app update** — a red dot appears on the bell (and an "Update" pill in the window) when a newer version is published; General settings update the plugin in one click. The published version number is read at startup and every 6 hours (switch it off in General); the plugin file itself is only downloaded when you click Update.
