@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.13.1
+ * @version 0.13.2
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -1584,15 +1584,34 @@ module.exports = class PresenceChecker {
     return this.soundMod;
   }
 
+  /**
+   * Run `fn` while recording every media element that starts playing, so a long Discord sound (call ring) can be stopped
+   * even when the sound module hands back nothing to stop it with. The hook is removed again shortly after.
+   */
+  captureAudio(fn) {
+    const proto = globalThis.HTMLMediaElement?.prototype;
+    const caught = new Set();
+    if (proto) {
+      const orig = proto.play;
+      const hook = function (...args) { caught.add(this); return orig.apply(this, args); };
+      proto.play = hook;
+      setTimeout(() => { if (proto.play === hook) proto.play = orig; }, 500);
+    }
+    try { fn(); } catch (e) { console.warn("[PresenceChecker] Discord sound failed", e); }
+    this.activeSounds.push(() => { for (const a of caught) { try { a.loop = false; a.pause(); a.currentTime = 0; } catch {} } });
+  }
+
   tryDiscordSound(name) {
     const m = this.getSoundModule();
     if (!m) return false;
+    this.lastSoundName = name;
     try {
       // current Discord builds expose playNotificationSound(name, volume); older ones playSound / createSound
       // keep whatever the module returns so a long sound (call ring) can be stopped from the test button
-      if (typeof m.playNotificationSound === "function") { this.activeSounds.push(m.playNotificationSound(name, this.cfg.volume)); return true; }
-      if (typeof m.playSound === "function") { this.activeSounds.push(m.playSound(name, this.cfg.volume)); return true; }
-      if (typeof m.createSound === "function") { const snd = m.createSound(name, this.cfg.volume); snd?.play?.(); this.activeSounds.push(snd); return true; }
+      const keep = (v) => this.activeSounds.push(v);
+      if (typeof m.playNotificationSound === "function") { this.captureAudio(() => keep(m.playNotificationSound(name, this.cfg.volume))); return true; }
+      if (typeof m.playSound === "function") { this.captureAudio(() => keep(m.playSound(name, this.cfg.volume))); return true; }
+      if (typeof m.createSound === "function") { this.captureAudio(() => { const snd = m.createSound(name, this.cfg.volume); snd?.play?.(); keep(snd); }); return true; }
     } catch (e) {
       console.warn("[PresenceChecker] Discord sound failed", e);
     }
@@ -1602,11 +1621,20 @@ module.exports = class PresenceChecker {
   /** Stop every sound started by the plugin (Discord sound handles and built-in oscillators). */
   stopSounds() {
     const list = this.activeSounds.splice(0);
+    console.log("[PresenceChecker] stopping sounds:", list.map((x) => (x && typeof x === "object" ? `object(${Object.keys(x).slice(0, 8)})` : typeof x)));
     for (const h of list) {
       try {
         if (typeof h === "function") h();
-        else if (h && typeof h === "object") for (const k of ["stop", "pause", "destroy", "dispose"]) if (typeof h[k] === "function") { h[k](); break; }
+        else if (h && typeof h === "object") {
+          if (typeof h.loop === "boolean") h.loop = false;
+          for (const k of ["stop", "pause", "destroy", "dispose"]) if (typeof h[k] === "function") { h[k](); break; }
+        }
       } catch (e) { console.warn("[PresenceChecker] stop sound failed", e); }
+    }
+    // some builds expose a module-level stop instead of a handle
+    const m = this.soundMod;
+    for (const k of ["stopSound", "stopSounds", "stopAllSounds"]) {
+      try { if (typeof m?.[k] === "function") m[k](this.lastSoundName); } catch {}
     }
   }
 
