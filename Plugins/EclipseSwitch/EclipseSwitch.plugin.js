@@ -71,8 +71,6 @@ const I18N = {
   },
 };
 
-// Discord's Theme enum (appearance.theme in the user settings proto)
-const THEME = { dark: 1, light: 2, darker: 3, midnight: 4 };
 const MODES = ["auto", "day", "night", "system"];
 
 const DEFAULTS = {
@@ -85,7 +83,7 @@ const DEFAULTS = {
 };
 
 const CSS = `
-.es-btn{position:fixed;top:0;right:196px;height:32px;width:32px;z-index:9999;display:flex;align-items:center;justify-content:center;
+.es-btn{position:fixed;top:0;right:252px;height:32px;width:32px;z-index:9999;display:flex;align-items:center;justify-content:center;
   -webkit-app-region:no-drag;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .es-btn svg{width:18px;height:18px}
@@ -177,23 +175,16 @@ module.exports = class EclipseSwitch {
   /** Look up the helpers lazily: they only exist once Discord has loaded them. */
   findSetters() {
     const W = BdApi.Webpack;
-    if (!this.protoUtils) {
-      this.protoUtils = W.getModule((m) => m?.updateAsync && m?.ProtoClass?.typeName?.endsWith?.(".PreloadedUserSettings"), { searchExports: true });
-    }
-    if (!this.legacy) this.legacy = W.getByKeys("saveClientTheme");
+    // Discord's own Appearance helper: handles both synced and device-only theme settings
+    if (!this.settingsUtils) this.settingsUtils = W.getModule((m) => typeof m?.updateTheme === "function", { searchExports: true });
   }
 
   async applyTheme(target) {
     this.findSetters();
     const name = target === "day" ? "light" : this.cfg.nightTheme;
-    const value = THEME[name] ?? THEME.dark;
     try {
-      if (this.protoUtils) {
-        await this.protoUtils.updateAsync("appearance", (a) => { a.theme = value; }, 0);
-        return true;
-      }
-      if (this.legacy?.saveClientTheme) {
-        await this.legacy.saveClientTheme({ theme: name === "light" ? "light" : name });
+      if (this.settingsUtils) {
+        this.settingsUtils.updateTheme(name);
         return true;
       }
     } catch (err) {
