@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Regenerates the addon tables of README.md from the meta headers of every
+ * Regenerates the addon tables of README.md (and the version badge of each addon README) from the meta headers of every
  * plugin (Plugins/<Name>/<Name>.plugin.js) and theme (Themes/<Name>/<Name>.theme.css).
  *
  *   node scripts/update-readme.js          rewrite README.md
- *   node scripts/update-readme.js --check  exit 1 if README.md is outdated or a header is invalid
+ *   node scripts/update-readme.js --check  exit 1 if a README is outdated or a header is invalid
  */
 const fs = require("fs");
 const path = require("path");
@@ -71,14 +71,30 @@ function main() {
   let next = replaceBlock(readme, "PLUGINS", table(plugins, ".plugin.js"));
   next = replaceBlock(next, "THEMES", table(themes, ".theme.css"));
 
+  // every file to (re)write: [path, newContent, oldContent]
+  const changes = [];
+  if (next !== readme) changes.push([README, next, readme]);
+
+  // keep the version badge of each addon README in sync with its @version header
+  for (const { folder, meta } of [...plugins, ...themes]) {
+    const file = path.join(ROOT, folder, "README.md");
+    if (!fs.existsSync(file)) continue;
+    const old = fs.readFileSync(file, "utf8");
+    const updated = old.replace(/(img\.shields\.io\/badge\/version-)[^-]+(-)/, `$1${meta.version}$2`);
+    if (updated !== old) changes.push([file, updated, old]);
+  }
+
   if (check) {
-    if (next !== readme) { console.error("README.md is outdated: run `node scripts/update-readme.js`"); process.exit(1); }
-    console.log("README.md is up to date");
-  } else if (next !== readme) {
-    fs.writeFileSync(README, next);
-    console.log("README.md updated");
+    if (changes.length) {
+      console.error(`Outdated: ${changes.map(([f]) => path.relative(ROOT, f)).join(", ")}. Run \`node scripts/update-readme.js\``);
+      process.exit(1);
+    }
+    console.log("READMEs are up to date");
+  } else if (changes.length) {
+    for (const [file, content] of changes) fs.writeFileSync(file, content);
+    console.log(`Updated: ${changes.map(([f]) => path.relative(ROOT, f)).join(", ")}`);
   } else {
-    console.log("README.md already up to date");
+    console.log("READMEs already up to date");
   }
 }
 

@@ -2,7 +2,7 @@
 
 # 🔔 BetterDiscord Addons
 
-**Plugins and themes for [BetterDiscord](https://betterdiscord.app) — made by molotovah.**
+**Free [BetterDiscord](https://betterdiscord.app) themes and plugins — an OLED / AMOLED Discord theme and a voice channel notifier.**
 
 [![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
@@ -13,6 +13,12 @@
 </div>
 
 ---
+
+Looking for an **OLED / AMOLED Discord theme** or a **BetterDiscord plugin for voice channel join notifications**? This repository hosts
+free, actively maintained **BetterDiscord addons** by molotovah:
+
+- 🌑 **[Eclipse](Themes/Eclipse)** — true-black OLED/AMOLED Discord theme with a warm light mode and automatic day/night switching.
+- 🔔 **[PresenceChecker](Plugins/PresenceChecker)** — get notified when someone joins or leaves a Discord voice channel, even when you are not in it.
 
 ## 🧩 Plugins
 
@@ -25,7 +31,9 @@
 ## 🎨 Themes
 
 <!-- THEMES:START -->
-_Nothing here yet — stay tuned!_
+| Name | Description | Version | Download |
+| --- | --- | :---: | :---: |
+| [**Eclipse**](Themes/Eclipse) | OLED | `1.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 <!-- THEMES:END -->
 
 ## 📦 Installation
@@ -62,7 +70,8 @@ Bug reports and ideas are just as welcome — open an [issue](../../issues).
 
 ## 🇫🇷 En bref (français)
 
-Dépôt de **plugins et thèmes BetterDiscord**. Chaque addon est disponible en **français et en anglais**.
+Dépôt de **plugins et thèmes BetterDiscord** gratuits : un **thème Discord OLED / AMOLED noir pur** avec bascule automatique jour/nuit (*Eclipse*)
+et un **plugin de notification de connexion en salon vocal** (*PresenceChecker*). Chaque addon est disponible en **français et en anglais**.
 Télécharge le fichier voulu dans les tableaux ci-dessus, place-le dans le dossier `BetterDiscord/plugins`
 (ou `themes`) puis active-le dans **Paramètres → Plugins**. Les tableaux se mettent à jour automatiquement.
 

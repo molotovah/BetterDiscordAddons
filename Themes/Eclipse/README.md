@@ -1,0 +1,93 @@
+<div align="center">
+
+# 🌑 Eclipse — OLED / AMOLED Discord theme
+
+**True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
+
+![Version](https://img.shields.io/badge/version-1.0.1-5865F2?style=flat-square)
+![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
+![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
+
+[⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css)
+
+</div>
+
+---
+
+**Eclipse** is a free **BetterDiscord theme** built for **OLED and AMOLED displays**. At night it paints Discord in real
+`#000000` black so the pixels are switched off (deeper contrast, lower power draw, less glare); during the day it switches
+to a warm ivory light mode instead of harsh blue-white. It works with Discord's own **Dark / Light / Sync with computer**
+setting, so you get a **manual dark/light switch** and an **automatic day/night mode** with zero scripts.
+
+> Looking for a *true black Discord theme*, an *AMOLED Discord theme* or a *dark mode with automatic light/dark switching*? That is exactly what this is.
+
+## ✨ What you get
+
+| | 🌙 Night | ☀️ Day |
+| --- | --- | --- |
+| **Base** | `#000000` — OLED pixels are actually *off* | `#fbfaf6` warm ivory instead of blue-white |
+| **Cards & menus** | `#0a0a0d` with a hairline border | pure white, soft warm separators |
+| **Text** | `#e9e9ee` (no halation from pure white) | `#1b1b22` |
+| **Accent** | violet `#8b7bff` | deeper violet `#5846e8` |
+
+- **One accent drives everything** — buttons, switches, checkboxes, mentions, links, focus rings, selected channels.
+- **Hairlines replace shadows** (shadows are invisible on black), so menus and cards stay readable.
+- **Message box** gets a soft outline and an accent glow while you type.
+- **No scripts, no dependencies** — pure CSS on top of Discord's own variables.
+- Optional **burn-in guard** (see the end of the file) that nudges static UI by 1 px every few minutes.
+
+## 🔀 Day / night switch
+
+Eclipse hooks into Discord's own theme setting, so there is nothing extra to learn:
+
+**Settings → Appearance → Theme**
+
+| Choice in Discord | What you get |
+| --- | --- |
+| **Dark** (or Ash / Onyx) | 🌙 Eclipse Night |
+| **Light** | ☀️ Eclipse Day |
+| **Sync with computer** | 🔄 **Automatic** — follows your OS. Use Windows/macOS/Linux scheduled dark mode for a sunset-to-sunrise switch |
+
+That is both the **manual switch** and the **automatic switch**.
+
+> A stylesheet cannot read the clock by itself, which is why the schedule is delegated to your operating system.
+
+## 🎨 Make it yours
+
+Open **Settings → BetterDiscord → Custom CSS** and add any of:
+
+```css
+:root {
+  --eclipse-night-accent: #ff4d8d; /* accent used at night */
+  --eclipse-day-accent:   #d6246e; /* accent used during the day */
+  --eclipse-radius:       14px;    /* corner roundness */
+}
+```
+
+## 📦 Install
+
+1. Download [`Eclipse.theme.css`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) (keep the file name).
+2. Put it in your BetterDiscord `themes` folder (`%appdata%\BetterDiscord\themes` on Windows).
+3. Enable it in **Settings → Themes**, then pick your theme in **Appearance**.
+
+## ❓ FAQ
+
+**Is this an AMOLED Discord theme?** Yes: OLED and AMOLED panels both turn black pixels off, which is what Eclipse uses for its night mode.
+
+**Does it work with Vencord?** Eclipse is written for BetterDiscord; it is plain CSS built on Discord's own variables, so it may work elsewhere, but only BetterDiscord is tested.
+
+**Some corners are not black.** Discord changes its markup regularly. Eclipse relies on Discord's colour variables, which survive most updates, but a freshly added element can slip through: [open an issue](../../../../issues) with a screenshot.
+
+**Can I use another accent colour?** Yes, see *Make it yours* above — any CSS colour works.
+
+## 💖 Support
+
+[PayPal](https://paypal.me/molotovah)
+
+---
+
+<div align="center">
+
+[← Back to all addons](../../README.md) · © molotovah, all rights reserved
+
+</div>

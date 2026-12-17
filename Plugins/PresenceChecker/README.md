@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🔔 PresenceChecker
+# 🔔 PresenceChecker — Discord voice channel join notifier
 
-**Know the moment someone hops in (or out of) a voice channel — even when you're not in it.**
+**A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
 ![Version](https://img.shields.io/badge/version-0.5.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
@@ -12,6 +12,10 @@
 </div>
 
 ---
+
+**PresenceChecker** is a free **BetterDiscord plugin** for **voice channel notifications**: follow a Discord voice or stage channel, or a
+specific friend, and get an in-app toast, a Windows notification and/or a sound as soon as they connect or disconnect — without being in the
+channel yourself. Handy to know when your friends are online in voice, to catch a gaming session starting, or to monitor a community channel.
 
 ## ✨ Features
 

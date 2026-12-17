@@ -1,0 +1,283 @@
+/**
+ * @name Eclipse
+ * @author molotovah
+ * @version 1.0.1
+ * @description OLED / AMOLED true-black Discord theme with a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
+ * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
+ * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse/Eclipse.theme.css
+ * @updateUrl https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css
+ * @donate https://paypal.me/molotovah
+ */
+
+/* ════════════════════════════════════════════════════════════════════════
+   ECLIPSE — OLED day & night
+
+   HOW THE SWITCH WORKS
+   Eclipse never needs scripts: it restyles Discord's own two themes.
+     • Discord → Settings → Appearance → Theme
+         "Dark"  (or Ash / Onyx)  → Eclipse Night  (pure #000000, OLED pixels off)
+         "Light"                  → Eclipse Day    (warm ivory, no harsh white)
+         "Sync with computer"     → automatic: follows your OS, so day/night
+                                    follows Windows/macOS/Linux dark-mode schedule
+   That is the manual switch AND the automatic switch, in one place.
+
+   CUSTOMISATION (Settings → BetterDiscord → Custom CSS)
+     :root {
+       --eclipse-night-accent: #ff4d8d;   (any colour)
+       --eclipse-day-accent:   #d6246e;
+       --eclipse-radius: 14px;
+     }
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── user-tweakable settings ───────────── */
+:root {
+  --eclipse-night-accent: #8b7bff; /* violet */
+  --eclipse-day-accent: #5846e8;
+  --eclipse-radius: 12px;
+}
+
+/* ───────────── NIGHT tokens (Dark / Ash / Onyx) ─────────────
+   The selector is deliberately over-specific (0,3,0) so it also beats Discord's own
+   rules, which are loaded lazily after the theme. */
+:root:root:is(.theme-dark, .theme-darker, .theme-midnight),
+:is(.theme-dark, .theme-darker, .theme-midnight):is(.theme-dark, .theme-darker, .theme-midnight):is(.theme-dark, .theme-darker, .theme-midnight) {
+  color-scheme: dark;
+
+  --eclipse-accent: var(--eclipse-night-accent);
+  --eclipse-accent-hi: color-mix(in srgb, var(--eclipse-accent) 72%, white);
+  --eclipse-accent-lo: color-mix(in srgb, var(--eclipse-accent) 82%, black);
+
+  /* surfaces: true black base, only barely lifted cards */
+  --eclipse-bg: #000000;
+  --eclipse-bg-alt: #000000;
+  --eclipse-bg-lowest: #000000;
+  --eclipse-s1: #0a0a0d;
+  --eclipse-s2: #111115;
+  --eclipse-s3: #18181d;
+  --eclipse-input: #0c0c10;
+
+  /* hairlines and states */
+  --eclipse-line: rgba(255, 255, 255, 0.075);
+  --eclipse-line-strong: rgba(255, 255, 255, 0.16);
+  --eclipse-hover: rgba(255, 255, 255, 0.055);
+  --eclipse-press: rgba(255, 255, 255, 0.09);
+  --eclipse-scrim: rgba(0, 0, 0, 0.78);
+
+  /* text: soft white, never #fff for body copy (less halation on OLED) */
+  --eclipse-text: #e9e9ee;
+  --eclipse-strong: #ffffff;
+  --eclipse-subtle: #b4b4bf;
+  --eclipse-muted: #8f8f9b;
+  --eclipse-faint: #6b6b77;
+  --eclipse-link: var(--eclipse-accent-hi);
+}
+
+/* ───────────── DAY tokens (Light) ───────────── */
+:root:root.theme-light,
+.theme-light.theme-light.theme-light {
+  color-scheme: light;
+
+  --eclipse-accent: var(--eclipse-day-accent);
+  --eclipse-accent-hi: color-mix(in srgb, var(--eclipse-accent) 70%, white);
+  --eclipse-accent-lo: color-mix(in srgb, var(--eclipse-accent) 84%, black);
+
+  /* warm ivory instead of blue-white: calmer on bright OLED panels */
+  --eclipse-bg: #fbfaf6;
+  --eclipse-bg-alt: #f1eee7;
+  --eclipse-bg-lowest: #e8e4da; /* server list + title bar sit a notch deeper than the channel list */
+  --eclipse-s1: #ffffff;
+  --eclipse-s2: #f8f6f1;
+  --eclipse-s3: #efece5;
+  --eclipse-input: #f2efe8;
+
+  --eclipse-line: rgba(28, 24, 40, 0.09);
+  --eclipse-line-strong: rgba(28, 24, 40, 0.2);
+  --eclipse-hover: rgba(28, 24, 40, 0.05);
+  --eclipse-press: rgba(28, 24, 40, 0.09);
+  --eclipse-scrim: rgba(14, 10, 24, 0.5);
+
+  --eclipse-text: #1b1b22;
+  --eclipse-strong: #0b0b10;
+  --eclipse-subtle: #44444f;
+  --eclipse-muted: #5f5f6b;
+  --eclipse-faint: #85858f;
+  --eclipse-link: var(--eclipse-accent-lo);
+}
+
+/* ───────────── shared mapping: tokens → Discord variables ───────────── */
+:root:root:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light),
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light) {
+  /* base layers (server list, channel list, chat) */
+  --background-base-lowest: var(--eclipse-bg-lowest);
+  --background-base-lower: var(--eclipse-bg-alt);
+  --background-base-low: var(--eclipse-bg-alt);
+  --chat-background-default: var(--eclipse-bg);
+  --channel-background-default: var(--eclipse-bg-alt);
+  --home-background: var(--eclipse-bg);
+  --panel-bg: var(--eclipse-bg-alt);
+  --app-frame-background: var(--eclipse-bg-lowest);
+  --app-frame-border: var(--eclipse-line);
+
+  /* raised surfaces (cards, popouts, menus, modals) */
+  --background-surface-high: var(--eclipse-s1);
+  --background-surface-higher: var(--eclipse-s2);
+  --background-surface-highest: var(--eclipse-s3);
+  --bg-surface-raised: var(--eclipse-s1);
+  --card-background-default: var(--eclipse-s1);
+  --modal-background: var(--eclipse-s1);
+  --modal-footer-background: var(--eclipse-s2);
+  --embed-background: var(--eclipse-s1);
+  --embed-background-alternate: var(--eclipse-s2);
+  --background-code: var(--eclipse-s1);
+  --channeltextarea-background: var(--eclipse-input);
+  --input-background-default: var(--eclipse-input);
+  --input-border-default: var(--eclipse-line);
+  --input-border-hover: var(--eclipse-line-strong);
+  --input-border-active: var(--eclipse-accent);
+  --background-scrim: var(--eclipse-scrim);
+
+  /* legacy names still read by many components and addons */
+  --background-primary: var(--eclipse-bg);
+  --background-secondary: var(--eclipse-bg-alt);
+  --background-secondary-alt: var(--eclipse-bg-alt);
+  --background-tertiary: var(--eclipse-bg-alt);
+  --background-floating: var(--eclipse-s1);
+  --background-accent: var(--eclipse-s3);
+  --channeltextarea-background: var(--eclipse-input);
+
+  /* interaction */
+  --background-mod-subtle: var(--eclipse-hover);
+  --background-mod-normal: var(--eclipse-hover);
+  --background-mod-strong: var(--eclipse-press);
+  --interactive-background-hover: var(--eclipse-hover);
+  --interactive-background-active: var(--eclipse-press);
+  --interactive-background-selected: color-mix(in srgb, var(--eclipse-accent) 18%, transparent);
+  --message-background-hover: color-mix(in srgb, var(--eclipse-text) 3%, transparent);
+
+  /* borders */
+  --border-subtle: var(--eclipse-line);
+  --border-muted: var(--eclipse-line);
+  --border-normal: var(--eclipse-line-strong);
+  --border-strong: var(--eclipse-line-strong);
+  --border-focus: var(--eclipse-accent);
+  --card-border-default: var(--eclipse-line);
+  --chat-border: var(--eclipse-line);
+
+  /* text */
+  --text-default: var(--eclipse-text);
+  --text-normal: var(--eclipse-text);
+  --text-strong: var(--eclipse-strong);
+  --text-subtle: var(--eclipse-subtle);
+  --text-muted: var(--eclipse-muted);
+  --chat-text-muted: var(--eclipse-muted);
+  --channel-text-area-placeholder: var(--eclipse-faint);
+  --input-placeholder-text-default: var(--eclipse-faint);
+  --text-link: var(--eclipse-link);
+  --header-primary: var(--eclipse-strong);
+  --header-secondary: var(--eclipse-subtle);
+  --interactive-text-default: var(--eclipse-muted);
+  --interactive-text-hover: var(--eclipse-text);
+  --interactive-text-active: var(--eclipse-strong);
+  --interactive-icon-default: var(--eclipse-muted);
+  --interactive-icon-hover: var(--eclipse-text);
+  --interactive-icon-active: var(--eclipse-strong);
+  --interactive-muted: var(--eclipse-faint);
+  --icon-default: var(--eclipse-muted);
+  --icon-subtle: var(--eclipse-subtle);
+  --icon-muted: var(--eclipse-faint);
+  --icon-strong: var(--eclipse-strong);
+  --channel-icon: var(--eclipse-muted);
+  --channels-default: var(--eclipse-muted);
+
+  /* accent ramp: every brand-coloured control follows --eclipse-*-accent */
+  --blurple-40: color-mix(in srgb, var(--eclipse-accent) 70%, black);
+  --blurple-45: var(--eclipse-accent-lo);
+  --blurple-50: var(--eclipse-accent);
+  --blurple-55: color-mix(in srgb, var(--eclipse-accent) 90%, white);
+  --blurple-60: color-mix(in srgb, var(--eclipse-accent) 80%, white);
+  --blurple-65: color-mix(in srgb, var(--eclipse-accent) 70%, white);
+  --brand-360: var(--eclipse-accent-hi);
+  --brand-500: var(--eclipse-accent);
+  --brand-560: var(--eclipse-accent-lo);
+  --brand-600: var(--eclipse-accent-lo);
+  --background-brand: var(--eclipse-accent);
+  --text-brand: var(--eclipse-link);
+  --icon-brand: var(--eclipse-link);
+  --control-brand-foreground: var(--eclipse-link);
+  --control-brand-foreground-new: var(--eclipse-link);
+  --control-primary-background-default: var(--eclipse-accent);
+  --control-primary-background-hover: var(--eclipse-accent-lo);
+  --control-primary-background-active: var(--eclipse-accent-lo);
+  --control-primary-border-default: transparent;
+  --control-primary-text-default: #ffffff;
+  --control-secondary-background-default: var(--eclipse-hover);
+  --control-secondary-background-hover: var(--eclipse-press);
+  --interactive-accent-background-default: color-mix(in srgb, var(--eclipse-accent) 14%, transparent);
+  --interactive-accent-background-hover: var(--eclipse-accent);
+  --interactive-accent-background-active: var(--eclipse-accent-lo);
+  --interactive-accent-background-selected: var(--eclipse-accent);
+  --checkbox-background-selected-default: var(--eclipse-accent);
+  --checkbox-background-selected-hover: var(--eclipse-accent-lo);
+  --radio-background-selected-default: var(--eclipse-accent);
+  --radio-background-selected-hover: var(--eclipse-accent-lo);
+  --switch-background-selected-default: var(--eclipse-accent);
+  --switch-background-selected-hover: var(--eclipse-accent-lo);
+  --togglebutton-border-selected: var(--eclipse-accent);
+  --mention-background: color-mix(in srgb, var(--eclipse-accent) 24%, transparent);
+  --mention-foreground: var(--eclipse-link);
+  --text-code-title: var(--eclipse-link);
+
+  /* scrollbars */
+  --scrollbar-thin-thumb: color-mix(in srgb, var(--eclipse-text) 16%, transparent);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: color-mix(in srgb, var(--eclipse-text) 16%, transparent);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, var(--eclipse-text) 16%, transparent);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+}
+
+/* ───────────── polish ───────────── */
+
+::selection {
+  background: color-mix(in srgb, var(--eclipse-accent, #8b7bff) 38%, transparent);
+  color: inherit;
+}
+
+/* floating menus: a hairline replaces the shadow that is invisible on black */
+[role="menu"] {
+  border: 1px solid var(--eclipse-line-strong);
+  border-radius: calc(var(--eclipse-radius) + 2px);
+}
+
+/* message box: soft outline, accent glow while typing (inset ring: no layout shift) */
+[class*="channelTextArea_"] {
+  border-radius: calc(var(--eclipse-radius) + 4px);
+  box-shadow: inset 0 0 0 1px var(--eclipse-line);
+  transition: box-shadow 0.18s ease;
+}
+[class*="channelTextArea_"]:focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--eclipse-accent),
+    0 0 0 3px color-mix(in srgb, var(--eclipse-accent) 20%, transparent);
+}
+
+/* thin, quiet scrollbars */
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+}
+
+/* ───────────── optional: OLED burn-in guard ─────────────
+   Static UI (server and channel lists) is what burns in. Uncomment to nudge those
+   areas by 1px every few minutes; the movement is imperceptible but spreads wear.
+
+[class*="sidebar_"],
+nav[class*="wrapper_"] {
+  animation: eclipse-shift 480s steps(1, end) infinite;
+}
+@keyframes eclipse-shift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(1px, 0); }
+  50%  { transform: translate(1px, 1px); }
+  75%  { transform: translate(0, 1px); }
+}
+*/
