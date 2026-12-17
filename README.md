@@ -6,9 +6,8 @@
 
 [![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
 
-[Plugins](#-plugins) · [Themes](#-themes) · [Installation](#-installation) · [Support](#-support-the-project) · [🇫🇷 Français](#-en-bref-français)
+[Plugins](#-plugins) · [Themes](#-themes) · [Installation](#-installation) · [🇫🇷 Français](#-en-bref-français)
 
 </div>
 
@@ -60,13 +59,9 @@ Each addon carries an `@updateUrl` pointing to this repository, and the tables a
 whenever an addon changes, so the versions listed here are always the latest ones. To update, simply download the
 file again and replace the old one.
 
-## 💖 Support the project
+## 💬 Feedback
 
-Everything here is free and made on my spare time. If an addon makes your life easier, you can help keep it alive:
-
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
-
-Bug reports and ideas are just as welcome — open an [issue](../../issues).
+Bug reports and ideas are welcome: open an [issue](../../issues).
 
 ## 🇫🇷 En bref (français)
 
@@ -78,8 +73,7 @@ Télécharge le fichier voulu dans les tableaux ci-dessus, place-le dans le doss
 ## 🛠️ For contributors
 
 - Plugins live in `Plugins/<Name>/<Name>.plugin.js`, themes in `Themes/<Name>/<Name>.theme.css`.
-- Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`, `@updateUrl`,
-  `@donate`). Bump `@version` on every release.
+- Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`, `@updateUrl`). Bump `@version` on every release.
 - The addon tables of this README are generated: run `node scripts/update-readme.js` (or let the GitHub Action do it).
   `node scripts/update-readme.js --check` validates the headers and fails while a `CHANGE_ME` placeholder remains.
 - Code comments are written in English; user-facing text must exist in English and French.

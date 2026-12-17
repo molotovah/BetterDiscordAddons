@@ -47,10 +47,6 @@ avoid a burst of false alerts while Discord loads voice states.
 
 **Does it work for servers I have muted?** It only needs Discord to receive the voice events of that server.
 
-## 💖 Support
-
-[PayPal](https://paypal.me/molotovah)
-
 ---
 
 <div align="center">

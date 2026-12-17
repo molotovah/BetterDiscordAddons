@@ -80,10 +80,6 @@ Open **Settings → BetterDiscord → Custom CSS** and add any of:
 
 **Can I use another accent colour?** Yes, see *Make it yours* above — any CSS colour works.
 
-## 💖 Support
-
-[PayPal](https://paypal.me/molotovah)
-
 ---
 
 <div align="center">

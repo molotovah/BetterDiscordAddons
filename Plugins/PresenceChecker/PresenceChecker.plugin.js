@@ -6,7 +6,6 @@
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
  * @updateUrl https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
- * @donate https://paypal.me/molotovah
  */
 
 // ───────────────────────── translations ─────────────────────────
