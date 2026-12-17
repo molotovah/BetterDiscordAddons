@@ -4,7 +4,7 @@
 
 **True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.0.2-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
 
@@ -30,6 +30,7 @@ setting, so you get a **manual dark/light switch** and an **automatic day/night 
 | **Text** | `#e9e9ee` (no halation from pure white) | `#1b1b22` |
 | **Accent** | violet `#8b7bff` | deeper violet `#5846e8` |
 
+- **Floating panels** — the server/channel list and the chat become rounded panels separated by a pure-black gutter (OLED pixels stay off between them). Set `--eclipse-gap: 0` for the classic flat layout.
 - **One accent drives everything** — buttons, switches, checkboxes, mentions, links, focus rings, selected channels.
 - **Hairlines replace shadows** (shadows are invisible on black), so menus and cards stay readable.
 - **Message box** gets a soft outline and an accent glow while you type.
@@ -60,7 +61,9 @@ Open **Settings → BetterDiscord → Custom CSS** and add any of:
 :root {
   --eclipse-night-accent: #ff4d8d; /* accent used at night */
   --eclipse-day-accent:   #d6246e; /* accent used during the day */
-  --eclipse-radius:       14px;    /* corner roundness */
+  --eclipse-radius:       14px;    /* corner roundness of menus and the message box */
+  --eclipse-gap:          8px;     /* space between the floating panels (0 = flat layout) */
+  --eclipse-island-radius: 16px;   /* corner roundness of the floating panels */
 }
 ```
 

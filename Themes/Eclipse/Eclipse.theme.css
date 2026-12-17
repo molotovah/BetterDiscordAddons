@@ -2,8 +2,8 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.0.2
- * @description OLED / AMOLED true-black Discord theme with a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
+ * @version 1.1.0
+ * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse/Eclipse.theme.css
  */
@@ -33,6 +33,8 @@
   --eclipse-night-accent: #8b7bff; /* Accent colour in night mode | DEFAULT: #8b7bff */
   --eclipse-day-accent: #5846e8; /* Accent colour in day mode | DEFAULT: #5846e8 */
   --eclipse-radius: 12px; /* Corner roundness of menus and the message box | DEFAULT: 12px */
+  --eclipse-gap: 8px; /* Space between the floating panels, 0 = classic flat layout | DEFAULT: 8px */
+  --eclipse-island-radius: 16px; /* Corner roundness of the floating panels | DEFAULT: 16px */
 }
 
 /* ───────────── NIGHT tokens (Dark / Ash / Onyx) ─────────────
@@ -47,9 +49,12 @@
   --eclipse-accent-lo: color-mix(in srgb, var(--eclipse-accent) 82%, black);
 
   /* surfaces: true black base, only barely lifted cards */
-  --eclipse-bg: #000000;
-  --eclipse-bg-alt: #000000;
+  /* gutter = the space between panels: pure black, OLED pixels off */
   --eclipse-bg-lowest: #000000;
+  /* panels ("islands"): a hair above black so their edges read */
+  --eclipse-bg: #060608;
+  --eclipse-bg-alt: #050507;
+  --eclipse-island-shadow: none;
   --eclipse-s1: #0a0a0d;
   --eclipse-s2: #111115;
   --eclipse-s3: #18181d;
@@ -81,9 +86,10 @@
   --eclipse-accent-lo: color-mix(in srgb, var(--eclipse-accent) 84%, black);
 
   /* warm ivory instead of blue-white: calmer on bright OLED panels */
+  --eclipse-bg-lowest: #e2ded3; /* gutter between panels */
   --eclipse-bg: #fbfaf6;
-  --eclipse-bg-alt: #f1eee7;
-  --eclipse-bg-lowest: #e8e4da; /* server list + title bar sit a notch deeper than the channel list */
+  --eclipse-bg-alt: #f4f1ea;
+  --eclipse-island-shadow: 0 1px 2px rgba(28, 24, 40, 0.06), 0 10px 28px -14px rgba(28, 24, 40, 0.22);
   --eclipse-s1: #ffffff;
   --eclipse-s2: #f8f6f1;
   --eclipse-s3: #efece5;
@@ -107,7 +113,7 @@
 :root:root:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light),
 :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light) {
   /* base layers (server list, channel list, chat) */
-  --background-base-lowest: var(--eclipse-bg-lowest);
+  --background-base-lowest: var(--eclipse-bg-alt);
   --background-base-lower: var(--eclipse-bg-alt);
   --background-base-low: var(--eclipse-bg-alt);
   --chat-background-default: var(--eclipse-bg);
@@ -233,6 +239,48 @@
   --scrollbar-auto-track: transparent;
   --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, var(--eclipse-text) 16%, transparent);
   --scrollbar-auto-scrollbar-color-track: transparent;
+}
+
+/* ───────────── floating panels ("islands") ─────────────
+   Discord's layout is a grid: [server list + channel list] | [chat + side panel].
+   Each half becomes a rounded floating panel; the gutter between them stays pure black
+   at night (OLED pixels off). Set --eclipse-gap: 0 for the classic flat layout.
+   Selectors use the stable start of Discord's hashed class names. */
+
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] {
+  padding: 0 var(--eclipse-gap) var(--eclipse-gap);
+  column-gap: var(--eclipse-gap);
+  background: var(--eclipse-bg-lowest);
+}
+
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > :is([class*="sidebar_"], [class*="page_"]) {
+  border: 1px solid var(--eclipse-line);
+  border-radius: var(--eclipse-island-radius);
+  overflow: hidden;
+  box-shadow: var(--eclipse-island-shadow);
+}
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="sidebar_"] {
+  background: var(--eclipse-bg-alt);
+}
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] {
+  background: var(--eclipse-bg);
+}
+
+/* the channel list loses its own rounded corner and keeps a hairline next to the server rail */
+[class*="sidebar_"] > [class*="sidebarList_"] {
+  border: 0;
+  border-left: 1px solid var(--eclipse-line);
+  border-radius: 0;
+}
+
+/* server rail: quieter icons (less static brightness for OLED), full strength on hover */
+nav[class*="guilds_"] [class*="listItem_"] {
+  opacity: 0.82;
+  transition: opacity 0.15s ease;
+}
+nav[class*="guilds_"] [class*="listItem_"]:hover,
+nav[class*="guilds_"] [class*="listItem_"]:has([class*="selected_"]) {
+  opacity: 1;
 }
 
 /* ───────────── polish ───────────── */
