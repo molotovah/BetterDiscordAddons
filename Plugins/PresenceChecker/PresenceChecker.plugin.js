@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.9.0
+ * @version 0.10.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -18,6 +18,52 @@ const I18N = {
     "toast.join": "Join",
     "toast.close": "Close",
     "toast.joinMuted": "Join muted",
+    "tab.follow": "Following",
+    "tab.squads": "Squads",
+    "tab.habits": "Habits",
+    "sec.squads": "Squads",
+    "squads.desc": "Group friends together and get one alert when enough of them are in the same voice channel, instead of one per person.",
+    "squads.empty": "No squad yet. Create one to know when your friends gather.",
+    "squads.new": "New squad",
+    "squads.defaultName": "Squad {n}",
+    "squads.namePh": "Squad name",
+    "squads.members": "Members ({n})",
+    "squads.noMembers": "No member yet. Search a name or paste an ID below.",
+    "squads.addPh": "Add a member (name or ID)",
+    "squads.fromFollowed": "Add my followed people",
+    "squads.threshold": "Alert from",
+    "squads.thresholdUnit": "people in the same voice channel",
+    "squads.liveNone": "Nobody in voice right now",
+    "squads.live": "{n}/{total} in voice",
+    "squads.liveAt": "{n}/{total} in {where}",
+    "squads.enabled": "Active",
+    "squads.delete": "Delete",
+    "squads.confirm": "Click again to confirm",
+    "squads.color": "Colour",
+    "squads.alert": "{names} in {where} ({n}/{total})",
+    "squads.inVoice": "In voice now",
+    "menu.squad": "Squads",
+    "menu.newSquad": "New squad with this person",
+    "sec.habits": "Habits",
+    "habits.desc": "Learned locally from the moments your followed people and squad members join voice, only while Discord is open. Nothing leaves your PC.",
+    "habits.learn": "Learn habits",
+    "habits.unusual": "Flag unusual times",
+    "habits.unusualDesc": "Adds an “Unusual” badge when someone joins at a time they rarely do.",
+    "habits.soon": "Likely soon",
+    "habits.soonItem": "around {hour} · {pct}%",
+    "habits.soonNone": "Nobody expected in the next 2 hours.",
+    "habits.learning": "Still learning · {n}/{need} joins seen",
+    "habits.summary": "Usually {from}–{to}h, mostly {days}",
+    "habits.observed": "{n} joins over {d} days",
+    "habits.reset": "Reset habits",
+    "habits.empty": "Follow people or create a squad: their habits will show up here.",
+    "habits.cell": "{day} {hour}h · {pct}%",
+    "habits.expected": "Expected now",
+    "habits.inVoice": "In voice",
+    "habits.today": "Today",
+    "badge.unusual": "Unusual",
+    "badge.unusualTip": "They rarely join at this time",
+
     "rule.minUsers": "Only if at least this many people are connected",
     "rule.minUsersDesc": "0 = always. Counts the person who just joined.",
     "rule.only": "Only in this voice channel (ID, optional)",
@@ -149,6 +195,52 @@ const I18N = {
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
     "toast.joinMuted": "Rejoindre muet",
+    "tab.follow": "Suivi",
+    "tab.squads": "Groupes",
+    "tab.habits": "Habitudes",
+    "sec.squads": "Groupes de suivi",
+    "squads.desc": "Regroupe des amis et reçois une seule alerte quand assez d'entre eux sont dans le même salon vocal, au lieu d'une par personne.",
+    "squads.empty": "Aucun groupe. Crée-en un pour savoir quand tes amis se retrouvent.",
+    "squads.new": "Nouveau groupe",
+    "squads.defaultName": "Groupe {n}",
+    "squads.namePh": "Nom du groupe",
+    "squads.members": "Membres ({n})",
+    "squads.noMembers": "Aucun membre. Cherche un pseudo ou colle un ID ci-dessous.",
+    "squads.addPh": "Ajouter un membre (pseudo ou ID)",
+    "squads.fromFollowed": "Ajouter mes personnes suivies",
+    "squads.threshold": "Alerter à partir de",
+    "squads.thresholdUnit": "personnes dans le même salon vocal",
+    "squads.liveNone": "Personne en vocal en ce moment",
+    "squads.live": "{n}/{total} en vocal",
+    "squads.liveAt": "{n}/{total} dans {where}",
+    "squads.enabled": "Actif",
+    "squads.delete": "Supprimer",
+    "squads.confirm": "Re-clique pour confirmer",
+    "squads.color": "Couleur",
+    "squads.alert": "{names} dans {where} ({n}/{total})",
+    "squads.inVoice": "En vocal",
+    "menu.squad": "Groupes",
+    "menu.newSquad": "Nouveau groupe avec cette personne",
+    "sec.habits": "Habitudes",
+    "habits.desc": "Apprises localement à partir des moments où tes personnes suivies et les membres de groupes rejoignent un vocal, seulement quand Discord est ouvert. Rien ne quitte ton PC.",
+    "habits.learn": "Apprendre les habitudes",
+    "habits.unusual": "Signaler les horaires inhabituels",
+    "habits.unusualDesc": "Ajoute un badge « Inhabituel » quand quelqu'un se connecte à une heure où il le fait rarement.",
+    "habits.soon": "Probablement bientôt",
+    "habits.soonItem": "vers {hour} · {pct} %",
+    "habits.soonNone": "Personne d'attendu dans les 2 prochaines heures.",
+    "habits.learning": "Apprentissage en cours · {n}/{need} connexions vues",
+    "habits.summary": "Plutôt de {from} h à {to} h, surtout {days}",
+    "habits.observed": "{n} connexions sur {d} jours",
+    "habits.reset": "Réinitialiser les habitudes",
+    "habits.empty": "Suis des personnes ou crée un groupe : leurs habitudes apparaîtront ici.",
+    "habits.cell": "{day} {hour} h · {pct} %",
+    "habits.expected": "Attendu maintenant",
+    "habits.inVoice": "En vocal",
+    "habits.today": "Aujourd'hui",
+    "badge.unusual": "Inhabituel",
+    "badge.unusualTip": "Cette personne se connecte rarement à cette heure",
+
     "rule.minUsers": "Seulement si au moins ce nombre de personnes sont connectées",
     "rule.minUsersDesc": "0 = toujours. Compte la personne qui vient d'arriver.",
     "rule.only": "Seulement dans ce salon vocal (ID, facultatif)",
@@ -280,6 +372,8 @@ const SOUND_IDS = ["user_join", "user_leave", "message1", "discodo", "call_ringi
 const MODE_IDS = ["discord", "windows", "both"];
 const FILTER_IDS = ["off", "allow", "deny"];
 const HISTORY_MAX = 100;
+const SQUAD_COLORS = ["#5865f2", "#eb459e", "#f0b232", "#23a55a", "#00a8fc", "#f23f43"];
+const HABIT_MIN_JOINS = 5; // below this the model stays quiet instead of guessing
 const QUIET_ACTIONS = ["mute", "silent"];
 
 const toMinutes = (hhmm) => {
@@ -303,6 +397,9 @@ const DEFAULTS = {
   batchSecs: 2, // grouping window for events close together (0 = off)
   toastSecs: 8, // in-app toast duration (0 = sticky)
   showButton: true, // quick access button in the title bar
+  squads: {}, // id -> { name, color, members[], minPresent, sound, enabled }
+  habitLearn: true, // learn when followed people usually join voice
+  habitUnusual: true, // badge a join that happens at a rare time
   quietOn: false, // quiet hours: events are recorded but nothing pops up
   quietStart: "23:00",
   quietEnd: "08:00",
@@ -351,6 +448,56 @@ const CSS = `
 .pc-combo{position:relative}
 .pc-combo .pc-input{width:100%;box-sizing:border-box}
 .pc-pop{position:fixed;max-height:260px;overflow:auto;z-index:3000;background:var(--background-floating,#111214);border:1px solid var(--background-modifier-accent,#4e5058);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pc-tabs{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.pc-tab{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.pc-tab:hover{color:var(--text-normal,#fff)}
+.pc-tab.on{color:var(--text-normal,#fff);border-bottom-color:var(--brand-500,#5865f2)}
+.pc-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 12px;text-align:center;color:var(--text-muted,#949ba4);border:1px dashed var(--background-modifier-accent,#4e5058);border-radius:10px}
+.pc-hero-ico{font-size:30px}
+.pc-squad{--sq:#5865f2;display:flex;flex-direction:column;gap:12px;background:var(--background-tertiary,#1e1f22);border-radius:10px;padding:14px 14px 14px 16px;border-left:4px solid var(--sq);transition:opacity .15s}
+.pc-squad.off{opacity:.55}
+.pc-squad-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-squad-name{flex:1;min-width:120px;background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 6px;font-size:16px;font-weight:700;color:var(--header-primary,#fff);outline:none}
+.pc-squad-name:hover,.pc-squad-name:focus{border-color:var(--background-modifier-accent,#4e5058);background:var(--background-secondary,#2b2d31)}
+.pc-palette{display:flex;gap:6px}
+.pc-swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
+.pc-swatch.on{border-color:var(--text-normal,#fff);box-shadow:0 0 0 2px var(--background-tertiary,#1e1f22) inset}
+.pc-sw-label{display:flex}
+.pc-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:var(--background-secondary,#2b2d31);font-size:13px}
+.pc-live .pc-dot{width:8px;height:8px;border-radius:50%;background:var(--text-muted,#949ba4);flex:none}
+.pc-live.hot{background:color-mix(in srgb,var(--sq) 22%,transparent)}
+.pc-live.hot .pc-dot{background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
+.pc-live:not(.idle):not(.hot) .pc-dot{background:#f0b232}
+.pc-live-txt{flex:1;min-width:0;font-weight:600}
+.pc-live.idle{color:var(--text-muted,#949ba4)}
+.pc-members{display:flex;flex-wrap:wrap;gap:8px}
+.pc-member{display:flex;align-items:center;gap:8px;background:var(--background-secondary,#2b2d31);border-radius:999px;padding:3px 10px 3px 3px;font-size:13px}
+.pc-member b{cursor:pointer;color:var(--text-muted,#949ba4);font-weight:400;padding:0 2px}
+.pc-member b:hover{color:var(--status-danger,#f23f43)}
+.pc-avatar.sm{width:26px;height:26px;border:2px solid transparent;box-sizing:content-box}
+.pc-avatar.sm.live{border-color:#23a55a}
+.pc-stepper{display:inline-flex;align-items:center;background:var(--background-secondary,#2b2d31);border-radius:8px;overflow:hidden}
+.pc-stepper button{border:0;background:transparent;color:var(--text-normal,#fff);width:32px;height:30px;font-size:16px;cursor:pointer}
+.pc-stepper button:hover{background:var(--background-modifier-hover,rgba(255,255,255,.08))}
+.pc-step-val{min-width:28px;text-align:center;font-weight:700}
+.pc-soon{display:flex;flex-wrap:wrap;gap:8px}
+.pc-soon-chip{display:flex;align-items:center;gap:8px;background:var(--background-tertiary,#1e1f22);border-radius:10px;padding:6px 12px 6px 6px}
+.pc-progress{height:6px;border-radius:3px;background:var(--background-secondary,#2b2d31);overflow:hidden}
+.pc-progress i{display:block;height:100%;background:var(--brand-500,#5865f2);border-radius:3px}
+.pc-heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;align-items:center}
+.pc-heat-h{font-size:10px;color:var(--text-muted,#949ba4);line-height:1}
+.pc-heat-d{font-size:11px;color:var(--text-muted,#949ba4)}
+.pc-heat-d.today{color:var(--text-normal,#fff);font-weight:700}
+.pc-cell{height:14px;border-radius:3px;background:var(--background-secondary,#2b2d31)}
+.pc-cell.now{outline:2px solid var(--text-normal,#fff);outline-offset:1px}
+.pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand-500,#5865f2)}
+.pc-stack{display:flex;flex:none}
+.pc-stack img{width:30px;height:30px;border:2px solid var(--background-floating,#111214);margin-left:-10px}
+.pc-stack img:first-child{margin-left:0}
+.pc-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:none;background:var(--background-modifier-accent,#4e5058);color:var(--text-normal,#fff)}
+.pc-badge.warn{background:#f0b232;color:#1a1300}
+.pc-badge.ok{background:#23a55a;color:#fff}
+.pc-badge.soft{background:color-mix(in srgb,var(--brand-500,#5865f2) 30%,transparent);color:var(--text-normal,#fff)}
 .pc-opt{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;font-size:14px}
 .pc-opt:hover{background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--background-modifier-accent,#4e5058)}
@@ -425,6 +572,8 @@ module.exports = class PresenceChecker {
     this.cfg.users = { ...(saved.users ?? {}) };
     this.history = Array.isArray(load("history")) ? load("history") : [];
     this.dirty = new Set();
+    this.habits = load("habits") ?? { users: {} };
+    this.cfg.squads = { ...(saved.squads ?? {}) };
     this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) };
 
     // migrate settings from older versions
@@ -469,7 +618,7 @@ module.exports = class PresenceChecker {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
-    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, key === "stats" ? this.stats : this.history);
+    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, { stats: this.stats, history: this.history, habits: this.habits }[key]);
     this.dirty.clear();
   }
 
@@ -533,6 +682,9 @@ module.exports = class PresenceChecker {
       console.warn("[PresenceChecker] could not seed voice states", e);
     }
 
+    this.liveListeners = new Set(); // settings panels that want to refresh when someone joins or leaves voice
+    this.liveRefresh = () => { for (const f of [...this.liveListeners]) f(); };
+    this.seedSquads();
     this.handler = ({ voiceStates }) => {
       if (!voiceStates?.length) return;
       const me = this.UserStore.getCurrentUser()?.id;
@@ -546,9 +698,14 @@ module.exports = class PresenceChecker {
 
         if (uid === me || prev === next) continue;
         if (settling) continue;
-        if (prev) this.consider(uid, prev, "leave");
-        if (next) this.consider(uid, next, "join");
+        if (prev) { this.consider(uid, prev, "leave"); this.squadLeft(prev); }
+        if (next) {
+          this.consider(uid, next, "join"); // before learn(): "unusual" compares with what was known until now
+          this.squadJoined(uid, next);
+          this.learn(uid);
+        }
       }
+      this.liveRefresh?.();
     };
     this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handler);
 
@@ -571,18 +728,34 @@ module.exports = class PresenceChecker {
   }
 
   /** Show the settings panel in a modal, without going through Settings → Plugins. */
-  openSettingsModal() {
+  openSettingsModal(tab = this.modalTab ?? "follow") {
     if (this.modal) return;
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
     const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const body = h("div", { class: "pc-modal-body" });
+    const tabs = ["follow", "squads", "habits"];
+    const bar = h("div", { class: "pc-tabs", role: "tablist" });
+    const show = (id) => {
+      this.modalTab = id;
+      for (const b of bar.children) b.classList.toggle("on", b.dataset.tab === id);
+      body.replaceChildren(this.getSettingsPanel({ only: id === "follow" ? "rules" : id }));
+      body.scrollTop = 0;
+    };
+    for (const id of tabs) {
+      const b = h("button", { class: "pc-tab", role: "tab", textContent: this.t(`tab.${id}`), onclick: () => show(id) });
+      b.dataset.tab = id;
+      bar.append(b);
+    }
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
       h("div", { class: "pc-modal" },
         h("div", { class: "pc-modal-head" },
-          h("span", { textContent: `PresenceChecker · ${this.t("btn.tip")}` }),
+          h("span", { textContent: "PresenceChecker" }),
           h("div", { class: "pc-modal-actions" },
             h("button", { class: "pc-btn ghost sm", textContent: this.t("btn.all"), title: this.t("btn.allTip"), onclick: () => { close(); this.openPluginSettings(); } }),
             h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: close }))),
-        h("div", { class: "pc-modal-body" }, this.getSettingsPanel({ only: "rules" }))));
+        bar,
+        body));
+    show(tab);
     document.addEventListener("keydown", onKey, true);
     document.body.append(this.modal);
   }
@@ -611,6 +784,7 @@ module.exports = class PresenceChecker {
 
   stop() {
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
+    this.liveRefresh = null;
     this.flush();
     BdApi.ContextMenu.unpatch("channel-context", this.channelPatch);
     BdApi.ContextMenu.unpatch("user-context", this.userPatch);
@@ -663,20 +837,22 @@ module.exports = class PresenceChecker {
     if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) return;
     this.lastNotif.set(key, now);
 
-    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type, sound);
+    const unusual = type === "join" && this.isUnusual(uid);
+    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type, sound, { unusual });
 
     // anti-spam: merge events that happen close together
     const bk = `${channelId}|${type}`;
     let b = this.buckets.get(bk);
     if (!b) {
-      b = { users: new Set(), timer: null };
+      b = { users: new Set(), timer: null, unusual: false };
       b.timer = setTimeout(() => {
         this.buckets.delete(bk);
-        this.deliver([...b.users], channelId, type, sound);
+        this.deliver([...b.users], channelId, type, sound, { unusual: b.unusual });
       }, this.cfg.batchSecs * 1000);
       this.buckets.set(bk, b);
     }
     b.users.add(uid);
+    b.unusual ||= unusual;
   }
 
   /** Cumulative counters behind the Statistics card. */
@@ -708,7 +884,7 @@ module.exports = class PresenceChecker {
   record(uid, channelId, type) {
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
-    this.history.unshift({
+    this.pushHistory({
       ts: Date.now(),
       uid,
       name: this.userName(uid),
@@ -717,9 +893,134 @@ module.exports = class PresenceChecker {
       guild: guild?.name ?? null,
       type,
     });
+  }
+
+  // ───────────────────────── squads ─────────────────────────
+
+  /** Members of a squad currently connected to `channelId`. */
+  squadPresent(squad, channelId) {
+    return squad.members.filter((m) => this.current.get(m) === channelId);
+  }
+
+  squadsOf(uid) {
+    return Object.entries(this.cfg.squads).filter(([, sq]) => sq.enabled !== false && sq.members.includes(uid));
+  }
+
+  /** Remember the gatherings that already exist at startup, so only new ones raise an alert. */
+  seedSquads() {
+    this.squadActive = new Set();
+    for (const [id, sq] of Object.entries(this.cfg.squads)) {
+      for (const cid of new Set(sq.members.map((m) => this.current.get(m)).filter(Boolean))) {
+        if (this.squadPresent(sq, cid).length >= sq.minPresent) this.squadActive.add(`${id}|${cid}`);
+      }
+    }
+  }
+
+  squadLeft(channelId) {
+    for (const [id, sq] of Object.entries(this.cfg.squads)) {
+      const key = `${id}|${channelId}`;
+      if (this.squadActive.has(key) && this.squadPresent(sq, channelId).length < sq.minPresent) this.squadActive.delete(key);
+    }
+  }
+
+  squadJoined(uid, channelId) {
+    for (const [id, sq] of this.squadsOf(uid)) {
+      const present = this.squadPresent(sq, channelId);
+      const key = `${id}|${channelId}`;
+      if (present.length < sq.minPresent || this.squadActive.has(key)) continue;
+      this.squadActive.add(key);
+      // a gathering that keeps breaking up and re-forming must not flood: reuse the anti-repeat delay
+      const now = Date.now();
+      if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) continue;
+      this.lastNotif.set(key, now);
+
+      const channel = this.ChannelStore.getChannel(channelId);
+      const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
+      const where = `${channel?.name ?? channelId}${guild ? ` (${guild.name})` : ""}`;
+      const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
+      this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: channelId, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
+      this.deliver(present, channelId, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present });
+    }
+  }
+
+  // ───────────────────────── habits ─────────────────────────
+
+  isTracked(uid) {
+    return !!this.cfg.users[uid] || Object.values(this.cfg.squads).some((sq) => sq.members.includes(uid));
+  }
+
+  /** Count one join per person and per (weekday, hour) slot and calendar day: a rejoin storm is one observation. */
+  learn(uid) {
+    if (!this.cfg.habitLearn || !this.isTracked(uid)) return;
+    const d = new Date();
+    const key = `${d.getDay()}-${d.getHours()}`;
+    const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
+    const u = (this.habits.users[uid] ??= { name: this.userName(uid), since: d.getTime(), total: 0, slots: {}, last: {} });
+    u.name = this.userName(uid);
+    if (u.last[key] === day) return;
+    u.last[key] = day;
+    u.slots[key] = (u.slots[key] ?? 0) + 1;
+    u.total++;
+    this.dirty.add("habits");
+    this.scheduleFlush();
+  }
+
+  /** How many times each weekday occurred since the person was first observed (at least 1). */
+  habitDays(u) {
+    const counts = Array(7).fill(0);
+    const start = new Date(u.since);
+    start.setHours(0, 0, 0, 0);
+    for (let t = start.getTime(), end = Date.now(); t <= end; t += 864e5) counts[new Date(t).getDay()]++;
+    return counts.map((c) => Math.max(1, c));
+  }
+
+  /** Probability (0-1) that the person joins during a given weekday / hour slot, or null if there is too little data. */
+  slotProb(u, days, d, hr) {
+    if (u.total < HABIT_MIN_JOINS || days[d] < 2) return null;
+    return Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
+  }
+
+  isUnusual(uid) {
+    const u = this.habits.users[uid];
+    if (!this.cfg.habitUnusual || !u || u.total < 2 * HABIT_MIN_JOINS) return false;
+    const days = this.habitDays(u), now = new Date(), d = now.getDay(), hr = now.getHours();
+    if (days[d] < 3) return false;
+    return [hr - 1, hr, hr + 1].every((x) => (u.slots[`${d}-${(x + 24) % 24}`] ?? 0) === 0);
+  }
+
+  /** People who are usually connected soon (this hour or the next) and are not in voice yet. */
+  forecast() {
+    const now = new Date(), out = [];
+    for (const [uid, u] of Object.entries(this.habits.users)) {
+      if (!this.isTracked(uid) || this.current.has(uid)) continue;
+      const days = this.habitDays(u);
+      for (let k = 0; k < 2; k++) {
+        const at = new Date(now.getTime() + k * 3600000);
+        const pr = this.slotProb(u, days, at.getDay(), at.getHours());
+        if (pr != null && pr >= 0.5) { out.push({ uid, hour: at.getHours(), pct: Math.round(pr * 100) }); break; }
+      }
+    }
+    return out.sort((a, b) => b.pct - a.pct);
+  }
+
+  /** Best 3-hour window and the two strongest weekdays, for the one-line summary. */
+  habitSummary(u) {
+    const byHour = Array(24).fill(0), byDay = Array(7).fill(0);
+    for (const [k, n] of Object.entries(u.slots)) { const [d, hr] = k.split("-").map(Number); byHour[hr] += n; byDay[d] += n; }
+    let from = 0, best = -1;
+    for (let i = 0; i <= 21; i++) { const sum = byHour[i] + byHour[i + 1] + byHour[i + 2]; if (sum > best) { best = sum; from = i; } }
+    const fmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+    const days = byDay.map((n, d) => [n, d]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, 2)
+      .map(([, d]) => fmt.format(new Date(2024, 0, 7 + d))); // 7 Jan 2024 is a Sunday
+    return { from, to: from + 3, days: days.join(", ") };
+  }
+
+  // ───────────────────────── notifications helpers ─────────────────────────
+
+  pushHistory(entry) {
+    this.history.unshift(entry);
     if (this.history.length > HISTORY_MAX) this.history.length = HISTORY_MAX;
     this.saveHistory();
-    // live-refresh the settings panel if it is currently displayed
     if (this.renderHistory) this.renderHistory();
   }
 
@@ -746,7 +1047,7 @@ module.exports = class PresenceChecker {
     return this.t(`msg.${type}.${plural ? "many" : "one"}`, { names, where });
   }
 
-  deliver(ids, channelId, type, sound = "") {
+  deliver(ids, channelId, type, sound = "", extra = {}) {
     if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return;
     if (this.cfg.skipDnd && this.isDnd()) return;
     const quiet = this.quietState();
@@ -754,15 +1055,15 @@ module.exports = class PresenceChecker {
 
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
-    const msg = this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
+    const msg = extra.msg ?? this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
 
-    this.emit(msg, channelId, type, ids[0], { sound, silent: quiet === "silent" });
+    this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: quiet === "silent" });
   }
 
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
-  emit(msg, channelId, type, firstUid, { sound = "", silent = false } = {}) {
-    if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid);
-    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(msg, channelId);
+  emit(msg, channelId, type, firstUid, { sound = "", silent = false, ...extra } = {}) {
+    if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid, extra);
+    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title);
     if (this.cfg.sound && !silent) this.playSound(type, sound);
   }
 
@@ -778,12 +1079,16 @@ module.exports = class PresenceChecker {
 
   // ───────────────────────── notifications ─────────────────────────
 
-  showToast(msg, channelId, type, firstUid) {
-    let avatar = null;
-    try {
-      const url = this.UserStore.getUser(firstUid)?.getAvatarURL?.(undefined, 64, false);
-      if (url) avatar = h("img", { src: url });
-    } catch {}
+  showToast(msg, channelId, type, firstUid, extra = {}) {
+    // one avatar normally, a small overlapping stack for a squad
+    const avatarOf = (uid) => {
+      try {
+        const url = this.UserStore.getUser(uid)?.getAvatarURL?.(undefined, 64, false);
+        return url ? h("img", { src: url }) : null;
+      } catch { return null; }
+    };
+    const many = (extra.avatars ?? []).slice(0, 4).map(avatarOf).filter(Boolean);
+    const avatar = many.length > 1 ? h("div", { class: "pc-stack" }, many) : (many[0] ?? avatarOf(firstUid));
 
     const dismiss = () => toast.remove();
     const close = h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: dismiss });
@@ -802,17 +1107,19 @@ module.exports = class PresenceChecker {
     const toast = h("div", { class: `pc-toast ${type}` },
       avatar,
       h("div", { class: "pc-toast-body" },
-        h("div", { class: "pc-toast-title", textContent: "PresenceChecker" }),
+        h("div", { class: "pc-toast-title" }, extra.title ?? "PresenceChecker",
+          extra.unusual ? h("span", { class: "pc-badge warn", textContent: this.t("badge.unusual"), title: this.t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: msg }),
         actions),
       close);
+    if (extra.color) toast.style.borderLeftColor = extra.color;
     this.toastHost.append(toast);
     if (this.cfg.toastSecs > 0) setTimeout(dismiss, this.cfg.toastSecs * 1000);
   }
 
-  showWindows(msg, channelId) {
+  showWindows(msg, channelId, title) {
     try {
-      const n = new Notification("PresenceChecker", { body: msg, silent: true });
+      const n = new Notification(title ?? "PresenceChecker", { body: msg, silent: true });
       // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
       n.onclick = () => {
         this.joinChannel(channelId, false);
@@ -943,6 +1250,19 @@ module.exports = class PresenceChecker {
     this.save();
   }
 
+  createSquad(members = []) {
+    const n = Object.keys(this.cfg.squads).length;
+    const id = `sq${Date.now().toString(36)}`;
+    this.cfg.squads[id] = {
+      name: this.t("squads.defaultName", { n: n + 1 }),
+      color: SQUAD_COLORS[n % SQUAD_COLORS.length],
+      members: [...members], minPresent: 2, sound: "", enabled: true,
+    };
+    this.save();
+    this.seedSquads();
+    return id;
+  }
+
   patchChannelMenu(tree, props) {
     const channel = props?.channel;
     if (!channel || ![2, 13].includes(channel.type)) return; // voice and stage channels only
@@ -992,6 +1312,24 @@ module.exports = class PresenceChecker {
         },
       });
     }
+
+    // squads: add or remove this person, or start a new squad with them
+    items.push({ type: "separator" });
+    for (const [sid, sq] of Object.entries(this.cfg.squads)) {
+      items.push({
+        type: "toggle", id: `pc-sq-${sid}`, label: sq.name, checked: sq.members.includes(user.id),
+        action: () => {
+          const i = sq.members.indexOf(user.id);
+          if (i >= 0) sq.members.splice(i, 1); else sq.members.push(user.id);
+          this.save();
+          this.seedSquads();
+        },
+      });
+    }
+    items.push({
+      type: "text", id: "pc-sq-new", label: this.t("menu.newSquad"),
+      action: () => { this.createSquad([user.id]); this.openSettingsModal("squads"); },
+    });
 
     children.push(
       BdApi.ContextMenu.buildItem({ type: "separator" }),
@@ -1351,7 +1689,7 @@ module.exports = class PresenceChecker {
         const list = h("div", { class: "pc-history" });
         if (!this.history.length) list.append(h("div", { class: "pc-empty", textContent: t("history.empty") }));
         for (const e of this.history) {
-          const msg = this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
+          const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
           list.append(h("div", { class: `pc-hrow ${e.type}` },
             h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
             h("span", { class: "pc-hrow-msg", textContent: msg }),
@@ -1366,12 +1704,180 @@ module.exports = class PresenceChecker {
       };
       this.renderHistory = renderHistory;
 
+      // ── squads ──
+      const avatarEl = (uid, cls = "pc-avatar", size = 32) => {
+        let url = null;
+        try { url = this.UserStore?.getUser(uid)?.getAvatarURL?.(undefined, size, false); } catch {}
+        if (url) return h("img", { class: cls, src: url, alt: "" });
+        // no avatar known: a neutral disc with the initial instead of a broken image
+        const d = h("div", { class: `${cls} pc-initial`, textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
+        d.style.width = d.style.height = `${size - 6}px`;
+        return d;
+      };
+      const squadsHost = h("div", { class: "pc-card" });
+      const liveFns = [];
+      const renderSquads = () => {
+        liveFns.length = 0;
+        squadsHost.replaceChildren(
+          h("div", { class: "pc-item-head" },
+            h("h3", { textContent: t("sec.squads"), style: "margin:0;font-size:16px;font-weight:700" }),
+            btn(`＋ ${t("squads.new")}`, "", () => { this.createSquad(); renderSquads(); })),
+          h("div", { class: "pc-desc", textContent: t("squads.desc") }));
+        const entries = Object.entries(cfg.squads);
+        if (!entries.length) {
+          squadsHost.append(h("div", { class: "pc-hero" }, h("div", { class: "pc-hero-ico", textContent: "👥" }), h("div", { textContent: t("squads.empty") }),
+            btn(`＋ ${t("squads.new")}`, "", () => { this.createSquad(); renderSquads(); })));
+        }
+        for (const [sid, sq] of entries) {
+          const card = h("div", { class: `pc-squad${sq.enabled === false ? " off" : ""}` });
+          card.style.setProperty("--sq", sq.color);
+          const touch = () => { this.save(); this.seedSquads(); };
+
+          // header: colour, name, on/off, delete
+          const palette = h("div", { class: "pc-palette", title: t("squads.color") }, SQUAD_COLORS.map((c) => {
+            const d = h("button", { class: `pc-swatch${c === sq.color ? " on" : ""}`, onclick: () => { sq.color = c; this.save(); renderSquads(); } });
+            d.style.background = c;
+            return d;
+          }));
+          let armed = false;
+          const del = btn(t("squads.delete"), "danger sm", () => {
+            if (!armed) { armed = true; del.textContent = t("squads.confirm"); setTimeout(() => { armed = false; del.textContent = t("squads.delete"); }, 3000); return; }
+            delete cfg.squads[sid]; touch(); renderSquads();
+          });
+          card.append(h("div", { class: "pc-squad-head" },
+            h("input", { class: "pc-squad-name", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32,
+              onchange: (e) => { sq.name = e.target.value.trim() || sq.name; e.target.value = sq.name; this.save(); } }),
+            palette,
+            h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; card.classList.toggle("off", !v); touch(); })),
+            del));
+
+          // live status
+          const live = h("div", { class: "pc-live idle" });
+          const rings = new Map();
+          const updateLive = () => {
+            const by = new Map();
+            for (const m of sq.members) { const c = this.current.get(m); if (c) by.set(c, (by.get(c) ?? 0) + 1); }
+            for (const [m, el] of rings) { const c = this.current.get(m); el.classList.toggle("live", !!c); el.title = c ? `${this.userName(m)} · ${this.ChannelStore.getChannel(c)?.name ?? ""}` : this.userName(m); }
+            const best = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
+            if (!best) { live.className = "pc-live idle"; live.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); return; }
+            const [cid, n] = best;
+            const name = this.ChannelStore.getChannel(cid)?.name ?? cid;
+            live.className = `pc-live${n >= sq.minPresent ? " hot" : ""}`;
+            live.replaceChildren(h("span", { class: "pc-dot" }), h("span", { class: "pc-live-txt", textContent: t("squads.liveAt", { n, total: sq.members.length, where: name }) }),
+              btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)));
+          };
+          liveFns.push(updateLive);
+          card.append(live);
+
+          // members
+          card.append(h("div", { class: "pc-row-title", textContent: t("squads.members", { n: sq.members.length }) }));
+          const members = h("div", { class: "pc-members" });
+          if (!sq.members.length) members.append(h("div", { class: "pc-empty", textContent: t("squads.noMembers") }));
+          for (const m of sq.members) {
+            const av = avatarEl(m, "pc-avatar sm", 32);
+            rings.set(m, av);
+            members.append(h("div", { class: "pc-member" }, av, h("span", { textContent: this.userName(m) }),
+              h("b", { textContent: "✕", title: t("remove"), onclick: () => { sq.members = sq.members.filter((x) => x !== m); sq.minPresent = Math.min(sq.minPresent, Math.max(2, sq.members.length)); touch(); renderSquads(); } })));
+          }
+          card.append(members);
+          card.append(addRow(t("squads.addPh"), (id) => {
+            if (!sq.members.includes(id)) sq.members.push(id);
+            touch(); renderSquads();
+          }, (q) => searchUsers(q).filter((i) => !sq.members.includes(i.id))));
+          const followed = Object.keys(cfg.users).filter((u) => !sq.members.includes(u));
+          if (followed.length) card.append(h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); renderSquads(); })));
+
+          // threshold stepper + sound
+          const maxN = Math.max(2, sq.members.length);
+          sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
+          const val = h("span", { class: "pc-step-val", textContent: String(sq.minPresent) });
+          const step = (d) => { sq.minPresent = Math.min(maxN, Math.max(2, sq.minPresent + d)); val.textContent = String(sq.minPresent); touch(); updateLive(); };
+          card.append(h("div", { class: "pc-opts" },
+            row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) }))),
+            row(t("rule.sound"), null, soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))));
+          squadsHost.append(card);
+          updateLive();
+        }
+      };
+
+      // ── habits ──
+      const habitsHost = h("div", { class: "pc-card" });
+      const renderHabits = () => {
+        const tracked = [...new Set([...Object.keys(cfg.users), ...Object.values(cfg.squads).flatMap((sq) => sq.members)])];
+        const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+        const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d));
+        const now = new Date();
+        const soon = this.forecast();
+        const hourLabel = (hr) => `${String(hr).padStart(2, "0")}:00`;
+
+        const chips = soon.length
+          ? soon.map((f) => h("div", { class: "pc-soon-chip" }, avatarEl(f.uid, "pc-avatar sm", 32),
+              h("div", { style: "min-width:0" }, h("div", { class: "pc-item-title", textContent: this.userName(f.uid) }),
+                h("div", { class: "pc-desc", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }))))
+          : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
+
+        const items = tracked.map((uid) => {
+          const u = this.habits.users[uid];
+          const inVoice = this.current.has(uid);
+          const days = u ? this.habitDays(u) : null;
+          const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
+          const badges = [inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null)];
+          const head = h("div", { class: "pc-item-head" },
+            h("div", { class: "pc-sub", style: "min-width:0" }, avatarEl(uid), h("div", { style: "min-width:0" },
+              h("div", { class: "pc-item-title" }, this.userName(uid), badges),
+              h("div", { class: "pc-desc", textContent: u?.total >= HABIT_MIN_JOINS ? (() => { const sm = this.habitSummary(u); return t("habits.summary", { from: sm.from, to: sm.to, days: sm.days }); })() : t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS }) }))));
+          if (!u || u.total < HABIT_MIN_JOINS) {
+            const bar = h("div", { class: "pc-progress" }, h("i"));
+            bar.firstChild.style.width = `${Math.round(((u?.total ?? 0) / HABIT_MIN_JOINS) * 100)}%`;
+            return h("div", { class: "pc-item" }, head, bar);
+          }
+          const heat = h("div", { class: "pc-heat" });
+          heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
+          for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+            heat.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
+            for (let hr = 0; hr < 24; hr++) {
+              const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
+              const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
+              if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
+              heat.append(cell);
+            }
+          }
+          const span = Math.max(1, Math.round((Date.now() - u.since) / 864e5));
+          return h("div", { class: "pc-item" }, head, heat, h("div", { class: "pc-desc", textContent: t("habits.observed", { n: u.total, d: span }) }));
+        });
+
+        habitsHost.replaceChildren(
+          h("div", { class: "pc-item-head" },
+            h("h3", { textContent: t("sec.habits"), style: "margin:0;font-size:16px;font-weight:700" }),
+            btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
+          h("div", { class: "pc-desc", textContent: t("habits.desc") }),
+          row(t("habits.learn"), null, sw(cfg.habitLearn, set("habitLearn"))),
+          row(t("habits.unusual"), t("habits.unusualDesc"), sw(cfg.habitUnusual, set("habitUnusual"))),
+          h("div", { class: "pc-row-title", textContent: t("habits.soon") }),
+          h("div", { class: "pc-soon" }, chips),
+          ...(tracked.length ? items : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
+      };
+
+      // keep live bits (presence rings, "in voice" badges, forecast) fresh while the panel is on screen
+      let liveTimer = null;
+      const refresh = () => {
+        if (root.isConnected) root.dataset.seen = "1";
+        else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); }, 400);
+      };
+      this.liveListeners?.add(refresh);
+
       renderChannels();
       renderUsers();
+      renderSquads();
+      renderHabits();
       renderHistory();
       renderStats();
       if (only === "rules") root.replaceChildren(channelsHost, usersHost);
-      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, channelsHost, usersHost, statsHost, historyHost, cardData);
+      else if (only === "squads") root.replaceChildren(squadsHost);
+      else if (only === "habits") root.replaceChildren(habitsHost);
+      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, channelsHost, usersHost, squadsHost, habitsHost, statsHost, historyHost, cardData);
     };
 
     build();
