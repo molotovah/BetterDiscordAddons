@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.18.2
+ * @version 0.18.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -912,7 +912,7 @@ const CSS = `
 .pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--brand-500,#5865f2)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:48px;font-variant-numeric:tabular-nums}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
-.pc-toasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.pc-toasts{position:fixed;right:16px;bottom:88px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .pc-toast{pointer-events:auto;display:flex;gap:10px;align-items:center;min-width:260px;max-width:360px;padding:10px 12px;border-radius:8px;background:var(--pc-float);color:var(--pc-text);box-shadow:0 8px 24px rgba(0,0,0,.45);border-left:4px solid var(--brand-500,#5865f2);animation:pc-in .18s ease-out}
 .pc-toast.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-toast.info{border-left-color:var(--brand-500,#5865f2)}
