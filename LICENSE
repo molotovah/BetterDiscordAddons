@@ -1,0 +1,24 @@
+Copyright (c) 2026 molotovah. All rights reserved.
+
+This repository and every addon it contains (the "Software") are proprietary.
+The source is published so that it can be read and so that users can install
+and run the addons, nothing more.
+
+You ARE allowed to:
+  - download the addons from the official repository and use them for
+    personal, non-commercial purposes in your own BetterDiscord installation;
+  - read the source code for learning and auditing purposes.
+
+You are NOT allowed to, without prior written permission from the author:
+  - copy, reproduce, fork for redistribution, or republish the Software or any
+    substantial part of it, on any platform or store;
+  - modify the Software or create derivative works based on it;
+  - redistribute, sell, sublicense or rent the Software;
+  - remove or alter the author's name, copyright notice or donation links;
+  - use the Software, or code taken from it, in another project.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+To request permission, open an issue on the official repository.

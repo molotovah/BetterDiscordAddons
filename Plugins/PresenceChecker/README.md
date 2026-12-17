@@ -1,0 +1,56 @@
+<div align="center">
+
+# 🔔 PresenceChecker
+
+**Know the moment someone hops in (or out of) a voice channel — even when you're not in it.**
+
+![Version](https://img.shields.io/badge/version-0.5.0-5865F2?style=flat-square)
+![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
+
+[⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
+
+</div>
+
+---
+
+## ✨ Features
+
+- **Follow voice channels** — right-click any voice or stage channel → **PresenceChecker** → notify on joins and/or leaves.
+- **Follow people** — right-click a user → follow their connections/disconnections across *every* voice channel.
+- **Per-channel user filter** — notify for *everyone*, *only some users* or *everyone except some users*.
+- **Two notification styles, or both** — an in-app toast with a **Join** button, and/or a native Windows notification.
+- **Sounds** — a Discord sound or a built-in beep, with separate join/leave sounds and a volume slider.
+- **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
+- **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.
+- **Recent activity** — a persistent history of the latest matching events, each with a Join button.
+- **English & French** — follows Discord's language or pick one manually.
+
+## 🚀 Usage
+
+1. Enable the plugin in **Settings → Plugins**.
+2. Right-click a voice channel → **PresenceChecker** → tick **Notify on joins**.
+3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview.
+
+> The toast only connects you when you press **Join**. Clicking a Windows notification opens the channel
+> without joining it (web notifications can't carry buttons).
+
+## ❓ FAQ
+
+**The Discord sound is silent.** Switch *Sound source* to **Built-in beep** in the settings.
+
+**I get nothing right after enabling the plugin.** Events during the first 5 seconds are ignored on purpose, to
+avoid a burst of false alerts while Discord loads voice states.
+
+**Does it work for servers I have muted?** It only needs Discord to receive the voice events of that server.
+
+## 💖 Support
+
+[PayPal](https://paypal.me/molotovah)
+
+---
+
+<div align="center">
+
+[← Back to all addons](../../README.md) · © molotovah, all rights reserved
+
+</div>

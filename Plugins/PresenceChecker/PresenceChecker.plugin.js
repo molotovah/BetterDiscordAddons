@@ -1,0 +1,956 @@
+/**
+ * @name PresenceChecker
+ * @author molotovah
+ * @version 0.5.0
+ * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
+ * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
+ * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
+ * @updateUrl https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
+ * @donate https://paypal.me/molotovah
+ */
+
+// ───────────────────────── translations ─────────────────────────
+
+const I18N = {
+  en: {
+    "lang.label": "Language",
+    "lang.auto": "Auto (Discord)",
+    "toast.join": "Join",
+    "toast.close": "Close",
+    "msg.join.one": "{names} joined {where}",
+    "msg.join.many": "{names} joined {where}",
+    "msg.leave.one": "{names} left {where}",
+    "msg.leave.many": "{names} left {where}",
+    "names.and": "and",
+    "names.andOthers": "{list} and {n} others",
+    "dm": "Direct message",
+    "unknownChannel": "Unknown channel (server not loaded?)",
+    "unit.s": "s",
+
+    "sec.general": "General",
+    "sec.notif": "Notifications",
+    "notif.test": "Test notification",
+    "notif.testBtn": "Send",
+    "notif.type": "Notification type",
+    "notif.typeDesc": "The in-app toast has a Join button. Clicking a Windows notification opens the channel without joining it.",
+    "mode.discord": "Discord (in-app)",
+    "mode.windows": "Windows",
+    "mode.both": "Both",
+    "sound.enable": "Play a sound",
+    "sound.source": "Sound source",
+    "sound.sourceDesc": "If the Discord sound stays silent, use the built-in beep.",
+    "source.discord": "Discord sound",
+    "source.builtin": "Built-in beep",
+    "sound.join": "Join sound",
+    "sound.leave": "Leave sound",
+    "sound.test": "Test",
+    "sound.volume": "Volume",
+    "test.discord": "Sound played through the Discord module",
+    "test.builtin": "Built-in beep played",
+    "test.fallback": "Discord module unusable → built-in beep played",
+    "test.none": "No sound could be played",
+    "snd.user_join": "Voice join",
+    "snd.user_leave": "Voice leave",
+    "snd.message1": "Message",
+    "snd.discodo": "Discodo",
+    "snd.call_ringing": "Call",
+    "snd.user_moved": "Moved",
+    "snd.reconnect": "Reconnect",
+
+    "sec.behavior": "Behavior",
+    "beh.skipOwn": "Ignore my current voice channel",
+    "beh.skipOwnDesc": "No notification for the channel I am already connected to.",
+    "beh.skipDnd": "Ignore while on “Do Not Disturb”",
+    "beh.cooldown": "Repeat delay",
+    "beh.cooldownDesc": "Same person, same channel, same event.",
+    "beh.batch": "Grouping",
+    "beh.batchDesc": "Merges events happening close together into one notification (0 = off).",
+    "beh.toastSecs": "Discord toast duration",
+    "beh.toastSecsDesc": "0 = stays until closed.",
+
+    "sec.channels": "Followed voice channels",
+    "channels.desc": "Right-click a voice channel to add it, or enter its ID.",
+    "channels.empty": "No channel followed.",
+    "chip.join": "Joins",
+    "chip.leave": "Leaves",
+    "remove": "Remove",
+    "add": "Add",
+    "invalidId": "Invalid ID",
+    "filter.off": "All users",
+    "filter.allow": "Only some users",
+    "filter.deny": "Everyone except some users",
+    "filter.empty": "Empty list",
+    "ph.filterUser": "User ID to add to the list",
+    "ph.channelId": "Voice channel ID",
+
+    "sec.users": "Followed people",
+    "users.desc": "Notifies when the person joins or leaves any voice channel. Right-click a user to add them.",
+    "users.empty": "Nobody followed.",
+    "chip.connects": "Connections",
+    "chip.disconnects": "Disconnections",
+    "ph.userId": "User ID",
+
+    "sec.history": "Recent activity",
+    "history.desc": "Last events matching your rules (kept even if a notification was muted).",
+    "history.empty": "No activity yet.",
+    "history.clear": "Clear",
+
+    "menu.joins": "Notify on joins",
+    "menu.leaves": "Notify on leaves",
+    "menu.userJoins": "Follow their voice connections",
+    "menu.userLeaves": "Follow their voice disconnections",
+    "menu.allow": "Allow in “{channel}”",
+    "menu.ignore": "Ignore in “{channel}”",
+  },
+  fr: {
+    "lang.label": "Langue",
+    "lang.auto": "Auto (Discord)",
+    "toast.join": "Rejoindre",
+    "toast.close": "Fermer",
+    "msg.join.one": "{names} a rejoint {where}",
+    "msg.join.many": "{names} ont rejoint {where}",
+    "msg.leave.one": "{names} a quitté {where}",
+    "msg.leave.many": "{names} ont quitté {where}",
+    "names.and": "et",
+    "names.andOthers": "{list} et {n} autres",
+    "dm": "Message privé",
+    "unknownChannel": "Salon inconnu (serveur non chargé ?)",
+    "unit.s": "s",
+
+    "sec.general": "Général",
+    "sec.notif": "Notifications",
+    "notif.test": "Notification de test",
+    "notif.testBtn": "Envoyer",
+    "notif.type": "Type de notification",
+    "notif.typeDesc": "Le toast Discord a un bouton Rejoindre. Un clic sur la notification Windows ouvre le salon sans s'y connecter.",
+    "mode.discord": "Discord (in-app)",
+    "mode.windows": "Windows",
+    "mode.both": "Les deux",
+    "sound.enable": "Jouer un son",
+    "sound.source": "Source du son",
+    "sound.sourceDesc": "Si le son Discord reste muet, utilise le bip intégré.",
+    "source.discord": "Son Discord",
+    "source.builtin": "Bip intégré",
+    "sound.join": "Son d'arrivée",
+    "sound.leave": "Son de départ",
+    "sound.test": "Tester",
+    "sound.volume": "Volume",
+    "test.discord": "Son joué via le module Discord",
+    "test.builtin": "Bip intégré joué",
+    "test.fallback": "Module Discord inutilisable → bip intégré joué",
+    "test.none": "Aucun son n'a pu être joué",
+    "snd.user_join": "Arrivée vocale",
+    "snd.user_leave": "Départ vocal",
+    "snd.message1": "Message",
+    "snd.discodo": "Discodo",
+    "snd.call_ringing": "Appel",
+    "snd.user_moved": "Déplacement",
+    "snd.reconnect": "Reconnexion",
+
+    "sec.behavior": "Comportement",
+    "beh.skipOwn": "Ignorer mon salon vocal actuel",
+    "beh.skipOwnDesc": "Pas de notification pour le salon où je suis déjà connecté.",
+    "beh.skipDnd": "Ignorer en mode « Ne pas déranger »",
+    "beh.cooldown": "Délai anti-répétition",
+    "beh.cooldownDesc": "Même personne, même salon, même évènement.",
+    "beh.batch": "Regroupement",
+    "beh.batchDesc": "Fusionne les évènements rapprochés en une seule notification (0 = désactivé).",
+    "beh.toastSecs": "Durée du toast Discord",
+    "beh.toastSecsDesc": "0 = reste affiché jusqu'à la fermeture.",
+
+    "sec.channels": "Salons vocaux suivis",
+    "channels.desc": "Clic droit sur un salon vocal pour l'ajouter, ou saisis son ID.",
+    "channels.empty": "Aucun salon suivi.",
+    "chip.join": "Arrivées",
+    "chip.leave": "Départs",
+    "remove": "Retirer",
+    "add": "Ajouter",
+    "invalidId": "ID invalide",
+    "filter.off": "Tous les utilisateurs",
+    "filter.allow": "Seulement certains",
+    "filter.deny": "Tous sauf certains",
+    "filter.empty": "Liste vide",
+    "ph.filterUser": "ID utilisateur à ajouter à la liste",
+    "ph.channelId": "ID du salon vocal",
+
+    "sec.users": "Personnes suivies",
+    "users.desc": "Notifie quand la personne rejoint ou quitte n'importe quel vocal. Clic droit sur un utilisateur pour l'ajouter.",
+    "users.empty": "Personne n'est suivi.",
+    "chip.connects": "Connexions",
+    "chip.disconnects": "Déconnexions",
+    "ph.userId": "ID de l'utilisateur",
+
+    "sec.history": "Activité récente",
+    "history.desc": "Derniers évènements correspondant à tes règles (conservés même si la notification était coupée).",
+    "history.empty": "Aucune activité pour l'instant.",
+    "history.clear": "Vider",
+
+    "menu.joins": "Notifier les arrivées",
+    "menu.leaves": "Notifier les départs",
+    "menu.userJoins": "Suivre ses connexions vocales",
+    "menu.userLeaves": "Suivre ses déconnexions vocales",
+    "menu.allow": "Autoriser dans « {channel} »",
+    "menu.ignore": "Ignorer dans « {channel} »",
+  },
+};
+
+const SOUND_IDS = ["user_join", "user_leave", "message1", "discodo", "call_ringing", "user_moved", "reconnect"];
+const MODE_IDS = ["discord", "windows", "both"];
+const FILTER_IDS = ["off", "allow", "deny"];
+const HISTORY_MAX = 100;
+
+const DEFAULTS = {
+  channels: {}, // channelId -> { join, leave, filterMode, filterUsers[] }
+  users: {}, // userId -> { join, leave }
+  language: "auto", // "auto" | "en" | "fr"
+  mode: "both",
+  sound: true,
+  soundSource: "discord", // "discord" | "builtin"
+  soundJoin: "user_join",
+  soundLeave: "user_leave",
+  volume: 0.6,
+  skipOwnChannel: true,
+  skipDnd: true,
+  cooldown: 30, // seconds, per person / channel / event type
+  batchSecs: 2, // grouping window for events close together (0 = off)
+  toastSecs: 8, // in-app toast duration (0 = sticky)
+};
+
+const CSS = `
+.pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
+.pc-card{background:var(--background-secondary,#2b2d31);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.pc-card>h3{margin:0;font-size:16px;font-weight:700;color:var(--header-primary,#fff)}
+.pc-desc{color:var(--text-muted,#949ba4);font-size:13px}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pc-row-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pc-row-title{font-weight:500}
+.pc-switch{position:relative;width:40px;height:24px;flex:none}
+.pc-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.pc-switch span{position:absolute;inset:0;background:var(--background-modifier-accent,#4e5058);border-radius:12px;transition:background .15s}
+.pc-switch span::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .15s}
+.pc-switch input:checked+span{background:var(--status-positive,#23a55a)}
+.pc-switch input:checked+span::after{transform:translateX(16px)}
+.pc-seg{display:flex;background:var(--background-tertiary,#1e1f22);border-radius:6px;padding:2px;gap:2px}
+.pc-seg button{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.pc-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
+.pc-select,.pc-input{background:var(--background-tertiary,#1e1f22);color:var(--text-normal);border:1px solid var(--background-modifier-accent,#4e5058);border-radius:4px;padding:6px 8px;font-size:14px;outline:none}
+.pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
+.pc-input[type=number]{width:72px}
+.pc-grow{flex:1;min-width:0}
+.pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--background-modifier-accent,#4e5058)}
+.pc-card input[type=range]{accent-color:var(--brand-500,#5865f2);width:150px}
+.pc-num{display:flex;align-items:center;gap:8px}
+.pc-btn{border:0;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.pc-btn:hover{filter:brightness(1.1)}
+.pc-btn.ghost{background:var(--background-modifier-accent,#4e5058)}
+.pc-btn.danger{background:var(--status-danger,#da373c)}
+.pc-btn.sm{padding:4px 10px;font-size:12px}
+.pc-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pc-item{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pc-item-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pc-item-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--background-modifier-accent,#4e5058)}
+.pc-chip{border:1px solid var(--background-modifier-accent,#4e5058);background:transparent;color:var(--text-muted,#949ba4);border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer}
+.pc-chip.on{background:var(--brand-500,#5865f2);border-color:var(--brand-500,#5865f2);color:#fff}
+.pc-tag{display:inline-flex;gap:6px;align-items:center;background:var(--background-secondary,#2b2d31);border-radius:999px;padding:3px 6px 3px 10px;font-size:12px}
+.pc-tag b{cursor:pointer;color:var(--text-muted,#949ba4);font-weight:700}
+.pc-tag b:hover{color:var(--status-danger,#da373c)}
+.pc-empty{color:var(--text-muted,#949ba4);font-size:13px;font-style:italic}
+.pc-history{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.pc-hrow{display:flex;align-items:center;gap:10px;background:var(--background-tertiary,#1e1f22);border-radius:6px;padding:8px 10px;border-left:3px solid var(--status-positive,#23a55a)}
+.pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:84px}
+.pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
+.pc-toasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.pc-toast{pointer-events:auto;display:flex;gap:10px;align-items:center;min-width:260px;max-width:360px;padding:10px 12px;border-radius:8px;background:var(--background-floating,#111214);color:var(--text-normal,#dbdee1);box-shadow:0 8px 24px rgba(0,0,0,.45);border-left:4px solid var(--brand-500,#5865f2);animation:pc-in .18s ease-out}
+.pc-toast.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-toast img{width:36px;height:36px;border-radius:50%;flex:none}
+.pc-toast-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-toast-title{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted,#949ba4)}
+.pc-toast-msg{font-size:14px;font-weight:500;word-break:break-word}
+.pc-toast-actions{margin-top:6px;display:flex;gap:8px}
+.pc-toast-x{border:0;background:transparent;color:var(--text-muted,#949ba4);font-size:16px;cursor:pointer;align-self:flex-start}
+.pc-toast-x:hover{color:var(--text-normal,#fff)}
+@keyframes pc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+`;
+
+// tiny DOM builder
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
+    else e[k] = v;
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+};
+
+module.exports = class PresenceChecker {
+  constructor() {
+    const load = (k) => BdApi.Data.load("PresenceChecker", k);
+    const saved = load("cfg") ?? {};
+    this.cfg = { ...DEFAULTS, ...saved };
+    this.cfg.channels = { ...(saved.channels ?? {}) };
+    this.cfg.users = { ...(saved.users ?? {}) };
+    this.history = Array.isArray(load("history")) ? load("history") : [];
+
+    // migrate settings from older versions
+    if (!load("cfg")) {
+      const oldCh = load("channels");
+      if (Array.isArray(oldCh)) {
+        for (const id of oldCh) this.cfg.channels[id] = this.newChannelRule({ join: true });
+      }
+      const oldMode = load("mode");
+      if (oldMode) this.cfg.mode = oldMode;
+      if (load("desktop") === false && !oldMode) this.cfg.mode = "discord";
+      const oldSound = load("sound");
+      if (typeof oldSound === "boolean") this.cfg.sound = oldSound;
+      const oldName = load("soundName");
+      if (oldName) this.cfg.soundJoin = oldName;
+    }
+  }
+
+  newChannelRule(extra = {}) {
+    return { join: false, leave: false, filterMode: "off", filterUsers: [], ...extra };
+  }
+
+  save() {
+    BdApi.Data.save("PresenceChecker", "cfg", this.cfg);
+  }
+
+  saveHistory() {
+    BdApi.Data.save("PresenceChecker", "history", this.history);
+  }
+
+  // ───────────────────────── i18n ─────────────────────────
+
+  lang() {
+    if (this.cfg.language !== "auto") return this.cfg.language;
+    const loc = this.LocaleStore?.locale ?? document.documentElement.lang ?? navigator.language ?? "en";
+    return String(loc).toLowerCase().startsWith("fr") ? "fr" : "en";
+  }
+
+  t(key, vars) {
+    const s = I18N[this.lang()]?.[key] ?? I18N.en[key] ?? key;
+    return s.replace(/\{(\w+)\}/g, (_, k) => vars?.[k] ?? "");
+  }
+
+  // ───────────────────────── lifecycle ─────────────────────────
+
+  start() {
+    const { Webpack } = BdApi;
+    const isDisp = (m) =>
+      m && typeof m.subscribe === "function" && typeof m.unsubscribe === "function" && typeof m.dispatch === "function";
+    this.Dispatcher =
+      Webpack.getModule(isDisp, { searchExports: true }) ??
+      Webpack.getByKeys("subscribe", "dispatch", { searchExports: true }) ??
+      Webpack.getStore("UserStore")?._dispatcher;
+    if (!this.Dispatcher) {
+      BdApi.UI.showToast("PresenceChecker: FluxDispatcher not found", { type: "error" });
+      throw new Error("[PresenceChecker] FluxDispatcher not found");
+    }
+    this.UserStore = Webpack.getStore("UserStore");
+    this.ChannelStore = Webpack.getStore("ChannelStore");
+    this.GuildStore = Webpack.getStore("GuildStore");
+    this.SelectedChannelStore = Webpack.getStore("SelectedChannelStore");
+    this.VoiceStateStore = Webpack.getStore("VoiceStateStore");
+    this.PresenceStore = Webpack.getStore("PresenceStore");
+    this.LocaleStore = Webpack.getStore("LocaleStore");
+    this.ChannelActions = Webpack.getModule((m) => typeof m?.selectVoiceChannel === "function", { searchExports: true });
+    this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true });
+    this.soundMod = undefined;
+
+    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    this.toastHost = h("div", { class: "pc-toasts" });
+    document.body.append(this.toastHost);
+
+    this.startedAt = Date.now();
+    this.lastNotif = new Map(); // "uid|cid|type" -> timestamp
+    this.buckets = new Map(); // "cid|type" -> { users: Set, timer }
+
+    // userId -> current voice channelId
+    this.current = new Map();
+    try {
+      const all = this.VoiceStateStore?.getAllVoiceStates?.() ?? {};
+      for (const users of Object.values(all)) {
+        for (const [userId, st] of Object.entries(users)) {
+          if (st?.channelId) this.current.set(userId, st.channelId);
+        }
+      }
+    } catch (e) {
+      console.warn("[PresenceChecker] could not seed voice states", e);
+    }
+
+    this.handler = ({ voiceStates }) => {
+      const me = this.UserStore.getCurrentUser()?.id;
+      for (const s of voiceStates ?? []) {
+        const uid = s.userId;
+        const prev = this.current.has(uid) ? this.current.get(uid) : s.oldChannelId ?? null;
+        const next = s.channelId ?? null;
+        if (next) this.current.set(uid, next);
+        else this.current.delete(uid);
+
+        if (uid === me || prev === next) continue;
+        if (Date.now() - this.startedAt < 5000) continue; // ignore the initial burst of events
+        if (prev) this.consider(uid, prev, "leave");
+        if (next) this.consider(uid, next, "join");
+      }
+    };
+    this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handler);
+
+    this.channelPatch = (tree, props) => this.patchChannelMenu(tree, props);
+    this.userPatch = (tree, props) => this.patchUserMenu(tree, props);
+    BdApi.ContextMenu.patch("channel-context", this.channelPatch);
+    BdApi.ContextMenu.patch("user-context", this.userPatch);
+  }
+
+  stop() {
+    this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
+    BdApi.ContextMenu.unpatch("channel-context", this.channelPatch);
+    BdApi.ContextMenu.unpatch("user-context", this.userPatch);
+    for (const b of this.buckets?.values() ?? []) clearTimeout(b.timer);
+    this.buckets?.clear();
+    this.current?.clear();
+    this.toastHost?.remove();
+    this.renderHistory = null;
+    BdApi.DOM.removeStyle("PresenceChecker");
+    try { this.audioCtx?.close(); } catch {}
+    this.audioCtx = null;
+  }
+
+  // ───────────────────────── rules ─────────────────────────
+
+  passFilter(rule, uid) {
+    if (rule.filterMode === "allow") return rule.filterUsers.includes(uid);
+    if (rule.filterMode === "deny") return !rule.filterUsers.includes(uid);
+    return true;
+  }
+
+  consider(uid, channelId, type) {
+    const cr = this.cfg.channels[channelId];
+    const ur = this.cfg.users[uid];
+    const okChannel = cr && cr[type] && this.passFilter(cr, uid);
+    const okUser = ur && ur[type];
+    if (!okChannel && !okUser) return;
+
+    // the history records every matching event, even those muted by the anti-spam rules below
+    this.record(uid, channelId, type);
+
+    // anti-spam: minimum delay per person / channel / event type
+    const key = `${uid}|${channelId}|${type}`;
+    const now = Date.now();
+    if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) return;
+    this.lastNotif.set(key, now);
+
+    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type);
+
+    // anti-spam: merge events that happen close together
+    const bk = `${channelId}|${type}`;
+    let b = this.buckets.get(bk);
+    if (!b) {
+      b = { users: new Set(), timer: null };
+      b.timer = setTimeout(() => {
+        this.buckets.delete(bk);
+        this.deliver([...b.users], channelId, type);
+      }, this.cfg.batchSecs * 1000);
+      this.buckets.set(bk, b);
+    }
+    b.users.add(uid);
+  }
+
+  /** Store an event in the persistent history (names are snapshotted: stores may forget them later). */
+  record(uid, channelId, type) {
+    const channel = this.ChannelStore.getChannel(channelId);
+    const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
+    this.history.unshift({
+      ts: Date.now(),
+      uid,
+      name: this.userName(uid),
+      cid: channelId,
+      channel: channel?.name ?? null,
+      guild: guild?.name ?? null,
+      type,
+    });
+    if (this.history.length > HISTORY_MAX) this.history.length = HISTORY_MAX;
+    this.saveHistory();
+    // live-refresh the settings panel if it is currently displayed
+    if (this.renderHistory) this.renderHistory();
+  }
+
+  isDnd() {
+    const me = this.UserStore.getCurrentUser()?.id;
+    try { return this.PresenceStore?.getStatus(me) === "dnd"; } catch { return false; }
+  }
+
+  userName(uid) {
+    const u = this.UserStore?.getUser(uid);
+    return u?.globalName || u?.username || uid;
+  }
+
+  formatNames(ids) {
+    const names = ids.map((id) => this.userName(id));
+    if (names.length === 1) return names[0];
+    if (names.length <= 3) return `${names.slice(0, -1).join(", ")} ${this.t("names.and")} ${names.at(-1)}`;
+    return this.t("names.andOthers", { list: names.slice(0, 2).join(", "), n: names.length - 2 });
+  }
+
+  /** Localized "X joined/left Y" sentence. */
+  describe(type, names, channelName, guildName, plural) {
+    const where = `${channelName ?? "?"}${guildName ? ` (${guildName})` : ""}`;
+    return this.t(`msg.${type}.${plural ? "many" : "one"}`, { names, where });
+  }
+
+  deliver(ids, channelId, type) {
+    if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return;
+    if (this.cfg.skipDnd && this.isDnd()) return;
+
+    const channel = this.ChannelStore.getChannel(channelId);
+    const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
+    const msg = this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
+
+    this.emit(msg, channelId, type, ids[0]);
+  }
+
+  /** Output a notification according to the user's settings (toast, Windows notification, sound). */
+  emit(msg, channelId, type, firstUid) {
+    if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid);
+    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(msg, channelId);
+    if (this.cfg.sound) this.playSound(type);
+  }
+
+  /** Fire a fake "join" notification so the user can preview their settings. */
+  testNotification() {
+    const me = this.UserStore.getCurrentUser();
+    const channelId = this.SelectedChannelStore?.getChannelId?.();
+    const channel = this.ChannelStore.getChannel(channelId);
+    const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
+    const msg = this.describe("join", me?.globalName || me?.username || "PresenceChecker", channel?.name ?? "test", guild?.name, false);
+    this.emit(msg, channelId, "join", me?.id);
+  }
+
+  // ───────────────────────── notifications ─────────────────────────
+
+  showToast(msg, channelId, type, firstUid) {
+    let avatar = null;
+    try {
+      const url = this.UserStore.getUser(firstUid)?.getAvatarURL?.(undefined, 64, false);
+      if (url) avatar = h("img", { src: url });
+    } catch {}
+
+    const dismiss = () => toast.remove();
+    const close = h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: dismiss });
+    const actions = h("div", { class: "pc-toast-actions" },
+      // the toast body is deliberately not clickable: joining requires an explicit click on this button
+      h("button", {
+        class: "pc-btn sm",
+        textContent: this.t("toast.join"),
+        onclick: () => { this.joinChannel(channelId, true); dismiss(); },
+      }));
+    const toast = h("div", { class: `pc-toast ${type}` },
+      avatar,
+      h("div", { class: "pc-toast-body" },
+        h("div", { class: "pc-toast-title", textContent: "PresenceChecker" }),
+        h("div", { class: "pc-toast-msg", textContent: msg }),
+        actions),
+      close);
+    this.toastHost.append(toast);
+    if (this.cfg.toastSecs > 0) setTimeout(dismiss, this.cfg.toastSecs * 1000);
+  }
+
+  showWindows(msg, channelId) {
+    try {
+      const n = new Notification("PresenceChecker", { body: msg, silent: true });
+      // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
+      n.onclick = () => {
+        window.focus();
+        this.joinChannel(channelId, false);
+        n.close();
+      };
+    } catch (e) {
+      console.warn("[PresenceChecker] Windows notification failed", e);
+    }
+  }
+
+  /** Navigate to the channel; when `voice` is true also connect to it. */
+  joinChannel(channelId, voice) {
+    const ch = this.ChannelStore?.getChannel(channelId);
+    try {
+      this.Transition?.transitionTo(`/channels/${ch?.guild_id ?? "@me"}/${channelId}`);
+    } catch (e) { console.warn("[PresenceChecker] navigation failed", e); }
+    if (!voice) return;
+    try {
+      this.ChannelActions?.selectVoiceChannel(channelId);
+    } catch (e) { console.warn("[PresenceChecker] voice connection failed", e); }
+  }
+
+  // ───────────────────────── sounds ─────────────────────────
+
+  getSoundModule() {
+    if (this.soundMod !== undefined) return this.soundMod;
+    const { Webpack } = BdApi;
+    this.soundMod =
+      Webpack.getByKeys("playSound", "createSound") ??
+      Webpack.getModule((m) => typeof m?.playSound === "function", { searchExports: true }) ??
+      Webpack.getByKeys("playSound") ??
+      Webpack.getModule((m) => typeof m?.createSound === "function", { searchExports: true }) ??
+      null;
+    console.log("[PresenceChecker] Discord sound module:", this.soundMod ? Object.keys(this.soundMod) : "not found");
+    return this.soundMod;
+  }
+
+  tryDiscordSound(name) {
+    const m = this.getSoundModule();
+    if (!m) return false;
+    try {
+      if (typeof m.playSound === "function") { m.playSound(name, this.cfg.volume); return true; }
+      if (typeof m.createSound === "function") { m.createSound(name, this.cfg.volume)?.play?.(); return true; }
+    } catch (e) {
+      console.warn("[PresenceChecker] Discord sound failed", e);
+    }
+    return false;
+  }
+
+  /** Synthesized two-note chime (Web Audio): rising for joins, falling for leaves. */
+  playBuiltin(type) {
+    try {
+      const ctx = (this.audioCtx ??= new (window.AudioContext || window.webkitAudioContext)());
+      if (ctx.state === "suspended") ctx.resume();
+      const notes = type === "leave" ? [660, 440] : [660, 880];
+      const vol = Math.max(0.01, this.cfg.volume) * 0.35;
+      notes.forEach((freq, i) => {
+        const t0 = ctx.currentTime + i * 0.13;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.2);
+      });
+      return true;
+    } catch (e) {
+      console.warn("[PresenceChecker] built-in beep failed", e);
+      return false;
+    }
+  }
+
+  /** Returns "discord" | "builtin" | "fallback" (Discord requested but beep used) | "none". */
+  playSound(type) {
+    const name = type === "leave" ? this.cfg.soundLeave : this.cfg.soundJoin;
+    if (this.cfg.soundSource === "discord") {
+      if (this.tryDiscordSound(name)) return "discord";
+      return this.playBuiltin(type) ? "fallback" : "none";
+    }
+    return this.playBuiltin(type) ? "builtin" : "none";
+  }
+
+  // ───────────────────────── context menus ─────────────────────────
+
+  setChannelFlag(id, flag) {
+    const rule = (this.cfg.channels[id] ??= this.newChannelRule());
+    rule[flag] = !rule[flag];
+    const r = this.cfg.channels[id];
+    if (!r.join && !r.leave && r.filterMode === "off" && !r.filterUsers.length) delete this.cfg.channels[id];
+    this.save();
+  }
+
+  setUserFlag(id, flag) {
+    const rule = (this.cfg.users[id] ??= { join: false, leave: false });
+    rule[flag] = !rule[flag];
+    if (!rule.join && !rule.leave) delete this.cfg.users[id];
+    this.save();
+  }
+
+  patchChannelMenu(tree, props) {
+    const channel = props?.channel;
+    if (!channel || ![2, 13].includes(channel.type)) return; // voice and stage channels only
+    const children = tree?.props?.children;
+    if (!Array.isArray(children)) return;
+    const rule = this.cfg.channels[channel.id];
+    children.push(
+      BdApi.ContextMenu.buildItem({ type: "separator" }),
+      BdApi.ContextMenu.buildItem({
+        type: "submenu",
+        label: "PresenceChecker",
+        id: "presence-checker-channel",
+        items: [
+          { type: "toggle", id: "pc-join", label: this.t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
+          { type: "toggle", id: "pc-leave", label: this.t("menu.leaves"), checked: !!rule?.leave, action: () => this.setChannelFlag(channel.id, "leave") },
+        ],
+      })
+    );
+  }
+
+  patchUserMenu(tree, props) {
+    const user = props?.user;
+    if (!user) return;
+    const children = tree?.props?.children;
+    if (!Array.isArray(children)) return;
+    const rule = this.cfg.users[user.id];
+
+    const items = [
+      { type: "toggle", id: "pc-u-join", label: this.t("menu.userJoins"), checked: !!rule?.join, action: () => this.setUserFlag(user.id, "join") },
+      { type: "toggle", id: "pc-u-leave", label: this.t("menu.userLeaves"), checked: !!rule?.leave, action: () => this.setUserFlag(user.id, "leave") },
+    ];
+
+    // per-channel allow / ignore lists
+    for (const [cid, cr] of Object.entries(this.cfg.channels)) {
+      if (cr.filterMode === "off") continue;
+      const ch = this.ChannelStore.getChannel(cid);
+      items.push({
+        type: "toggle",
+        id: `pc-f-${cid}`,
+        label: this.t(cr.filterMode === "allow" ? "menu.allow" : "menu.ignore", { channel: ch?.name ?? cid }),
+        checked: cr.filterUsers.includes(user.id),
+        action: () => {
+          const i = cr.filterUsers.indexOf(user.id);
+          if (i >= 0) cr.filterUsers.splice(i, 1);
+          else cr.filterUsers.push(user.id);
+          this.save();
+        },
+      });
+    }
+
+    children.push(
+      BdApi.ContextMenu.buildItem({ type: "separator" }),
+      BdApi.ContextMenu.buildItem({ type: "submenu", label: "PresenceChecker", id: "presence-checker-user", items })
+    );
+  }
+
+  // ───────────────────────── settings panel ─────────────────────────
+
+  channelLabel(id) {
+    const ch = this.ChannelStore?.getChannel(id);
+    if (!ch) return { title: id, sub: this.t("unknownChannel") };
+    const g = ch.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
+    return { title: ch.name ?? id, sub: `${g?.name ?? this.t("dm")} · ${id}` };
+  }
+
+  formatTime(ts) {
+    const d = new Date(ts);
+    const loc = this.lang();
+    const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+    if (d.toDateString() === new Date().toDateString()) return time;
+    return `${d.toLocaleDateString(loc, { day: "2-digit", month: "2-digit" })} ${time}`;
+  }
+
+  getSettingsPanel() {
+    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    const cfg = this.cfg;
+    const t = (k, v) => this.t(k, v);
+    const set = (k) => (v) => { cfg[k] = v; this.save(); };
+
+    // ── UI helpers ──
+    const sw = (checked, onChange) =>
+      h("label", { class: "pc-switch" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), h("span"));
+    const row = (title, desc, control) =>
+      h("div", { class: "pc-row" },
+        h("div", { class: "pc-row-label" }, h("div", { class: "pc-row-title", textContent: title }), desc && h("div", { class: "pc-desc", textContent: desc })),
+        control);
+    const select = (opts, value, onChange) => {
+      const s = h("select", { class: "pc-select", onchange: () => onChange(s.value) },
+        Object.entries(opts).map(([v, l]) => h("option", { value: v, textContent: l })));
+      s.value = value;
+      return s;
+    };
+    const seg = (opts, value, onChange) => {
+      const d = h("div", { class: "pc-seg" });
+      for (const [v, l] of Object.entries(opts)) {
+        const b = h("button", { class: v === value ? "on" : "", textContent: l });
+        b.onclick = () => { [...d.children].forEach((c) => c.classList.remove("on")); b.classList.add("on"); onChange(v); };
+        d.append(b);
+      }
+      return d;
+    };
+    const num = (value, min, max, onChange) =>
+      h("div", { class: "pc-num" },
+        h("input", {
+          class: "pc-input", type: "number", min, max, value,
+          onchange: (e) => {
+            let v = Number(e.target.value);
+            if (!Number.isFinite(v)) v = min;
+            v = Math.min(max, Math.max(min, v));
+            e.target.value = v;
+            onChange(v);
+          },
+        }),
+        h("span", { class: "pc-desc", textContent: t("unit.s") }));
+    const chip = (label, on, onClick) => {
+      const b = h("button", { class: "pc-chip" + (on ? " on" : ""), textContent: label });
+      b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); onClick(now); };
+      return b;
+    };
+    const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
+    const isId = (v) => /^\d{15,22}$/.test(v);
+    const addRow = (placeholder, onAdd) => {
+      const input = h("input", { class: "pc-input pc-grow", placeholder });
+      const go = () => {
+        const v = input.value.trim();
+        if (!isId(v)) return BdApi.UI.showToast(t("invalidId"), { type: "error" });
+        onAdd(v);
+      };
+      input.onkeydown = (e) => e.key === "Enter" && go();
+      return h("div", { class: "pc-sub" }, input, btn(t("add"), "", go));
+    };
+    const labelled = (ids, prefix) => Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
+
+    const root = h("div", { class: "pc-root" });
+
+    const build = () => {
+      // ── general (language) ──
+      const cardGeneral = h("div", { class: "pc-card" },
+        h("h3", { textContent: t("sec.general") }),
+        row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => {
+          cfg.language = v;
+          this.save();
+          build(); // re-render the whole panel in the new language
+        })));
+
+      // ── notifications ──
+      const testSound = (type) => {
+        const r = this.playSound(type);
+        BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
+      };
+      const sounds = labelled(SOUND_IDS, "snd");
+      const cardNotif = h("div", { class: "pc-card" },
+        h("h3", { textContent: t("sec.notif") }),
+        row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, set("mode"))),
+        row(t("sound.enable"), null, sw(cfg.sound, set("sound"))),
+        row(t("sound.source"), t("sound.sourceDesc"),
+          select({ discord: t("source.discord"), builtin: t("source.builtin") }, cfg.soundSource, set("soundSource"))),
+        row(t("sound.join"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundJoin, set("soundJoin")), btn(t("sound.test"), "ghost sm", () => testSound("join")))),
+        row(t("sound.leave"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundLeave, set("soundLeave")), btn(t("sound.test"), "ghost sm", () => testSound("leave")))),
+        row(t("sound.volume"), null, (() => {
+          const label = h("span", { class: "pc-desc", textContent: `${Math.round(cfg.volume * 100)}%`, style: "min-width:36px;text-align:right" });
+          const slider = h("input", {
+            type: "range", min: 0, max: 100, value: Math.round(cfg.volume * 100),
+            oninput: (e) => { label.textContent = `${e.target.value}%`; },
+            onchange: (e) => { cfg.volume = Number(e.target.value) / 100; this.save(); },
+          });
+          return h("div", { class: "pc-sub" }, slider, label);
+        })()),
+        row(t("notif.test"), null, btn(t("notif.testBtn"), "ghost sm", () => this.testNotification())));
+
+      // ── behavior ──
+      const cardRules = h("div", { class: "pc-card" },
+        h("h3", { textContent: t("sec.behavior") }),
+        row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
+        row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
+        row(t("beh.cooldown"), t("beh.cooldownDesc"), num(cfg.cooldown, 0, 3600, set("cooldown"))),
+        row(t("beh.batch"), t("beh.batchDesc"), num(cfg.batchSecs, 0, 60, set("batchSecs"))),
+        row(t("beh.toastSecs"), t("beh.toastSecsDesc"), num(cfg.toastSecs, 0, 120, set("toastSecs"))));
+
+      // ── followed channels ──
+      const channelsHost = h("div", { class: "pc-card" });
+      const renderChannels = () => {
+        channelsHost.replaceChildren(
+          h("h3", { textContent: t("sec.channels") }),
+          h("div", { class: "pc-desc", textContent: t("channels.desc") }));
+        const entries = Object.entries(cfg.channels);
+        if (!entries.length) channelsHost.append(h("div", { class: "pc-empty", textContent: t("channels.empty") }));
+        for (const [id, rule] of entries) {
+          const lbl = this.channelLabel(id);
+          const head = h("div", { class: "pc-item-head" },
+            h("div", { style: "min-width:0" },
+              h("div", { class: "pc-item-title", textContent: lbl.title }),
+              h("div", { class: "pc-desc", textContent: lbl.sub })),
+            btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; this.save(); renderChannels(); }));
+          const flags = h("div", { class: "pc-sub" },
+            chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }),
+            chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); }));
+          const filter = h("div", { class: "pc-sub" },
+            select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; this.save(); renderChannels(); }));
+
+          const item = h("div", { class: "pc-item" }, head, flags, filter);
+          if (rule.filterMode !== "off") {
+            const tags = h("div", { class: "pc-sub" });
+            if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
+            for (const uid of rule.filterUsers) {
+              tags.append(h("span", { class: "pc-tag" }, this.userName(uid),
+                h("b", { textContent: "✕", onclick: () => {
+                  rule.filterUsers = rule.filterUsers.filter((x) => x !== uid);
+                  this.save(); renderChannels();
+                } })));
+            }
+            item.append(tags, addRow(t("ph.filterUser"), (v) => {
+              if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v);
+              this.save(); renderChannels();
+            }));
+          }
+          channelsHost.append(item);
+        }
+        channelsHost.append(addRow(t("ph.channelId"), (v) => {
+          cfg.channels[v] ??= this.newChannelRule({ join: true });
+          this.save(); renderChannels();
+        }));
+      };
+
+      // ── followed people ──
+      const usersHost = h("div", { class: "pc-card" });
+      const renderUsers = () => {
+        usersHost.replaceChildren(
+          h("h3", { textContent: t("sec.users") }),
+          h("div", { class: "pc-desc", textContent: t("users.desc") }));
+        const entries = Object.entries(cfg.users);
+        if (!entries.length) usersHost.append(h("div", { class: "pc-empty", textContent: t("users.empty") }));
+        for (const [id, rule] of entries) {
+          let avatar = null;
+          try {
+            const url = this.UserStore?.getUser(id)?.getAvatarURL?.(undefined, 64, false);
+            if (url) avatar = h("img", { class: "pc-avatar", src: url });
+          } catch {}
+          const head = h("div", { class: "pc-item-head" },
+            h("div", { class: "pc-sub", style: "min-width:0" }, avatar,
+              h("div", { style: "min-width:0" },
+                h("div", { class: "pc-item-title", textContent: this.userName(id) }),
+                h("div", { class: "pc-desc", textContent: id }))),
+            btn(t("remove"), "danger sm", () => { delete cfg.users[id]; this.save(); renderUsers(); }));
+          usersHost.append(h("div", { class: "pc-item" }, head,
+            h("div", { class: "pc-sub" },
+              chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }),
+              chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); }))));
+        }
+        usersHost.append(addRow(t("ph.userId"), (v) => {
+          cfg.users[v] ??= { join: true, leave: false };
+          this.save(); renderUsers();
+        }));
+      };
+
+      // ── history ──
+      const historyHost = h("div", { class: "pc-card" });
+      const renderHistory = () => {
+        if (!historyHost.isConnected && historyHost.dataset.built) { this.renderHistory = null; return; }
+        historyHost.dataset.built = "1";
+        const list = h("div", { class: "pc-history" });
+        if (!this.history.length) list.append(h("div", { class: "pc-empty", textContent: t("history.empty") }));
+        for (const e of this.history) {
+          const msg = this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
+          list.append(h("div", { class: `pc-hrow ${e.type}` },
+            h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
+            h("span", { class: "pc-hrow-msg", textContent: msg }),
+            e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
+        }
+        historyHost.replaceChildren(
+          h("div", { class: "pc-item-head" },
+            h("h3", { textContent: t("sec.history"), style: "margin:0;font-size:16px;font-weight:700" }),
+            btn(t("history.clear"), "ghost sm", () => { this.history = []; this.saveHistory(); renderHistory(); })),
+          h("div", { class: "pc-desc", textContent: t("history.desc") }),
+          list);
+      };
+      this.renderHistory = renderHistory;
+
+      renderChannels();
+      renderUsers();
+      renderHistory();
+      root.replaceChildren(cardGeneral, cardNotif, cardRules, channelsHost, usersHost, historyHost);
+    };
+
+    build();
+    return root;
+  }
+};
