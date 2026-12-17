@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -40,7 +40,7 @@ or just a quick **manual theme toggle** without opening the settings.
 
 **Does it work without Eclipse?** Yes, with any theme: it only changes Discord's light/dark setting.
 
-**Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only.
+**Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only. Other molotovah plugins, like PresenceChecker, put their buttons right next to it.
 
 ---
 

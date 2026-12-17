@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.5.1
+ * @version 0.6.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
@@ -16,6 +16,9 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Join",
     "toast.close": "Close",
+    "btn.tip": "PresenceChecker settings",
+    "btn.title": "Title bar button",
+    "btn.desc": "A quick access button to these settings, next to the other molotovah plugins.",
     "msg.join.one": "{names} joined {where}",
     "msg.join.many": "{names} joined {where}",
     "msg.leave.one": "{names} left {where}",
@@ -106,6 +109,9 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
+    "btn.tip": "Réglages de PresenceChecker",
+    "btn.title": "Bouton de la barre de titre",
+    "btn.desc": "Un bouton d'accès rapide à ces réglages, à côté des autres plugins de molotovah.",
     "msg.join.one": "{names} a rejoint {where}",
     "msg.join.many": "{names} ont rejoint {where}",
     "msg.leave.one": "{names} a quitté {where}",
@@ -213,9 +219,18 @@ const DEFAULTS = {
   cooldown: 30, // seconds, per person / channel / event type
   batchSecs: 2, // grouping window for events close together (0 = off)
   toastSecs: 8, // in-app toast duration (0 = sticky)
+  showButton: true, // quick access button in the title bar
 };
 
 const CSS = `
+#molotovah-toolbar{position:fixed;top:0;right:252px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
+.pc-bar-btn{height:32px;width:32px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
+.pc-bar-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
+.pc-bar-btn svg{width:18px;height:18px}
+.pc-modal-back{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
+.pc-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
+.pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.pc-modal-body{overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
 .pc-card{background:var(--background-secondary,#2b2d31);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .pc-card>h3{margin:0;font-size:16px;font-weight:700;color:var(--header-primary,#fff)}
@@ -285,6 +300,19 @@ const h = (tag, props = {}, ...kids) => {
   for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
   return e;
 };
+
+// Shared title bar toolbar: every molotovah plugin adds its button here, so the buttons sit side by side
+const getToolbar = () => {
+  let bar = document.getElementById("molotovah-toolbar");
+  if (!bar) { bar = h("div", { id: "molotovah-toolbar" }); document.body.append(bar); }
+  return bar;
+};
+const releaseToolbar = () => {
+  const bar = document.getElementById("molotovah-toolbar");
+  if (bar && !bar.children.length) bar.remove();
+};
+
+const BELL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>';
 
 module.exports = class PresenceChecker {
   constructor() {
@@ -403,6 +431,31 @@ module.exports = class PresenceChecker {
     this.userPatch = (tree, props) => this.patchUserMenu(tree, props);
     BdApi.ContextMenu.patch("channel-context", this.channelPatch);
     BdApi.ContextMenu.patch("user-context", this.userPatch);
+    this.renderButton();
+  }
+
+  /** Quick access button in the shared title bar toolbar. */
+  renderButton() {
+    this.button?.remove();
+    this.button = null;
+    releaseToolbar();
+    if (!this.cfg.showButton) return;
+    this.button = h("button", { class: "pc-bar-btn", title: this.t("btn.tip"), innerHTML: BELL_ICON, onclick: () => this.openSettingsModal() });
+    this.button.style.order = "2";
+    getToolbar().append(this.button);
+  }
+
+  /** Show the settings panel in a modal, without going through Settings → Plugins. */
+  openSettingsModal() {
+    if (this.modal) return;
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
+    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
+      h("div", { class: "pc-modal" },
+        h("div", { class: "pc-modal-head" }, h("span", { textContent: "PresenceChecker" }), h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: close })),
+        h("div", { class: "pc-modal-body" }, this.getSettingsPanel())));
+    document.addEventListener("keydown", onKey, true);
+    document.body.append(this.modal);
   }
 
   stop() {
@@ -413,6 +466,11 @@ module.exports = class PresenceChecker {
     this.buckets?.clear();
     this.current?.clear();
     this.toastHost?.remove();
+    this.modal?.remove();
+    this.modal = null;
+    this.button?.remove();
+    this.button = null;
+    releaseToolbar();
     this.renderHistory = null;
     BdApi.DOM.removeStyle("PresenceChecker");
     try { this.audioCtx?.close(); } catch {}
@@ -805,7 +863,7 @@ module.exports = class PresenceChecker {
       const cardGeneral = h("div", { class: "pc-card" },
         h("h3", { textContent: t("sec.general") }),
         row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => {
-          cfg.language = v;
+          cfg.language = v; this.renderButton();
           this.save();
           build(); // re-render the whole panel in the new language
         })));
@@ -840,6 +898,7 @@ module.exports = class PresenceChecker {
         h("h3", { textContent: t("sec.behavior") }),
         row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
         row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
+        row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
         row(t("beh.cooldown"), t("beh.cooldownDesc"), num(cfg.cooldown, 0, 3600, set("cooldown"))),
         row(t("beh.batch"), t("beh.batchDesc"), num(cfg.batchSecs, 0, 60, set("batchSecs"))),
         row(t("beh.toastSecs"), t("beh.toastSecsDesc"), num(cfg.toastSecs, 0, 120, set("toastSecs"))));

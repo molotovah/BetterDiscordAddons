@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.5.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.6.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -27,6 +27,7 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 - **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
 - **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.
 - **Recent activity** — a persistent history of the latest matching events, each with a Join button.
+- **Quick access button** — a bell in the title bar (next to the EclipseSwitch button) opens these settings in one click; can be turned off.
 - **English & French** — follows Discord's language or pick one manually.
 
 ## 🚀 Usage

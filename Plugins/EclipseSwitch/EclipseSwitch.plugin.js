@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.0.0
+ * @version 1.0.1
  * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js
@@ -83,8 +83,9 @@ const DEFAULTS = {
 };
 
 const CSS = `
-.es-btn{position:fixed;top:0;right:252px;height:32px;width:32px;z-index:9999;display:flex;align-items:center;justify-content:center;
-  -webkit-app-region:no-drag;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
+#molotovah-toolbar{position:fixed;top:0;right:252px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
+.es-btn{height:32px;width:32px;display:flex;align-items:center;justify-content:center;
+  border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .es-btn svg{width:18px;height:18px}
 .es-wrap{display:flex;flex-direction:column;gap:14px;padding:4px 0 12px}
@@ -124,6 +125,17 @@ const h = (tag, props = {}, ...kids) => {
   }
   for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
   return e;
+};
+
+// Shared title bar toolbar: every molotovah plugin adds its button here, so the buttons sit side by side
+const getToolbar = () => {
+  let bar = document.getElementById("molotovah-toolbar");
+  if (!bar) { bar = h("div", { id: "molotovah-toolbar" }); document.body.append(bar); }
+  return bar;
+};
+const releaseToolbar = () => {
+  const bar = document.getElementById("molotovah-toolbar");
+  if (bar && !bar.children.length) bar.remove();
 };
 
 const toMinutes = (hhmm) => {
@@ -210,6 +222,7 @@ module.exports = class EclipseSwitch {
   renderButton() {
     this.button?.remove();
     this.button = null;
+    releaseToolbar();
     if (!this.cfg.showButton) return;
     const mode = this.cfg.mode;
     this.button = h("button", {
@@ -223,7 +236,8 @@ module.exports = class EclipseSwitch {
         this.sync(true, true);
       },
     });
-    document.body.append(this.button);
+    getToolbar().append(this.button);
+    this.button.style.order = "1";
   }
 
   // ── lifecycle ──
@@ -244,6 +258,7 @@ module.exports = class EclipseSwitch {
     this.mql?.removeEventListener("change", this.onScheme);
     this.button?.remove();
     this.button = null;
+    releaseToolbar();
     BdApi.DOM.removeStyle("EclipseSwitch");
   }
 
