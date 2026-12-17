@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.0
+ * @version 1.2.1
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
@@ -377,17 +377,13 @@ section[class*="panels_"] {
      data-eclipse-burnin="on"                 OLED burn-in guard: pixel drift + dimming when idle
      data-eclipse-density="compact" | "airy"  message spacing
      data-eclipse-hide="rail members"         hide the server rail and/or the member list
-     data-eclipse-idle                        set by the plugin after a period without input */
+     data-eclipse-idle                        set by the plugin after a period without input
+     --eclipse-dx / --eclipse-dy              pixel shift offsets, moved by the plugin every few minutes */
 
-/* burn-in guard: nudge the static areas by 1px every few minutes (imperceptible, spreads the wear) */
+/* burn-in guard: pixel shift. The plugin moves --eclipse-dx / --eclipse-dy (0-2px) every few minutes, so
+   there is no running animation: the page only restyles once per step (imperceptible, spreads the wear) */
 html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"]) {
-  animation: eclipse-shift 480s steps(1, end) infinite;
-}
-@keyframes eclipse-shift {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(1px, 0); }
-  50%  { transform: translate(1px, 1px); }
-  75%  { transform: translate(0, 1px); }
+  transform: translate(var(--eclipse-dx, 0px), var(--eclipse-dy, 0px));
 }
 /* ...and dim the static chrome after a while without input, so it stops emitting at full strength */
 html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"]) {

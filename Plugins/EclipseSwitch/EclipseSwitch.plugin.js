@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.3
+ * @version 1.3.4
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -190,6 +190,8 @@ const I18N = {
   },
 };
 
+const SHIFT_MS = 4 * 60 * 1000;
+const SHIFT_STEPS = [[0, 0], [2, 0], [2, 2], [0, 2]];
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel"];
 const MODES = ["auto", "sun", "day", "night", "system"];
 
@@ -527,11 +529,12 @@ module.exports = class EclipseSwitch {
     attr("data-eclipse-burnin", c.burnin ? "on" : "");
     this.trackActivity(c.burnin);
     this.updateIdle();
+    this.updateShift();
   }
 
   clearLook() {
     const root = document.documentElement;
-    for (const p of ["--eclipse-night-accent", "--eclipse-day-accent"]) root.style.removeProperty(p);
+    for (const p of ["--eclipse-night-accent", "--eclipse-day-accent", "--eclipse-dx", "--eclipse-dy"]) root.style.removeProperty(p);
     for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle"]) root.removeAttribute(a);
   }
 
@@ -595,7 +598,8 @@ module.exports = class EclipseSwitch {
     this.applyLook();
     this.sync(false, false);
     // one light timer: day/night boundaries, smart rules and the idle dimming
-    this.timer = setInterval(() => { this.sync(false, true); this.updateIdle(); }, 10000);
+    // every 30 s is plenty for a schedule, idle dimming and a 4-minute pixel shift; a hidden window needs none of it
+    this.timer = setInterval(() => { this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); } }, 30000);
     // in System mode, react immediately to the OS changing its colour scheme
     this.mql = window.matchMedia("(prefers-color-scheme: light)");
     this.onScheme = () => { if (this.cfg.mode === "system") this.sync(true, true); };
@@ -606,24 +610,42 @@ module.exports = class EclipseSwitch {
       e.preventDefault();
       this.toggleDayNight();
     };
-    // activity tracking only matters for the burn-in guard, so the listeners exist only while it is on,
-    // and the high-frequency events are throttled to one per second
+    // Activity tracking only matters for the burn-in guard. The listeners disarm themselves after the first
+    // event and re-arm one second later, so between two arms the browser dispatches nothing to us at all
+    // (a mouse move costs zero, not one call per event).
     this.onActivity = () => {
-      const now = Date.now();
-      if (now - this.lastActivity < 1000) return;
-      this.lastActivity = now;
-      if (document.documentElement.hasAttribute("data-eclipse-idle")) this.updateIdle();
+      this.activityAC?.abort();
+      this.lastActivity = Date.now();
+      document.documentElement.removeAttribute("data-eclipse-idle");
+      this.rearm = setTimeout(() => this.armActivity(), 1000);
     };
     document.addEventListener("keydown", this.onKey, true);
     this.trackActivity(this.cfg.burnin);
   }
 
+  armActivity() {
+    this.activityAC = new AbortController();
+    const opts = { once: true, passive: true, capture: true, signal: this.activityAC.signal };
+    for (const ev of ACTIVITY_EVENTS) window.addEventListener(ev, this.onActivity, opts);
+  }
+
   trackActivity(on) {
     if (!this.onActivity || on === !!this.tracking) return; // start() calls this again once the handler exists
-
     this.tracking = on;
-    for (const ev of ACTIVITY_EVENTS) window[on ? "addEventListener" : "removeEventListener"](ev, this.onActivity, { passive: true });
-    if (on) this.lastActivity = Date.now();
+    clearTimeout(this.rearm);
+    this.activityAC?.abort();
+    if (on) { this.lastActivity = Date.now(); this.armActivity(); }
+  }
+
+  /** Burn-in pixel shift: one of four offsets (0-2px), changed every 4 minutes. Costs one style update per step. */
+  updateShift() {
+    const root = document.documentElement;
+    if (!this.cfg.burnin) { root.style.removeProperty("--eclipse-dx"); root.style.removeProperty("--eclipse-dy"); this.shiftStep = -1; return; }
+    const step = Math.floor(Date.now() / SHIFT_MS) % SHIFT_STEPS.length;
+    if (step === this.shiftStep) return;
+    this.shiftStep = step;
+    root.style.setProperty("--eclipse-dx", `${SHIFT_STEPS[step][0]}px`);
+    root.style.setProperty("--eclipse-dy", `${SHIFT_STEPS[step][1]}px`);
   }
 
   stop() {

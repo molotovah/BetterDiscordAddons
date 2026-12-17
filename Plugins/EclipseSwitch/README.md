@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.3.3-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.3.4-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -40,6 +40,15 @@ or just a quick **manual theme toggle** without opening the settings.
 1. Enable the plugin in **Settings → Plugins**.
 2. Open the plugin settings (⚙) and press **Install** in the *Eclipse theme* card to get the OLED theme, then set the night theme to **Midnight**.
 3. Click the sun/moon button in the title bar, or set the mode and the times in the settings.
+
+## 🖥 OLED care
+
+The burn-in guard follows the usual OLED advice for static interfaces, at almost no cost:
+
+- **Pixel shift** — the side panels move by 0–2 px, one step every 4 minutes (a single style update, no running animation).
+- **Idle dimming** — after a few minutes without input, the server list, channel list, member list and title bar fade to 35 %.
+- **Near-zero overhead** — input listeners exist only while the guard is on and disarm themselves after each event (re-armed a second later), so mouse moves cost nothing in between. One 30-second timer does the rest, and it skips work while the window is hidden.
+- **Combine it with Windows** — set a short *screen off* delay in Windows power settings, auto-hide the taskbar and keep the panel brightness reasonable. Those are OS-level and no plugin can replace them.
 
 ## ❓ FAQ
 

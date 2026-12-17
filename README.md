@@ -27,7 +27,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- PLUGINS:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. | `1.3.3` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. | `1.3.4` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.8.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
 <!-- PLUGINS:END -->
 
@@ -36,7 +36,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- THEMES:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | OLED | `1.2.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**Eclipse**](Themes/Eclipse) | OLED | `1.2.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 <!-- THEMES:END -->
 
 ## 📦 Installation

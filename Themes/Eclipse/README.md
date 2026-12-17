@@ -4,7 +4,7 @@
 
 **True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.2.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.1-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
 
@@ -36,7 +36,7 @@ setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitc
 - **Hairlines replace shadows** (shadows are invisible on black), so menus and cards stay readable.
 - **Message box** gets a soft outline and an accent glow while you type.
 - **No scripts, no dependencies** — pure CSS on top of Discord's own variables.
-- Optional **burn-in guard**: slow pixel drift of the static panels, plus dimming after a few idle minutes. On by default for new EclipseSwitch installs (EclipseSwitch settings → Eclipse look).
+- Optional **burn-in guard**: pixel shift of the static panels (0–2 px every 4 minutes), plus dimming after a few idle minutes. On by default for new EclipseSwitch installs (EclipseSwitch settings → Eclipse look).
 - Optional **look options** (via EclipseSwitch): accent presets or a custom colour, compact/normal/airy density, and an immersive mode that hides the server rail and/or member list.
 
 ## 🔀 Day / night switch
