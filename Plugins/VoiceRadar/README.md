@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🔔 PresenceChecker — Discord voice channel join notifier
+# 🔔 VoiceRadar — Discord voice channel join notifier
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.16.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.17.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
-[⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
+[⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
 
 [Overview](#-overview) · [Screenshots](#-screenshots) · [Install](#-install) · [Features](#-features) · [Usage](#-usage) · [FAQ](#-faq)
 
@@ -17,7 +17,9 @@
 
 ## 📖 Overview
 
-**PresenceChecker** is a free **BetterDiscord plugin** for **voice channel notifications**: follow a Discord voice or stage channel, or a
+> Formerly *PresenceChecker*. Your settings are migrated automatically; delete the old `PresenceChecker.plugin.js` from your plugins folder.
+
+**VoiceRadar** is a free **BetterDiscord plugin** for **voice channel notifications**: follow a Discord voice or stage channel, or a
 specific friend, and get an in-app toast, a Windows notification and/or a sound as soon as they connect or disconnect — without being in the
 channel yourself. Handy to know when your friends are online in voice, to catch a gaming session starting, or to monitor a community channel.
 
@@ -29,8 +31,8 @@ _Coming soon._
 ## 📦 Install
 
 1. Install [BetterDiscord](https://betterdiscord.app).
-2. [Download `PresenceChecker.plugin.js`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) and drop it in your BetterDiscord plugins folder (**Settings → Plugins → Open Plugins Folder**).
-3. Enable **PresenceChecker** in **Settings → Plugins**.
+2. [Download `VoiceRadar.plugin.js`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) and drop it in your BetterDiscord plugins folder (**Settings → Plugins → Open Plugins Folder**).
+3. Enable **VoiceRadar** in **Settings → Plugins**.
 
 Updates are one click away: a red dot appears on the bell when a newer version is published (see [Updates](#updates)).
 
@@ -38,15 +40,15 @@ Updates are one click away: a red dot appears on the bell when a newer version i
 
 ### Follow
 
-- **Voice channels** — right-click any voice or stage channel → **PresenceChecker** → notify on joins and/or leaves.
+- **Voice channels** — right-click any voice or stage channel → **VoiceRadar** → notify on joins and/or leaves.
 - **People** — right-click a user → follow their connections/disconnections across *every* voice channel.
 - **Squads** — group friends and get a single alert when enough of them are in the same voice channel ("Les potes: A, B in Wardogs (2/4)").
   - Live status, Join / Join muted buttons, a colour and a sound per squad.
   - Add people from the context menu, by name search, or from your followed list.
   - Members spread over several channels are shown on the squad row ("2 in Wardogs · 1 in General").
   - Count members **in the same channel** (default) or **on the same server**: the alert then names every channel and Join goes to the fullest one.
-- **Search by name or ID** — the add boxes accept a username/display name or a voice channel name (live suggestions, friends first), a partial ID, or a full ID.
-- **Notify me once** — right-click any user → **PresenceChecker** → one alert on their next connection in the next 12 hours, whatever your rules.
+- **Search by name or ID, everywhere** — every add box (follow, squads, user filters, "only in this channel") accepts a username/display name or a voice channel name (live suggestions, friends first), a partial ID, or a full ID. The Following, Habits and History lists each have a search box that matches names and IDs too.
+- **Notify me once** — right-click any user → **VoiceRadar** → one alert on their next connection in the next 12 hours, whatever your rules.
 
 ### Notifications
 
@@ -91,7 +93,7 @@ Updates are one click away: a red dot appears on the bell when a newer version i
 ## 🚀 Usage
 
 1. Enable the plugin in **Settings → Plugins**.
-2. Right-click a voice channel → **PresenceChecker** → tick **Notify on joins**.
+2. Right-click a voice channel → **VoiceRadar** → tick **Notify on joins**.
 3. Open the **Settings** tab of the window to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests (also on each channel, person and squad sound) have a **Stop** button for long sounds.
 
 > The toast only connects you when you press **Join**. Clicking a Windows notification opens the channel

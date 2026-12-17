@@ -1,12 +1,12 @@
 /**
- * @name PresenceChecker
+ * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.16.1
+ * @version 0.17.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
- * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
- * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
+ * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/VoiceRadar
+ * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/VoiceRadar/VoiceRadar.plugin.js
  */
 
 // ───────────────────────── translations ─────────────────────────
@@ -21,7 +21,7 @@ const I18N = {
     "upd.check": "Check for updates",
     "upd.install": "Update now",
     "upd.busy": "Please wait…",
-    "upd.done": "PresenceChecker updated to v{version}",
+    "upd.done": "VoiceRadar updated to v{version}",
     "upd.checkFail": "Could not check for updates: {error}",
     "upd.fail": "Update failed: {error}",
     "lang.auto": "Auto (Discord)",
@@ -110,7 +110,7 @@ const I18N = {
     "data.importTitle": "Paste the exported text",
     "data.importGo": "Import and merge",
     "data.imported": "Imported {c} channels and {u} people",
-    "data.invalid": "This is not a valid PresenceChecker export",
+    "data.invalid": "This is not a valid VoiceRadar export",
     "btn.tip": "Followed channels and people",
     "btn.title": "Title bar button",
     "btn.desc": "A quick access button for your followed channels and people, next to the other molotovah plugins.",
@@ -167,8 +167,8 @@ const I18N = {
     "set.cat.calm": "Quiet & focus",
     "set.cat.smart": "Smart alerts",
     "set.cat.general": "General",
-    "bd.desc": "PresenceChecker has its own window: follow people and channels, see the activity and tune the settings.",
-    "bd.open": "Open PresenceChecker",
+    "bd.desc": "VoiceRadar has its own window: follow people and channels, see the activity and tune the settings.",
+    "bd.open": "Open VoiceRadar",
     "bd.openSettings": "Open the settings",
     "sec.alerts": "Alerts",
     "sec.antispam": "Anti-spam",
@@ -270,6 +270,7 @@ const I18N = {
     "filter.deny": "Everyone except some users",
     "filter.empty": "Empty list",
     "ph.filterUser": "Name or ID of a user to add",
+    "list.search": "Search by name or ID",
     "search.none": "No match: type a name or part of an ID, or paste a full ID",
     "ph.channelId": "Voice channel name or ID",
 
@@ -301,7 +302,7 @@ const I18N = {
     "upd.check": "Vérifier les mises à jour",
     "upd.install": "Mettre à jour",
     "upd.busy": "Patiente…",
-    "upd.done": "PresenceChecker mis à jour en v{version}",
+    "upd.done": "VoiceRadar mis à jour en v{version}",
     "upd.checkFail": "Impossible de vérifier les mises à jour : {error}",
     "upd.fail": "Échec de la mise à jour : {error}",
     "lang.auto": "Auto (Discord)",
@@ -390,7 +391,7 @@ const I18N = {
     "data.importTitle": "Colle le texte exporté",
     "data.importGo": "Importer et fusionner",
     "data.imported": "{c} salons et {u} personnes importés",
-    "data.invalid": "Ce n'est pas un export PresenceChecker valide",
+    "data.invalid": "Ce n'est pas un export VoiceRadar valide",
     "btn.tip": "Salons et personnes suivis",
     "btn.title": "Bouton de la barre de titre",
     "btn.desc": "Un bouton d'accès rapide à tes salons et personnes suivis, à côté des autres plugins de molotovah.",
@@ -447,8 +448,8 @@ const I18N = {
     "set.cat.calm": "Calme et concentration",
     "set.cat.smart": "Alertes intelligentes",
     "set.cat.general": "Général",
-    "bd.desc": "PresenceChecker a sa propre fenêtre : suivi des personnes et des salons, activité et réglages.",
-    "bd.open": "Ouvrir PresenceChecker",
+    "bd.desc": "VoiceRadar a sa propre fenêtre : suivi des personnes et des salons, activité et réglages.",
+    "bd.open": "Ouvrir VoiceRadar",
     "bd.openSettings": "Ouvrir les réglages",
     "sec.alerts": "Alertes",
     "sec.antispam": "Anti-spam",
@@ -550,6 +551,7 @@ const I18N = {
     "filter.deny": "Tous sauf certains",
     "filter.empty": "Liste vide",
     "ph.filterUser": "Pseudo ou ID d'un utilisateur à ajouter",
+    "list.search": "Rechercher par nom ou ID",
     "search.none": "Aucun résultat : tape un pseudo ou un bout d'ID, ou colle un ID complet",
     "ph.channelId": "Nom ou ID du salon vocal",
 
@@ -575,8 +577,8 @@ const I18N = {
 };
 
 // The plugin file itself, fetched from the official repository only when the user asks for an update
-const PLUGIN_ID = "PresenceChecker";
-const PLUGIN_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js";
+const PLUGIN_ID = "VoiceRadar";
+const PLUGIN_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js";
 const newer = (a, b) => { // is version a newer than b?
   const pa = String(a).split(".").map(Number), pb = String(b).split(".").map(Number);
   for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
@@ -930,9 +932,16 @@ const ICONS = {
 };
 const icon = (name, size = 16) => h("span", { class: "pc-ico", innerHTML: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ""}</svg>` });
 
-module.exports = class PresenceChecker {
+module.exports = class VoiceRadar {
   constructor() {
-    const load = (k) => BdApi.Data.load("PresenceChecker", k);
+    // the plugin was called PresenceChecker before 0.17.0: copy its saved data once
+    if (BdApi.Data.load("VoiceRadar", "cfg") == null && BdApi.Data.load("PresenceChecker", "cfg") != null) {
+      for (const k of ["cfg", "history", "habits", "stats", "digest"]) {
+        const v = BdApi.Data.load("PresenceChecker", k);
+        if (v != null) BdApi.Data.save("VoiceRadar", k, v);
+      }
+    }
+    const load = (k) => BdApi.Data.load("VoiceRadar", k);
     const saved = load("cfg") ?? {};
     this.cfg = { ...DEFAULTS, ...saved };
     this.cfg.channels = { ...(saved.channels ?? {}) };
@@ -974,7 +983,7 @@ module.exports = class PresenceChecker {
   }
 
   save() {
-    BdApi.Data.save("PresenceChecker", "cfg", this.cfg);
+    BdApi.Data.save("VoiceRadar", "cfg", this.cfg);
   }
 
   // history and stats change on every matching event: writes are coalesced (flushed on stop)
@@ -995,7 +1004,7 @@ module.exports = class PresenceChecker {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
-    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest }[key]);
+    for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest }[key]);
     this.dirty.clear();
   }
 
@@ -1023,8 +1032,8 @@ module.exports = class PresenceChecker {
       Webpack.getByKeys("subscribe", "dispatch", { searchExports: true }) ??
       Webpack.getStore("UserStore")?._dispatcher;
     if (!this.Dispatcher) {
-      BdApi.UI.showToast("PresenceChecker: FluxDispatcher not found", { type: "error" });
-      throw new Error("[PresenceChecker] FluxDispatcher not found");
+      BdApi.UI.showToast("VoiceRadar: FluxDispatcher not found", { type: "error" });
+      throw new Error("[VoiceRadar] FluxDispatcher not found");
     }
     this.UserStore = Webpack.getStore("UserStore");
     this.ChannelStore = Webpack.getStore("ChannelStore");
@@ -1038,7 +1047,7 @@ module.exports = class PresenceChecker {
     this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true });
     this.soundMod = undefined;
 
-    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    BdApi.DOM.addStyle("VoiceRadar", CSS);
     this.toastHost = h("div", { class: "pc-toasts" });
     document.body.append(this.toastHost);
 
@@ -1056,7 +1065,7 @@ module.exports = class PresenceChecker {
         }
       }
     } catch (e) {
-      console.warn("[PresenceChecker] could not seed voice states", e);
+      console.warn("[VoiceRadar] could not seed voice states", e);
     }
 
     this.activeSounds = [];
@@ -1110,7 +1119,7 @@ module.exports = class PresenceChecker {
     document.addEventListener("keydown", this.keyHandler, true);
 
     // look for a newer published version: once shortly after start, then every 6 hours (silent when offline)
-    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => console.warn("[PresenceChecker] update check failed", e)); };
+    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => console.warn("[VoiceRadar] update check failed", e)); };
     this.updStart = setTimeout(checkUpdate, 15000);
     this.updTimer = setInterval(checkUpdate, 6 * 3600000);
 
@@ -1144,7 +1153,7 @@ module.exports = class PresenceChecker {
     getToolbar().append(this.button);
   }
 
-  /** The PresenceChecker window: Following, Activity and Settings, without going through Settings → Plugins. */
+  /** The VoiceRadar window: Following, Activity and Settings, without going through Settings → Plugins. */
   openSettingsModal(tab = this.modalTab ?? "follow") {
     if (this.modal) return;
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; };
@@ -1179,7 +1188,7 @@ module.exports = class PresenceChecker {
     const closeBtn = h("button", { class: "pc-toast-x", onclick: close }, icon("x", 16));
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
-      title.textContent = "PresenceChecker";
+      title.textContent = "VoiceRadar";
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
@@ -1189,7 +1198,7 @@ module.exports = class PresenceChecker {
       show(this.modalTab);
     };
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
-      h("div", { class: "pc-modal", role: "dialog", "aria-label": "PresenceChecker" },
+      h("div", { class: "pc-modal", role: "dialog", "aria-label": "VoiceRadar" },
         h("div", { class: "pc-modal-head" }, h("div", { class: "pc-sub" }, title, pill), closeBtn),
         bar,
         body));
@@ -1222,7 +1231,7 @@ module.exports = class PresenceChecker {
     this.button = null;
     releaseToolbar();
     this.renderHistory = null;
-    BdApi.DOM.removeStyle("PresenceChecker");
+    BdApi.DOM.removeStyle("VoiceRadar");
     try { this.audioCtx?.close(); } catch {}
     this.audioCtx = null;
   }
@@ -1704,7 +1713,7 @@ module.exports = class PresenceChecker {
     const channelId = this.SelectedChannelStore?.getChannelId?.();
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
-    const msg = this.describe("join", me?.globalName || me?.username || "PresenceChecker", channel?.name ?? "test", guild?.name, false);
+    const msg = this.describe("join", me?.globalName || me?.username || "VoiceRadar", channel?.name ?? "test", guild?.name, false);
     this.emit(msg, channelId, "join", me?.id);
   }
 
@@ -1738,7 +1747,7 @@ module.exports = class PresenceChecker {
     const toast = h("div", { class: `pc-toast ${type}` },
       avatar,
       h("div", { class: "pc-toast-body" },
-        h("div", { class: "pc-toast-title" }, `${extra.vip ? "★ " : ""}${extra.title ?? "PresenceChecker"}`,
+        h("div", { class: "pc-toast-title" }, `${extra.vip ? "★ " : ""}${extra.title ?? "VoiceRadar"}`,
           extra.unusual ? h("span", { class: "pc-badge warn", textContent: this.t("badge.unusual"), title: this.t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: msg }),
         actions),
@@ -1750,14 +1759,14 @@ module.exports = class PresenceChecker {
 
   showWindows(msg, channelId, title) {
     try {
-      const n = new Notification(title ?? "PresenceChecker", { body: msg, silent: true });
+      const n = new Notification(title ?? "VoiceRadar", { body: msg, silent: true });
       // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
       n.onclick = () => {
         if (channelId) this.joinChannel(channelId, false); else this.focusApp();
         n.close();
       };
     } catch (e) {
-      console.warn("[PresenceChecker] Windows notification failed", e);
+      console.warn("[VoiceRadar] Windows notification failed", e);
     }
   }
 
@@ -1767,7 +1776,7 @@ module.exports = class PresenceChecker {
       const w = globalThis.DiscordNative?.window;
       w?.restore?.();
       w?.focus?.();
-    } catch (e) { console.warn("[PresenceChecker] could not focus the window", e); }
+    } catch (e) { console.warn("[VoiceRadar] could not focus the window", e); }
     window.focus();
   }
 
@@ -1776,7 +1785,7 @@ module.exports = class PresenceChecker {
     const ch = this.ChannelStore?.getChannel(channelId);
     try {
       this.Transition?.transitionTo(`/channels/${ch?.guild_id ?? "@me"}/${channelId}`);
-    } catch (e) { console.warn("[PresenceChecker] navigation failed", e); }
+    } catch (e) { console.warn("[VoiceRadar] navigation failed", e); }
   }
 
   /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
@@ -1794,7 +1803,7 @@ module.exports = class PresenceChecker {
       this.ChannelActions?.selectVoiceChannel(channelId);
       // connecting can make Discord restore the previous view: open the voice channel again once it settled
       setTimeout(() => { this.focusApp(); this.openChannel(channelId); }, 400);
-    } catch (e) { console.warn("[PresenceChecker] voice connection failed", e); }
+    } catch (e) { console.warn("[VoiceRadar] voice connection failed", e); }
   }
 
   // ───────────────────────── sounds ─────────────────────────
@@ -1809,7 +1818,7 @@ module.exports = class PresenceChecker {
       Webpack.getByKeys("playSound") ??
       Webpack.getModule((m) => typeof m?.createSound === "function", { searchExports: true }) ??
       null;
-    console.log("[PresenceChecker] Discord sound module:", this.soundMod ? Object.keys(this.soundMod) : "not found");
+    console.log("[VoiceRadar] Discord sound module:", this.soundMod ? Object.keys(this.soundMod) : "not found");
     return this.soundMod;
   }
 
@@ -1826,7 +1835,7 @@ module.exports = class PresenceChecker {
       proto.play = hook;
       setTimeout(() => { if (proto.play === hook) proto.play = orig; }, 500);
     }
-    try { fn(); } catch (e) { console.warn("[PresenceChecker] Discord sound failed", e); }
+    try { fn(); } catch (e) { console.warn("[VoiceRadar] Discord sound failed", e); }
     this.activeSounds.push(() => { for (const a of caught) { try { a.loop = false; a.pause(); a.currentTime = 0; } catch {} } });
   }
 
@@ -1842,7 +1851,7 @@ module.exports = class PresenceChecker {
       if (typeof m.playSound === "function") { this.captureAudio(() => keep(m.playSound(name, this.cfg.volume))); return true; }
       if (typeof m.createSound === "function") { this.captureAudio(() => { const snd = m.createSound(name, this.cfg.volume); snd?.play?.(); keep(snd); }); return true; }
     } catch (e) {
-      console.warn("[PresenceChecker] Discord sound failed", e);
+      console.warn("[VoiceRadar] Discord sound failed", e);
     }
     return false;
   }
@@ -1850,7 +1859,7 @@ module.exports = class PresenceChecker {
   /** Stop every sound started by the plugin (Discord sound handles and built-in oscillators). */
   stopSounds() {
     const list = this.activeSounds.splice(0);
-    console.log("[PresenceChecker] stopping sounds:", list.map((x) => (x && typeof x === "object" ? `object(${Object.keys(x).slice(0, 8)})` : typeof x)));
+    console.log("[VoiceRadar] stopping sounds:", list.map((x) => (x && typeof x === "object" ? `object(${Object.keys(x).slice(0, 8)})` : typeof x)));
     for (const h of list) {
       try {
         if (typeof h === "function") h();
@@ -1858,7 +1867,7 @@ module.exports = class PresenceChecker {
           if (typeof h.loop === "boolean") h.loop = false;
           for (const k of ["stop", "pause", "destroy", "dispose"]) if (typeof h[k] === "function") { h[k](); break; }
         }
-      } catch (e) { console.warn("[PresenceChecker] stop sound failed", e); }
+      } catch (e) { console.warn("[VoiceRadar] stop sound failed", e); }
     }
     // some builds expose a module-level stop instead of a handle
     const m = this.soundMod;
@@ -1890,7 +1899,7 @@ module.exports = class PresenceChecker {
       });
       return true;
     } catch (e) {
-      console.warn("[PresenceChecker] built-in beep failed", e);
+      console.warn("[VoiceRadar] built-in beep failed", e);
       return false;
     }
   }
@@ -1946,7 +1955,7 @@ module.exports = class PresenceChecker {
       BdApi.ContextMenu.buildItem({ type: "separator" }),
       BdApi.ContextMenu.buildItem({
         type: "submenu",
-        label: "PresenceChecker",
+        label: "VoiceRadar",
         id: "presence-checker-channel",
         items: [
           { type: "toggle", id: "pc-join", label: this.t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
@@ -2008,7 +2017,7 @@ module.exports = class PresenceChecker {
 
     children.push(
       BdApi.ContextMenu.buildItem({ type: "separator" }),
-      BdApi.ContextMenu.buildItem({ type: "submenu", label: "PresenceChecker", id: "presence-checker-user", items })
+      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", id: "presence-checker-user", items })
     );
   }
 
@@ -2040,7 +2049,7 @@ module.exports = class PresenceChecker {
     const js = await res.text();
     // refuse anything that does not look like this plugin (error page, captive portal...)
     const version = /@version\s+([\d.]+)/.exec(js.slice(0, 800))?.[1];
-    if (!/@name\s+PresenceChecker\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports")) throw new Error("unexpected content");
+    if (!/@name\s+VoiceRadar\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports")) throw new Error("unexpected content");
     return { js, version };
   }
 
@@ -2060,30 +2069,30 @@ module.exports = class PresenceChecker {
   async installPluginUpdate() {
     const { js, version } = await this.fetchPlugin();
     const fs = require("fs"), path = require("path");
-    fs.writeFileSync(path.join(BdApi.Plugins.folder, "PresenceChecker.plugin.js"), js);
+    fs.writeFileSync(path.join(BdApi.Plugins.folder, "VoiceRadar.plugin.js"), js);
     this.remoteVersion = null;
     this.renderButton?.();
     BdApi.UI.showToast(this.t("upd.done", { version }), { type: "success" });
   }
 
-  /** What Settings → Plugins shows: the whole interface lives in the PresenceChecker window. */
+  /** What Settings → Plugins shows: the whole interface lives in the VoiceRadar window. */
   getSettingsPanel() {
-    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    BdApi.DOM.addStyle("VoiceRadar", CSS);
     const t = (k, v) => this.t(k, v);
     const open = (label, cls, tab) => h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: () => this.openSettingsModal(tab) });
     return h("div", { class: "pc-root" }, h("div", { class: "pc-card" },
-      h("h3", { textContent: "PresenceChecker" }),
+      h("h3", { textContent: "VoiceRadar" }),
       h("div", { class: "pc-desc", textContent: t("bd.desc") }),
       h("div", { class: "pc-sub" }, open(t("bd.open"), "", "follow"), open(t("bd.openSettings"), "ghost", "settings"))));
   }
 
-  /** One view of the PresenceChecker window: "follow", "activity" or "settings". */
+  /** One view of the VoiceRadar window: "follow", "activity" or "settings". */
   buildPanel({ only = "follow" } = {}) {
-    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    BdApi.DOM.addStyle("VoiceRadar", CSS);
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k) => (v) => { cfg[k] = v; this.save(); };
-    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" }); // where the user was, kept while the window is closed
+    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif", q: "", hq: "", hiq: "" }); // where the user was, kept while the window is closed
     const openRows = (this.openRows ??= new Set()); // keys of the list rows currently expanded
 
     // ── UI helpers ──
@@ -2157,6 +2166,15 @@ module.exports = class PresenceChecker {
     const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
     const isId = (v) => /^\d{15,22}$/.test(v);
     const norm = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    /** Name-or-ID match for the list filters: `q` is already normalised; an ID matches on any part of it. */
+    const hit = (q, id, ...names) => !q || String(id ?? "").includes(q) || names.some((n) => norm(n).includes(q));
+    const userHit = (q, id) => hit(q, id, this.userName(id), this.UserStore?.getUser(id)?.username);
+    /** Filter box for a list: keeps `ui[key]` and calls `redraw` as the user types. */
+    const filterBox = (key, redraw) => {
+      const input = h("input", { class: "pc-input pc-grow", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
+      input.oninput = () => { ui[key] = input.value; redraw(); };
+      return h("div", { class: "pc-add" }, icon("search", 16), input);
+    };
     /** Text input that accepts an ID, or a name with live suggestions when `search(query)` is given. */
     const addRow = (placeholder, onAdd, search) => {
       const input = h("input", { class: "pc-input pc-grow", placeholder, autocomplete: "off", spellcheck: false });
@@ -2219,7 +2237,7 @@ module.exports = class PresenceChecker {
             if (norm(c.name).includes(q) || idHit) out.push({ id: c.id, label: c.name, sub: g.name, rank: norm(c.name).startsWith(q) || c.id.startsWith(q) ? 0 : 1 });
           }
         }
-      } catch (e) { console.warn("[PresenceChecker] channel search failed", e); }
+      } catch (e) { console.warn("[VoiceRadar] channel search failed", e); }
       return out.sort((a, b) => a.rank - b.rank);
     };
     const labelled = (ids, prefix) => Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
@@ -2229,14 +2247,14 @@ module.exports = class PresenceChecker {
 
     // ── backup: export / import the followed channels and people ──
     const exportData = async () => {
-      const text = JSON.stringify({ app: "PresenceChecker", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
+      const text = JSON.stringify({ app: "VoiceRadar", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
       try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
-      catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      catch (e) { console.warn("[VoiceRadar] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
     };
     const importData = (text) => {
       let data;
       try { data = JSON.parse(text); } catch { data = null; }
-      if (!data || data.app !== "PresenceChecker" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
+      if (!data || data.app !== "VoiceRadar" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
       let c = 0, u = 0;
       for (const [id, r] of Object.entries(data.channels ?? {})) {
         if (!isId(id) || typeof r !== "object" || !r) continue;
@@ -2257,7 +2275,7 @@ module.exports = class PresenceChecker {
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const copyCsv = async (rows) => {
       try { await navigator.clipboard.writeText(rows.map((r) => r.map(csvCell).join(",")).join("\n")); BdApi.UI.showToast(t("data.csvCopied"), { type: "success" }); }
-      catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      catch (e) { console.warn("[VoiceRadar] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
     };
     const statsCsv = () => copyCsv([
       ["kind", "id", "name", "joins", "leaves", "seconds_in_voice", "seconds_with_me"],
@@ -2533,8 +2551,9 @@ module.exports = class PresenceChecker {
       if (!historyHost.isConnected && historyHost.dataset.built) { this.renderHistory = null; return; }
       historyHost.dataset.built = "1";
       const list = h("div", { class: "pc-history" });
-      if (!this.history.length) list.append(h("div", { class: "pc-empty", textContent: t("history.empty") }));
+      const hiq = norm(ui.hiq.trim());
       for (const e of this.history) {
+        if (hiq && !(hit(hiq, e.uid, e.name, this.userName(e.uid)) || hit(hiq, e.cid, e.channel, e.guild))) continue;
         const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
         list.append(h("div", { class: `pc-hrow ${e.type}` },
           e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
@@ -2542,11 +2561,14 @@ module.exports = class PresenceChecker {
           h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
           e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
       }
+      if (!list.childElementCount) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("search.none") : t("history.empty") }));
       historyHost.replaceChildren(
+        historySearch,
         secHead(t("sec.history"), this.history.length, btn(t("history.clear"), "ghost sm", () => { this.history = []; this.saveHistory(); renderHistory(); })),
         h("div", { class: "pc-desc", textContent: t("history.desc") }),
         list);
     };
+    const historySearch = filterBox("hiq", () => renderHistory());
     this.renderHistory = renderHistory;
 
     // ── following: one list for people, channels and squads ──
@@ -2557,12 +2579,10 @@ module.exports = class PresenceChecker {
       const upd = () => { this.save(); renderFollow(); };
       const only_ = rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "";
       const summary = [rule.vip ? t("vip.chip") : "", this.watchActive(id) ? t("watch.chip") : "", sndName(rule.sound), only_].filter(Boolean).join(" · ");
-      const onlyInput = h("input", { class: "pc-input", placeholder: "ID", value: rule.onlyChannel ?? "",
-        onchange: (e) => {
-          const v = e.target.value.trim();
-          if (v && !isId(v)) { e.target.value = rule.onlyChannel ?? ""; return BdApi.UI.showToast(t("invalidId"), { type: "error" }); }
-          rule.onlyChannel = v; upd();
-        } });
+      const onlyInput = h("div", { style: "display:flex;flex-direction:column;gap:6px;min-width:0" },
+        addRow(t("ph.channelId"), (cid) => { rule.onlyChannel = cid; upd(); }, searchVoiceChannels),
+        rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, only_.slice(1),
+          h("b", { textContent: "✕", onclick: () => { rule.onlyChannel = ""; upd(); } }))) : null);
       const swatches = h("div", { class: "pc-sub", style: "gap:6px" }, ["", ...SQUAD_COLORS].map((c) => {
         const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, onclick: () => { rule.color = c; upd(); } });
         if (c) d.style.background = c;
@@ -2723,15 +2743,21 @@ module.exports = class PresenceChecker {
           ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) })))));
         return;
       }
-      followHost.append(filters);
+      followHost.append(filters, followSearch, listHost);
+      renderList();
+    };
+    // the list is redrawn on its own while typing, so the search box keeps its focus
+    const followSearch = filterBox("q", () => renderList());
+    const listHost = h("div");
+    const renderList = () => {
+      const fq = norm(ui.q.trim());
       // live first, then squads, people, channels
       const entries = [];
-      if (ui.filter === "all" || ui.filter === "squads") for (const [id, sq] of Object.entries(cfg.squads)) entries.push({ kind: 0, live: sq.members.some((m) => this.current.has(m)), name: sq.name, make: () => squadRow(id, sq) });
-      if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
-      if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
+      if (ui.filter === "all" || ui.filter === "squads") for (const [id, sq] of Object.entries(cfg.squads)) if (hit(fq, id, sq.name) || sq.members.some((m) => userHit(fq, m))) entries.push({ kind: 0, live: sq.members.some((m) => this.current.has(m)), name: sq.name, make: () => squadRow(id, sq) });
+      if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) if (userHit(fq, id)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
+      if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) if (hit(fq, id, this.channelLabel(id).title, this.channelLabel(id).sub.split(" · ")[0])) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
       entries.sort((a, b) => (b.live - a.live) || (a.kind - b.kind) || String(a.name).localeCompare(String(b.name)));
-      if (!entries.length) followHost.append(h("div", { class: "pc-empty", textContent: t(`empty.${ui.filter}`) }));
-      else followHost.append(h("div", { class: "pc-list grid" }, entries.map((e) => e.make())));
+      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, entries.map((e) => e.make())) : h("div", { class: "pc-empty", textContent: fq ? t("search.none") : t(`empty.${ui.filter}`) }));
     };
 
     // ── habits ──
@@ -2752,7 +2778,9 @@ module.exports = class PresenceChecker {
         : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
 
       const list = h("div", { class: "pc-list grid" });
+      const hq = norm(ui.hq.trim());
       for (const uid of tracked) {
+        if (!userHit(hq, uid)) continue;
         const u = this.habits.users[uid];
         const inVoice = this.current.has(uid);
         const days = u ? this.habitDays(u) : null;
@@ -2784,14 +2812,16 @@ module.exports = class PresenceChecker {
       }
 
       habitsHost.replaceChildren(
+        habitsSearch,
         secHead(t("sec.habits"), tracked.length,
           btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
         h("div", { class: "pc-desc", textContent: t("habits.desc") }),
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
         h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
         h("div", { class: "pc-soon" }, chips),
-        ...(tracked.length ? [list] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
+        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("search.none") })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
     };
+    const habitsSearch = filterBox("hq", () => renderHabits());
 
     // ── activity: overview, habits and history behind one switcher ──
     const activityView = () => {

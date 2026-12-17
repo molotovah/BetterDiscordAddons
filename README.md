@@ -20,7 +20,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 
 - 🌑 **[Eclipse](Themes/Eclipse)** — true-black OLED/AMOLED Discord theme with a warm light mode and automatic day/night switching.
 - 🌗 **[EclipseSwitch](Plugins/EclipseSwitch)** — one-click day/night button and automatic schedule, the companion of Eclipse.
-- 🔔 **[PresenceChecker](Plugins/PresenceChecker)** — get notified when someone joins or leaves a Discord voice channel, even when you are not in it.
+- 🔔 **[VoiceRadar](Plugins/VoiceRadar)** — get notified when someone joins or leaves a Discord voice channel, even when you are not in it.
 
 ## 🧩 Plugins
 
@@ -28,7 +28,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
 | [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. | `1.3.4` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.16.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
+| [**VoiceRadar**](Plugins/VoiceRadar) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.17.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- PLUGINS:END -->
 
 ## 🎨 Themes
@@ -73,7 +73,7 @@ Everything here is free. If an addon saves you time or you just like it, you can
 ## 🇫🇷 En bref (français)
 
 Dépôt de **plugins et thèmes BetterDiscord** gratuits : un **thème Discord OLED / AMOLED noir pur** (*Eclipse*), un **plugin de bascule jour/nuit** (*EclipseSwitch*)
-et un **plugin de notification de connexion en salon vocal** (*PresenceChecker*). Chaque addon est disponible en **français et en anglais**.
+et un **plugin de notification de connexion en salon vocal** (*VoiceRadar*). Chaque addon est disponible en **français et en anglais**.
 Télécharge le fichier voulu dans les tableaux ci-dessus, place-le dans le dossier `BetterDiscord/plugins`
 (ou `themes`) puis active-le dans **Paramètres → Plugins**. Les tableaux se mettent à jour automatiquement.
 

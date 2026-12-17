@@ -6,7 +6,7 @@ body:
     id: addon
     attributes:
       label: Addon
-      options: [Eclipse (theme), PresenceChecker (plugin), Other]
+      options: [Eclipse (theme), VoiceRadar (plugin), Other]
     validations:
       required: true
   - type: input

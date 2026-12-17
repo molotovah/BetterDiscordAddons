@@ -60,7 +60,7 @@ The burn-in guard follows the usual OLED advice for static interfaces, at almost
 
 **Does the shortcut work when Discord is in the background?** No. It is a window-level shortcut, not an OS-global one.
 
-**Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only. Other molotovah plugins, like PresenceChecker, put their buttons right next to it.
+**Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only. Other molotovah plugins, like VoiceRadar, put their buttons right next to it.
 
 ---
 
