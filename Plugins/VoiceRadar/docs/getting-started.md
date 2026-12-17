@@ -14,7 +14,7 @@ You can also follow a person: right-click a user and choose **VoiceRadar**. You 
 
 ## The window
 
-Click the **radar icon** in the title bar (next to the EclipseSwitch button, if you use it). The window has three tabs.
+Click the **radar icon** in the title bar (next to the EclipseSwitch button, if you use it). The window has four tabs.
 
 ![The Following tab](../screenshots/voiceradar-following.png)
 
@@ -23,6 +23,7 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | **Following** | Everything you follow: people, channels and squads, with a live "in voice now" strip |
 | **Activity** | Statistics, learned habits and the history of recent events |
 | **Settings** | Five categories: Notifications, Sounds, Quiet & focus, Smart alerts, General |
+| **About** | Changelog, ways to support the project, credits and the license |
 
 Tips:
 
