@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.0.2-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -20,6 +20,7 @@ or just a quick **manual theme toggle** without opening the settings.
 
 ## ✨ Features
 
+- **One-click theme install** — a button in the plugin settings downloads the [Eclipse](../../Themes/Eclipse/README.md) theme from this repository straight into your BetterDiscord themes folder and enables it (and updates it later). Nothing is downloaded until you click.
 - **Title bar button** — one click cycles **Schedule → Day → Night → System**; the icon shows the current mode.
 - **Schedule mode** — pick when the day starts and when the night starts (a night running past midnight works).
 - **System mode** — follows your operating system's light/dark setting, and reacts the moment it changes.
@@ -31,14 +32,16 @@ or just a quick **manual theme toggle** without opening the settings.
 ## 🚀 Usage
 
 1. Enable the plugin in **Settings → Plugins**.
-2. Click the sun/moon button in the title bar, or open the plugin settings (⚙) to set the mode and the times.
-3. For the full OLED look, install the [Eclipse](../../Themes/Eclipse/README.md) theme and set the night theme to **Midnight**.
+2. Open the plugin settings (⚙) and press **Install** in the *Eclipse theme* card to get the OLED theme, then set the night theme to **Midnight**.
+3. Click the sun/moon button in the title bar, or set the mode and the times in the settings.
 
 ## ❓ FAQ
 
 **It says it could not change the theme.** Discord changed an internal part the plugin relies on. Use *Settings → Appearance* in the meantime and open an issue.
 
-**Does it work without Eclipse?** Yes, with any theme: it only changes Discord's light/dark setting.
+**Does it work without Eclipse?** Yes, with any theme: it only changes Discord's light/dark setting. The theme download is optional.
+
+**What does the Install button do exactly?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks that it really is the Eclipse theme, and saves it as `Eclipse.theme.css` in your themes folder. That is the only network request the plugin makes, and only when you press the button.
 
 **Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only. Other molotovah plugins, like PresenceChecker, put their buttons right next to it.
 

@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.0.2
+ * @version 1.1.0
  * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js
@@ -39,6 +39,17 @@ const I18N = {
     "now": "Right now",
     "now.day": "Day",
     "now.night": "Night",
+    "card.theme": "Eclipse theme",
+    "theme.title": "Eclipse theme",
+    "theme.desc": "The OLED theme this plugin is made for. Downloaded from the official GitHub repository when you click, nothing is fetched automatically.",
+    "theme.missing": "Not installed",
+    "theme.off": "Installed (v{version}), disabled",
+    "theme.on": "Installed and enabled (v{version})",
+    "theme.install": "Install",
+    "theme.update": "Update",
+    "theme.busy": "Downloading…",
+    "toast.themeOk": "Eclipse theme installed and enabled",
+    "toast.themeFail": "Could not download the Eclipse theme: {error}",
   },
   fr: {
     "lang.label": "Langue",
@@ -68,10 +79,25 @@ const I18N = {
     "now": "En ce moment",
     "now.day": "Jour",
     "now.night": "Nuit",
+    "card.theme": "Thème Eclipse",
+    "theme.title": "Thème Eclipse",
+    "theme.desc": "Le thème OLED pour lequel ce plugin est fait. Téléchargé depuis le dépôt GitHub officiel quand tu cliques, rien n'est récupéré automatiquement.",
+    "theme.missing": "Non installé",
+    "theme.off": "Installé (v{version}), désactivé",
+    "theme.on": "Installé et activé (v{version})",
+    "theme.install": "Installer",
+    "theme.update": "Mettre à jour",
+    "theme.busy": "Téléchargement…",
+    "toast.themeOk": "Thème Eclipse installé et activé",
+    "toast.themeFail": "Impossible de télécharger le thème Eclipse : {error}",
   },
 };
 
 const MODES = ["auto", "day", "night", "system"];
+
+// The companion theme, fetched from the official repository only when the user asks for it
+const THEME_ID = "Eclipse";
+const THEME_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css";
 
 const DEFAULTS = {
   language: "auto", // "auto" | "en" | "fr"
@@ -99,6 +125,10 @@ const CSS = `
 .es-seg button{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
 .es-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
 .es-select,.es-time{background:var(--background-tertiary,#1e1f22);color:var(--text-normal,#dbdee1);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:8px;padding:6px 10px;font-size:14px}
+.es-act{border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.es-act:hover{filter:brightness(1.1)}
+.es-act:disabled{opacity:.6;cursor:default}
+.es-theme{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .es-switch{position:relative;width:40px;height:24px;flex:none}
 .es-switch input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
 .es-switch span{position:absolute;inset:0;border-radius:12px;background:var(--background-modifier-accent,#4e5058);transition:background .15s}
@@ -217,6 +247,28 @@ module.exports = class EclipseSwitch {
     else if (announce) BdApi.UI.showToast(this.t(target === "day" ? "toast.day" : "toast.night"), { type: "success" });
   }
 
+  // ── companion theme ──
+
+  themeInfo() {
+    const theme = BdApi.Themes.get(THEME_ID);
+    return { installed: !!theme, enabled: !!theme && BdApi.Themes.isEnabled(THEME_ID), version: theme?.version ?? "?" };
+  }
+
+  /** Download Eclipse into the BetterDiscord themes folder and enable it. Throws on any problem. */
+  async installTheme() {
+    const res = await BdApi.Net.fetch(THEME_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const css = await res.text();
+    // refuse anything that does not look like our theme (error page, captive portal...)
+    if (!/@name\s+Eclipse\b/.test(css.slice(0, 800)) || !css.includes("--eclipse-")) throw new Error("unexpected content");
+    const fs = require("fs"), path = require("path");
+    fs.writeFileSync(path.join(BdApi.Themes.folder, "Eclipse.theme.css"), css);
+    // BetterDiscord picks the file up on its own: wait for it before enabling
+    for (let i = 0; i < 50 && !BdApi.Themes.get(THEME_ID); i++) await new Promise((r) => setTimeout(r, 100));
+    if (!BdApi.Themes.get(THEME_ID)) throw new Error("BetterDiscord did not load the file");
+    if (!BdApi.Themes.isEnabled(THEME_ID)) BdApi.Themes.enable(THEME_ID);
+  }
+
   // ── title bar button ──
 
   renderButton() {
@@ -295,20 +347,41 @@ module.exports = class EclipseSwitch {
     const time = (value, onChange) => h("input", { class: "es-time", type: "time", value, onchange: (e) => e.target.value && onChange(e.target.value) });
     const card = (title, ...rows) => h("div", { class: "es-card" }, h("div", { class: "es-card-title", textContent: title }), rows);
 
+    const themeStatus = () => {
+      const i = this.themeInfo();
+      return !i.installed ? t("theme.missing") : t(i.enabled ? "theme.on" : "theme.off", { version: i.version });
+    };
+    const themeButton = () => {
+      const installed = this.themeInfo().installed;
+      const b = h("button", { class: "es-act", textContent: t(installed ? "theme.update" : "theme.install"), onclick: async () => {
+        b.disabled = true; b.textContent = t("theme.busy");
+        try {
+          await this.installTheme();
+          BdApi.UI.showToast(t("toast.themeOk"), { type: "success" });
+        } catch (err) {
+          BdApi.UI.showToast(t("toast.themeFail", { error: err.message }), { type: "error", timeout: 6000 });
+        }
+        rerender();
+      } });
+      return b;
+    };
     const rerender = () => { const p = root.parentElement; if (p) { p.replaceChildren(this.getSettingsPanel()); } };
     const apply = () => { this.renderButton(); this.sync(true, true); };
     const nowLabel = () => t(`now.${this.target()}`);
 
     const root = h("div", { class: "es-wrap" },
+      card(t("card.theme"),
+        row(t("theme.title"), t("theme.desc"), h("div", { class: "es-theme" }, h("div", { class: "es-desc", textContent: themeStatus() }), themeButton())),
+      ),
       card(t("card.general"),
         row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
-        row(t("mode.title"), t("mode.desc"), seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { cfg.mode = v; this.save(); apply(); })),
+        row(t("mode.title"), t("mode.desc"), seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { cfg.mode = v; this.save(); apply(); rerender(); })),
         row(t("night.title"), t("night.desc"), select({ dark: t("night.dark"), darker: t("night.darker"), midnight: t("night.midnight") }, cfg.nightTheme, (v) => { cfg.nightTheme = v; this.save(); this.sync(true, false); })),
         row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
       ),
       card(t("card.schedule"),
-        row(t("day.start"), t("schedule.desc"), time(cfg.dayStart, set("dayStart", () => this.sync(false, true)))),
-        row(t("night.start"), null, time(cfg.nightStart, set("nightStart", () => this.sync(false, true)))),
+        row(t("day.start"), t("schedule.desc"), time(cfg.dayStart, set("dayStart", () => { this.sync(false, true); rerender(); }))),
+        row(t("night.start"), null, time(cfg.nightStart, set("nightStart", () => { this.sync(false, true); rerender(); }))),
         row(t("now"), null, h("div", { class: "es-row-title", textContent: nowLabel() })),
       ),
     );

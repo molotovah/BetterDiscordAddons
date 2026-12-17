@@ -42,7 +42,7 @@ setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitc
 
 Eclipse hooks into Discord's own theme setting. A theme has no way to show a switch or read the clock, so the switch itself comes from
 the companion plugin, **[EclipseSwitch](../../Plugins/EclipseSwitch/README.md)**: a title bar button (Schedule → Day → Night → System) and an
-automatic day/night schedule. Install it, set its night theme to **Midnight** for pure black, and you are done.
+automatic day/night schedule. Its settings even have an **Install** button that downloads Eclipse for you. Set its night theme to **Midnight** for pure black, and you are done.
 
 Without the plugin you can still switch by hand in **Settings → Appearance → Theme**:
 
@@ -69,6 +69,8 @@ Open **Settings → BetterDiscord → Custom CSS** and add any of:
 ```
 
 ## 📦 Install
+
+**Easiest:** install the [EclipseSwitch](../../Plugins/EclipseSwitch/README.md) plugin and press **Install** in its settings. Or by hand:
 
 1. Download [`Eclipse.theme.css`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) (keep the file name).
 2. Put it in your BetterDiscord `themes` folder (`%appdata%\BetterDiscord\themes` on Windows).
