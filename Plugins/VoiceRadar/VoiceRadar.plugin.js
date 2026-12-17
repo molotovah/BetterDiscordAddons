@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.18.0
+ * @version 0.18.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -2004,7 +2004,6 @@ module.exports = class VoiceRadar {
     const squads = Object.entries(this.cfg.squads);
     const inSquads = squads.filter(([, sq]) => sq.members.includes(user.id)).length;
     const label = (id, text) => ({ type: "text", id, label: text, disabled: true });
-    const dot = (color) => () => BdApi.React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 24 24" }, BdApi.React.createElement("circle", { cx: 12, cy: 12, r: 6, fill: color || "currentColor" }));
     const items = [];
 
     // live: where this person is right now, with one-click join
@@ -2048,7 +2047,7 @@ module.exports = class VoiceRadar {
     items.push({ type: "separator" }, label("pc-u-sec-squads", t("menu.squad")));
     for (const [sid, sq] of squads) {
       items.push({
-        type: "toggle", id: `pc-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, checked: sq.members.includes(user.id), icon: dot(sq.color),
+        type: "toggle", id: `pc-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, checked: sq.members.includes(user.id),
         action: () => {
           const i = sq.members.indexOf(user.id);
           if (i >= 0) sq.members.splice(i, 1); else sq.members.push(user.id);
