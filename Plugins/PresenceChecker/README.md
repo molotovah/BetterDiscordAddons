@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.11.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.12.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -32,19 +32,19 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 - **Quiet hours** — events are still recorded, but nothing pops up; separate weekday and weekend ranges, with a "silent toast" option.
 - **Custom sounds** — pick a different sound for any followed channel or person.
 - **Join muted** — a second button on the toast joins the channel with your microphone already muted.
-- **Statistics** — most active people, busiest channels and joins by hour of the day.
+- **Statistics** (panel, *Activity* tab) — most active people, busiest channels and joins by hour of the day.
 - **Backup** — export your followed channels and people to the clipboard and import them on another PC.
 - **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
 - **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.
-- **Recent activity** — a persistent history of the latest matching events, each with a Join button.
-- **Quick access button** — a bell in the title bar (next to the EclipseSwitch button) opens your followed channels and people in one click, with a shortcut to the full plugin settings; can be turned off.
+- **Recent activity** (panel, *Activity* tab) — a persistent history of the latest matching events, each with a Join button.
+- **Quick access button** — a bell in the title bar (next to the EclipseSwitch button) opens a panel (Follow, Squads, Habits, Activity) in one click, with a shortcut to the plugin settings (language, notifications, behavior, quiet hours, backup); can be turned off.
 - **English & French** — follows Discord's language or pick one manually.
 
 ## 🚀 Usage
 
 1. Enable the plugin in **Settings → Plugins**.
 2. Right-click a voice channel → **PresenceChecker** → tick **Notify on joins**.
-3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview.
+3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests have a **Stop** button for long sounds.
 
 > The toast only connects you when you press **Join**. Clicking a Windows notification opens the channel
 > without joining it (web notifications can't carry buttons).

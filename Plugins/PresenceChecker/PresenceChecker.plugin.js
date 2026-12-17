@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.11.0
+ * @version 0.12.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -108,8 +108,8 @@ const I18N = {
     "data.imported": "Imported {c} channels and {u} people",
     "data.invalid": "This is not a valid PresenceChecker export",
     "btn.tip": "Followed channels and people",
-    "btn.all": "All settings",
-    "btn.allTip": "Open the full plugin settings (Settings → Plugins)",
+    "btn.all": "Settings",
+    "btn.allTip": "Open the plugin settings (Settings → Plugins)",
     "btn.allFail": "Could not open the settings. Go to Settings → Plugins → PresenceChecker.",
     "btn.title": "Title bar button",
     "btn.desc": "A quick access button for your followed channels and people, next to the other molotovah plugins.",
@@ -140,6 +140,8 @@ const I18N = {
     "sound.join": "Join sound",
     "sound.leave": "Leave sound",
     "sound.test": "Test",
+    "sound.stop": "Stop",
+    "tab.activity": "Activity",
     "sound.volume": "Volume",
     "test.discord": "Sound played through the Discord module",
     "test.builtin": "Built-in beep played",
@@ -295,8 +297,8 @@ const I18N = {
     "data.imported": "{c} salons et {u} personnes importés",
     "data.invalid": "Ce n'est pas un export PresenceChecker valide",
     "btn.tip": "Salons et personnes suivis",
-    "btn.all": "Tous les réglages",
-    "btn.allTip": "Ouvrir les réglages complets du plugin (Paramètres → Plugins)",
+    "btn.all": "Réglages",
+    "btn.allTip": "Ouvrir les réglages du plugin (Paramètres → Plugins)",
     "btn.allFail": "Impossible d'ouvrir les réglages. Va dans Paramètres → Plugins → PresenceChecker.",
     "btn.title": "Bouton de la barre de titre",
     "btn.desc": "Un bouton d'accès rapide à tes salons et personnes suivis, à côté des autres plugins de molotovah.",
@@ -327,6 +329,8 @@ const I18N = {
     "sound.join": "Son d'arrivée",
     "sound.leave": "Son de départ",
     "sound.test": "Tester",
+    "sound.stop": "Stop",
+    "tab.activity": "Activité",
     "sound.volume": "Volume",
     "test.discord": "Son joué via le module Discord",
     "test.builtin": "Bip intégré joué",
@@ -710,6 +714,7 @@ module.exports = class PresenceChecker {
       console.warn("[PresenceChecker] could not seed voice states", e);
     }
 
+    this.activeSounds = [];
     this.liveListeners = new Set(); // settings panels that want to refresh when someone joins or leaves voice
     this.liveRefresh = () => { for (const f of [...this.liveListeners]) f(); };
     this.seedSquads();
@@ -761,7 +766,7 @@ module.exports = class PresenceChecker {
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
     const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
     const body = h("div", { class: "pc-modal-body" });
-    const tabs = ["follow", "squads", "habits"];
+    const tabs = ["follow", "squads", "habits", "activity"];
     const bar = h("div", { class: "pc-tabs", role: "tablist" });
     const show = (id) => {
       this.modalTab = id;
@@ -811,6 +816,7 @@ module.exports = class PresenceChecker {
   }
 
   stop() {
+    this.stopSounds?.();
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
     this.liveRefresh = null;
     this.flush();
@@ -1215,13 +1221,25 @@ module.exports = class PresenceChecker {
     if (!m) return false;
     try {
       // current Discord builds expose playNotificationSound(name, volume); older ones playSound / createSound
-      if (typeof m.playNotificationSound === "function") { m.playNotificationSound(name, this.cfg.volume); return true; }
-      if (typeof m.playSound === "function") { m.playSound(name, this.cfg.volume); return true; }
-      if (typeof m.createSound === "function") { m.createSound(name, this.cfg.volume)?.play?.(); return true; }
+      // keep whatever the module returns so a long sound (call ring) can be stopped from the test button
+      if (typeof m.playNotificationSound === "function") { this.activeSounds.push(m.playNotificationSound(name, this.cfg.volume)); return true; }
+      if (typeof m.playSound === "function") { this.activeSounds.push(m.playSound(name, this.cfg.volume)); return true; }
+      if (typeof m.createSound === "function") { const snd = m.createSound(name, this.cfg.volume); snd?.play?.(); this.activeSounds.push(snd); return true; }
     } catch (e) {
       console.warn("[PresenceChecker] Discord sound failed", e);
     }
     return false;
+  }
+
+  /** Stop every sound started by the plugin (Discord sound handles and built-in oscillators). */
+  stopSounds() {
+    const list = this.activeSounds.splice(0);
+    for (const h of list) {
+      try {
+        if (typeof h === "function") h();
+        else if (h && typeof h === "object") for (const k of ["stop", "pause", "destroy", "dispose"]) if (typeof h[k] === "function") { h[k](); break; }
+      } catch (e) { console.warn("[PresenceChecker] stop sound failed", e); }
+    }
   }
 
   /** Synthesized two-note chime (Web Audio): rising for joins, falling for leaves. */
@@ -1243,6 +1261,7 @@ module.exports = class PresenceChecker {
         osc.connect(gain).connect(ctx.destination);
         osc.start(t0);
         osc.stop(t0 + 0.2);
+        this.activeSounds.push(() => { try { gain.gain.cancelScheduledValues(0); gain.gain.value = 0; osc.stop(); } catch {} });
       });
       return true;
     } catch (e) {
@@ -1253,6 +1272,7 @@ module.exports = class PresenceChecker {
 
   /** Returns "discord" | "builtin" | "fallback" (Discord requested but beep used) | "none". */
   playSound(type, override = "") {
+    this.activeSounds = this.activeSounds.filter(Boolean).slice(-8);
     const name = override || (type === "leave" ? this.cfg.soundLeave : this.cfg.soundJoin);
     if (this.cfg.soundSource === "discord") {
       if (this.tryDiscordSound(name)) return "discord";
@@ -1562,9 +1582,21 @@ module.exports = class PresenceChecker {
           hasUpdate && updBtn(t("upd.install"), "", () => this.installPluginUpdate(), "upd.fail"))));
 
       // ── notifications ──
-      const testSound = (type) => {
-        const r = this.playSound(type);
-        BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
+      // one test button per sound: Test starts it, the same button then reads Stop (call rings are long and loop)
+      const testBtn = (type) => {
+        const b = h("button", { class: "pc-btn ghost sm", textContent: t("sound.test") });
+        let playing = false, timer = null;
+        const idle = () => { playing = false; clearTimeout(timer); b.textContent = t("sound.test"); b.classList.remove("danger"); b.classList.add("ghost"); };
+        b.onclick = () => {
+          if (playing) { this.stopSounds(); idle(); return; }
+          this.stopSounds();
+          const r = this.playSound(type);
+          BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
+          if (r === "none") return;
+          playing = true; b.textContent = `■ ${t("sound.stop")}`; b.classList.remove("ghost"); b.classList.add("danger");
+          if (r !== "discord") timer = setTimeout(idle, 600); // the built-in chime ends by itself
+        };
+        return b;
       };
       const sounds = labelled(SOUND_IDS, "snd");
       const cardNotif = h("div", { class: "pc-card" },
@@ -1573,8 +1605,8 @@ module.exports = class PresenceChecker {
         row(t("sound.enable"), null, sw(cfg.sound, set("sound"))),
         row(t("sound.source"), t("sound.sourceDesc"),
           select({ discord: t("source.discord"), builtin: t("source.builtin") }, cfg.soundSource, set("soundSource"))),
-        row(t("sound.join"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundJoin, set("soundJoin")), btn(t("sound.test"), "ghost sm", () => testSound("join")))),
-        row(t("sound.leave"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundLeave, set("soundLeave")), btn(t("sound.test"), "ghost sm", () => testSound("leave")))),
+        row(t("sound.join"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundJoin, set("soundJoin")), testBtn("join"))),
+        row(t("sound.leave"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundLeave, set("soundLeave")), testBtn("leave"))),
         row(t("sound.volume"), null, (() => {
           const label = h("span", { class: "pc-desc", textContent: `${Math.round(cfg.volume * 100)}%`, style: "min-width:36px;text-align:right" });
           const slider = h("input", {
@@ -1941,7 +1973,7 @@ module.exports = class PresenceChecker {
         if (root.isConnected) root.dataset.seen = "1";
         else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
         clearTimeout(liveTimer);
-        liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); }, 400);
+        liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); if (statsHost.isConnected) renderStats(); }, 400);
       };
       this.liveListeners?.add(refresh);
 
@@ -1954,7 +1986,8 @@ module.exports = class PresenceChecker {
       if (only === "rules") root.replaceChildren(channelsHost, usersHost);
       else if (only === "squads") root.replaceChildren(squadsHost);
       else if (only === "habits") root.replaceChildren(habitsHost);
-      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, channelsHost, usersHost, squadsHost, habitsHost, statsHost, historyHost, cardData);
+      else if (only === "activity") root.replaceChildren(statsHost, historyHost);
+      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, cardData);
     };
 
     build();
