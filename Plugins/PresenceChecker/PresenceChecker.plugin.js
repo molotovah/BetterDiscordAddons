@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.10.0
+ * @version 0.11.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -14,6 +14,16 @@
 const I18N = {
   en: {
     "lang.label": "Language",
+    "upd.title": "Plugin update",
+    "upd.status": "Installed version: v{version}",
+    "upd.available": "Update available: v{remote} (installed v{local})",
+    "upd.latest": "Up to date (v{version})",
+    "upd.check": "Check for updates",
+    "upd.install": "Update now",
+    "upd.busy": "Please wait…",
+    "upd.done": "PresenceChecker updated to v{version}",
+    "upd.checkFail": "Could not check for updates: {error}",
+    "upd.fail": "Update failed: {error}",
     "lang.auto": "Auto (Discord)",
     "toast.join": "Join",
     "toast.close": "Close",
@@ -167,7 +177,7 @@ const I18N = {
     "filter.deny": "Everyone except some users",
     "filter.empty": "Empty list",
     "ph.filterUser": "Name or ID of a user to add",
-    "search.none": "No match: type a name or paste an ID",
+    "search.none": "No match: type a name or part of an ID, or paste a full ID",
     "ph.channelId": "Voice channel name or ID",
 
     "sec.users": "Followed people",
@@ -191,6 +201,16 @@ const I18N = {
   },
   fr: {
     "lang.label": "Langue",
+    "upd.title": "Mise à jour du plugin",
+    "upd.status": "Version installée : v{version}",
+    "upd.available": "Mise à jour disponible : v{remote} (installée v{local})",
+    "upd.latest": "À jour (v{version})",
+    "upd.check": "Vérifier les mises à jour",
+    "upd.install": "Mettre à jour",
+    "upd.busy": "Patiente…",
+    "upd.done": "PresenceChecker mis à jour en v{version}",
+    "upd.checkFail": "Impossible de vérifier les mises à jour : {error}",
+    "upd.fail": "Échec de la mise à jour : {error}",
     "lang.auto": "Auto (Discord)",
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
@@ -344,7 +364,7 @@ const I18N = {
     "filter.deny": "Tous sauf certains",
     "filter.empty": "Liste vide",
     "ph.filterUser": "Pseudo ou ID d'un utilisateur à ajouter",
-    "search.none": "Aucun résultat : tape un pseudo ou colle un ID",
+    "search.none": "Aucun résultat : tape un pseudo ou un bout d'ID, ou colle un ID complet",
     "ph.channelId": "Nom ou ID du salon vocal",
 
     "sec.users": "Personnes suivies",
@@ -368,6 +388,14 @@ const I18N = {
   },
 };
 
+// The plugin file itself, fetched from the official repository only when the user asks for an update
+const PLUGIN_ID = "PresenceChecker";
+const PLUGIN_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js";
+const newer = (a, b) => { // is version a newer than b?
+  const pa = String(a).split(".").map(Number), pb = String(b).split(".").map(Number);
+  for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+  return false;
+};
 const SOUND_IDS = ["user_join", "user_leave", "message1", "discodo", "call_ringing", "user_moved", "reconnect"];
 const MODE_IDS = ["discord", "windows", "both"];
 const FILTER_IDS = ["off", "allow", "deny"];
@@ -1355,6 +1383,34 @@ module.exports = class PresenceChecker {
   }
 
   /** `only: "rules"` renders just the followed channels and people (used by the title bar modal). */
+  localVersion() {
+    return BdApi.Plugins.get(PLUGIN_ID)?.version ?? "?";
+  }
+
+  async fetchPlugin() {
+    const res = await BdApi.Net.fetch(PLUGIN_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const js = await res.text();
+    // refuse anything that does not look like this plugin (error page, captive portal...)
+    const version = /@version\s+([\d.]+)/.exec(js.slice(0, 800))?.[1];
+    if (!/@name\s+PresenceChecker\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports")) throw new Error("unexpected content");
+    return { js, version };
+  }
+
+  /** Read the published version without installing anything. */
+  async checkPluginUpdate() {
+    this.remoteVersion = (await this.fetchPlugin()).version;
+  }
+
+  /** Overwrite the plugin file; BetterDiscord notices the change and reloads the plugin by itself. */
+  async installPluginUpdate() {
+    const { js, version } = await this.fetchPlugin();
+    const fs = require("fs"), path = require("path");
+    fs.writeFileSync(path.join(BdApi.Plugins.folder, "PresenceChecker.plugin.js"), js);
+    this.remoteVersion = null;
+    BdApi.UI.showToast(this.t("upd.done", { version }), { type: "success" });
+  }
+
   getSettingsPanel({ only } = {}) {
     BdApi.DOM.addStyle("PresenceChecker", CSS);
     const cfg = this.cfg;
@@ -1417,7 +1473,7 @@ module.exports = class PresenceChecker {
       const choose = (id) => { pop.style.display = "none"; input.value = ""; onAdd(id); };
       const refresh = () => {
         const q = norm(input.value.trim());
-        items = q.length >= 1 && !isId(q) && search ? search(q).slice(0, 8) : [];
+        items = q.length >= 1 && search ? search(q).slice(0, 8) : [];
         pop.replaceChildren(...items.map((i) => h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id); } },
           i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : null,
           h("div", { style: "min-width:0" }, h("div", { textContent: i.label }), i.sub ? h("div", { class: "pc-desc", textContent: i.sub }) : null))));
@@ -1450,11 +1506,12 @@ module.exports = class PresenceChecker {
       for (const u of Object.values(this.UserStore?.getUsers?.() ?? {})) {
         if (u.bot) continue;
         const hay = norm(`${u.globalName ?? ""} ${u.username ?? ""}`);
-        if (!hay.includes(q)) continue;
+        const idHit = /^\d+$/.test(q) && u.id.includes(q);
+        if (!hay.includes(q) && !idHit) continue;
         let avatar = null;
         try { avatar = u.getAvatarURL?.(undefined, 32, false); } catch {}
         const starts = hay.startsWith(q) || norm(u.username).startsWith(q);
-        out.push({ id: u.id, label: u.globalName || u.username, sub: `@${u.username}${friends.has(u.id) ? " ★" : ""}`, avatar, rank: (friends.has(u.id) ? 0 : 2) + (starts ? 0 : 1) });
+        out.push({ id: u.id, label: u.globalName || u.username, sub: `@${u.username}${friends.has(u.id) ? " ★" : ""}`, avatar, rank: (friends.has(u.id) ? 0 : 2) + (starts || u.id.startsWith(q) ? 0 : 1) });
       }
       return out.sort((a, b) => a.rank - b.rank);
     };
@@ -1464,7 +1521,9 @@ module.exports = class PresenceChecker {
         for (const g of Object.values(this.GuildStore?.getGuilds?.() ?? {})) {
           const chans = this.ChannelStore?.getMutableGuildChannelsForGuild?.(g.id) ?? {};
           for (const c of Object.values(chans)) {
-            if ((c.type === 2 || c.type === 13) && norm(c.name).includes(q)) out.push({ id: c.id, label: c.name, sub: g.name, rank: norm(c.name).startsWith(q) ? 0 : 1 });
+            if (c.type !== 2 && c.type !== 13) continue;
+            const idHit = /^\d+$/.test(q) && c.id.includes(q);
+            if (norm(c.name).includes(q) || idHit) out.push({ id: c.id, label: c.name, sub: g.name, rank: norm(c.name).startsWith(q) || c.id.startsWith(q) ? 0 : 1 });
           }
         }
       } catch (e) { console.warn("[PresenceChecker] channel search failed", e); }
@@ -1483,6 +1542,24 @@ module.exports = class PresenceChecker {
           this.save();
           build(); // re-render the whole panel in the new language
         })));
+
+      // ── plugin update ──
+      const local = this.localVersion(), remote = this.remoteVersion;
+      const hasUpdate = !!remote && newer(remote, local);
+      const updBtn = (label, cls, work, failKey) => {
+        const b = h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: async () => {
+          b.disabled = true; b.textContent = t("upd.busy");
+          try { await work(); }
+          catch (err) { BdApi.UI.showToast(t(failKey, { error: err.message }), { type: "error", timeout: 6000 }); }
+          build();
+        } });
+        return b;
+      };
+      cardGeneral.append(row(t("upd.title"),
+        hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
+        h("div", { class: "pc-sub" },
+          updBtn(t("upd.check"), "ghost", () => this.checkPluginUpdate(), "upd.checkFail"),
+          hasUpdate && updBtn(t("upd.install"), "", () => this.installPluginUpdate(), "upd.fail"))));
 
       // ── notifications ──
       const testSound = (type) => {
