@@ -69,6 +69,6 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 <div align="center">
 
-[← Back to all addons](../../README.md) · [💖 Support](https://paypal.me/molotovah) · © molotovah, all rights reserved
+[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, all rights reserved
 
 </div>

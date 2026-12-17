@@ -96,6 +96,6 @@ EclipseSwitch's *Eclipse look* options set attributes on `<html>`, which you can
 
 <div align="center">
 
-[← Back to all addons](../../README.md) · [💖 Support](https://paypal.me/molotovah) · © molotovah, all rights reserved
+[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, all rights reserved
 
 </div>
