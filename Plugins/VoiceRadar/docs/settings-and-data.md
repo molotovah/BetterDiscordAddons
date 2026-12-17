@@ -5,7 +5,7 @@
 ![General settings](../screenshots/voiceradar-settings-general.png)
 
 - **Language**: follow Discord's language, or force English or French.
-- **Title bar button**: the bell that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
+- **Title bar button**: the radar icon that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
 - **Check for updates automatically**: see below.
 
 ## Updates
@@ -14,7 +14,7 @@
 
 The published version number is read at startup and every 6 hours (switch it off in General). Only that number is read: the plugin file itself is downloaded **only when you click** *Update*. When a newer version exists:
 
-- a **red dot** appears on the bell,
+- a **red dot** appears on the radar icon,
 - the window shows an **Update to vX** button, and
 - *General → Plugin update* has the same button.
 

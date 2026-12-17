@@ -5,7 +5,7 @@ This guide explains every part of the plugin. All pictures are rendered from the
 
 | Page | What it covers |
 | --- | --- |
-| [Getting started](getting-started.md) | Install, first follow, the window and the bell |
+| [Getting started](getting-started.md) | Install, first follow, the window and the radar icon |
 | [Following people and channels](following.md) | Add boxes, search by name or ID, per-person and per-channel options |
 | [Squads](squads.md) | One alert when enough friends are together |
 | [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |

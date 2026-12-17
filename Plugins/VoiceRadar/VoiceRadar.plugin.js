@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.17.3
+ * @version 0.18.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -289,8 +289,17 @@ const I18N = {
 
     "menu.joins": "Notify on joins",
     "menu.leaves": "Notify on leaves",
-    "menu.userJoins": "Follow their voice connections",
-    "menu.userLeaves": "Follow their voice disconnections",
+    "menu.inVoice": "In voice: {channel}",
+    "menu.secAlerts": "Alerts",
+    "menu.conn": "Connections",
+    "menu.disc": "Disconnections",
+    "menu.once": "Next connection (12 h)",
+    "menu.secActions": "Actions",
+    "menu.open": "Open in VoiceRadar",
+    "menu.unfollow": "Stop following",
+    "menu.stNone": "Not followed",
+    "menu.stFollowing": "Following",
+    "menu.stSquads": "{n} squad(s)",
     "menu.allow": "Allow in “{channel}”",
     "menu.ignore": "Ignore in “{channel}”",
   },
@@ -570,8 +579,17 @@ const I18N = {
 
     "menu.joins": "Notifier les arrivées",
     "menu.leaves": "Notifier les départs",
-    "menu.userJoins": "Suivre ses connexions vocales",
-    "menu.userLeaves": "Suivre ses déconnexions vocales",
+    "menu.inVoice": "En vocal : {channel}",
+    "menu.secAlerts": "Alertes",
+    "menu.conn": "Connexions",
+    "menu.disc": "Déconnexions",
+    "menu.once": "Prochaine connexion (12 h)",
+    "menu.secActions": "Actions",
+    "menu.open": "Ouvrir dans VoiceRadar",
+    "menu.unfollow": "Arrêter de suivre",
+    "menu.stNone": "Non suivi",
+    "menu.stFollowing": "Suivi",
+    "menu.stSquads": "{n} groupe(s)",
     "menu.allow": "Autoriser dans « {channel} »",
     "menu.ignore": "Ignorer dans « {channel} »",
   },
@@ -638,7 +656,7 @@ const DEFAULTS = {
   focusGame: false, // focus mode: no alerts while I am playing a game
   focusVoice: false, // focus mode: no alerts while I am in a voice channel
   focusAction: "silent", // "mute" | "silent"
-  updateCheck: true, // look for a newer published version at startup and every 6 hours, to show a dot on the bell
+  updateCheck: true, // look for a newer published version at startup and every 6 hours, to show a dot on the radar button
   hotkeyOn: true, // join the latest alert with a keyboard shortcut
   hotkey: "Ctrl+Shift+J",
   digest: "off", // "off" | "daily" | "weekly"
@@ -916,10 +934,11 @@ const releaseToolbar = () => {
   if (bar && !bar.children.length) bar.remove();
 };
 
-const BELL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>';
+const RADAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/></svg>';
 
 // Inline line icons (24x24 grid, 2px stroke): they follow the text colour
 const ICONS = {
+  radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/>',
   bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
   activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
@@ -1156,7 +1175,7 @@ module.exports = class VoiceRadar {
     releaseToolbar();
     if (!this.cfg.showButton) return;
     const upd = this.updateAvailable();
-    this.button = h("button", { class: `pc-bar-btn${upd ? " has-update" : ""}`, title: upd ? this.t("btn.tipUpdate", { version: upd }) : this.t("btn.tip"), innerHTML: BELL_ICON, onclick: () => this.openSettingsModal() });
+    this.button = h("button", { class: `pc-bar-btn${upd ? " has-update" : ""}`, title: upd ? this.t("btn.tipUpdate", { version: upd }) : this.t("btn.tip"), innerHTML: RADAR_ICON, onclick: () => this.openSettingsModal() });
     if (upd) this.button.append(h("span", { class: "pc-bar-dot" }));
     this.button.style.order = "2";
     getToolbar().append(this.button);
@@ -1174,7 +1193,7 @@ module.exports = class VoiceRadar {
       }
     };
     const body = h("div", { class: "pc-modal-body" });
-    const tabs = [["follow", "bell"], ["activity", "activity"], ["settings", "settings"]];
+    const tabs = [["follow", "radar"], ["activity", "activity"], ["settings", "settings"]];
     const bar = h("div", { class: "pc-tabs", role: "tablist" });
     const show = (id) => {
       this.modalTab = id;
@@ -1979,23 +1998,42 @@ module.exports = class VoiceRadar {
     if (!user) return;
     const children = tree?.props?.children;
     if (!Array.isArray(children)) return;
+    const t = (k, v) => this.t(k, v);
     const rule = this.cfg.users[user.id];
+    const followed = !!(rule && (rule.join || rule.leave));
+    const squads = Object.entries(this.cfg.squads);
+    const inSquads = squads.filter(([, sq]) => sq.members.includes(user.id)).length;
+    const label = (id, text) => ({ type: "text", id, label: text, disabled: true });
+    const dot = (color) => () => BdApi.React.createElement("svg", { width: 18, height: 18, viewBox: "0 0 24 24" }, BdApi.React.createElement("circle", { cx: 12, cy: 12, r: 6, fill: color || "currentColor" }));
+    const items = [];
 
-    const items = [
-      { type: "toggle", id: "pc-u-join", label: this.t("menu.userJoins"), checked: !!rule?.join, action: () => this.setUserFlag(user.id, "join") },
-      { type: "toggle", id: "pc-u-leave", label: this.t("menu.userLeaves"), checked: !!rule?.leave, action: () => this.setUserFlag(user.id, "leave") },
-    ];
+    // live: where this person is right now, with one-click join
+    const cid = this.current.get(user.id);
+    if (cid) {
+      const ch = this.ChannelStore.getChannel(cid);
+      items.push(
+        label("pc-u-live", t("menu.inVoice", { channel: ch?.name ?? cid })),
+        { type: "text", id: "pc-u-join-now", label: t("toast.join"), action: () => this.joinChannel(cid, true) },
+        { type: "text", id: "pc-u-join-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) },
+        { type: "separator" }
+      );
+    }
 
-    items.push({ type: "toggle", id: "pc-u-watch", label: this.t("watch.menu"), checked: this.watchActive(user.id), action: () => this.toggleWatch(user.id) });
+    items.push(
+      label("pc-u-sec-alerts", t("menu.secAlerts")),
+      { type: "toggle", id: "pc-u-join", label: t("menu.conn"), checked: !!rule?.join, action: () => this.setUserFlag(user.id, "join") },
+      { type: "toggle", id: "pc-u-leave", label: t("menu.disc"), checked: !!rule?.leave, action: () => this.setUserFlag(user.id, "leave") },
+      { type: "toggle", id: "pc-u-watch", label: t("menu.once"), checked: this.watchActive(user.id), action: () => this.toggleWatch(user.id) }
+    );
 
     // per-channel allow / ignore lists
-    for (const [cid, cr] of Object.entries(this.cfg.channels)) {
+    for (const [chId, cr] of Object.entries(this.cfg.channels)) {
       if (cr.filterMode === "off") continue;
-      const ch = this.ChannelStore.getChannel(cid);
+      const ch = this.ChannelStore.getChannel(chId);
       items.push({
         type: "toggle",
-        id: `pc-f-${cid}`,
-        label: this.t(cr.filterMode === "allow" ? "menu.allow" : "menu.ignore", { channel: ch?.name ?? cid }),
+        id: `pc-f-${chId}`,
+        label: t(cr.filterMode === "allow" ? "menu.allow" : "menu.ignore", { channel: ch?.name ?? chId }),
         checked: cr.filterUsers.includes(user.id),
         action: () => {
           const i = cr.filterUsers.indexOf(user.id);
@@ -2007,10 +2045,10 @@ module.exports = class VoiceRadar {
     }
 
     // squads: add or remove this person, or start a new squad with them
-    items.push({ type: "separator" });
-    for (const [sid, sq] of Object.entries(this.cfg.squads)) {
+    items.push({ type: "separator" }, label("pc-u-sec-squads", t("menu.squad")));
+    for (const [sid, sq] of squads) {
       items.push({
-        type: "toggle", id: `pc-sq-${sid}`, label: sq.name, checked: sq.members.includes(user.id),
+        type: "toggle", id: `pc-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, checked: sq.members.includes(user.id), icon: dot(sq.color),
         action: () => {
           const i = sq.members.indexOf(user.id);
           if (i >= 0) sq.members.splice(i, 1); else sq.members.push(user.id);
@@ -2020,13 +2058,26 @@ module.exports = class VoiceRadar {
       });
     }
     items.push({
-      type: "text", id: "pc-sq-new", label: this.t("menu.newSquad"),
+      type: "text", id: "pc-sq-new", label: t("menu.newSquad"),
       action: () => { const id = this.createSquad([user.id]); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
     });
 
+    // actions that only make sense once the person is followed
+    if (rule) {
+      items.push(
+        { type: "separator" },
+        label("pc-u-sec-actions", t("menu.secActions")),
+        { type: "toggle", id: "pc-u-vip", label: t("vip.label"), checked: !!rule.vip, action: () => { rule.vip = !rule.vip; this.save(); } },
+        { type: "text", id: "pc-u-open", label: t("menu.open"), action: () => { (this.openRows ??= new Set()).add(`u${user.id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "all"; this.openSettingsModal("follow"); } },
+        { type: "text", id: "pc-u-unfollow", label: t("menu.unfollow"), danger: true, action: () => { delete this.cfg.users[user.id]; delete this.cfg.watchOnce[user.id]; this.save(); } }
+      );
+    }
+
+    // the state shows on the main line, so there is no need to open the submenu to know it
+    const state = [followed ? t("menu.stFollowing") : t("menu.stNone"), inSquads ? t("menu.stSquads", { n: inSquads }) : ""].filter(Boolean).join(" · ");
     children.push(
       BdApi.ContextMenu.buildItem({ type: "separator" }),
-      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", id: "presence-checker-user", items })
+      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", subtext: state, id: "presence-checker-user", items })
     );
   }
 
@@ -2065,7 +2116,7 @@ module.exports = class VoiceRadar {
   /** Read the published version without installing anything. */
   async checkPluginUpdate() {
     this.remoteVersion = (await this.fetchPlugin()).version;
-    this.renderButton?.(); // the bell shows a dot while a newer version exists
+    this.renderButton?.(); // the radar button shows a dot while a newer version exists
     this.refreshModal?.();
   }
 

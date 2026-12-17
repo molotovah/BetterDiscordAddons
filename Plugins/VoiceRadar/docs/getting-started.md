@@ -14,7 +14,7 @@ You can also follow a person: right-click a user and choose **VoiceRadar**. You 
 
 ## The window
 
-Click the **bell** in the title bar (next to the EclipseSwitch button, if you use it). The window has three tabs.
+Click the **radar icon** in the title bar (next to the EclipseSwitch button, if you use it). The window has three tabs.
 
 ![The Following tab](../screenshots/voiceradar-following.png)
 
@@ -28,7 +28,7 @@ Tips:
 
 - Press `/` in the window to jump to the add box.
 - Click a row to open its options; use the arrow keys to move between rows.
-- A **red dot on the bell** means a newer version of the plugin is published, see [updates](settings-and-data.md#updates).
+- A **red dot on the radar icon** means a newer version of the plugin is published, see [updates](settings-and-data.md#updates).
 
 ## What an alert looks like
 
