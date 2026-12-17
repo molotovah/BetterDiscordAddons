@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.18.4
+ * @version 0.18.5
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -146,22 +146,36 @@ const I18N = {
     "tab.activity": "Activity",
     "tab.settings": "Settings",
     "tab.about": "About",
+    "about.nav.changelog": "Changelog",
+    "about.nav.support": "Support",
+    "about.nav.credits": "Credits and license",
     "about.version": "Version {version}",
     "about.tagline": "Know the moment your friends join a voice channel.",
-    "about.changelog": "Changelog",
-    "about.older": "Show older versions",
-    "about.newer": "Hide older versions",
-    "about.support": "Support the project",
-    "about.supportDesc": "VoiceRadar is free. If it saves you from missing a call, a donation keeps the updates coming.",
-    "about.patreon": "Patreon",
-    "about.paypal": "PayPal",
-    "about.credits": "Credits",
-    "about.creditsAuthor": "Created and maintained by molotovah.",
-    "about.creditsBd": "Built for BetterDiscord, thanks to its developers and the plugin community.",
-    "about.license": "License",
-    "about.licenseDesc": "All rights reserved. You may install and use VoiceRadar for personal, non-commercial use and read its source. Copying, modifying, redistributing or reusing the code needs written permission from the author.",
-    "about.licenseFull": "Read the full license",
-    "about.source": "Source code and guide",
+    "cl.title": "Release notes",
+    "cl.latest": "Latest",
+    "cl.installed": "Installed",
+    "cl.changes": "{n} changes",
+    "cl.change": "1 change",
+    "cl.group": "{n} versions",
+    "cl.groupOne": "1 version",
+    "cl.all": "All",
+    "cl.new": "New",
+    "cl.improved": "Improved",
+    "cl.fixed": "Fixed",
+    "cl.updated": "VoiceRadar was updated to v{version}. Here is what changed.",
+    "sup.title": "VoiceRadar is free, made by one person",
+    "sup.desc": "If it saves you from missing a call, a donation pays for the time spent on updates and new features. Every bit helps and is never expected.",
+    "sup.patreon": "Support on Patreon",
+    "sup.paypal": "Donate with PayPal",
+    "sup.bar": "Free and made by one person.",
+    "sup.barBtn": "Support",
+    "cred.title": "Credits",
+    "cred.author": "Created and maintained by molotovah.",
+    "cred.bd": "Built for BetterDiscord, thanks to its developers and the plugin community.",
+    "cred.source": "Source code and guide",
+    "lic.title": "License",
+    "lic.desc": "All rights reserved. You may install and use VoiceRadar for personal, non-commercial use and read its source. Copying, modifying, redistributing or reusing the code needs written permission from the author.",
+    "lic.full": "Read the full license",
     "flt.all": "All",
     "flt.users": "People",
     "flt.channels": "Channels",
@@ -453,22 +467,36 @@ const I18N = {
     "tab.activity": "Activité",
     "tab.settings": "Réglages",
     "tab.about": "À propos",
+    "about.nav.changelog": "Journal",
+    "about.nav.support": "Soutien",
+    "about.nav.credits": "Crédits et licence",
     "about.version": "Version {version}",
     "about.tagline": "Sachez à la seconde où vos amis rejoignent un salon vocal.",
-    "about.changelog": "Journal des modifications",
-    "about.older": "Afficher les versions précédentes",
-    "about.newer": "Masquer les versions précédentes",
-    "about.support": "Soutenir le projet",
-    "about.supportDesc": "VoiceRadar est gratuit. S'il vous évite de rater un appel, un don permet de continuer les mises à jour.",
-    "about.patreon": "Patreon",
-    "about.paypal": "PayPal",
-    "about.credits": "Crédits",
-    "about.creditsAuthor": "Créé et maintenu par molotovah.",
-    "about.creditsBd": "Conçu pour BetterDiscord, merci à ses développeurs et à la communauté des plugins.",
-    "about.license": "Licence",
-    "about.licenseDesc": "Tous droits réservés. Vous pouvez installer et utiliser VoiceRadar à titre personnel et non commercial, et lire son code source. Copier, modifier, redistribuer ou réutiliser le code nécessite l'accord écrit de l'auteur.",
-    "about.licenseFull": "Lire la licence complète",
-    "about.source": "Code source et guide",
+    "cl.title": "Notes de version",
+    "cl.latest": "Dernière",
+    "cl.installed": "Installée",
+    "cl.changes": "{n} modifications",
+    "cl.change": "1 modification",
+    "cl.group": "{n} versions",
+    "cl.groupOne": "1 version",
+    "cl.all": "Tout",
+    "cl.new": "Nouveau",
+    "cl.improved": "Amélioré",
+    "cl.fixed": "Corrigé",
+    "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
+    "sup.title": "VoiceRadar est gratuit, fait par une seule personne",
+    "sup.desc": "S'il vous évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
+    "sup.patreon": "Soutenir sur Patreon",
+    "sup.paypal": "Donner avec PayPal",
+    "sup.bar": "Gratuit et fait par une seule personne.",
+    "sup.barBtn": "Soutenir",
+    "cred.title": "Crédits",
+    "cred.author": "Créé et maintenu par molotovah.",
+    "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à la communauté des plugins.",
+    "cred.source": "Code source et guide",
+    "lic.title": "Licence",
+    "lic.desc": "Tous droits réservés. Vous pouvez installer et utiliser VoiceRadar à titre personnel et non commercial, et lire son code source. Copier, modifier, redistribuer ou réutiliser le code nécessite l'accord écrit de l'auteur.",
+    "lic.full": "Lire la licence complète",
     "flt.all": "Tout",
     "flt.users": "Personnes",
     "flt.channels": "Salons",
@@ -690,6 +718,7 @@ const DEFAULTS = {
   focusGame: false, // focus mode: no alerts while I am playing a game
   focusVoice: false, // focus mode: no alerts while I am in a voice channel
   focusAction: "silent", // "mute" | "silent"
+  lastVersion: "", // version seen at the previous start: the release notes open when it changes
   updateCheck: true, // look for a newer published version at startup and every 6 hours, to show a dot on the radar button
   hotkeyOn: true, // join the latest alert with a keyboard shortcut
   hotkey: "Ctrl+Shift+J",
@@ -817,7 +846,7 @@ const CSS = `
 @media (max-width:700px){.pc-cols.wide-left{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pc-modal *,.pc-root *,.pc-bar-dot{animation:none!important;transition:none!important}}
 .pc-modal-actions{display:flex;align-items:center;gap:12px}
-.pc-modal-body{overflow:auto;padding:16px 18px}
+.pc-modal-body{flex:1;min-height:0;overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--pc-text)}
 .pc-card{background:var(--pc-card2);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .pc-card>h3{margin:0;font-size:16px;font-weight:700;color:var(--pc-strong)}
@@ -930,17 +959,51 @@ const CSS = `
 .pc-btn.ghost{background:var(--pc-line)}
 .pc-btn.danger{background:var(--status-danger,#da373c)}
 .pc-about{display:flex;flex-direction:column;gap:14px}
-.pc-about-hero{display:flex;align-items:center;gap:14px;padding:4px 2px;color:var(--brand-500,#5865f2)}
-.pc-about-name{font-size:22px;font-weight:700;color:var(--pc-strong)}
-.pc-about .pc-group{margin:0}
-.pc-cl{padding:8px 0;border-top:1px solid var(--pc-line)}
-.pc-cl:first-child{border-top:0;padding-top:0}
-.pc-cl-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;color:var(--pc-strong)}
-.pc-cl ul{list-style:disc;margin:0;padding-left:20px;color:var(--pc-text);font-size:13px;line-height:1.5}
-.pc-cl-older{margin-top:0}
+.pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--brand-500,#5865f2)}
+.pc-about-name{font-size:20px;font-weight:700;color:var(--pc-strong);line-height:1.2}
+.pc-about .pc-seg{align-self:flex-start;flex:none}
+.pc-about .pc-seg button{white-space:nowrap;flex:none}
+.pc-about .pc-group{margin:0 0 12px}
+.pc-cl-wrap{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+.pc-cl-rail{position:sticky;top:0;max-height:min(420px,calc(86vh - 330px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;display:flex;flex-direction:column;gap:2px;padding-right:4px}
+.pc-cl-group{font-size:11px;color:var(--text-muted,#949ba4);padding:10px 8px 4px;font-weight:600;letter-spacing:.02em}
+.pc-cl-group:first-child{padding-top:0}
+.pc-cl-item{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--pc-text);padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;text-align:left}
+.pc-cl-item:hover{background:var(--pc-hover)}
+.pc-cl-item.on{background:var(--pc-sel);color:var(--pc-strong)}
+.pc-cl-dot{width:8px;height:8px;border-radius:50%;background:var(--pc-line);flex:none}
+.pc-cl-item.on .pc-cl-dot{background:var(--brand-500,#5865f2);box-shadow:0 0 0 3px rgba(88,101,242,.25)}
+.pc-cl-v{flex:1;min-width:0}
+.pc-cl-n{font-size:11px;font-weight:500;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
+.pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
+.pc-cl-badge.plain{background:var(--pc-card2);color:var(--pc-text)}
+.pc-cl-detail{background:var(--pc-card2);border-radius:12px;padding:18px 22px;min-width:0}
+.pc-cl-title{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.pc-cl-title h2{margin:0;font-size:24px;color:var(--pc-strong)}
+.pc-cl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--pc-line)}
+.pc-cl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pc-line);background:transparent;color:var(--pc-text);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.pc-cl-chip:hover{background:var(--pc-hover)}
+.pc-cl-chip.on{border-color:var(--brand-500,#5865f2);background:rgba(88,101,242,.15);color:var(--pc-strong)}
+.pc-cl-cdot{width:7px;height:7px;border-radius:50%}
+.pc-cl-chip.new .pc-cl-cdot,.pc-cl-type.new::before{background:#4fb3ff}
+.pc-cl-chip.improved .pc-cl-cdot,.pc-cl-type.improved::before{background:#b69cff}
+.pc-cl-chip.fixed .pc-cl-cdot,.pc-cl-type.fixed::before{background:var(--status-positive,#23a55a)}
+.pc-cl-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--pc-line);font-size:14px;line-height:1.45}
+.pc-cl-row:last-child{border-bottom:0}
+.pc-cl-type{display:inline-flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:700;padding-top:2px}
+.pc-cl-type::before{content:"";width:7px;height:7px;border-radius:50%;margin-top:5px;flex:none}
+.pc-cl-type.new{color:#6cc1ff}.pc-cl-type.improved{color:#c3b0ff}.pc-cl-type.fixed{color:#5fd68c}
+.pc-sup-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px;background:var(--pc-card2);border-radius:12px;color:#ff6b9a}
+.pc-sup-card h2{margin:0;font-size:22px;color:var(--pc-strong)}
+.pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
+.pc-sup-btns{justify-content:center;margin-top:6px}
 .pc-credits{display:flex;flex-direction:column;gap:4px;font-size:13px}
 a.pc-btn{display:inline-block;text-decoration:none;color:#fff}
 a.pc-btn.ghost{color:var(--pc-text)}
+a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border-radius:8px}
+.pc-supbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;border-top:1px solid var(--pc-line);background:var(--pc-card2);font-size:13px;color:var(--pc-text)}
+.pc-supbar .pc-heart{color:#ff6b9a;display:inline-flex}
+.pc-supbar a.pc-btn{padding:5px 12px;font-size:12px}
 .pc-btn.sm{padding:4px 10px;font-size:12px}
 .pc-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pc-item-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -1001,24 +1064,42 @@ const RADAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 // Inline line icons (24x24 grid, 2px stroke): they follow the text colour
 // ───────────────────────── changelog ─────────────────────────
 
+const PATREON_URL = "https://www.patreon.com/molotovah";
+const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
-const CHANGELOG = [
-  { v: "0.18.4", d: "2026-12-18", en: ["New About tab: changelog, support, credits and license"],
-    fr: ["Nouvel onglet À propos : journal des modifications, soutien, crédits et licence"] },
-  { v: "0.18.3", d: "2026-12-18", en: ["The alert toast no longer covers the message bar buttons"],
-    fr: ["Le toast d'alerte ne cache plus les boutons de la barre de message"] },
-  { v: "0.18.2", d: "2026-12-18", en: ["Colours follow Discord's current theme", "History list no longer has a scrollbar inside the window", "Tidier sound settings"],
-    fr: ["Les couleurs suivent le thème actuel de Discord", "La liste d'historique n'a plus de barre de défilement imbriquée", "Réglages de sons mieux rangés"] },
-  { v: "0.18.0", d: "2026-12-18", en: ["Richer right-click menu on a member: live state, Join and Join muted, sections, priority, open in VoiceRadar, stop following", "Radar icon for the title bar button"],
-    fr: ["Menu clic droit enrichi sur un membre : état en direct, Rejoindre et Rejoindre muet, sections, priorité, ouvrir dans VoiceRadar, arrêter de suivre", "Icône radar pour le bouton de la barre de titre"] },
-  { v: "0.17.0", d: "2026-12-17", en: ["PresenceChecker is now VoiceRadar", "Search by name or ID in every list and channel field", "Your settings are migrated from the old name"],
-    fr: ["PresenceChecker devient VoiceRadar", "Recherche par nom ou ID dans chaque liste et champ de salon", "Vos réglages sont repris depuis l'ancien nom"] },
-  { v: "0.16.0", d: "2026-12-17", en: ["Squads can count members per channel or per server", "One-click plugin updates from the update pill"],
-    fr: ["Les groupes peuvent compter les membres par salon ou par serveur", "Mise à jour du plugin en un clic depuis la pastille"] },
-  { v: "0.15.0", d: "2026-12-17", en: ["New interface: one Following list with a live strip, Activity and Settings tabs"],
-    fr: ["Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"] },
-  { v: "0.13.0", d: "2026-12-17", en: ["Voice sessions and durations, priority people, notify once, absence alert", "Test and stop buttons next to every sound picker"],
-    fr: ["Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence", "Boutons Tester et Arrêter à côté de chaque choix de son"] },
+const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.18.5", d: "2026-12-18", c: [
+    ["n", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
+    ["n", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"],
+    ["i", "Support buttons are always visible at the bottom of the window", "Les boutons de soutien restent visibles en bas de la fenêtre"]] },
+  { v: "0.18.4", d: "2026-12-18", c: [
+    ["n", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]] },
+  { v: "0.18.3", d: "2026-12-18", c: [
+    ["f", "The alert toast no longer covers the message bar buttons", "Le toast d'alerte ne cache plus les boutons de la barre de message"]] },
+  { v: "0.18.2", d: "2026-12-18", c: [
+    ["i", "Colours follow Discord's current theme", "Les couleurs suivent le thème actuel de Discord"],
+    ["f", "History list no longer has a scrollbar inside the window", "La liste d'historique n'a plus de barre de défilement imbriquée"],
+    ["f", "Sound settings no longer cut off the sound names and the volume", "Les réglages de sons ne coupent plus les noms et le volume"]] },
+  { v: "0.18.1", d: "2026-12-18", c: [
+    ["i", "Squad entries of the member menu are cleaner", "Les entrées de groupes du menu d'un membre sont plus nettes"]] },
+  { v: "0.18.0", d: "2026-12-18", c: [
+    ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal"],
+    ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"],
+    ["i", "Member menu is split into Alerts, Squads and Actions sections", "Le menu d'un membre est découpé en sections Alertes, Groupes et Actions"],
+    ["i", "Radar icon for the title bar button and the Following tab", "Icône radar pour le bouton de la barre de titre et l'onglet Suivi"]] },
+  { v: "0.17.0", d: "2026-12-17", c: [
+    ["n", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, vos réglages sont repris"],
+    ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]] },
+  { v: "0.16.0", d: "2026-12-17", c: [
+    ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur"],
+    ["n", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]] },
+  { v: "0.15.0", d: "2026-12-17", c: [
+    ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"]] },
+  { v: "0.14.0", d: "2026-12-17", c: [
+    ["i", "Collapsible one-line rows for channels, people and squads", "Lignes repliables sur une ligne pour salons, personnes et groupes"]] },
+  { v: "0.13.0", d: "2026-12-17", c: [
+    ["n", "Voice sessions and durations, priority people, notify once, absence alert", "Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence"],
+    ["n", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]] },
 ];
 
 const ICONS = {
@@ -1237,10 +1318,29 @@ module.exports = class VoiceRadar {
     this.updStart = setTimeout(checkUpdate, 15000);
     this.updTimer = setInterval(checkUpdate, 6 * 3600000);
 
+    // after an update, show what changed
+    const cur = this.localVersion(), prev = this.cfg.lastVersion;
+    if (prev !== cur) {
+      this.cfg.lastVersion = cur;
+      this.save();
+      if (prev && newer(cur, prev)) this.clTimer = setTimeout(() => this.openChangelog(), 5000);
+    }
+
     // absence alerts and activity summaries are checked from time to time
     const tick = () => { this.checkAbsence(); this.checkDigest(); };
     this.tickStart = setTimeout(tick, 30000);
     this.tickTimer = setInterval(tick, 10 * 60000);
+  }
+
+  /** Open the window on the release notes of the installed version. */
+  openChangelog() {
+    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" });
+    ui.about = "changelog";
+    ui.clv = this.localVersion();
+    ui.clf = "all";
+    this.modalTab = "about";
+    if (this.modal) this.refreshModal?.(); else this.openSettingsModal("about");
+    BdApi.UI.showToast(this.t("cl.updated", { version: ui.clv }), { type: "info" });
   }
 
   /** Join the voice channel of the latest alert (kept for 30 minutes). */
@@ -1300,8 +1400,12 @@ module.exports = class VoiceRadar {
       catch (err) { BdApi.UI.showToast(this.t("upd.fail", { error: err.message }), { type: "error", timeout: 6000 }); pill.disabled = false; this.refreshModal?.(); }
     } });
     const closeBtn = h("button", { class: "pc-toast-x", onclick: close }, icon("x", 16));
+    // donation strip, visible on every tab
+    const supBar = h("div", { class: "pc-supbar" });
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
+      supBar.replaceChildren(h("span", { class: "pc-heart" }, icon("heart", 16)), h("span", { textContent: this.t("sup.bar") }),
+        h("a", { class: "pc-btn", href: PATREON_URL, target: "_blank", rel: "noreferrer noopener", textContent: `♥ ${this.t("sup.barBtn")}` }));
       title.textContent = "VoiceRadar";
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
@@ -1315,7 +1419,8 @@ module.exports = class VoiceRadar {
       h("div", { class: "pc-modal", role: "dialog", "aria-label": "VoiceRadar" },
         h("div", { class: "pc-modal-head" }, h("div", { class: "pc-sub" }, title, pill), closeBtn),
         bar,
-        body));
+        body,
+        supBar));
     this.modalTab = tab;
     this.refreshModal();
     document.addEventListener("keydown", onKey, true);
@@ -1326,6 +1431,7 @@ module.exports = class VoiceRadar {
     this.stopSounds?.();
     clearTimeout(this.tickStart);
     clearTimeout(this.updStart);
+    clearTimeout(this.clTimer);
     clearInterval(this.updTimer);
     clearInterval(this.tickTimer);
     document.removeEventListener("keydown", this.keyHandler, true);
@@ -2691,30 +2797,81 @@ module.exports = class VoiceRadar {
           : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
     };
 
-    // ── about: changelog, support, credits, license ──
+    // ── about: release notes, support, credits and license ──
     const link = (label, href, cls = "") => h("a", { class: `pc-btn ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
+    const CL_TYPES = { n: "new", i: "improved", f: "fixed" };
     const aboutView = () => {
-      const wrap = h("div", { class: "pc-about" });
-      const entry = (c, i) => h("div", { class: `pc-cl${i === 0 ? " latest" : ""}` },
-        h("div", { class: "pc-cl-head" }, h("b", { textContent: `v${c.v}` }), h("span", { class: "pc-desc", textContent: c.d })),
-        h("ul", {}, ...(this.lang() === "fr" ? c.fr : c.en).map((x) => h("li", { textContent: x }))));
-      const older = h("div", { class: "pc-cl-older", style: "display:none" }, ...CHANGELOG.slice(3).map((c, i) => entry(c, i + 3)));
-      const toggle = h("button", { class: "pc-btn ghost sm", textContent: t("about.older") });
-      toggle.onclick = () => { const o = older.style.display === "none"; older.style.display = o ? "" : "none"; toggle.textContent = t(o ? "about.newer" : "about.older"); };
-      wrap.append(
-        h("div", { class: "pc-about-hero" }, icon("radar", 40),
+      ui.about ??= "changelog";
+      const lang = this.lang() === "fr" ? 2 : 1;
+      const installed = this.localVersion();
+      const holder = h("div", { class: "pc-about-body" });
+
+      const changelogView = () => {
+        if (!CHANGELOG.some((c) => c.v === ui.clv)) ui.clv = CHANGELOG.some((c) => c.v === installed) ? installed : CHANGELOG[0].v;
+        const rail = h("nav", { class: "pc-cl-rail", "aria-label": t("cl.title") });
+        const detail = h("div", { class: "pc-cl-detail" });
+        const minorOf = (v) => v.split(".").slice(0, 2).join(".");
+        const select = (v) => { ui.clv = v; ui.clf = "all"; drawRail(); drawDetail(); detail.scrollTop = 0; };
+        const drawRail = () => {
+          rail.replaceChildren();
+          let last = "";
+          for (const c of CHANGELOG) {
+            if (minorOf(c.v) !== last) {
+              last = minorOf(c.v);
+              const n = CHANGELOG.filter((x) => minorOf(x.v) === last).length;
+              rail.append(h("div", { class: "pc-cl-group", textContent: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }));
+            }
+            const b = h("button", { class: `pc-cl-item${c.v === ui.clv ? " on" : ""}`, onclick: () => select(c.v) },
+              h("span", { class: "pc-cl-dot" }), h("span", { class: "pc-cl-v", textContent: `v${c.v}` }),
+              c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
+              h("span", { class: "pc-cl-n", textContent: String(c.c.length) }));
+            rail.append(b);
+          }
+        };
+        const drawDetail = () => {
+          const c = CHANGELOG.find((x) => x.v === ui.clv);
+          const filter = ui.clf ?? "all";
+          const count = (k) => c.c.filter((x) => x[0] === k).length;
+          const chips = h("div", { class: "pc-cl-chips" });
+          for (const k of ["all", "n", "i", "f"]) {
+            const n = k === "all" ? c.c.length : count(k);
+            if (k !== "all" && !n) continue;
+            chips.append(h("button", { class: `pc-cl-chip ${CL_TYPES[k] ?? "all"}${filter === k ? " on" : ""}`, onclick: () => { ui.clf = k; drawDetail(); } },
+              k === "all" ? null : h("span", { class: "pc-cl-cdot" }), t(`cl.${CL_TYPES[k] ?? "all"}`), h("span", { class: "pc-cl-n", textContent: String(n) })));
+          }
+          detail.replaceChildren(
+            h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
+              c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
+              c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
+            h("div", { class: "pc-desc", textContent: `${c.c.length === 1 ? t("cl.change") : t("cl.changes", { n: c.c.length })} · ${c.d}` }),
+            chips,
+            ...c.c.filter((x) => filter === "all" || x[0] === filter).map((x) =>
+              h("div", { class: "pc-cl-row" }, h("span", { class: `pc-cl-type ${CL_TYPES[x[0]]}`, textContent: t(`cl.${CL_TYPES[x[0]]}`) }), h("span", { class: "pc-cl-text", textContent: x[lang] }))));
+        };
+        drawRail(); drawDetail();
+        return h("div", { class: "pc-cl-wrap" }, rail, detail);
+      };
+
+      const supportView = () => h("div", { class: "pc-sup-card" },
+        icon("heart", 36),
+        h("h2", { textContent: t("sup.title") }),
+        h("div", { class: "pc-desc", textContent: t("sup.desc") }),
+        h("div", { class: "pc-sub pc-sup-btns" }, link(`♥ ${t("sup.patreon")}`, PATREON_URL, "big"), link(t("sup.paypal"), PAYPAL_URL, "big ghost")));
+
+      const creditsView = () => h("div", { class: "pc-cred" },
+        group(t("cred.title"), [h("div", { class: "pc-pad pc-credits" }, h("div", { textContent: t("cred.author") }), h("div", { textContent: t("cred.bd") }),
+          h("div", { class: "pc-sub", style: "margin-top:6px" }, link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/VoiceRadar`, "ghost sm")))]),
+        group(t("lic.title"), [h("div", { class: "pc-pad" }, h("div", { class: "pc-desc", textContent: t("lic.desc") }),
+          h("div", { class: "pc-sub", style: "margin-top:10px" }, link(t("lic.full"), `${REPO_URL}/blob/main/LICENSE`, "ghost sm")))]));
+
+      const views = { changelog: changelogView, support: supportView, credits: creditsView };
+      const nav = seg({ changelog: t("about.nav.changelog"), support: t("about.nav.support"), credits: t("about.nav.credits") }, ui.about, (v) => { ui.about = v; holder.replaceChildren(views[v]()); });
+      holder.append(views[ui.about]());
+      return h("div", { class: "pc-about" },
+        h("div", { class: "pc-about-hero" }, icon("radar", 34),
           h("div", {}, h("div", { class: "pc-about-name", textContent: "VoiceRadar" }),
-            h("div", { class: "pc-desc", textContent: `${t("about.version", { version: this.localVersion() })} · molotovah` }),
-            h("div", { class: "pc-desc", textContent: t("about.tagline") }))),
-        group(t("about.changelog"), [h("div", { class: "pc-pad" }, ...CHANGELOG.slice(0, 3).map(entry), older, CHANGELOG.length > 3 ? toggle : null)]),
-        group(t("about.support"), [h("div", { class: "pc-pad" }, h("div", { class: "pc-desc", textContent: t("about.supportDesc") }),
-          h("div", { class: "pc-sub", style: "margin-top:10px" }, link(`♥ ${t("about.patreon")}`, "https://www.patreon.com/molotovah"), link(t("about.paypal"), "https://paypal.me/molotovah", "ghost")))]),
-        group(t("about.credits"), [h("div", { class: "pc-pad pc-credits" },
-          h("div", { textContent: t("about.creditsAuthor") }), h("div", { textContent: t("about.creditsBd") }),
-          h("div", { class: "pc-sub", style: "margin-top:6px" }, link(t("about.source"), `${REPO_URL}/tree/main/Plugins/VoiceRadar`, "ghost sm")))]),
-        group(t("about.license"), [h("div", { class: "pc-pad" }, h("div", { class: "pc-desc", textContent: t("about.licenseDesc") }),
-          h("div", { class: "pc-sub", style: "margin-top:10px" }, link(t("about.licenseFull"), `${REPO_URL}/blob/main/LICENSE`, "ghost sm")))]));
-      return wrap;
+            h("div", { class: "pc-desc", textContent: `${t("about.version", { version: installed })} · molotovah` }))),
+        nav, holder);
     };
 
     // ── history ──

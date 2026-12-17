@@ -23,7 +23,7 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | **Following** | Everything you follow: people, channels and squads, with a live "in voice now" strip |
 | **Activity** | Statistics, learned habits and the history of recent events |
 | **Settings** | Five categories: Notifications, Sounds, Quiet & focus, Smart alerts, General |
-| **About** | Changelog, ways to support the project, credits and the license |
+| **About** | Release notes (browsed by version, opened automatically after an update), ways to support the project, credits and the license |
 
 Tips:
 
