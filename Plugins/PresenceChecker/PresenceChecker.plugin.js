@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.12.0
+ * @version 0.13.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -148,6 +148,47 @@ const I18N = {
     "sound.test": "Test",
     "sound.stop": "Stop",
     "tab.activity": "Activity",
+    "stats.time": "Time in voice",
+    "stats.avg": "Avg. session",
+    "stats.byTime": "Duration",
+    "stats.together": "Time with you",
+    "stats.heat": "Busiest slots (everyone followed)",
+    "watch.menu": "Notify me on their next connection (12 h)",
+    "watch.alert": "{name} is here: {where}",
+    "watch.title": "You wanted a heads-up",
+    "watch.row": "Notify once",
+    "watch.rowDesc": "One alert on their next connection in the next 12 hours, whatever the rules.",
+    "vip.label": "Priority",
+    "vip.desc": "Always alert, even during quiet hours, focus mode or Do Not Disturb.",
+    "vip.color": "Colour",
+    "sec.smart": "Smart alerts",
+    "absence.on": "Absence alert",
+    "absence.desc": "Warn when someone you follow regularly has not been in voice for a while.",
+    "absence.days": "Days without a connection",
+    "absence.alert": "{name} has not been in voice for {days} days",
+    "absence.title": "Absence",
+    "focus.game": "Focus while I am playing",
+    "focus.voice": "Focus while I am in a voice channel",
+    "focus.desc": "Followed people with the Priority option still get through.",
+    "focus.action": "Focus action",
+    "hotkey.on": "Join shortcut",
+    "hotkey.desc": "Joins the latest alert from anywhere in Discord. Click the box, then press the new shortcut.",
+    "hotkey.none": "No recent alert to join",
+    "digest.label": "Activity summary",
+    "digest.desc": "A notification with the joins, time in voice and busiest slot since the last summary.",
+    "digest.off": "Off",
+    "digest.daily": "Daily",
+    "digest.weekly": "Weekly",
+    "digest.hour": "Send after (hour)",
+    "digest.title.daily": "Daily summary",
+    "digest.title.weekly": "Weekly summary",
+    "digest.joins": "{n} connections",
+    "digest.time": "{t} in voice",
+    "digest.top": "Most active: {name}",
+    "digest.peak": "Peak: {when}",
+    "data.csvStats": "Stats (CSV)",
+    "data.csvHistory": "History (CSV)",
+    "data.csvCopied": "CSV copied to the clipboard",
     "sound.volume": "Volume",
     "test.discord": "Sound played through the Discord module",
     "test.builtin": "Built-in beep played",
@@ -343,6 +384,47 @@ const I18N = {
     "sound.test": "Tester",
     "sound.stop": "Stop",
     "tab.activity": "Activité",
+    "stats.time": "Temps en vocal",
+    "stats.avg": "Session moyenne",
+    "stats.byTime": "Durée",
+    "stats.together": "Temps avec toi",
+    "stats.heat": "Créneaux les plus actifs (tous les suivis)",
+    "watch.menu": "Me prévenir à sa prochaine connexion (12 h)",
+    "watch.alert": "{name} est là : {where}",
+    "watch.title": "Tu voulais être prévenu",
+    "watch.row": "Prévenir une fois",
+    "watch.rowDesc": "Une alerte à sa prochaine connexion dans les 12 heures, quelles que soient les règles.",
+    "vip.label": "Prioritaire",
+    "vip.desc": "Alerte toujours, même pendant les heures calmes, le mode concentration ou Ne pas déranger.",
+    "vip.color": "Couleur",
+    "sec.smart": "Alertes intelligentes",
+    "absence.on": "Alerte d'absence",
+    "absence.desc": "Prévient quand une personne suivie régulièrement n'est pas venue en vocal depuis un moment.",
+    "absence.days": "Jours sans connexion",
+    "absence.alert": "{name} n'est pas venu en vocal depuis {days} jours",
+    "absence.title": "Absence",
+    "focus.game": "Concentration quand je joue",
+    "focus.voice": "Concentration quand je suis en vocal",
+    "focus.desc": "Les personnes suivies avec l'option Prioritaire passent quand même.",
+    "focus.action": "Action en concentration",
+    "hotkey.on": "Raccourci pour rejoindre",
+    "hotkey.desc": "Rejoint la dernière alerte depuis n'importe où dans Discord. Clique dans la case puis tape le nouveau raccourci.",
+    "hotkey.none": "Aucune alerte récente à rejoindre",
+    "digest.label": "Résumé d'activité",
+    "digest.desc": "Une notification avec les connexions, le temps en vocal et le créneau le plus actif depuis le dernier résumé.",
+    "digest.off": "Désactivé",
+    "digest.daily": "Quotidien",
+    "digest.weekly": "Hebdomadaire",
+    "digest.hour": "Envoyer après (heure)",
+    "digest.title.daily": "Résumé du jour",
+    "digest.title.weekly": "Résumé de la semaine",
+    "digest.joins": "{n} connexions",
+    "digest.time": "{t} en vocal",
+    "digest.top": "Plus actif : {name}",
+    "digest.peak": "Pic : {when}",
+    "data.csvStats": "Stats (CSV)",
+    "data.csvHistory": "Historique (CSV)",
+    "data.csvCopied": "CSV copié dans le presse-papiers",
     "sound.volume": "Volume",
     "test.discord": "Son joué via le module Discord",
     "test.builtin": "Bip intégré joué",
@@ -425,6 +507,14 @@ const toMinutes = (hhmm) => {
   return (hh || 0) * 60 + (mm || 0);
 };
 
+/** "Ctrl+Shift+J"-style description of a keyboard event; empty until a modifier and a real key are pressed. */
+const comboOf = (e) => {
+  if (["Control", "Shift", "Alt", "Meta"].includes(e.key)) return "";
+  const mods = [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Meta"].filter(Boolean);
+  if (!mods.length) return "";
+  return [...mods, e.key.length === 1 ? e.key.toUpperCase() : e.key].join("+");
+};
+
 const DEFAULTS = {
   channels: {}, // channelId -> { join, leave, filterMode, filterUsers[] }
   users: {}, // userId -> { join, leave }
@@ -451,6 +541,16 @@ const DEFAULTS = {
   quietWeStart: "00:00",
   quietWeEnd: "10:00",
   quietAction: "mute", // "mute" | "silent" (toast without sound)
+  watchOnce: {}, // userId -> expiry timestamp: one alert on their next connection
+  absenceOn: false, // warn when a followed regular has not joined voice for a while
+  absenceDays: 7,
+  focusGame: false, // focus mode: no alerts while I am playing a game
+  focusVoice: false, // focus mode: no alerts while I am in a voice channel
+  focusAction: "silent", // "mute" | "silent"
+  hotkeyOn: true, // join the latest alert with a keyboard shortcut
+  hotkey: "Ctrl+Shift+J",
+  digest: "off", // "off" | "daily" | "weekly"
+  digestHour: 20,
 };
 
 const CSS = `
@@ -472,7 +572,7 @@ const CSS = `
 .pc-stat-name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-stat-track{height:5px;border-radius:3px;background:var(--background-tertiary,#1e1f22);overflow:hidden}
 .pc-stat-track i{display:block;height:100%;border-radius:3px;background:var(--brand-500,#5865f2)}
-.pc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .pc-tile{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--brand-500,#5865f2)}
 .pc-tile.join{border-left-color:var(--status-positive,#23a55a)}
 .pc-tile.leave{border-left-color:var(--status-danger,#da373c)}
@@ -531,6 +631,7 @@ const CSS = `
 .pc-squad-name:hover,.pc-squad-name:focus{border-color:var(--background-modifier-accent,#4e5058);background:var(--background-secondary,#2b2d31)}
 .pc-palette{display:flex;gap:6px}
 .pc-swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
+.pc-swatch.none{background:var(--background-modifier-accent,#4e5058)}
 .pc-swatch.on{border-color:var(--text-normal,#fff);box-shadow:0 0 0 2px var(--background-tertiary,#1e1f22) inset}
 .pc-sw-label{display:flex}
 .pc-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:var(--background-secondary,#2b2d31);font-size:13px}
@@ -592,11 +693,13 @@ const CSS = `
 .pc-history{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--background-tertiary,#1e1f22);border-radius:6px;padding:8px 10px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--brand-500,#5865f2)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:48px;font-variant-numeric:tabular-nums}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
 .pc-toasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .pc-toast{pointer-events:auto;display:flex;gap:10px;align-items:center;min-width:260px;max-width:360px;padding:10px 12px;border-radius:8px;background:var(--background-floating,#111214);color:var(--text-normal,#dbdee1);box-shadow:0 8px 24px rgba(0,0,0,.45);border-left:4px solid var(--brand-500,#5865f2);animation:pc-in .18s ease-out}
 .pc-toast.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-toast.info{border-left-color:var(--brand-500,#5865f2)}
 .pc-toast img{width:36px;height:36px;border-radius:50%;flex:none}
 .pc-toast-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pc-toast-title{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted,#949ba4)}
@@ -644,8 +747,13 @@ module.exports = class PresenceChecker {
     this.dirty = new Set();
     this.habits = load("habits") ?? { users: {} };
     this.cfg.squads = { ...(saved.squads ?? {}) };
-    this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0) };
-    this.stats.byDay ??= Array(7).fill(0); // added in 0.12.0: stats saved by older versions have no day counters
+    this.cfg.watchOnce = { ...(saved.watchOnce ?? {}) };
+    this.stats = load("stats") ?? this.emptyStats();
+    // counters added in 0.12.0 / 0.13.0: stats saved by older versions do not have them
+    this.stats.byDay ??= Array(7).fill(0);
+    this.stats.time ??= { ms: 0, n: 0 };
+    this.stats.together ??= {};
+    this.digest = load("digest") ?? null; // stats snapshot taken at the last activity summary
 
     // migrate settings from older versions
     if (!load("cfg")) {
@@ -661,6 +769,10 @@ module.exports = class PresenceChecker {
       const oldName = load("soundName");
       if (oldName) this.cfg.soundJoin = oldName;
     }
+  }
+
+  emptyStats() {
+    return { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: {} };
   }
 
   newChannelRule(extra = {}) {
@@ -689,7 +801,7 @@ module.exports = class PresenceChecker {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
-    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, { stats: this.stats, history: this.history, habits: this.habits }[key]);
+    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest }[key]);
     this.dirty.clear();
   }
 
@@ -757,6 +869,9 @@ module.exports = class PresenceChecker {
     this.liveListeners = new Set(); // settings panels that want to refresh when someone joins or leaves voice
     this.liveRefresh = () => { for (const f of [...this.liveListeners]) f(); };
     this.seedSquads();
+    this.sessions = new Map(); // userId -> { cid, start } for people we watch, to measure voice sessions
+    this.togetherSince = new Map(); // userId -> timestamp since they share my voice channel
+    this.syncTogether();
     this.handler = ({ voiceStates }) => {
       if (!voiceStates?.length) return;
       const me = this.UserStore.getCurrentUser()?.id;
@@ -770,13 +885,17 @@ module.exports = class PresenceChecker {
 
         if (uid === me || prev === next) continue;
         if (settling) continue;
-        if (prev) { this.consider(uid, prev, "leave"); this.squadLeft(prev); }
+        const dur = prev ? this.endSession(uid, prev) : 0;
+        if (next) this.startSession(uid, next);
+        if (prev) { this.consider(uid, prev, "leave", dur); this.squadLeft(prev); }
         if (next) {
           this.consider(uid, next, "join"); // before learn(): "unusual" compares with what was known until now
           this.squadJoined(uid, next);
+          this.checkWatch(uid, next);
           this.learn(uid);
         }
       }
+      this.syncTogether();
       this.liveRefresh?.();
     };
     this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handler);
@@ -786,6 +905,31 @@ module.exports = class PresenceChecker {
     BdApi.ContextMenu.patch("channel-context", this.channelPatch);
     BdApi.ContextMenu.patch("user-context", this.userPatch);
     this.renderButton();
+
+    // join the latest alert from the keyboard
+    this.keyHandler = (e) => {
+      if (!this.cfg.hotkeyOn || e.repeat || comboOf(e) !== this.cfg.hotkey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.joinLastAlert();
+    };
+    document.addEventListener("keydown", this.keyHandler, true);
+
+    // absence alerts and activity summaries are checked from time to time
+    const tick = () => { this.checkAbsence(); this.checkDigest(); };
+    this.tickStart = setTimeout(tick, 30000);
+    this.tickTimer = setInterval(tick, 10 * 60000);
+  }
+
+  /** Join the voice channel of the latest alert (kept for 30 minutes). */
+  joinLastAlert() {
+    const a = this.lastAlert;
+    if (!a || Date.now() - a.ts > 30 * 60000 || !this.ChannelStore.getChannel(a.cid)) {
+      BdApi.UI.showToast(this.t("hotkey.none"), { type: "info" });
+      return;
+    }
+    this.joinChannel(a.cid, true);
+    this.lastAlert = null;
   }
 
   /** Quick access button in the shared title bar toolbar. */
@@ -856,6 +1000,10 @@ module.exports = class PresenceChecker {
 
   stop() {
     this.stopSounds?.();
+    clearTimeout(this.tickStart);
+    clearInterval(this.tickTimer);
+    document.removeEventListener("keydown", this.keyHandler, true);
+    this.closeSessions?.();
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
     this.liveRefresh = null;
     this.flush();
@@ -884,7 +1032,7 @@ module.exports = class PresenceChecker {
     return true;
   }
 
-  consider(uid, channelId, type) {
+  consider(uid, channelId, type, dur = 0) {
     const cr = this.cfg.channels[channelId];
     const ur = this.cfg.users[uid];
     const okChannel = cr && cr[type] && this.passFilter(cr, uid);
@@ -893,7 +1041,7 @@ module.exports = class PresenceChecker {
     if (!okChannel && !okUser) return;
 
     // the history and the stats record every matching event, even those muted by the rules below
-    this.record(uid, channelId, type);
+    this.record(uid, channelId, type, dur);
     this.recordStats(uid, channelId, type);
 
     // "only if at least N people are connected" applies to the channel rule, never to a followed person
@@ -911,50 +1059,130 @@ module.exports = class PresenceChecker {
     this.lastNotif.set(key, now);
 
     const unusual = type === "join" && this.isUnusual(uid);
-    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type, sound, { unusual });
+    const vip = !!(okUser && ur.vip), color = (okUser && ur.color) || "";
+    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type, sound, { unusual, vip, color });
 
     // anti-spam: merge events that happen close together
     const bk = `${channelId}|${type}`;
     let b = this.buckets.get(bk);
     if (!b) {
-      b = { users: new Set(), timer: null, unusual: false };
+      b = { users: new Set(), timer: null, unusual: false, vip: false, color: "" };
       b.timer = setTimeout(() => {
         this.buckets.delete(bk);
-        this.deliver([...b.users], channelId, type, sound, { unusual: b.unusual });
+        this.deliver([...b.users], channelId, type, sound, { unusual: b.unusual, vip: b.vip, color: b.users.size === 1 ? b.color : "" });
       }, this.cfg.batchSecs * 1000);
       this.buckets.set(bk, b);
     }
     b.users.add(uid);
     b.unusual ||= unusual;
+    if (vip) { b.vip = true; b.color ||= color; }
+  }
+
+  statUser(uid) {
+    const u = (this.stats.byUser[uid] ??= { name: this.userName(uid), join: 0, leave: 0, ms: 0 });
+    u.name = this.userName(uid);
+    return u;
+  }
+
+  statChannel(cid) {
+    const channel = this.ChannelStore.getChannel(cid);
+    const c = (this.stats.byChannel[cid] ??= { name: channel?.name ?? cid, join: 0, leave: 0, ms: 0 });
+    c.name = channel?.name ?? c.name;
+    return c;
   }
 
   /** Cumulative counters behind the Statistics card. */
   recordStats(uid, channelId, type) {
     const st = this.stats;
-    const channel = this.ChannelStore.getChannel(channelId);
-    const u = (st.byUser[uid] ??= { name: this.userName(uid), join: 0, leave: 0 });
-    u.name = this.userName(uid);
-    u[type]++;
-    const c = (st.byChannel[channelId] ??= { name: channel?.name ?? channelId, join: 0, leave: 0 });
-    c.name = channel?.name ?? c.name;
-    c[type]++;
+    this.statUser(uid)[type]++;
+    this.statChannel(channelId)[type]++;
     if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; }
     this.saveStats();
   }
 
-  /** "mute" | "silent" while quiet hours apply, otherwise null. */
+  // ───────────────────────── voice sessions ─────────────────────────
+
+  /** Do we follow this person here (their own rule, the channel's rule or a squad)? Only those get timed. */
+  isWatched(uid, cid) {
+    const ur = this.cfg.users[uid], cr = this.cfg.channels[cid];
+    return !!((ur && (ur.join || ur.leave)) || (cr && (cr.join || cr.leave)) || this.isTracked(uid));
+  }
+
+  startSession(uid, cid) {
+    if (this.isWatched(uid, cid)) this.sessions.set(uid, { cid, start: Date.now() });
+    else this.sessions.delete(uid);
+  }
+
+  /** Close the session of `uid` in `cid`; returns its duration in ms (0 when none was being timed). */
+  endSession(uid, cid) {
+    const s = this.sessions.get(uid);
+    if (!s || s.cid !== cid) return 0;
+    this.sessions.delete(uid);
+    const dur = Date.now() - s.start;
+    if (dur < 2000) return 0;
+    const st = this.stats;
+    st.time.ms += dur; st.time.n++;
+    this.statUser(uid).ms += dur;
+    this.statChannel(cid).ms += dur;
+    this.saveStats();
+    return dur;
+  }
+
+  /** Time spent in the same voice channel as me, for the people I follow. */
+  syncTogether() {
+    const me = this.UserStore?.getCurrentUser()?.id;
+    const mine = me ? this.current.get(me) : null;
+    const now = Date.now();
+    for (const [uid, since] of [...this.togetherSince]) {
+      if (mine && this.current.get(uid) === mine) continue;
+      this.togetherSince.delete(uid);
+      const ms = now - since;
+      if (ms >= 2000) { this.stats.together[uid] = (this.stats.together[uid] ?? 0) + ms; this.saveStats(); }
+    }
+    if (!mine) return;
+    for (const [uid, cid] of this.current) {
+      if (uid !== me && cid === mine && !this.togetherSince.has(uid) && this.isTracked(uid)) this.togetherSince.set(uid, now);
+    }
+  }
+
+  /** Called on stop: bank every running timer so a reload does not lose them. */
+  closeSessions() {
+    for (const [uid, s] of [...this.sessions]) this.endSession(uid, s.cid);
+    this.current?.delete(this.UserStore?.getCurrentUser()?.id); // ends every "together" timer
+    this.syncTogether();
+  }
+
+  /** "2 h 05", "14 min" or "< 1 min". */
+  fmtDur(ms) {
+    const m = Math.round(ms / 60000);
+    if (m < 1) return "< 1 min";
+    if (m < 60) return `${m} min`;
+    return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+  }
+
+  /** Am I playing a game right now? */
+  isPlaying() {
+    const me = this.UserStore.getCurrentUser()?.id;
+    try { return !!this.PresenceStore?.getActivities?.(me)?.some((a) => a?.type === 0); } catch { return false; }
+  }
+
+  /** "mute" | "silent" while quiet hours or focus mode apply, otherwise null. */
   quietState() {
     const c = this.cfg;
-    if (!c.quietOn) return null;
-    const now = new Date();
-    const weekend = now.getDay() === 0 || now.getDay() === 6;
-    const [from, to] = weekend && c.quietWeekend ? [c.quietWeStart, c.quietWeEnd] : [c.quietStart, c.quietEnd];
-    const m = now.getHours() * 60 + now.getMinutes(), a = toMinutes(from), b = toMinutes(to);
-    return (a <= b ? m >= a && m < b : m >= a || m < b) ? c.quietAction : null;
+    const found = [];
+    if (c.quietOn) {
+      const now = new Date();
+      const weekend = now.getDay() === 0 || now.getDay() === 6;
+      const [from, to] = weekend && c.quietWeekend ? [c.quietWeStart, c.quietWeEnd] : [c.quietStart, c.quietEnd];
+      const m = now.getHours() * 60 + now.getMinutes(), a = toMinutes(from), b = toMinutes(to);
+      if (a <= b ? m >= a && m < b : m >= a || m < b) found.push(c.quietAction);
+    }
+    if ((c.focusGame && this.isPlaying()) || (c.focusVoice && this.SelectedChannelStore?.getVoiceChannelId?.())) found.push(c.focusAction);
+    return found.includes("mute") ? "mute" : found.includes("silent") ? "silent" : null;
   }
 
   /** Store an event in the persistent history (names are snapshotted: stores may forget them later). */
-  record(uid, channelId, type) {
+  record(uid, channelId, type, dur = 0) {
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     this.pushHistory({
@@ -965,6 +1193,7 @@ module.exports = class PresenceChecker {
       channel: channel?.name ?? null,
       guild: guild?.name ?? null,
       type,
+      ...(dur ? { dur } : {}),
     });
   }
 
@@ -1016,6 +1245,95 @@ module.exports = class PresenceChecker {
     }
   }
 
+  // ───────────────────────── one-shot watch, absence, summary ─────────────────────────
+
+  watchActive(uid) {
+    const exp = this.cfg.watchOnce[uid];
+    return !!exp && exp > Date.now();
+  }
+
+  /** Toggle "notify me on their next connection" (valid for 12 hours). */
+  toggleWatch(uid) {
+    if (this.watchActive(uid)) delete this.cfg.watchOnce[uid];
+    else this.cfg.watchOnce[uid] = Date.now() + 12 * 3600000;
+    this.save();
+  }
+
+  /** One alert on the next connection of a watched person, whatever the rules say. */
+  checkWatch(uid, channelId) {
+    const exp = this.cfg.watchOnce[uid];
+    if (!exp) return;
+    delete this.cfg.watchOnce[uid];
+    this.save();
+    if (exp < Date.now()) return;
+    const channel = this.ChannelStore.getChannel(channelId);
+    const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
+    const where = `${channel?.name ?? channelId}${guild ? ` (${guild.name})` : ""}`;
+    const msg = this.t("watch.alert", { name: this.userName(uid), where });
+    this.pushHistory({ ts: Date.now(), uid, name: this.userName(uid), cid: channelId, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", msg });
+    this.deliver([uid], channelId, "join", "", { msg, title: this.t("watch.title"), vip: true });
+  }
+
+  /** Warn once per absence when a regular (enough joins observed) has not been seen for `absenceDays` days. */
+  checkAbsence() {
+    if (!this.cfg.absenceOn) return;
+    const now = Date.now(), limit = Math.max(1, this.cfg.absenceDays) * 864e5;
+    for (const [uid, u] of Object.entries(this.habits.users)) {
+      if (!this.isTracked(uid) || !u.lastSeen || u.total < HABIT_MIN_JOINS || this.current.has(uid)) continue;
+      if (now - u.lastSeen < limit || u.absentFor === u.lastSeen) continue;
+      u.absentFor = u.lastSeen; // one alert per absence
+      this.dirty.add("habits");
+      this.scheduleFlush();
+      const msg = this.t("absence.alert", { name: this.userName(uid), days: Math.floor((now - u.lastSeen) / 864e5) });
+      this.pushHistory({ ts: now, uid, name: this.userName(uid), type: "absence", msg });
+      this.notify(msg, { uid, title: this.t("absence.title") });
+    }
+  }
+
+  /** Totals and per-slot counters, copied so a later summary can tell what happened since. */
+  digestSnapshot() {
+    const st = this.stats;
+    const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
+    return {
+      ts: Date.now(), join: sum("join"), leave: sum("leave"), ms: st.time.ms,
+      byUser: Object.fromEntries(Object.entries(st.byUser).map(([id, o]) => [id, { name: o.name, join: o.join, ms: o.ms ?? 0 }])),
+      byHour: [...st.byHour], byDay: [...st.byDay],
+    };
+  }
+
+  takeDigestSnapshot() {
+    this.digest = this.digestSnapshot();
+    this.dirty.add("digest");
+    this.scheduleFlush();
+  }
+
+  /** Send the activity summary when the period elapsed and the chosen hour has come. */
+  checkDigest() {
+    const mode = this.cfg.digest;
+    if (mode !== "daily" && mode !== "weekly") return;
+    const base = this.digest;
+    if (!base) return this.takeDigestSnapshot();
+    const days = mode === "daily" ? 1 : 7;
+    const now = Date.now();
+    if (now - base.ts < days * 864e5 - 3600000 || new Date().getHours() < this.cfg.digestHour) return;
+    const cur = this.digestSnapshot();
+    if (cur.join < base.join) return this.takeDigestSnapshot(); // stats were reset meanwhile
+    this.takeDigestSnapshot();
+    const joins = cur.join - base.join, ms = cur.ms - base.ms;
+    if (!joins && !ms) return;
+    const peakOf = (now_, was) => { const d = now_.map((n, i) => n - (was[i] ?? 0)); const m = Math.max(...d); return m > 0 ? d.indexOf(m) : -1; };
+    const parts = [this.t("digest.joins", { n: joins })];
+    if (ms > 0) parts.push(this.t("digest.time", { t: this.fmtDur(ms) }));
+    const top = Object.entries(cur.byUser).map(([id, o]) => [o.name, o.join - (base.byUser[id]?.join ?? 0)]).sort((a, b) => b[1] - a[1])[0];
+    if (top && top[1] > 0) parts.push(this.t("digest.top", { name: top[0] }));
+    const hr = peakOf(cur.byHour, base.byHour), dy = peakOf(cur.byDay, base.byDay);
+    const when = [mode === "weekly" && dy >= 0 ? new Intl.DateTimeFormat(this.lang(), { weekday: "long" }).format(new Date(2024, 0, 7 + dy)) : "", hr >= 0 ? `${hr} h` : ""].filter(Boolean).join(" ");
+    if (when) parts.push(this.t("digest.peak", { when }));
+    const msg = parts.join(" · ");
+    this.pushHistory({ ts: now, name: "", type: "digest", msg });
+    this.notify(msg, { title: this.t(`digest.title.${mode}`) });
+  }
+
   // ───────────────────────── habits ─────────────────────────
 
   isTracked(uid) {
@@ -1030,6 +1348,7 @@ module.exports = class PresenceChecker {
     const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
     const u = (this.habits.users[uid] ??= { name: this.userName(uid), since: d.getTime(), total: 0, slots: {}, last: {} });
     u.name = this.userName(uid);
+    u.lastSeen = d.getTime(); // for the absence alert
     if (u.last[key] === day) return;
     u.last[key] = day;
     u.slots[key] = (u.slots[key] ?? 0) + 1;
@@ -1122,8 +1441,9 @@ module.exports = class PresenceChecker {
 
   deliver(ids, channelId, type, sound = "", extra = {}) {
     if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return;
-    if (this.cfg.skipDnd && this.isDnd()) return;
-    const quiet = this.quietState();
+    // a priority person gets through quiet hours, focus mode and Do Not Disturb
+    if (this.cfg.skipDnd && this.isDnd() && !extra.vip) return;
+    const quiet = extra.vip ? null : this.quietState();
     if (quiet === "mute") return;
 
     const channel = this.ChannelStore.getChannel(channelId);
@@ -1133,8 +1453,17 @@ module.exports = class PresenceChecker {
     this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: quiet === "silent" });
   }
 
+  /** A notice that is not about a voice channel (absence, summary): same filters, no Join button. */
+  notify(msg, { uid = null, title, sound = "" } = {}) {
+    if (this.cfg.skipDnd && this.isDnd()) return;
+    const quiet = this.quietState();
+    if (quiet === "mute") return;
+    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true });
+  }
+
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
   emit(msg, channelId, type, firstUid, { sound = "", silent = false, ...extra } = {}) {
+    if (channelId) this.lastAlert = { cid: channelId, ts: Date.now() };
     if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid, extra);
     if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title);
     if (this.cfg.sound && !silent) this.playSound(type, sound);
@@ -1165,7 +1494,7 @@ module.exports = class PresenceChecker {
 
     const dismiss = () => toast.remove();
     const close = h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: dismiss });
-    const actions = h("div", { class: "pc-toast-actions" },
+    const actions = extra.noJoin ? null : h("div", { class: "pc-toast-actions" },
       // the toast body is deliberately not clickable: joining requires an explicit click on this button
       h("button", {
         class: "pc-btn sm",
@@ -1180,7 +1509,7 @@ module.exports = class PresenceChecker {
     const toast = h("div", { class: `pc-toast ${type}` },
       avatar,
       h("div", { class: "pc-toast-body" },
-        h("div", { class: "pc-toast-title" }, extra.title ?? "PresenceChecker",
+        h("div", { class: "pc-toast-title" }, `${extra.vip ? "★ " : ""}${extra.title ?? "PresenceChecker"}`,
           extra.unusual ? h("span", { class: "pc-badge warn", textContent: this.t("badge.unusual"), title: this.t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: msg }),
         actions),
@@ -1195,7 +1524,7 @@ module.exports = class PresenceChecker {
       const n = new Notification(title ?? "PresenceChecker", { body: msg, silent: true });
       // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
       n.onclick = () => {
-        this.joinChannel(channelId, false);
+        if (channelId) this.joinChannel(channelId, false); else this.focusApp();
         n.close();
       };
     } catch (e) {
@@ -1381,6 +1710,8 @@ module.exports = class PresenceChecker {
       { type: "toggle", id: "pc-u-join", label: this.t("menu.userJoins"), checked: !!rule?.join, action: () => this.setUserFlag(user.id, "join") },
       { type: "toggle", id: "pc-u-leave", label: this.t("menu.userLeaves"), checked: !!rule?.leave, action: () => this.setUserFlag(user.id, "leave") },
     ];
+
+    items.push({ type: "toggle", id: "pc-u-watch", label: this.t("watch.menu"), checked: this.watchActive(user.id), action: () => this.toggleWatch(user.id) });
 
     // per-channel allow / ignore lists
     for (const [cid, cr] of Object.entries(this.cfg.channels)) {
@@ -1667,6 +1998,29 @@ module.exports = class PresenceChecker {
         row(t("beh.batch"), t("beh.batchDesc"), num(cfg.batchSecs, 0, 60, set("batchSecs"))),
         row(t("beh.toastSecs"), t("beh.toastSecsDesc"), num(cfg.toastSecs, 0, 120, set("toastSecs"))));
 
+      // ── smart alerts ──
+      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:150px;text-align:center;cursor:pointer",
+        onkeydown: (e) => {
+          if (e.key === "Tab") return;
+          e.preventDefault();
+          e.stopPropagation();
+          const c = comboOf(e);
+          if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
+        } });
+      const cardSmart = h("div", { class: "pc-card" },
+        h("h3", { textContent: t("sec.smart") }),
+        row(t("absence.on"), t("absence.desc"), sw(cfg.absenceOn, set("absenceOn"))),
+        row(t("absence.days"), null, plain(cfg.absenceDays, 1, 90, set("absenceDays"))),
+        row(t("focus.game"), t("focus.desc"), sw(cfg.focusGame, set("focusGame"))),
+        row(t("focus.voice"), null, sw(cfg.focusVoice, set("focusVoice"))),
+        row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))),
+        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+        row(t("digest.label"), t("digest.desc"), seg({ off: t("digest.off"), daily: t("digest.daily"), weekly: t("digest.weekly") }, cfg.digest, (v) => {
+          cfg.digest = v; this.save();
+          if (v !== "off" && !this.digest) this.takeDigestSnapshot();
+        })),
+        row(t("digest.hour"), null, plain(cfg.digestHour, 0, 23, set("digestHour"))));
+
       // ── quiet hours ──
       const quietRows = [
         row(t("quiet.on"), t("quiet.desc"), sw(cfg.quietOn, set("quietOn"))),
@@ -1680,23 +2034,31 @@ module.exports = class PresenceChecker {
 
       // ── statistics ──
       const statsHost = h("div", { class: "pc-card pc-act" });
+      let statSort = "count"; // rankings by number of joins or by time in voice
       const renderStats = () => {
         const st = this.stats;
         const total = (o) => o.join + o.leave;
-        const list = (obj, icon) => {
-          const entries = Object.entries(obj).sort(([, x], [, y]) => total(y) - total(x)).slice(0, 5);
-          const m = Math.max(1, ...entries.map(([, o]) => total(o)));
+        const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
+        const list = (obj, icon, timeOnly = false) => {
+          const by = timeOnly ? (o) => o.ms : metric;
+          const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
+          const m = Math.max(1, ...entries.map(([, o]) => by(o)));
           return h("div", { class: "pc-stat-list" }, entries.map(([id, o]) => {
             const fill = h("i");
-            fill.style.width = `${Math.max(4, Math.round((total(o) / m) * 100))}%`;
+            fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
+            const label = timeOnly ? this.fmtDur(o.ms) : `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
             return h("div", { class: "pc-stat-row" },
               icon(id),
               h("div", { class: "pc-stat-main" },
-                h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("span", { class: "pc-desc", textContent: t("stats.count", { join: o.join, leave: o.leave }) })),
+                h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("span", { class: "pc-desc", textContent: label })),
                 h("div", { class: "pc-stat-track" }, fill)));
           }));
         };
-        const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + o[k], 0);
+        // heatmap of every followed person: how many days each weekday / hour slot had a join, summed
+        const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
+        for (const u of Object.values(this.habits.users)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
+        const gmax = Math.max(...grid.flat());
+        const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
         const tile = (value, label, cls) => h("div", { class: `pc-tile ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
         const max = Math.max(1, ...st.byHour);
         const peak = st.byHour.indexOf(Math.max(...st.byHour));
@@ -1721,14 +2083,31 @@ module.exports = class PresenceChecker {
         const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
         const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
         const hasData = Object.keys(st.byUser).length > 0;
+        const heat = h("div", { class: "pc-heat" });
+        heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
+        for (const d of dayOrder) {
+          heat.append(h("span", { class: "pc-heat-d", textContent: dayName(d) }));
+          for (let hr = 0; hr < 24; hr++) {
+            const n = grid[d][hr];
+            const cell = h("span", { class: "pc-cell", title: `${dayName(d)} ${hr} h: ${n}` });
+            if (n > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + (n / gmax) * 80)}%, transparent)`;
+            heat.append(cell);
+          }
+        }
+        const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id), join: 0, leave: 0, ms }]));
+        const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
         statsHost.replaceChildren(
           h("div", { class: "pc-item-head" }, h("h3", { textContent: t("sec.stats"), style: "margin:0;font-size:16px;font-weight:700" }),
-            btn(t("stats.reset"), "ghost sm", () => { this.stats = { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0) }; this.saveStats(); renderStats(); })),
+            btn(t("stats.reset"), "ghost sm", () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
           h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
           ...(hasData
-            ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN"))),
+            ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN")),
+                 ...(st.time.ms ? [tile(this.fmtDur(st.time.ms), t("stats.time")), tile(this.fmtDur(avgMs), t("stats.avg"))] : [])),
+               h("div", { class: "pc-sub" }, seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); })),
                h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
+               ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true))] : []),
                section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) })),
+               ...(gmax > 0 ? [section(t("stats.heat"), h("div", { class: "pc-chart" }, heat))] : []),
                section(t("stats.days"), h("div", { class: "pc-chart" }, dayBars, dayAxis), ...(st.byDay.some(Boolean) ? [h("div", { class: "pc-desc", textContent: t("stats.peakDay", { day: dayName(peakDay) }) })] : []))]
             : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
       };
@@ -1760,6 +2139,20 @@ module.exports = class PresenceChecker {
         this.save(); renderChannels(); renderUsers();
         BdApi.UI.showToast(t("data.imported", { c, u }), { type: "success" });
       };
+      const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const copyCsv = async (rows) => {
+        try { await navigator.clipboard.writeText(rows.map((r) => r.map(csvCell).join(",")).join("\n")); BdApi.UI.showToast(t("data.csvCopied"), { type: "success" }); }
+        catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      };
+      const statsCsv = () => copyCsv([
+        ["kind", "id", "name", "joins", "leaves", "seconds_in_voice", "seconds_with_me"],
+        ...Object.entries(this.stats.byUser).map(([id, o]) => ["person", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), Math.round((this.stats.together[id] ?? 0) / 1000)]),
+        ...Object.entries(this.stats.byChannel).map(([id, o]) => ["channel", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), ""]),
+      ]);
+      const historyCsv = () => copyCsv([
+        ["time", "type", "person", "channel", "server", "seconds", "message"],
+        ...this.history.map((e) => [new Date(e.ts).toISOString(), e.type, e.name ?? "", e.channel ?? "", e.guild ?? "", e.dur ? Math.round(e.dur / 1000) : "", e.msg ?? ""]),
+      ]);
       const importBox = h("div", { class: "pc-sub", style: "flex-direction:column;align-items:stretch" });
       const openImport = () => {
         const area = h("textarea", { class: "pc-input", rows: 6, placeholder: t("data.importTitle"), style: "width:100%;font-family:monospace;font-size:12px" });
@@ -1768,7 +2161,7 @@ module.exports = class PresenceChecker {
       };
       const cardData = h("div", { class: "pc-card" },
         h("h3", { textContent: t("sec.data") }),
-        row(t("data.desc"), null, h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport))),
+        row(t("data.desc"), null, h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv))),
         importBox);
 
       // ── followed channels ──
@@ -1851,7 +2244,14 @@ module.exports = class PresenceChecker {
               chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })),
             h("div", { class: "pc-opts" },
               row(t("rule.only"), null, onlyInput),
-              row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })))));
+              row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })),
+              row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, (v) => { rule.vip = v; this.save(); })),
+              row(t("vip.color"), null, h("div", { class: "pc-sub" }, ["", ...SQUAD_COLORS].map((c) => {
+                const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, title: c || "—", onclick: () => { rule.color = c; this.save(); renderUsers(); } });
+                if (c) d.style.background = c;
+                return d;
+              }))),
+              row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(id), () => this.toggleWatch(id))))));
         }
         usersHost.append(addRow(t("ph.userId"), (v) => {
           cfg.users[v] ??= { join: true, leave: false };
@@ -1871,7 +2271,7 @@ module.exports = class PresenceChecker {
           list.append(h("div", { class: `pc-hrow ${e.type}` },
             e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
             h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
-            h("span", { class: "pc-hrow-msg", textContent: msg }),
+            h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
             e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
         }
         historyHost.replaceChildren(
@@ -2068,7 +2468,7 @@ module.exports = class PresenceChecker {
       else if (only === "squads") root.replaceChildren(squadsHost);
       else if (only === "habits") root.replaceChildren(habitsHost);
       else if (only === "activity") root.replaceChildren(statsHost, historyHost);
-      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, cardData);
+      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, cardSmart, cardData);
     };
 
     build();
