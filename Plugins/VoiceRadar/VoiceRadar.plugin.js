@@ -74,7 +74,7 @@ const I18N = {
 
     "rule.minUsers": "Only if at least this many people are connected",
     "rule.minUsersDesc": "0 = always. Counts the person who just joined.",
-    "rule.only": "Only in this voice channel (ID, optional)",
+    "rule.only": "Only in this voice channel (name or ID, optional)",
     "rule.sound": "Sound",
     "rule.soundDefault": "Default sound",
     "sec.quiet": "Quiet hours",
@@ -203,7 +203,7 @@ const I18N = {
     "squads.scope.guild": "On the same server",
     "squads.scopeDesc": "On the same server: members in different voice channels of one server count together; the Join button goes to the fullest channel.",
     "watch.chip": "🔔 Once",
-    "rule.onlyShort": "Only in channel (ID)",
+    "rule.onlyShort": "Only in channel (name or ID)",
     "rule.minShort": "Min. people",
     "sec.smart": "Smart alerts",
     "absence.on": "Absence alert",
@@ -355,7 +355,7 @@ const I18N = {
 
     "rule.minUsers": "Seulement si au moins ce nombre de personnes sont connectées",
     "rule.minUsersDesc": "0 = toujours. Compte la personne qui vient d'arriver.",
-    "rule.only": "Seulement dans ce salon vocal (ID, facultatif)",
+    "rule.only": "Seulement dans ce salon vocal (nom ou ID, facultatif)",
     "rule.sound": "Son",
     "rule.soundDefault": "Son par défaut",
     "sec.quiet": "Heures calmes",
@@ -484,7 +484,7 @@ const I18N = {
     "squads.scope.guild": "Sur le même serveur",
     "squads.scopeDesc": "Sur le même serveur : les membres répartis dans plusieurs salons vocaux d'un même serveur comptent ensemble ; le bouton Rejoindre va vers le salon le plus peuplé.",
     "watch.chip": "🔔 Une fois",
-    "rule.onlyShort": "Seulement dans le salon (ID)",
+    "rule.onlyShort": "Seulement dans le salon (nom ou ID)",
     "rule.minShort": "Min. de personnes",
     "sec.smart": "Alertes intelligentes",
     "absence.on": "Alerte d'absence",
@@ -702,6 +702,9 @@ const CSS = `
 .pc-add>.pc-ico{position:absolute;left:13px;top:12px;color:var(--text-muted,#949ba4);z-index:1;pointer-events:none}
 .pc-add .pc-sub{flex-wrap:nowrap}
 .pc-add .pc-input{height:40px;padding-left:38px;border-radius:var(--pc-r2);font-size:14px}
+.pc-find{position:relative;margin:2px 0 4px}
+.pc-find>.pc-ico{position:absolute;left:12px;top:9px;color:var(--text-muted,#949ba4);pointer-events:none}
+.pc-find .pc-input{width:100%;box-sizing:border-box;height:34px;padding-left:36px;border-radius:var(--pc-r2)}
 .pc-filters{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .pc-fchip{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
 .pc-fchip:hover{background:var(--background-modifier-hover,rgba(255,255,255,.06));color:var(--text-normal,#fff)}
@@ -2092,7 +2095,8 @@ module.exports = class VoiceRadar {
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k) => (v) => { cfg[k] = v; this.save(); };
-    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif", q: "", hq: "", hiq: "" }); // where the user was, kept while the window is closed
+    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" }); // where the user was, kept while the window is closed
+    ui.q ??= ""; ui.hq ??= ""; ui.hiq ??= ""; // list search texts (the context-menu shortcut creates `ui` without them)
     const openRows = (this.openRows ??= new Set()); // keys of the list rows currently expanded
 
     // ── UI helpers ──
@@ -2171,9 +2175,9 @@ module.exports = class VoiceRadar {
     const userHit = (q, id) => hit(q, id, this.userName(id), this.UserStore?.getUser(id)?.username);
     /** Filter box for a list: keeps `ui[key]` and calls `redraw` as the user types. */
     const filterBox = (key, redraw) => {
-      const input = h("input", { class: "pc-input pc-grow", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
+      const input = h("input", { class: "pc-input", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
       input.oninput = () => { ui[key] = input.value; redraw(); };
-      return h("div", { class: "pc-add" }, icon("search", 16), input);
+      return h("div", { class: "pc-find" }, icon("search", 16), input);
     };
     /** Text input that accepts an ID, or a name with live suggestions when `search(query)` is given. */
     const addRow = (placeholder, onAdd, search) => {
