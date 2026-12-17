@@ -2,8 +2,8 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.4
- * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
+ * @version 1.2.5
+ * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
@@ -339,16 +339,34 @@ section[class*="panels_"] {
   border-color: var(--eclipse-line);
 }
 
-/* ───────────── readable role colours on the light theme ─────────────
-   Server owners pick role colours for a dark background; pale ones (white, cream, yellow) vanish on ivory.
-   Names inherit the role colour, so cap its lightness while keeping its hue. Fallback: darken it by mixing with black. */
+/* ───────────── readable role colours ─────────────
+   Server owners pick role colours once, for one background: pale ones vanish on ivory, dark ones on black.
+   Most names inherit the role colour from a parent, so cap its lightness while keeping its hue (fallback: mix with
+   black or white). Message authors carry the colour inline on the element itself, which CSS cannot read:
+   a brightness filter does the same job there. */
 .theme-light :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
   color: color-mix(in srgb, currentcolor 62%, #000);
+}
+.theme-dark :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]),
+.theme-darker :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]),
+.theme-midnight :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
+  color: color-mix(in srgb, currentcolor 75%, #fff);
 }
 @supports (color: oklch(from red l c h)) {
   .theme-light :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
     color: oklch(from currentcolor min(l, 0.52) c h);
   }
+  .theme-dark :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]),
+  .theme-darker :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]),
+  .theme-midnight :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
+    color: oklch(from currentcolor max(l, 0.72) c h);
+  }
+}
+.theme-light :is([class*="username_"], [class*="usernameFont_"])[style*="color"] {
+  filter: brightness(0.55);
+}
+:is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="username_"], [class*="usernameFont_"])[style*="color"] {
+  filter: brightness(1.45);
 }
 
 /* ───────────── polish ───────────── */

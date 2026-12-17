@@ -2,7 +2,7 @@
 
 # 🌗 EclipseSwitch: Discord day/night theme switch
 
-**A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
+**A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting, and protects OLED screens from burn-in.**
 
 ![Version](https://img.shields.io/badge/version-1.4.2-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
@@ -16,6 +16,17 @@
 **EclipseSwitch** is the companion of the [Eclipse](../../Themes/Eclipse/README.md) OLED theme, and works on its own too.
 It changes Discord's own **Appearance** setting for you, so any theme with a light and a dark variant follows along: automatic dark mode at night,
 light theme by day, or a quick manual toggle.
+
+## 🛡️ OLED burn-in guard
+
+**The feature OLED owners install this for.** Static interface burns into OLED panels, and Discord keeps the same sidebars on screen for hours. EclipseSwitch moves and dims them for you, **on by default**:
+
+- **Pixel drift:** the server list, channel list and member list shift by 0 to 2 px every 4 minutes, so no edge stays on the same pixels. It is not noticeable.
+- **Idle dimming:** after a few minutes without keyboard or mouse input (**5 by default**, set it in *Dim after*), the static chrome fades to 35 % and returns as soon as you move.
+- **Almost no cost:** no animation runs. One 30-second timer does the work and the input listeners disarm themselves after each event.
+- **One switch:** *Eclipse look → OLED burn-in guard* turns it on or off. It works with the [Eclipse](../../Themes/Eclipse/README.md) theme, which carries the drift and dimming rules.
+
+It reduces the risk, it does not remove it: also set a short *screen off* delay in your OS power settings.
 
 ## 🖼️ Screenshots
 
@@ -56,7 +67,7 @@ light theme by day, or a quick manual toggle.
 
 - **Install and update** the theme from this repository in one click. Nothing is downloaded until you click.
 - **Look options**: accent presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list).
-- **OLED burn-in guard** (on by default, can be turned off): the side panels drift by 0–2 px every 4 minutes and dim after a few idle minutes. Input listeners disarm themselves after each event and one 30-second timer does the rest, so the cost is near zero. Pair it with a short *screen off* delay in your OS power settings.
+- **OLED burn-in guard**: pixel drift and idle dimming, on by default. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
 
 English and French, following Discord's language or your choice.
 
