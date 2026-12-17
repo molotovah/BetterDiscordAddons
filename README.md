@@ -32,7 +32,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- THEMES:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | OLED | `1.1.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**Eclipse**](Themes/Eclipse) | OLED | `1.1.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 <!-- THEMES:END -->
 
 ## 📦 Installation

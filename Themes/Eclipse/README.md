@@ -4,7 +4,7 @@
 
 **True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.1.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.1-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
 
@@ -32,6 +32,7 @@ setting, so you get a **manual dark/light switch** and an **automatic day/night 
 
 - **Floating panels** — the server/channel list and the chat become rounded panels separated by a pure-black gutter (OLED pixels stay off between them). Set `--eclipse-gap: 0` for the classic flat layout.
 - **One accent drives everything** — buttons, switches, checkboxes, mentions, links, focus rings, selected channels.
+- **Pill details** — rounded channel rows with a tinted fill and accent bar on the selected one, a floating user dock, date separators as pills, softer message hover and a violet-tinted message box.
 - **Hairlines replace shadows** (shadows are invisible on black), so menus and cards stay readable.
 - **Message box** gets a soft outline and an accent glow while you type.
 - **No scripts, no dependencies** — pure CSS on top of Discord's own variables.
