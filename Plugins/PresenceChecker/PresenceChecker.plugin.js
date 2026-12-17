@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.6.3
+ * @version 0.7.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
@@ -16,9 +16,12 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Join",
     "toast.close": "Close",
-    "btn.tip": "PresenceChecker settings",
+    "btn.tip": "Followed channels and people",
+    "btn.all": "All settings",
+    "btn.allTip": "Open the full plugin settings (Settings → Plugins)",
+    "btn.allFail": "Could not open the settings. Go to Settings → Plugins → PresenceChecker.",
     "btn.title": "Title bar button",
-    "btn.desc": "A quick access button to these settings, next to the other molotovah plugins.",
+    "btn.desc": "A quick access button for your followed channels and people, next to the other molotovah plugins.",
     "msg.join.one": "{names} joined {where}",
     "msg.join.many": "{names} joined {where}",
     "msg.leave.one": "{names} left {where}",
@@ -109,9 +112,12 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
-    "btn.tip": "Réglages de PresenceChecker",
+    "btn.tip": "Salons et personnes suivis",
+    "btn.all": "Tous les réglages",
+    "btn.allTip": "Ouvrir les réglages complets du plugin (Paramètres → Plugins)",
+    "btn.allFail": "Impossible d'ouvrir les réglages. Va dans Paramètres → Plugins → PresenceChecker.",
     "btn.title": "Bouton de la barre de titre",
-    "btn.desc": "Un bouton d'accès rapide à ces réglages, à côté des autres plugins de molotovah.",
+    "btn.desc": "Un bouton d'accès rapide à tes salons et personnes suivis, à côté des autres plugins de molotovah.",
     "msg.join.one": "{names} a rejoint {where}",
     "msg.join.many": "{names} ont rejoint {where}",
     "msg.leave.one": "{names} a quitté {where}",
@@ -230,6 +236,7 @@ const CSS = `
 .pc-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
 .pc-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.pc-modal-actions{display:flex;align-items:center;gap:12px}
 .pc-modal-body{overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
 .pc-card{background:var(--background-secondary,#2b2d31);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -452,10 +459,36 @@ module.exports = class PresenceChecker {
     const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
       h("div", { class: "pc-modal" },
-        h("div", { class: "pc-modal-head" }, h("span", { textContent: "PresenceChecker" }), h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: close })),
-        h("div", { class: "pc-modal-body" }, this.getSettingsPanel())));
+        h("div", { class: "pc-modal-head" },
+          h("span", { textContent: `PresenceChecker · ${this.t("btn.tip")}` }),
+          h("div", { class: "pc-modal-actions" },
+            h("button", { class: "pc-btn ghost sm", textContent: this.t("btn.all"), title: this.t("btn.allTip"), onclick: () => { close(); this.openPluginSettings(); } }),
+            h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: close }))),
+        h("div", { class: "pc-modal-body" }, this.getSettingsPanel({ only: "rules" }))));
     document.addEventListener("keydown", onKey, true);
     document.body.append(this.modal);
+  }
+
+  /**
+   * Open Settings → Plugins → PresenceChecker's own settings page.
+   * BetterDiscord has no API for this, so we drive its UI: user settings gear, "Plugins" tab, then the card's cog.
+   * Every step polls, and a miss simply leaves the user on the last page reached.
+   */
+  async openPluginSettings() {
+    const wait = async (find, tries = 30) => {
+      for (let i = 0; i < tries; i++) { const el = find(); if (el) return el; await new Promise((r) => setTimeout(r, 100)); }
+      return null;
+    };
+    const tab = () => document.querySelector('[data-list-item-id="settings-sidebar___betterdiscord_plugins_panel"]');
+    const cog = () => document.querySelector("#PresenceChecker-card .bd-addon-button svg.lucide-settings")?.closest(".bd-addon-button");
+    if (!tab()) {
+      const buttons = document.querySelectorAll('section[class*="panels_"] button'); // the user settings gear is the last one
+      buttons[buttons.length - 1]?.click();
+    }
+    const plugins = await wait(tab);
+    if (!plugins) return BdApi.UI.showToast(this.t("btn.allFail"), { type: "error" });
+    plugins.click();
+    (await wait(cog))?.click();
   }
 
   stop() {
@@ -799,7 +832,8 @@ module.exports = class PresenceChecker {
     return `${d.toLocaleDateString(loc, { day: "2-digit", month: "2-digit" })} ${time}`;
   }
 
-  getSettingsPanel() {
+  /** `only: "rules"` renders just the followed channels and people (used by the title bar modal). */
+  getSettingsPanel({ only } = {}) {
     BdApi.DOM.addStyle("PresenceChecker", CSS);
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
@@ -1008,7 +1042,8 @@ module.exports = class PresenceChecker {
       renderChannels();
       renderUsers();
       renderHistory();
-      root.replaceChildren(cardGeneral, cardNotif, cardRules, channelsHost, usersHost, historyHost);
+      if (only === "rules") root.replaceChildren(channelsHost, usersHost);
+      else root.replaceChildren(cardGeneral, cardNotif, cardRules, channelsHost, usersHost, historyHost);
     };
 
     build();

@@ -26,7 +26,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
 | [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. | `1.0.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.6.3` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
+| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.7.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
 <!-- PLUGINS:END -->
 
 ## 🎨 Themes
