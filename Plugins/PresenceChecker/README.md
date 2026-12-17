@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.14.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.15.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -19,12 +19,12 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 
 ## ✨ Features
 
-- **Clean, compact lists** — followed channels, people, squads and habits are one-line rows (avatar or server icon, name, live status, the few switches you use daily); click a row to open its options.
+- **One window, three views** — *Following* (one search box for people and channels, filters, a live "in voice now" strip with Join buttons, and one compact list of people, channels and squads: click a row to open its options), *Activity* (overview, habits, history) and *Settings* (five categories, sub-options shown only when their switch is on). Press `/` to jump to the add box.
 - **Follow voice channels** — right-click any voice or stage channel → **PresenceChecker** → notify on joins and/or leaves.
 - **Squads** — group friends and get a single alert when enough of them are in the same voice channel ("Les potes: A, B in Wardogs (2/4)"), with a live status, Join / Join muted buttons, a colour and a sound per squad. Add people from the context menu, by name search, or from your followed list.
 - **Habits & forecast** — learns locally when your followed people and squad members usually join voice (weekday × hour heatmap), lists who is *likely soon*, and flags a join at an *unusual* time with a badge. Nothing leaves your PC, and it only learns while Discord is open.
 - **Search by name or ID** — the add boxes accept a username/display name or a voice channel name (live suggestions, friends first), a partial ID (matched against known users and channels), or a full ID.
-- **In-app update** — General settings can check the published version and update the plugin in one click (the file is fetched from this repository only on demand).
+- **In-app update** — a red dot appears on the bell (and an "Update" pill in the window) when a newer version is published; General settings update the plugin in one click. The published version number is read at startup and every 6 hours (switch it off in General); the plugin file itself is only downloaded when you click Update.
 - **Follow people** — right-click a user → follow their connections/disconnections across *every* voice channel.
 - **Per-channel user filter** — notify for *everyone*, *only some users* or *everyone except some users*.
 - **Two notification styles, or both** — an in-app toast with a **Join** button, and/or a native Windows notification.
@@ -45,14 +45,14 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 - **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
 - **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.
 - **Recent activity** (panel, *Activity* tab) — a persistent history of the latest matching events, each with a Join button.
-- **Quick access button** — a bell in the title bar (next to the EclipseSwitch button) opens a panel (Follow, Squads, Habits, Activity) in one click, with a shortcut to the plugin settings (language, notifications, behavior, quiet hours, smart alerts, backup); can be turned off.
+- **Quick access button** — a bell in the title bar (next to the EclipseSwitch button) opens the window in one click; it shows a dot when an update is available; can be turned off. Settings → Plugins only offers buttons that open the same window.
 - **English & French** — follows Discord's language or pick one manually.
 
 ## 🚀 Usage
 
 1. Enable the plugin in **Settings → Plugins**.
 2. Right-click a voice channel → **PresenceChecker** → tick **Notify on joins**.
-3. Open the plugin settings (⚙) to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests (also on each channel, person and squad sound) have a **Stop** button for long sounds.
+3. Open the **Settings** tab of the window to pick notification style, sounds and anti-spam options, and hit **Send** to preview. Sound tests (also on each channel, person and squad sound) have a **Stop** button for long sounds.
 
 > The toast only connects you when you press **Join**. Clicking a Windows notification opens the channel
 > without joining it (web notifications can't carry buttons).

@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.14.1
+ * @version 0.15.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -29,8 +29,6 @@ const I18N = {
     "toast.close": "Close",
     "toast.joinMuted": "Join muted",
     "tab.follow": "Following",
-    "tab.squads": "Squads",
-    "tab.habits": "Habits",
     "sec.squads": "Squads",
     "squads.desc": "Group friends together and get one alert when enough of them are in the same voice channel, instead of one per person.",
     "squads.empty": "No squad yet. Create one to know when your friends gather.",
@@ -114,9 +112,6 @@ const I18N = {
     "data.imported": "Imported {c} channels and {u} people",
     "data.invalid": "This is not a valid PresenceChecker export",
     "btn.tip": "Followed channels and people",
-    "btn.all": "Settings",
-    "btn.allTip": "Open the plugin settings (Settings → Plugins)",
-    "btn.allFail": "Could not open the settings. Go to Settings → Plugins → PresenceChecker.",
     "btn.title": "Title bar button",
     "btn.desc": "A quick access button for your followed channels and people, next to the other molotovah plugins.",
     "msg.join.one": "{names} joined {where}",
@@ -135,7 +130,7 @@ const I18N = {
     "notif.testBtn": "Send",
     "notif.type": "Notification type",
     "notif.typeDesc": "The in-app toast has a Join button. Clicking a Windows notification opens the channel without joining it.",
-    "mode.discord": "Discord (in-app)",
+    "mode.discord": "In Discord",
     "mode.windows": "Windows",
     "mode.both": "Both",
     "sound.enable": "Play a sound",
@@ -148,6 +143,43 @@ const I18N = {
     "sound.test": "Test",
     "sound.stop": "Stop",
     "tab.activity": "Activity",
+    "tab.settings": "Settings",
+    "flt.all": "All",
+    "flt.users": "People",
+    "flt.channels": "Channels",
+    "flt.squads": "Squads",
+    "add.ph": "Add a person or a voice channel (name or ID)  ·  press / to focus",
+    "live.title": "In voice now",
+    "onb.title": "Get started",
+    "onb.1": "Add a person or a voice channel with the box above, or right-click one in Discord.",
+    "onb.2": "Open its row to choose sounds, priority and filters.",
+    "onb.3": "Test the sound, then wait for the first alert.",
+    "empty.all": "Nothing followed yet.",
+    "empty.users": "Nobody followed.",
+    "empty.channels": "No channel followed.",
+    "empty.squads": "No squad yet. Create one to know when your friends gather.",
+    "act.overview": "Overview",
+    "act.habits": "Habits",
+    "act.history": "History",
+    "stats.summary": "{leaves} leaves · average session {avg}",
+    "set.cat.notif": "Notifications",
+    "set.cat.sound": "Sounds",
+    "set.cat.calm": "Quiet & focus",
+    "set.cat.smart": "Smart alerts",
+    "set.cat.general": "General",
+    "bd.desc": "PresenceChecker has its own window: follow people and channels, see the activity and tune the settings.",
+    "bd.open": "Open PresenceChecker",
+    "bd.openSettings": "Open the settings",
+    "sec.alerts": "Alerts",
+    "sec.antispam": "Anti-spam",
+    "sec.focus": "Focus mode",
+    "quiet.range": "Hours",
+    "quiet.weRange": "Weekend hours",
+    "unit.d": "days",
+    "btn.tipUpdate": "Followed channels and people · update available (v{version})",
+    "upd.pill": "Update v{version}",
+    "upd.auto": "Check for updates automatically",
+    "upd.autoDesc": "Once at startup, then every 6 hours. Only the published version number is read.",
     "stats.time": "Time in voice",
     "stats.avg": "Avg. session",
     "stats.byTime": "Duration",
@@ -271,8 +303,6 @@ const I18N = {
     "toast.close": "Fermer",
     "toast.joinMuted": "Rejoindre muet",
     "tab.follow": "Suivi",
-    "tab.squads": "Groupes",
-    "tab.habits": "Habitudes",
     "sec.squads": "Groupes de suivi",
     "squads.desc": "Regroupe des amis et reçois une seule alerte quand assez d'entre eux sont dans le même salon vocal, au lieu d'une par personne.",
     "squads.empty": "Aucun groupe. Crée-en un pour savoir quand tes amis se retrouvent.",
@@ -356,9 +386,6 @@ const I18N = {
     "data.imported": "{c} salons et {u} personnes importés",
     "data.invalid": "Ce n'est pas un export PresenceChecker valide",
     "btn.tip": "Salons et personnes suivis",
-    "btn.all": "Réglages",
-    "btn.allTip": "Ouvrir les réglages du plugin (Paramètres → Plugins)",
-    "btn.allFail": "Impossible d'ouvrir les réglages. Va dans Paramètres → Plugins → PresenceChecker.",
     "btn.title": "Bouton de la barre de titre",
     "btn.desc": "Un bouton d'accès rapide à tes salons et personnes suivis, à côté des autres plugins de molotovah.",
     "msg.join.one": "{names} a rejoint {where}",
@@ -377,7 +404,7 @@ const I18N = {
     "notif.testBtn": "Envoyer",
     "notif.type": "Type de notification",
     "notif.typeDesc": "Le toast Discord a un bouton Rejoindre. Un clic sur la notification Windows ouvre le salon sans s'y connecter.",
-    "mode.discord": "Discord (in-app)",
+    "mode.discord": "Dans Discord",
     "mode.windows": "Windows",
     "mode.both": "Les deux",
     "sound.enable": "Jouer un son",
@@ -390,6 +417,43 @@ const I18N = {
     "sound.test": "Tester",
     "sound.stop": "Stop",
     "tab.activity": "Activité",
+    "tab.settings": "Réglages",
+    "flt.all": "Tout",
+    "flt.users": "Personnes",
+    "flt.channels": "Salons",
+    "flt.squads": "Groupes",
+    "add.ph": "Ajouter une personne ou un salon vocal (nom ou ID)  ·  touche / pour cibler",
+    "live.title": "En vocal maintenant",
+    "onb.title": "Pour commencer",
+    "onb.1": "Ajoute une personne ou un salon vocal avec la barre ci-dessus, ou fais un clic droit dessus dans Discord.",
+    "onb.2": "Ouvre sa ligne pour choisir les sons, la priorité et les filtres.",
+    "onb.3": "Teste le son, puis attends la première alerte.",
+    "empty.all": "Rien de suivi pour l'instant.",
+    "empty.users": "Personne de suivi.",
+    "empty.channels": "Aucun salon suivi.",
+    "empty.squads": "Aucun groupe. Crées-en un pour savoir quand tes amis se retrouvent.",
+    "act.overview": "Aperçu",
+    "act.habits": "Habitudes",
+    "act.history": "Historique",
+    "stats.summary": "{leaves} déconnexions · session moyenne {avg}",
+    "set.cat.notif": "Notifications",
+    "set.cat.sound": "Sons",
+    "set.cat.calm": "Calme et concentration",
+    "set.cat.smart": "Alertes intelligentes",
+    "set.cat.general": "Général",
+    "bd.desc": "PresenceChecker a sa propre fenêtre : suivi des personnes et des salons, activité et réglages.",
+    "bd.open": "Ouvrir PresenceChecker",
+    "bd.openSettings": "Ouvrir les réglages",
+    "sec.alerts": "Alertes",
+    "sec.antispam": "Anti-spam",
+    "sec.focus": "Mode concentration",
+    "quiet.range": "Plage horaire",
+    "quiet.weRange": "Plage du week-end",
+    "unit.d": "jours",
+    "btn.tipUpdate": "Salons et personnes suivis · mise à jour disponible (v{version})",
+    "upd.pill": "Mise à jour v{version}",
+    "upd.auto": "Vérifier les mises à jour automatiquement",
+    "upd.autoDesc": "Une fois au démarrage, puis toutes les 6 heures. Seul le numéro de version publié est lu.",
     "stats.time": "Temps en vocal",
     "stats.avg": "Session moyenne",
     "stats.byTime": "Durée",
@@ -559,6 +623,7 @@ const DEFAULTS = {
   focusGame: false, // focus mode: no alerts while I am playing a game
   focusVoice: false, // focus mode: no alerts while I am in a voice channel
   focusAction: "silent", // "mute" | "silent"
+  updateCheck: true, // look for a newer published version at startup and every 6 hours, to show a dot on the bell
   hotkeyOn: true, // join the latest alert with a keyboard shortcut
   hotkey: "Ctrl+Shift+J",
   digest: "off", // "off" | "daily" | "weekly"
@@ -567,10 +632,10 @@ const DEFAULTS = {
 
 const CSS = `
 #molotovah-toolbar{position:fixed;top:4px;right:219px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
-.pc-bar-btn{height:32px;width:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
+.pc-bar-btn{position:relative;height:32px;width:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .pc-bar-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .pc-bar-btn svg{width:20px;height:20px}
-.pc-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
+.pc-modal-back{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
 .pc-modal{width:min(760px,92vw);height:min(760px,86vh);display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
@@ -599,12 +664,72 @@ const CSS = `
 .pc-bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
 .pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2);opacity:.55}
 .pc-bar.peak{opacity:1}
-.pc-bars.pc-days{height:70px;gap:10px;padding:0 6px}
-.pc-axis.pc-days{gap:10px;padding:0 6px}
+.pc-bars.pc-days{height:70px;gap:6px;padding:0 4px}
+.pc-axis.pc-days{gap:6px;padding:0 4px}
 .pc-axis.pc-days span{text-align:center;overflow:hidden;text-transform:capitalize}
 .pc-axis{display:flex;gap:3px;margin-top:4px;font-size:10px;color:var(--text-muted,#949ba4)}
 .pc-axis span{flex:1;text-align:left;white-space:nowrap;overflow:visible}
 .pc-card.pc-act{border:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.pc-modal,.pc-root{--pc-ease:cubic-bezier(.2,.7,.3,1);--pc-dur:140ms;--pc-r1:6px;--pc-r2:10px;--pc-r3:16px}
+.pc-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pc-modal-title{font-weight:700;font-size:16px}
+.pc-pill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.pc-pill:hover{filter:brightness(1.1)}
+.pc-bar-dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:50%;background:#f23f43;box-shadow:0 0 0 2px var(--background-primary,#1e1f22);animation:pc-pulse 2.4s ease-in-out infinite}
+@keyframes pc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.pc-modal :focus-visible,.pc-root :focus-visible{outline:2px solid var(--brand-500,#5865f2);outline-offset:2px}
+.pc-li-head:focus-visible{outline-offset:-2px}
+.pc-li-head>.pc-ico:last-child{color:var(--text-muted,#949ba4);transition:transform var(--pc-dur) var(--pc-ease)}
+.pc-li.open .pc-li-head>.pc-ico:last-child{transform:rotate(90deg)}
+.pc-test{display:inline-flex;align-items:center;gap:6px}
+.pc-follow,.pc-stats,.pc-host,.pc-act-view{display:flex;flex-direction:column;gap:14px}
+.pc-act-view>.pc-seg{align-self:flex-start}
+.pc-add{position:relative}
+.pc-add>.pc-ico{position:absolute;left:13px;top:12px;color:var(--text-muted,#949ba4);z-index:1;pointer-events:none}
+.pc-add .pc-sub{flex-wrap:nowrap}
+.pc-add .pc-input{height:40px;padding-left:38px;border-radius:var(--pc-r2);font-size:14px}
+.pc-filters{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pc-fchip{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
+.pc-fchip:hover{background:var(--background-modifier-hover,rgba(255,255,255,.06));color:var(--text-normal,#fff)}
+.pc-fchip.on{background:var(--background-modifier-selected,rgba(255,255,255,.1));color:var(--header-primary,#fff)}
+.pc-fchip b{font-size:11px;opacity:.7}
+.pc-live-strip{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#23a55a 9%,var(--background-tertiary,#1e1f22));border:1px solid color-mix(in srgb,#23a55a 28%,transparent)}
+.pc-live-strip .pc-sect-title{display:flex;align-items:center}
+.pc-live-strip .pc-sect-title .pc-dot{width:8px;height:8px;border-radius:50%;background:#23a55a;margin-right:8px;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
+.pc-livepill{display:flex;align-items:center;gap:10px}
+.pc-livepill-main{flex:1;min-width:0}
+.pc-livepill-title{font-weight:600;font-size:14px;color:var(--header-primary,#fff)}
+.pc-onb{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;border:1px dashed var(--background-modifier-accent,#4e5058)}
+.pc-onb-title{font-weight:700;font-size:15px;color:var(--header-primary,#fff)}
+.pc-onb-step{display:flex;align-items:center;gap:12px;color:var(--text-muted,#949ba4);font-size:13px}
+.pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:#fff;font-weight:700;font-size:12px}
+.pc-opt-ico{display:inline-flex;color:var(--text-muted,#949ba4);width:32px;justify-content:center}
+.pc-opt-kind{margin-left:auto;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-split{display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px;align-items:start}
+.pc-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
+.pc-rail-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:9px 12px;border-radius:var(--pc-r2);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
+.pc-rail-i:hover{background:var(--background-modifier-hover,rgba(255,255,255,.06));color:var(--text-normal,#fff)}
+.pc-rail-i.on{background:var(--background-modifier-selected,rgba(255,255,255,.1));color:var(--header-primary,#fff)}
+.pc-rail-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:700px){.pc-split{grid-template-columns:1fr}.pc-rail{position:static;flex-direction:row;flex-wrap:wrap}}
+.pc-group{background:var(--background-secondary,#2b2d31);border-radius:12px;overflow:hidden}
+.pc-group-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-group-b{display:flex;flex-direction:column}
+.pc-group-b>*+*{border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
+.pc-group .pc-row{padding:11px 16px;min-height:44px}
+.pc-group .pc-row.sub{padding-left:32px;background:rgba(0,0,0,.12)}
+.pc-group-note{padding:10px 16px;color:var(--text-muted,#949ba4);font-size:13px}
+.pc-pad{padding:12px 16px}
+.pc-fields.pc-pad{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.pc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--background-tertiary,#1e1f22);border-left:3px solid var(--brand-500,#5865f2)}
+.pc-kpi.join{border-left-color:var(--status-positive,#23a55a)}
+.pc-kpi b{font-size:24px;line-height:1.1;color:var(--header-primary,#fff)}
+.pc-kpi span{font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-stat-fig{flex:none;font-size:13px;color:var(--header-primary,#fff)}
+.pc-cols.wide-left{grid-template-columns:2fr 1fr}
+@media (max-width:700px){.pc-cols.wide-left{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pc-modal *,.pc-root *,.pc-bar-dot{animation:none!important;transition:none!important}}
 .pc-modal-actions{display:flex;align-items:center;gap:12px}
 .pc-modal-body{overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
@@ -621,7 +746,7 @@ const CSS = `
 .pc-switch input:checked+span{background:var(--status-positive,#23a55a)}
 .pc-switch input:checked+span::after{transform:translateX(16px)}
 .pc-seg{display:flex;background:var(--background-tertiary,#1e1f22);border-radius:6px;padding:2px;gap:2px}
-.pc-seg button{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.pc-seg button{white-space:nowrap;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px}
 .pc-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
 .pc-select,.pc-input{background:var(--background-tertiary,#1e1f22);color:var(--text-normal);border:1px solid var(--background-modifier-accent,#4e5058);border-radius:4px;padding:6px 8px;font-size:14px;outline:none}
 .pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
@@ -631,7 +756,7 @@ const CSS = `
 .pc-combo .pc-input{width:100%;box-sizing:border-box}
 .pc-pop{position:fixed;max-height:260px;overflow:auto;z-index:3000;background:var(--background-floating,#111214);border:1px solid var(--background-modifier-accent,#4e5058);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .pc-tabs{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
-.pc-tab{border:0;background:transparent;color:var(--text-muted,#949ba4);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.pc-tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .pc-tab:hover{color:var(--text-normal,#fff)}
 .pc-tab.on{color:var(--text-normal,#fff);border-bottom-color:var(--brand-500,#5865f2)}
 .pc-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 12px;text-align:center;color:var(--text-muted,#949ba4);border:1px dashed var(--background-modifier-accent,#4e5058);border-radius:10px}
@@ -663,8 +788,6 @@ const CSS = `
 .pc-li-meta.live .pc-dot{background:#f0b232}
 .pc-li-meta.hot .pc-dot{background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
 .pc-li-extra{display:flex;align-items:center;gap:6px;flex:none}
-.pc-chev{flex:none;color:var(--text-muted,#949ba4);font-size:22px;line-height:1;transition:transform .15s}
-.pc-li.open .pc-chev{transform:rotate(90deg)}
 .pc-li-body{display:none;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
 .pc-li.open .pc-li-body{display:flex}
 .pc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
@@ -776,6 +899,24 @@ const releaseToolbar = () => {
 };
 
 const BELL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>';
+
+// Inline line icons (24x24 grid, 2px stroke): they follow the text colour
+const ICONS = {
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
+  activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  volume: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+  moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+};
+const icon = (name, size = 16) => h("span", { class: "pc-ico", innerHTML: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ""}</svg>` });
 
 module.exports = class PresenceChecker {
   constructor() {
@@ -956,6 +1097,11 @@ module.exports = class PresenceChecker {
     };
     document.addEventListener("keydown", this.keyHandler, true);
 
+    // look for a newer published version: once shortly after start, then every 6 hours (silent when offline)
+    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => console.warn("[PresenceChecker] update check failed", e)); };
+    this.updStart = setTimeout(checkUpdate, 15000);
+    this.updTimer = setInterval(checkUpdate, 6 * 3600000);
+
     // absence alerts and activity summaries are checked from time to time
     const tick = () => { this.checkAbsence(); this.checkDigest(); };
     this.tickStart = setTimeout(tick, 30000);
@@ -979,69 +1125,67 @@ module.exports = class PresenceChecker {
     this.button = null;
     releaseToolbar();
     if (!this.cfg.showButton) return;
-    this.button = h("button", { class: "pc-bar-btn", title: this.t("btn.tip"), innerHTML: BELL_ICON, onclick: () => this.openSettingsModal() });
+    const upd = this.updateAvailable();
+    this.button = h("button", { class: `pc-bar-btn${upd ? " has-update" : ""}`, title: upd ? this.t("btn.tipUpdate", { version: upd }) : this.t("btn.tip"), innerHTML: BELL_ICON, onclick: () => this.openSettingsModal() });
+    if (upd) this.button.append(h("span", { class: "pc-bar-dot" }));
     this.button.style.order = "2";
     getToolbar().append(this.button);
   }
 
-  /** Show the settings panel in a modal, without going through Settings → Plugins. */
+  /** The PresenceChecker window: Following, Activity and Settings, without going through Settings → Plugins. */
   openSettingsModal(tab = this.modalTab ?? "follow") {
     if (this.modal) return;
-    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
-    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; };
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); close(); }
+      else if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "")) { // "/" jumps to the add box
+        const box = this.modal?.querySelector(".pc-add input");
+        if (box) { e.preventDefault(); box.focus(); }
+      }
+    };
     const body = h("div", { class: "pc-modal-body" });
-    const tabs = ["follow", "squads", "habits", "activity"];
+    const tabs = [["follow", "bell"], ["activity", "activity"], ["settings", "settings"]];
     const bar = h("div", { class: "pc-tabs", role: "tablist" });
     const show = (id) => {
       this.modalTab = id;
-      for (const b of bar.children) b.classList.toggle("on", b.dataset.tab === id);
-      body.replaceChildren(this.getSettingsPanel({ only: id === "follow" ? "rules" : id }));
+      for (const b of bar.children) { b.classList.toggle("on", b.dataset.tab === id); b.setAttribute("aria-selected", String(b.dataset.tab === id)); }
+      body.replaceChildren(this.buildPanel({ only: id }));
       body.scrollTop = 0;
     };
-    for (const id of tabs) {
-      const b = h("button", { class: "pc-tab", role: "tab", textContent: this.t(`tab.${id}`), onclick: () => show(id) });
+    for (const [id, ic] of tabs) {
+      const b = h("button", { class: "pc-tab", role: "tab", onclick: () => show(id) }, icon(ic, 16), h("span"));
       b.dataset.tab = id;
       bar.append(b);
     }
+    const title = h("span", { class: "pc-modal-title" });
+    const pill = h("button", { class: "pc-pill", onclick: () => { (this.ui ??= {}).cat = "general"; show("settings"); } });
+    const closeBtn = h("button", { class: "pc-toast-x", onclick: close }, icon("x", 16));
+    // relabel everything, e.g. after a language change
+    this.refreshModal = () => {
+      title.textContent = "PresenceChecker";
+      const upd = this.updateAvailable();
+      pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
+      pill.style.display = upd ? "" : "none";
+      closeBtn.title = this.t("toast.close");
+      for (const b of bar.children) b.lastChild.textContent = this.t(`tab.${b.dataset.tab}`);
+      show(this.modalTab);
+    };
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
-      h("div", { class: "pc-modal" },
-        h("div", { class: "pc-modal-head" },
-          h("span", { textContent: "PresenceChecker" }),
-          h("div", { class: "pc-modal-actions" },
-            h("button", { class: "pc-btn ghost sm", textContent: this.t("btn.all"), title: this.t("btn.allTip"), onclick: () => { close(); this.openPluginSettings(); } }),
-            h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: close }))),
+      h("div", { class: "pc-modal", role: "dialog", "aria-label": "PresenceChecker" },
+        h("div", { class: "pc-modal-head" }, h("div", { class: "pc-sub" }, title, pill), closeBtn),
         bar,
         body));
-    show(tab);
+    this.modalTab = tab;
+    this.refreshModal();
     document.addEventListener("keydown", onKey, true);
     document.body.append(this.modal);
-  }
-
-  /**
-   * Open Settings → Plugins → PresenceChecker's own settings page.
-   * BetterDiscord has no API for this, so we drive its UI: user settings gear, "Plugins" tab, then the card's cog.
-   * Every step polls, and a miss simply leaves the user on the last page reached.
-   */
-  async openPluginSettings() {
-    const wait = async (find, tries = 30) => {
-      for (let i = 0; i < tries; i++) { const el = find(); if (el) return el; await new Promise((r) => setTimeout(r, 100)); }
-      return null;
-    };
-    const tab = () => document.querySelector('[data-list-item-id="settings-sidebar___betterdiscord_plugins_panel"]');
-    const cog = () => document.querySelector("#PresenceChecker-card .bd-addon-button svg.lucide-settings")?.closest(".bd-addon-button");
-    if (!tab()) {
-      const buttons = document.querySelectorAll('section[class*="panels_"] button'); // the user settings gear is the last one
-      buttons[buttons.length - 1]?.click();
-    }
-    const plugins = await wait(tab);
-    if (!plugins) return BdApi.UI.showToast(this.t("btn.allFail"), { type: "error" });
-    plugins.click();
-    (await wait(cog))?.click();
   }
 
   stop() {
     this.stopSounds?.();
     clearTimeout(this.tickStart);
+    clearTimeout(this.updStart);
+    clearInterval(this.updTimer);
     clearInterval(this.tickTimer);
     document.removeEventListener("keydown", this.keyHandler, true);
     this.closeSessions?.();
@@ -1815,7 +1959,7 @@ module.exports = class PresenceChecker {
     }
     items.push({
       type: "text", id: "pc-sq-new", label: this.t("menu.newSquad"),
-      action: () => { this.createSquad([user.id]); this.openSettingsModal("squads"); },
+      action: () => { const id = this.createSquad([user.id]); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
     });
 
     children.push(
@@ -1859,6 +2003,13 @@ module.exports = class PresenceChecker {
   /** Read the published version without installing anything. */
   async checkPluginUpdate() {
     this.remoteVersion = (await this.fetchPlugin()).version;
+    this.renderButton?.(); // the bell shows a dot while a newer version exists
+    this.refreshModal?.();
+  }
+
+  /** The published version when it is newer than the installed one, else null. */
+  updateAvailable() {
+    return this.remoteVersion && newer(this.remoteVersion, this.localVersion()) ? this.remoteVersion : null;
   }
 
   /** Overwrite the plugin file; BetterDiscord notices the change and reloads the plugin by itself. */
@@ -1867,14 +2018,29 @@ module.exports = class PresenceChecker {
     const fs = require("fs"), path = require("path");
     fs.writeFileSync(path.join(BdApi.Plugins.folder, "PresenceChecker.plugin.js"), js);
     this.remoteVersion = null;
+    this.renderButton?.();
     BdApi.UI.showToast(this.t("upd.done", { version }), { type: "success" });
   }
 
-  getSettingsPanel({ only } = {}) {
+  /** What Settings → Plugins shows: the whole interface lives in the PresenceChecker window. */
+  getSettingsPanel() {
+    BdApi.DOM.addStyle("PresenceChecker", CSS);
+    const t = (k, v) => this.t(k, v);
+    const open = (label, cls, tab) => h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: () => this.openSettingsModal(tab) });
+    return h("div", { class: "pc-root" }, h("div", { class: "pc-card" },
+      h("h3", { textContent: "PresenceChecker" }),
+      h("div", { class: "pc-desc", textContent: t("bd.desc") }),
+      h("div", { class: "pc-sub" }, open(t("bd.open"), "", "follow"), open(t("bd.openSettings"), "ghost", "settings"))));
+  }
+
+  /** One view of the PresenceChecker window: "follow", "activity" or "settings". */
+  buildPanel({ only = "follow" } = {}) {
     BdApi.DOM.addStyle("PresenceChecker", CSS);
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k) => (v) => { cfg[k] = v; this.save(); };
+    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" }); // where the user was, kept while the window is closed
+    const openRows = (this.openRows ??= new Set()); // keys of the list rows currently expanded
 
     // ── UI helpers ──
     const sw = (checked, onChange) =>
@@ -1914,19 +2080,21 @@ module.exports = class PresenceChecker {
     const plain = (value, min, max, onChange) =>
       h("input", { class: "pc-input", type: "number", min, max, value, style: "width:80px",
         onchange: (e) => { const v = Math.min(max, Math.max(min, Number(e.target.value) || 0)); e.target.value = v; onChange(v); } });
-    const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:120px", onchange: (e) => e.target.value && onChange(e.target.value) });
+    const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:112px", onchange: (e) => e.target.value && onChange(e.target.value) });
     // one test button per sound: Test starts it, the same button then reads Stop (call rings are long and loop)
     const testBtn = (type, getSound = () => "") => {
-      const b = h("button", { class: "pc-btn ghost sm", textContent: t("sound.test") });
+      const b = h("button", { class: "pc-btn ghost sm pc-test" });
+      const label = (stop) => b.replaceChildren(icon(stop ? "stop" : "play", 12), h("span", { textContent: stop ? t("sound.stop") : t("sound.test") }));
+      label(false);
       let playing = false, timer = null;
-      const idle = () => { playing = false; clearTimeout(timer); b.textContent = t("sound.test"); b.classList.remove("danger"); b.classList.add("ghost"); };
+      const idle = () => { playing = false; clearTimeout(timer); label(false); b.classList.remove("danger"); b.classList.add("ghost"); };
       b.onclick = () => {
         if (playing) { this.stopSounds(); idle(); return; }
         this.stopSounds();
         const r = this.playSound(type, getSound());
         BdApi.UI.showToast(t(`test.${r}`), { type: r === "none" ? "error" : "info" });
         if (r === "none") return;
-        playing = true; b.textContent = `■ ${t("sound.stop")}`; b.classList.remove("ghost"); b.classList.add("danger");
+        playing = true; label(true); b.classList.remove("ghost"); b.classList.add("danger");
         if (r !== "discord") timer = setTimeout(idle, 600); // the built-in chime ends by itself
       };
       return b;
@@ -1937,7 +2105,6 @@ module.exports = class PresenceChecker {
         select({ "": t("rule.soundDefault"), ...Object.fromEntries(SOUND_IDS.map((id) => [id, t(`snd.${id}`)])) }, cur, (v) => { cur = v; onChange(v); }),
         testBtn("join", () => cur));
     };
-    const openRows = new Set(); // keys of the list rows currently expanded, kept across re-renders
     const chip = (label, on, onClick) => {
       const b = h("button", { class: "pc-chip" + (on ? " on" : ""), textContent: label });
       b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); onClick(now); };
@@ -1951,12 +2118,13 @@ module.exports = class PresenceChecker {
       const input = h("input", { class: "pc-input pc-grow", placeholder, autocomplete: "off", spellcheck: false });
       const pop = h("div", { class: "pc-pop", style: "display:none" });
       let items = [];
-      const choose = (id) => { pop.style.display = "none"; input.value = ""; onAdd(id); };
+      const choose = (id, item) => { pop.style.display = "none"; input.value = ""; onAdd(id, item); };
       const refresh = () => {
         const q = norm(input.value.trim());
         items = q.length >= 1 && search ? search(q).slice(0, 8) : [];
-        pop.replaceChildren(...items.map((i) => h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id); } },
-          i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : null,
+        pop.replaceChildren(...items.map((i) => h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id, i); } },
+          i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : (i.kind ? h("span", { class: "pc-opt-ico" }, icon(i.kind === "channel" ? "volume" : "user", 16)) : null),
+          i.kind ? h("span", { class: "pc-opt-kind", textContent: t(i.kind === "channel" ? "flt.channels" : "flt.users") }) : null,
           h("div", { style: "min-width:0" }, h("div", { textContent: i.label }), i.sub ? h("div", { class: "pc-desc", textContent: i.sub }) : null))));
         pop.style.display = items.length ? "" : "none";
         if (!items.length) return;
@@ -1970,8 +2138,8 @@ module.exports = class PresenceChecker {
       };
       const go = () => {
         const v = input.value.trim();
-        if (isId(v)) return choose(v);
-        if (items.length) return choose(items[0].id);
+        if (isId(v)) return choose(v, null);
+        if (items.length) return choose(items[0].id, items[0]);
         BdApi.UI.showToast(search ? t("search.none") : t("invalidId"), { type: "error" });
       };
       input.oninput = refresh;
@@ -2013,68 +2181,166 @@ module.exports = class PresenceChecker {
     const labelled = (ids, prefix) => Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
 
     const root = h("div", { class: "pc-root" });
+    const liveFns = [];
 
-    const build = () => {
-      // ── general (language) ──
-      const cardGeneral = h("div", { class: "pc-card" },
-        h("h3", { textContent: t("sec.general") }),
-        row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => {
-          cfg.language = v; this.renderButton();
-          this.save();
-          build(); // re-render the whole panel in the new language
-        })));
+    // ── backup: export / import the followed channels and people ──
+    const exportData = async () => {
+      const text = JSON.stringify({ app: "PresenceChecker", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
+      try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
+      catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+    };
+    const importData = (text) => {
+      let data;
+      try { data = JSON.parse(text); } catch { data = null; }
+      if (!data || data.app !== "PresenceChecker" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
+      let c = 0, u = 0;
+      for (const [id, r] of Object.entries(data.channels ?? {})) {
+        if (!isId(id) || typeof r !== "object" || !r) continue;
+        cfg.channels[id] = this.newChannelRule({
+          join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off",
+          filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
+          minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "" });
+        c++;
+      }
+      for (const [id, r] of Object.entries(data.users ?? {})) {
+        if (!isId(id) || typeof r !== "object" || !r) continue;
+        cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "" };
+        u++;
+      }
+      this.save(); renderFollow();
+      BdApi.UI.showToast(t("data.imported", { c, u }), { type: "success" });
+    };
+    const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const copyCsv = async (rows) => {
+      try { await navigator.clipboard.writeText(rows.map((r) => r.map(csvCell).join(",")).join("\n")); BdApi.UI.showToast(t("data.csvCopied"), { type: "success" }); }
+      catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+    };
+    const statsCsv = () => copyCsv([
+      ["kind", "id", "name", "joins", "leaves", "seconds_in_voice", "seconds_with_me"],
+      ...Object.entries(this.stats.byUser).map(([id, o]) => ["person", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), Math.round((this.stats.together[id] ?? 0) / 1000)]),
+      ...Object.entries(this.stats.byChannel).map(([id, o]) => ["channel", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), ""]),
+    ]);
+    const historyCsv = () => copyCsv([
+      ["time", "type", "person", "channel", "server", "seconds", "message"],
+      ...this.history.map((e) => [new Date(e.ts).toISOString(), e.type, e.name ?? "", e.channel ?? "", e.guild ?? "", e.dur ? Math.round(e.dur / 1000) : "", e.msg ?? ""]),
+    ]);
+    const importBox = h("div", { class: "pc-sub", style: "flex-direction:column;align-items:stretch" });
+    const openImport = () => {
+      const area = h("textarea", { class: "pc-input", rows: 6, placeholder: t("data.importTitle"), style: "width:100%;font-family:monospace;font-size:12px" });
+      importBox.replaceChildren(area, btn(t("data.importGo"), "", () => { importData(area.value); importBox.replaceChildren(); }));
+      area.focus();
+    };
+    const avatarEl = (uid, cls = "pc-avatar", size = 32) => {
+      let url = null;
+      try { url = this.UserStore?.getUser(uid)?.getAvatarURL?.(undefined, size, false); } catch {}
+      if (url) return h("img", { class: cls, src: url, alt: "" });
+      // no avatar known: a neutral disc with the initial instead of a broken image
+      const d = h("div", { class: `${cls} pc-initial`, textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
+      d.style.width = d.style.height = `${size - 6}px`;
+      return d;
+    };
+    // server icon for a voice channel (rounded square); initial of the server or channel name when there is none
+    const channelEl = (cid, size = 34) => {
+      const ch = this.ChannelStore?.getChannel(cid);
+      const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
+      let url = null;
+      try { url = g?.getIconURL?.(64, false) ?? (g?.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64` : null); } catch {}
+      if (url) return h("img", { class: "pc-avatar pc-guild", src: url, alt: "" });
+      const d = h("div", { class: "pc-avatar pc-guild pc-initial", textContent: (g?.name || ch?.name || "?").slice(0, 1).toUpperCase() });
+      d.style.width = d.style.height = `${size - 6}px`;
+      return d;
+    };
+    // ── list building blocks shared by following, squads and habits ──
+    // A row shows who it is and the few switches used all the time; everything else opens on click.
+    const li = ({ key, lead, title, meta, extras = [], body, accent, off }) => {
+      const el = h("div", { class: `pc-li${openRows.has(key) ? " open" : ""}${off ? " off" : ""}` });
+      if (accent) el.style.setProperty("--ac", accent);
+      const titleEl = h("div", { class: "pc-li-title" }, title);
+      const metaEl = h("div", { class: "pc-li-meta" }, meta);
+      const extrasEl = h("div", { class: "pc-li-extra", onclick: (e) => e.stopPropagation() }, extras);
+      const toggle = () => { const on = el.classList.toggle("open"); if (on) openRows.add(key); else openRows.delete(key); head.setAttribute("aria-expanded", String(on)); };
+      const head = h("div", { class: "pc-li-head", role: "button", tabIndex: 0, onclick: toggle,
+        onkeydown: (e) => {
+          if (e.target !== head) return;
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            const heads = [...(el.closest(".pc-follow, .pc-root") ?? document).querySelectorAll(".pc-li-head")];
+            const next = heads[heads.indexOf(head) + (e.key === "ArrowDown" ? 1 : -1)];
+            if (next) { e.preventDefault(); next.focus(); }
+          }
+        } },
+        lead, h("div", { class: "pc-li-main" }, titleEl, metaEl), extrasEl, icon("chev", 18));
+      head.setAttribute("aria-expanded", String(openRows.has(key)));
+      el.append(head, h("div", { class: "pc-li-body" }, body));
+      return Object.assign(el, { titleEl, metaEl, extrasEl });
+    };
+    const field = (label, control, tip, cls = "") => h("div", { class: `pc-field ${cls}`, title: tip }, h("span", { class: "pc-field-l", textContent: label }), control);
+    const secHead = (title, count, ...right) => h("div", { class: "pc-sec-head" }, h("h3", { textContent: title }), count != null ? h("span", { class: "pc-count", textContent: String(count) }) : null, h("span", { class: "pc-grow" }), ...right);
+    const sndName = (id) => (id ? t(`snd.${id}`) : "");
 
-      // ── plugin update ──
-      const local = this.localVersion(), remote = this.remoteVersion;
-      const hasUpdate = !!remote && newer(remote, local);
-      const updBtn = (label, cls, work, failKey) => {
-        const b = h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: async () => {
-          b.disabled = true; b.textContent = t("upd.busy");
-          try { await work(); }
-          catch (err) { BdApi.UI.showToast(t(failKey, { error: err.message }), { type: "error", timeout: 6000 }); }
-          build();
-        } });
-        return b;
-      };
-      cardGeneral.append(row(t("upd.title"),
-        hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
-        h("div", { class: "pc-sub" },
-          updBtn(t("upd.check"), "ghost", () => this.checkPluginUpdate(), "upd.checkFail"),
-          hasUpdate && updBtn(t("upd.install"), "", () => this.installPluginUpdate(), "upd.fail"))));
+    // ── settings: five categories, rail on the left, sub-options shown only when their switch is on ──
+    const group = (title, rows, right) => h("section", { class: "pc-group" },
+      title || right ? h("div", { class: "pc-group-h" }, h("span", { textContent: title ?? "" }), right ?? null) : null,
+      h("div", { class: "pc-group-b" }, rows));
+    const note = (text) => h("div", { class: "pc-group-note", textContent: text });
+    const sub = (el) => { el.classList.add("sub"); return el; };
+    const unitInput = (value, min, max, unit, onChange) => h("div", { class: "pc-num" }, plain(value, min, max, onChange), h("span", { class: "pc-desc", textContent: unit }));
+    const resetView = () => { if (only === "settings") root.replaceChildren(settingsView()); };
+    const toggleKey = (key, extra) => (v) => { cfg[key] = v; this.save(); extra?.(v); resetView(); };
 
-      // ── notifications ──
-      const sounds = labelled(SOUND_IDS, "snd");
-      const cardNotif = h("div", { class: "pc-card" },
-        h("h3", { textContent: t("sec.notif") }),
+    const catNotif = () => [
+      group(t("sec.alerts"), [
         row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, set("mode"))),
-        row(t("sound.enable"), null, sw(cfg.sound, set("sound"))),
-        row(t("sound.source"), t("sound.sourceDesc"),
-          select({ discord: t("source.discord"), builtin: t("source.builtin") }, cfg.soundSource, set("soundSource"))),
-        row(t("sound.join"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundJoin, set("soundJoin")), testBtn("join"))),
-        row(t("sound.leave"), null, h("div", { class: "pc-sub" }, select(sounds, cfg.soundLeave, set("soundLeave")), testBtn("leave"))),
-        row(t("sound.volume"), null, (() => {
-          const label = h("span", { class: "pc-desc", textContent: `${Math.round(cfg.volume * 100)}%`, style: "min-width:36px;text-align:right" });
-          const slider = h("input", {
-            type: "range", min: 0, max: 100, value: Math.round(cfg.volume * 100),
-            oninput: (e) => { label.textContent = `${e.target.value}%`; },
-            onchange: (e) => { cfg.volume = Number(e.target.value) / 100; this.save(); },
-          });
-          return h("div", { class: "pc-sub" }, slider, label);
-        })()),
-        row(t("notif.test"), null, btn(t("notif.testBtn"), "ghost sm", () => this.testNotification())));
-
-      // ── behavior ──
-      const cardRules = h("div", { class: "pc-card" },
-        h("h3", { textContent: t("sec.behavior") }),
         row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
         row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
-        row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
-        row(t("beh.cooldown"), t("beh.cooldownDesc"), num(cfg.cooldown, 0, 3600, set("cooldown"))),
-        row(t("beh.batch"), t("beh.batchDesc"), num(cfg.batchSecs, 0, 60, set("batchSecs"))),
-        row(t("beh.toastSecs"), t("beh.toastSecsDesc"), num(cfg.toastSecs, 0, 120, set("toastSecs"))));
+      ], btn(t("notif.test"), "ghost sm", () => this.testNotification())),
+      group(t("sec.antispam"), [
+        h("div", { class: "pc-fields pc-pad" },
+          field(t("beh.cooldown"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown")), t("beh.cooldownDesc")),
+          field(t("beh.batch"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs")), t("beh.batchDesc")),
+          field(t("beh.toastSecs"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")), t("beh.toastSecsDesc"))),
+      ]),
+    ];
 
-      // ── smart alerts ──
-      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:150px;text-align:center;cursor:pointer",
+    const catSound = () => {
+      const sounds = labelled(SOUND_IDS, "snd");
+      const pick = (key, type) => h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, select(sounds, cfg[key], set(key)), testBtn(type));
+      const slider = (() => {
+        const label = h("span", { class: "pc-desc", textContent: `${Math.round(cfg.volume * 100)}%`, style: "min-width:36px;text-align:right" });
+        const input = h("input", { type: "range", min: 0, max: 100, value: Math.round(cfg.volume * 100),
+          oninput: (e) => { label.textContent = `${e.target.value}%`; },
+          onchange: (e) => { cfg.volume = Number(e.target.value) / 100; this.save(); } });
+        return h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, input, label);
+      })();
+      return [group(null, [
+        row(t("sound.enable"), null, sw(cfg.sound, toggleKey("sound"))),
+        ...(cfg.sound ? [
+          sub(row(t("sound.source"), t("sound.sourceDesc"), select({ discord: t("source.discord"), builtin: t("source.builtin") }, cfg.soundSource, set("soundSource")))),
+          h("div", { class: "pc-fields pc-pad" }, field(t("sound.join"), pick("soundJoin", "join")), field(t("sound.leave"), pick("soundLeave", "leave")), field(t("sound.volume"), slider)),
+        ] : []),
+      ])];
+    };
+
+    const catCalm = () => {
+      const range = (ka, kb) => h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(cfg[ka], set(ka)), h("span", { class: "pc-desc", textContent: "→" }), time(cfg[kb], set(kb)));
+      return [
+        group(t("sec.quiet"), cfg.quietOn ? [
+          sub(row(t("quiet.range"), null, range("quietStart", "quietEnd"))),
+          sub(row(t("quiet.weekend"), null, sw(cfg.quietWeekend, toggleKey("quietWeekend")))),
+          ...(cfg.quietWeekend ? [sub(row(t("quiet.weRange"), null, range("quietWeStart", "quietWeEnd")))] : []),
+          sub(row(t("quiet.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.quietAction, set("quietAction")))),
+        ] : [note(t("quiet.desc"))], sw(cfg.quietOn, toggleKey("quietOn"))),
+        group(t("sec.focus"), [
+          note(t("focus.desc")),
+          row(t("focus.game"), null, sw(cfg.focusGame, toggleKey("focusGame"))),
+          row(t("focus.voice"), null, sw(cfg.focusVoice, toggleKey("focusVoice"))),
+          ...(cfg.focusGame || cfg.focusVoice ? [sub(row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))))] : []),
+        ]),
+      ];
+    };
+
+    const catSmart = () => {
+      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:140px;text-align:center;cursor:pointer",
         onkeydown: (e) => {
           if (e.key === "Tab") return;
           e.preventDefault();
@@ -2082,473 +2348,429 @@ module.exports = class PresenceChecker {
           const c = comboOf(e);
           if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
         } });
-      const cardSmart = h("div", { class: "pc-card" },
-        h("h3", { textContent: t("sec.smart") }),
-        row(t("absence.on"), t("absence.desc"), sw(cfg.absenceOn, set("absenceOn"))),
-        row(t("absence.days"), null, plain(cfg.absenceDays, 1, 90, set("absenceDays"))),
-        row(t("focus.game"), t("focus.desc"), sw(cfg.focusGame, set("focusGame"))),
-        row(t("focus.voice"), null, sw(cfg.focusVoice, set("focusVoice"))),
-        row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))),
-        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+      return [group(null, [
+        row(t("absence.on"), t("absence.desc"), sw(cfg.absenceOn, toggleKey("absenceOn"))),
+        ...(cfg.absenceOn ? [sub(row(t("absence.days"), null, unitInput(cfg.absenceDays, 1, 90, t("unit.d"), set("absenceDays"))))] : []),
         row(t("digest.label"), t("digest.desc"), seg({ off: t("digest.off"), daily: t("digest.daily"), weekly: t("digest.weekly") }, cfg.digest, (v) => {
           cfg.digest = v; this.save();
           if (v !== "off" && !this.digest) this.takeDigestSnapshot();
+          resetView();
         })),
-        row(t("digest.hour"), null, plain(cfg.digestHour, 0, 23, set("digestHour"))));
-
-      // ── quiet hours ──
-      const quietRows = [
-        row(t("quiet.on"), t("quiet.desc"), sw(cfg.quietOn, set("quietOn"))),
-        row(t("quiet.start"), null, time(cfg.quietStart, set("quietStart"))),
-        row(t("quiet.end"), null, time(cfg.quietEnd, set("quietEnd"))),
-        row(t("quiet.weekend"), null, sw(cfg.quietWeekend, (v) => { cfg.quietWeekend = v; this.save(); build(); })),
-        ...(cfg.quietWeekend ? [row(t("quiet.weStart"), null, time(cfg.quietWeStart, set("quietWeStart"))), row(t("quiet.weEnd"), null, time(cfg.quietWeEnd, set("quietWeEnd")))] : []),
-        row(t("quiet.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.quietAction, set("quietAction"))),
-      ];
-      const cardQuiet = h("div", { class: "pc-card" }, h("h3", { textContent: t("sec.quiet") }), ...quietRows);
-
-      // ── statistics ──
-      const statsHost = h("div", { class: "pc-card pc-act" });
-      let statSort = "count"; // rankings by number of joins or by time in voice
-      const renderStats = () => {
-        const st = this.stats;
-        const total = (o) => o.join + o.leave;
-        const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
-        const list = (obj, icon, timeOnly = false) => {
-          const by = timeOnly ? (o) => o.ms : metric;
-          const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
-          const m = Math.max(1, ...entries.map(([, o]) => by(o)));
-          return h("div", { class: "pc-stat-list" }, entries.map(([id, o]) => {
-            const fill = h("i");
-            fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
-            const label = timeOnly ? this.fmtDur(o.ms) : `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-            return h("div", { class: "pc-stat-row" },
-              icon(id),
-              h("div", { class: "pc-stat-main" },
-                h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("span", { class: "pc-desc", textContent: label })),
-                h("div", { class: "pc-stat-track" }, fill)));
-          }));
-        };
-        // heatmap of every followed person: how many days each weekday / hour slot had a join, summed
-        const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
-        for (const u of Object.values(this.habits.users)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
-        const gmax = Math.max(...grid.flat());
-        const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
-        const tile = (value, label, cls) => h("div", { class: `pc-tile ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
-        const max = Math.max(1, ...st.byHour);
-        const peak = st.byHour.indexOf(Math.max(...st.byHour));
-        const bars = h("div", { class: "pc-bars" }, st.byHour.map((n, hr) => {
-          const bar = h("div", { class: `pc-bar${n && hr === peak ? " peak" : ""}`, title: `${String(hr).padStart(2, "0")}h: ${n}` });
-          bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 100))}%` : "2px";
-          return h("div", { class: "pc-bar-col" }, bar);
-        }));
-        const axis = h("div", { class: "pc-axis" }, st.byHour.map((_, hr) => h("span", { textContent: hr % 3 === 0 ? String(hr) : "" })));
-        // days of the week, Monday first (Date#getDay is 0 for Sunday)
-        const dayOrder = [1, 2, 3, 4, 5, 6, 0];
-        const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
-        const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
-        const dmax = Math.max(1, ...st.byDay);
-        const peakDay = st.byDay.indexOf(Math.max(...st.byDay));
-        const dayBars = h("div", { class: "pc-bars pc-days" }, dayOrder.map((d) => {
-          const n = st.byDay[d];
-          const bar = h("div", { class: `pc-bar${n && d === peakDay ? " peak" : ""}`, title: `${dayName(d)}: ${n}` });
-          bar.style.height = n ? `${Math.max(6, Math.round((n / dmax) * 100))}%` : "2px";
-          return h("div", { class: "pc-bar-col" }, bar);
-        }));
-        const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
-        const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
-        const hasData = Object.keys(st.byUser).length > 0;
-        const heat = h("div", { class: "pc-heat" });
-        heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
-        for (const d of dayOrder) {
-          heat.append(h("span", { class: "pc-heat-d", textContent: dayName(d) }));
-          for (let hr = 0; hr < 24; hr++) {
-            const n = grid[d][hr];
-            const cell = h("span", { class: "pc-cell", title: `${dayName(d)} ${hr} h: ${n}` });
-            if (n > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + (n / gmax) * 80)}%, transparent)`;
-            heat.append(cell);
-          }
-        }
-        const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id), join: 0, leave: 0, ms }]));
-        const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
-        statsHost.replaceChildren(
-          h("div", { class: "pc-item-head" }, h("h3", { textContent: t("sec.stats"), style: "margin:0;font-size:16px;font-weight:700" }),
-            btn(t("stats.reset"), "ghost sm", () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
-          h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
-          ...(hasData
-            ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN")),
-                 ...(st.time.ms ? [tile(this.fmtDur(st.time.ms), t("stats.time")), tile(this.fmtDur(avgMs), t("stats.avg"))] : [])),
-               h("div", { class: "pc-sub" }, seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); })),
-               h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
-               ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true))] : []),
-               section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) })),
-               ...(gmax > 0 ? [section(t("stats.heat"), h("div", { class: "pc-chart" }, heat))] : []),
-               section(t("stats.days"), h("div", { class: "pc-chart" }, dayBars, dayAxis), ...(st.byDay.some(Boolean) ? [h("div", { class: "pc-desc", textContent: t("stats.peakDay", { day: dayName(peakDay) }) })] : []))]
-            : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
-      };
-
-      // ── backup: export / import the followed channels and people ──
-      const exportData = async () => {
-        const text = JSON.stringify({ app: "PresenceChecker", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
-        try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
-        catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
-      };
-      const importData = (text) => {
-        let data;
-        try { data = JSON.parse(text); } catch { data = null; }
-        if (!data || data.app !== "PresenceChecker" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
-        let c = 0, u = 0;
-        for (const [id, r] of Object.entries(data.channels ?? {})) {
-          if (!isId(id) || typeof r !== "object" || !r) continue;
-          cfg.channels[id] = this.newChannelRule({
-            join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off",
-            filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
-            minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "" });
-          c++;
-        }
-        for (const [id, r] of Object.entries(data.users ?? {})) {
-          if (!isId(id) || typeof r !== "object" || !r) continue;
-          cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "" };
-          u++;
-        }
-        this.save(); renderChannels(); renderUsers();
-        BdApi.UI.showToast(t("data.imported", { c, u }), { type: "success" });
-      };
-      const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const copyCsv = async (rows) => {
-        try { await navigator.clipboard.writeText(rows.map((r) => r.map(csvCell).join(",")).join("\n")); BdApi.UI.showToast(t("data.csvCopied"), { type: "success" }); }
-        catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
-      };
-      const statsCsv = () => copyCsv([
-        ["kind", "id", "name", "joins", "leaves", "seconds_in_voice", "seconds_with_me"],
-        ...Object.entries(this.stats.byUser).map(([id, o]) => ["person", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), Math.round((this.stats.together[id] ?? 0) / 1000)]),
-        ...Object.entries(this.stats.byChannel).map(([id, o]) => ["channel", id, o.name, o.join, o.leave, Math.round((o.ms ?? 0) / 1000), ""]),
-      ]);
-      const historyCsv = () => copyCsv([
-        ["time", "type", "person", "channel", "server", "seconds", "message"],
-        ...this.history.map((e) => [new Date(e.ts).toISOString(), e.type, e.name ?? "", e.channel ?? "", e.guild ?? "", e.dur ? Math.round(e.dur / 1000) : "", e.msg ?? ""]),
-      ]);
-      const importBox = h("div", { class: "pc-sub", style: "flex-direction:column;align-items:stretch" });
-      const openImport = () => {
-        const area = h("textarea", { class: "pc-input", rows: 6, placeholder: t("data.importTitle"), style: "width:100%;font-family:monospace;font-size:12px" });
-        importBox.replaceChildren(area, btn(t("data.importGo"), "", () => { importData(area.value); importBox.replaceChildren(); }));
-        area.focus();
-      };
-      const cardData = h("div", { class: "pc-card" },
-        h("h3", { textContent: t("sec.data") }),
-        row(t("data.desc"), null, h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv))),
-        importBox);
-
-      // ── list building blocks shared by channels, people, squads and habits ──
-      // A row shows who it is and the few switches used all the time; everything else opens on click.
-      const li = ({ key, lead, title, meta, extras = [], body, accent, off }) => {
-        const el = h("div", { class: `pc-li${openRows.has(key) ? " open" : ""}${off ? " off" : ""}` });
-        if (accent) el.style.setProperty("--ac", accent);
-        const titleEl = h("div", { class: "pc-li-title" }, title);
-        const metaEl = h("div", { class: "pc-li-meta" }, meta);
-        const extrasEl = h("div", { class: "pc-li-extra", onclick: (e) => e.stopPropagation() }, extras);
-        const toggle = () => { const on = el.classList.toggle("open"); if (on) openRows.add(key); else openRows.delete(key); };
-        el.append(
-          h("div", { class: "pc-li-head", onclick: toggle },
-            lead, h("div", { class: "pc-li-main" }, titleEl, metaEl), extrasEl, h("span", { class: "pc-chev", textContent: "›" })),
-          h("div", { class: "pc-li-body" }, body));
-        return Object.assign(el, { titleEl, metaEl, extrasEl });
-      };
-      const field = (label, control, tip, cls = "") => h("div", { class: `pc-field ${cls}`, title: tip }, h("span", { class: "pc-field-l", textContent: label }), control);
-      const secHead = (title, count, ...right) => h("div", { class: "pc-sec-head" }, h("h3", { textContent: title }), count != null ? h("span", { class: "pc-count", textContent: String(count) }) : null, h("span", { class: "pc-grow" }), ...right);
-      const sndName = (id) => (id ? t(`snd.${id}`) : "");
-
-      // ── followed channels ──
-      const channelsHost = h("div", { class: "pc-card" });
-      const renderChannels = () => {
-        const entries = Object.entries(cfg.channels);
-        channelsHost.replaceChildren(secHead(t("sec.channels"), entries.length), h("div", { class: "pc-desc", textContent: t("channels.desc") }),
-          addRow(t("ph.channelId"), (v) => {
-            cfg.channels[v] ??= this.newChannelRule({ join: true });
-            openRows.add(`c${v}`);
-            this.save(); renderChannels();
-          }, searchVoiceChannels));
-        if (!entries.length) channelsHost.append(h("div", { class: "pc-empty", textContent: t("channels.empty") }));
-        const list = h("div", { class: "pc-list grid" });
-        for (const [id, rule] of entries) {
-          const lbl = this.channelLabel(id);
-          const upd = () => { this.save(); renderChannels(); };
-          const summary = [rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", sndName(rule.sound)].filter(Boolean).join(" · ");
-          const tags = h("div", { class: "pc-sub" });
-          if (rule.filterMode !== "off") {
-            if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
-            for (const uid of rule.filterUsers) {
-              tags.append(h("span", { class: "pc-tag" }, this.userName(uid),
-                h("b", { textContent: "✕", onclick: () => { rule.filterUsers = rule.filterUsers.filter((x) => x !== uid); upd(); } })));
-            }
-          }
-          list.append(li({
-            key: `c${id}`, lead: channelEl(id, 36), title: lbl.title, meta: [lbl.sub.split(" · ")[0], summary].filter(Boolean).join(" · "),
-            extras: [chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-            body: [
-              h("div", { class: "pc-fields" },
-                field(t("rule.filter"), select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; upd(); })),
-                field(t("rule.minShort"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; upd(); }), `${t("rule.minUsers")} — ${t("rule.minUsersDesc")}`),
-                field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); }))),
-              ...(rule.filterMode !== "off" ? [tags, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); upd(); }, searchUsers)] : []),
-              h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; upd(); }))],
-          }));
-        }
-        channelsHost.append(list);
-      };
-
-      // ── followed people ──
-      const usersHost = h("div", { class: "pc-card" });
-      const renderUsers = () => {
-        const entries = Object.entries(cfg.users);
-        usersHost.replaceChildren(secHead(t("sec.users"), entries.length), h("div", { class: "pc-desc", textContent: t("users.desc") }),
-          addRow(t("ph.userId"), (v) => {
-            cfg.users[v] ??= { join: true, leave: false };
-            openRows.add(`u${v}`);
-            this.save(); renderUsers();
-          }, searchUsers));
-        if (!entries.length) usersHost.append(h("div", { class: "pc-empty", textContent: t("users.empty") }));
-        const list = h("div", { class: "pc-list grid" });
-        for (const [id, rule] of entries) {
-          const upd = () => { this.save(); renderUsers(); };
-          const only = rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "";
-          const summary = [rule.vip ? t("vip.chip") : "", this.watchActive(id) ? t("watch.chip") : "", sndName(rule.sound), only].filter(Boolean).join(" · ");
-          const onlyInput = h("input", { class: "pc-input", placeholder: "ID", value: rule.onlyChannel ?? "",
-            onchange: (e) => {
-              const v = e.target.value.trim();
-              if (v && !isId(v)) { e.target.value = rule.onlyChannel ?? ""; return BdApi.UI.showToast(t("invalidId"), { type: "error" }); }
-              rule.onlyChannel = v; upd();
-            } });
-          const swatches = h("div", { class: "pc-sub", style: "gap:6px" }, ["", ...SQUAD_COLORS].map((c) => {
-            const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, onclick: () => { rule.color = c; upd(); } });
-            if (c) d.style.background = c;
-            return d;
-          }));
-          list.append(li({
-            key: `u${id}`, lead: avatarEl(id, "pc-avatar", 38), title: this.userName(id), meta: summary,
-            extras: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-            accent: rule.color || null,
-            body: [
-              h("div", { class: "pc-fields" },
-                field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); })),
-                field(t("rule.onlyShort"), onlyInput, t("rule.only")),
-                field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
-                field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
-                field(t("vip.color"), swatches, null, "wide")),
-              h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); }))],
-          }));
-        }
-        usersHost.append(list);
-      };
-
-      // ── history ──
-      const historyHost = h("div", { class: "pc-card pc-act" });
-      const renderHistory = () => {
-        if (!historyHost.isConnected && historyHost.dataset.built) { this.renderHistory = null; return; }
-        historyHost.dataset.built = "1";
-        const list = h("div", { class: "pc-history" });
-        if (!this.history.length) list.append(h("div", { class: "pc-empty", textContent: t("history.empty") }));
-        for (const e of this.history) {
-          const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
-          list.append(h("div", { class: `pc-hrow ${e.type}` },
-            e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
-            h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
-            h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
-            e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
-        }
-        historyHost.replaceChildren(
-          h("div", { class: "pc-item-head" },
-            h("h3", { textContent: t("sec.history"), style: "margin:0;font-size:16px;font-weight:700" }),
-            btn(t("history.clear"), "ghost sm", () => { this.history = []; this.saveHistory(); renderHistory(); })),
-          h("div", { class: "pc-desc", textContent: t("history.desc") }),
-          list);
-      };
-      this.renderHistory = renderHistory;
-
-      // ── squads ──
-      const avatarEl = (uid, cls = "pc-avatar", size = 32) => {
-        let url = null;
-        try { url = this.UserStore?.getUser(uid)?.getAvatarURL?.(undefined, size, false); } catch {}
-        if (url) return h("img", { class: cls, src: url, alt: "" });
-        // no avatar known: a neutral disc with the initial instead of a broken image
-        const d = h("div", { class: `${cls} pc-initial`, textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
-        d.style.width = d.style.height = `${size - 6}px`;
-        return d;
-      };
-      // server icon for a voice channel (rounded square); initial of the server or channel name when there is none
-      const channelEl = (cid, size = 34) => {
-        const ch = this.ChannelStore?.getChannel(cid);
-        const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
-        let url = null;
-        try { url = g?.getIconURL?.(64, false) ?? (g?.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64` : null); } catch {}
-        if (url) return h("img", { class: "pc-avatar pc-guild", src: url, alt: "" });
-        const d = h("div", { class: "pc-avatar pc-guild pc-initial", textContent: (g?.name || ch?.name || "?").slice(0, 1).toUpperCase() });
-        d.style.width = d.style.height = `${size - 6}px`;
-        return d;
-      };
-      const squadsHost = h("div", { class: "pc-card" });
-      const liveFns = [];
-      const renderSquads = () => {
-        liveFns.length = 0;
-        const entries = Object.entries(cfg.squads);
-        squadsHost.replaceChildren(
-          secHead(t("sec.squads"), entries.length, btn(`＋ ${t("squads.new")}`, "", () => { const id = this.createSquad(); openRows.add(`s${id}`); renderSquads(); })),
-          h("div", { class: "pc-desc", textContent: t("squads.desc") }));
-        if (!entries.length) {
-          squadsHost.append(h("div", { class: "pc-hero" }, h("div", { class: "pc-hero-ico", textContent: "👥" }), h("div", { textContent: t("squads.empty") })));
-        }
-        const list = h("div", { class: "pc-list" });
-        for (const [sid, sq] of entries) {
-          const touch = () => { this.save(); this.seedSquads(); };
-          const rings = []; // [member, avatar]: every avatar of the row gets a green ring while the person is in voice
-          const ringed = (m, size) => { const av = avatarEl(m, "pc-avatar sm", size); rings.push([m, av]); return av; };
-
-          // live status: shown under the name, with a Join button on the row when somebody is connected
-          const joinSlot = h("span", { class: "pc-sub", style: "gap:6px;flex-wrap:nowrap" });
-          const updateLive = () => {
-            const by = new Map();
-            for (const m of sq.members) { const c = this.current.get(m); if (c) by.set(c, (by.get(c) ?? 0) + 1); }
-            for (const [m, el] of rings) { const c = this.current.get(m); el.classList.toggle("live", !!c); el.title = c ? `${this.userName(m)} · ${this.ChannelStore.getChannel(c)?.name ?? ""}` : this.userName(m); }
-            const best = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
-            if (!best) { row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); row_.metaEl.className = "pc-li-meta"; joinSlot.replaceChildren(); return; }
-            const [cid, n] = best;
-            const name = this.ChannelStore.getChannel(cid)?.name ?? cid;
-            row_.metaEl.className = `pc-li-meta live${n >= sq.minPresent ? " hot" : ""}`;
-            row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveAt", { n, total: sq.members.length, where: name }));
-            joinSlot.replaceChildren(btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)));
-          };
-
-          // body: settings first, members after
-          const palette = h("div", { class: "pc-sub", style: "gap:6px" }, SQUAD_COLORS.map((c) => {
-            const d = h("button", { class: `pc-swatch${c === sq.color ? " on" : ""}`, onclick: () => { sq.color = c; this.save(); renderSquads(); } });
-            d.style.background = c;
-            return d;
-          }));
-          const maxN = Math.max(2, sq.members.length);
-          sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
-          const val = h("span", { class: "pc-step-val", textContent: String(sq.minPresent) });
-          const step = (d) => { sq.minPresent = Math.min(maxN, Math.max(2, sq.minPresent + d)); val.textContent = String(sq.minPresent); touch(); updateLive(); };
-          const members = h("div", { class: "pc-members" });
-          if (!sq.members.length) members.append(h("div", { class: "pc-empty", textContent: t("squads.noMembers") }));
-          for (const m of sq.members) {
-            members.append(h("div", { class: "pc-member" }, ringed(m, 32), h("span", { textContent: this.userName(m) }),
-              h("b", { textContent: "✕", title: t("remove"), onclick: () => { sq.members = sq.members.filter((x) => x !== m); sq.minPresent = Math.min(sq.minPresent, Math.max(2, sq.members.length)); touch(); renderSquads(); } })));
-          }
-          const followed = Object.keys(cfg.users).filter((u) => !sq.members.includes(u));
-          let armed = false;
-          const del = btn(t("squads.delete"), "danger sm", () => {
-            if (!armed) { armed = true; del.textContent = t("squads.confirm"); setTimeout(() => { armed = false; del.textContent = t("squads.delete"); }, 3000); return; }
-            delete cfg.squads[sid]; touch(); renderSquads();
-          });
-
-          const row_ = li({
-            key: `s${sid}`, accent: sq.color, off: sq.enabled === false,
-            lead: h("div", { class: "pc-mini-stack" }, sq.members.slice(0, 3).map((m) => ringed(m, 32))),
-            title: sq.name, meta: "",
-            extras: [joinSlot, h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; row_.classList.toggle("off", !v); touch(); }))],
-            body: [
-              h("div", { class: "pc-fields" },
-                field(t("squads.name"), h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32,
-                  onchange: (e) => { sq.name = e.target.value.trim() || sq.name; e.target.value = sq.name; row_.titleEl.textContent = sq.name; this.save(); } })),
-                field(t("squads.color"), palette),
-                field(t("squads.threshold"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) })), t("squads.thresholdUnit")),
-                field(t("rule.sound"), soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))),
-              h("div", { class: "pc-sect-title", textContent: t("squads.members", { n: sq.members.length }) }),
-              members,
-              addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); renderSquads(); }, (q) => searchUsers(q).filter((i) => !sq.members.includes(i.id))),
-              ...(followed.length ? [h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); renderSquads(); }))] : []),
-              h("div", { class: "pc-li-foot" }, h("span"), del)],
-          });
-          liveFns.push(updateLive);
-          list.append(row_);
-          updateLive();
-        }
-        squadsHost.append(list);
-      };
-
-      // ── habits ──
-      const habitsHost = h("div", { class: "pc-card" });
-      const renderHabits = () => {
-        const tracked = [...new Set([...Object.keys(cfg.users), ...Object.values(cfg.squads).flatMap((sq) => sq.members)])];
-        const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
-        const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d));
-        const now = new Date();
-        const soon = this.forecast();
-        const hourLabel = (hr) => `${String(hr).padStart(2, "0")}:00`;
-        const inlineSw = (label, value, key, tip) => h("label", { class: "pc-inline-sw", title: tip }, h("span", { textContent: label }), sw(value, set(key)));
-
-        const chips = soon.length
-          ? soon.map((f) => h("div", { class: "pc-soon-chip" }, avatarEl(f.uid, "pc-avatar sm", 32),
-              h("div", { style: "min-width:0" }, h("div", { class: "pc-item-title", textContent: this.userName(f.uid) }),
-                h("div", { class: "pc-desc", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }))))
-          : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
-
-        const list = h("div", { class: "pc-list grid" });
-        for (const uid of tracked) {
-          const u = this.habits.users[uid];
-          const inVoice = this.current.has(uid);
-          const days = u ? this.habitDays(u) : null;
-          const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
-          const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
-          const ready = u && u.total >= HABIT_MIN_JOINS;
-          const meta = ready ? (() => { const sm = this.habitSummary(u); return t("habits.summary", { from: sm.from, to: sm.to, days: sm.days }); })() : t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS });
-          let body;
-          if (!ready) {
-            const bar = h("div", { class: "pc-progress" }, h("i"));
-            bar.firstChild.style.width = `${Math.round(((u?.total ?? 0) / HABIT_MIN_JOINS) * 100)}%`;
-            body = [bar];
-          } else {
-            const heat = h("div", { class: "pc-heat" });
-            heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
-            for (const d of [1, 2, 3, 4, 5, 6, 0]) {
-              heat.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
-              for (let hr = 0; hr < 24; hr++) {
-                const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
-                const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
-                if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
-                heat.append(cell);
-              }
-            }
-            const span = Math.max(1, Math.round((Date.now() - u.since) / 864e5));
-            body = [heat, h("div", { class: "pc-desc", textContent: t("habits.observed", { n: u.total, d: span }) })];
-          }
-          list.append(li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid), badge], meta, body }));
-        }
-
-        habitsHost.replaceChildren(
-          secHead(t("sec.habits"), tracked.length,
-            btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
-          h("div", { class: "pc-desc", textContent: t("habits.desc") }),
-          h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
-          h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
-          h("div", { class: "pc-soon" }, chips),
-          ...(tracked.length ? [list] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
-      };
-
-      // keep live bits (presence rings, "in voice" badges, forecast) fresh while the panel is on screen
-      let liveTimer = null;
-      const refresh = () => {
-        if (root.isConnected) root.dataset.seen = "1";
-        else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
-        clearTimeout(liveTimer);
-        liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); if (statsHost.isConnected) renderStats(); }, 400);
-      };
-      this.liveListeners?.add(refresh);
-
-      renderChannels();
-      renderUsers();
-      renderSquads();
-      renderHabits();
-      renderHistory();
-      renderStats();
-      if (only === "rules") root.replaceChildren(channelsHost, usersHost);
-      else if (only === "squads") root.replaceChildren(squadsHost);
-      else if (only === "habits") root.replaceChildren(habitsHost);
-      else if (only === "activity") root.replaceChildren(statsHost, historyHost);
-      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, cardSmart, cardData);
+        ...(cfg.digest !== "off" ? [sub(row(t("digest.hour"), null, unitInput(cfg.digestHour, 0, 23, "h", set("digestHour"))))] : []),
+        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+      ])];
     };
 
-    build();
+    const catGeneral = () => {
+      const local = this.localVersion(), remote = this.remoteVersion;
+      const hasUpdate = !!remote && newer(remote, local);
+      const updBtn = (label, cls, work, failKey) => {
+        const b = h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: async () => {
+          b.disabled = true; b.textContent = t("upd.busy");
+          try { await work(); }
+          catch (err) { BdApi.UI.showToast(t(failKey, { error: err.message }), { type: "error", timeout: 6000 }); }
+          resetView();
+        } });
+        return b;
+      };
+      return [
+        group(null, [
+          row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); this.refreshModal?.(); })),
+          row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
+          row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck"))),
+          row(t("upd.title"),
+            hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
+            h("div", { class: "pc-sub", style: "flex-wrap:nowrap" },
+              updBtn(t("upd.check"), "ghost sm", () => this.checkPluginUpdate(), "upd.checkFail"),
+              hasUpdate && updBtn(t("upd.install"), "sm", () => this.installPluginUpdate(), "upd.fail"))),
+        ]),
+        group(t("sec.data"), [
+          note(t("data.desc")),
+          h("div", { class: "pc-sub pc-pad" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)),
+          importBox,
+        ]),
+      ];
+    };
+
+    const CATS = { notif: ["bell", catNotif], sound: ["volume", catSound], calm: ["moon", catCalm], smart: ["sparkles", catSmart], general: ["cog", catGeneral] };
+    const settingsView = () => {
+      const rail = h("nav", { class: "pc-rail", role: "tablist" }, Object.entries(CATS).map(([id, [ic]]) =>
+        h("button", { class: `pc-rail-i${ui.cat === id ? " on" : ""}`, role: "tab", onclick: () => { ui.cat = id; resetView(); } }, icon(ic, 16), h("span", { textContent: t(`set.cat.${id}`) }))));
+      return h("div", { class: "pc-split" }, rail, h("div", { class: "pc-rail-body" }, CATS[ui.cat][1]()));
+    };
+
+    // ── statistics ──
+    const statsHost = h("div", { class: "pc-stats" });
+    let statSort = "count"; // rankings by number of joins or by time in voice
+    const renderStats = () => {
+      const st = this.stats;
+      const total = (o) => o.join + o.leave;
+      const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
+      // a ranking row: full name on top with the figure that decides the order, a bar below; details in the tooltip
+      const list = (obj, icon_, timeOnly = false) => {
+        const by = timeOnly ? (o) => o.ms : metric;
+        const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
+        const m = Math.max(1, ...entries.map(([, o]) => by(o)));
+        return h("div", { class: "pc-stat-list" }, entries.map(([id, o]) => {
+          const fill = h("i");
+          fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
+          const figure = timeOnly || statSort === "time" ? this.fmtDur(o.ms ?? 0) : String(total(o));
+          const detail = `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
+          return h("div", { class: "pc-stat-row", title: detail },
+            icon_(id),
+            h("div", { class: "pc-stat-main" },
+              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
+              h("div", { class: "pc-stat-track" }, fill)));
+        }));
+      };
+      // heatmap of every followed person: how many days each weekday / hour slot had a join, summed
+      const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
+      for (const u of Object.values(this.habits.users)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
+      const gmax = Math.max(...grid.flat());
+      const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
+      const kpi = (value, label, cls) => h("div", { class: `pc-kpi ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
+      const max = Math.max(1, ...st.byHour);
+      const peak = st.byHour.indexOf(Math.max(...st.byHour));
+      const bars = h("div", { class: "pc-bars" }, st.byHour.map((n, hr) => {
+        const bar = h("div", { class: `pc-bar${n && hr === peak ? " peak" : ""}`, title: `${String(hr).padStart(2, "0")}h: ${n}` });
+        bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 100))}%` : "2px";
+        return h("div", { class: "pc-bar-col" }, bar);
+      }));
+      const axis = h("div", { class: "pc-axis" }, st.byHour.map((_, hr) => h("span", { textContent: hr % 3 === 0 ? String(hr) : "" })));
+      // days of the week, Monday first (Date#getDay is 0 for Sunday)
+      const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+      const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+      const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
+      const dmax = Math.max(1, ...st.byDay);
+      const peakDay = st.byDay.indexOf(Math.max(...st.byDay));
+      const dayBars = h("div", { class: "pc-bars pc-days" }, dayOrder.map((d) => {
+        const n = st.byDay[d];
+        const bar = h("div", { class: `pc-bar${n && d === peakDay ? " peak" : ""}`, title: `${dayName(d)}: ${n}` });
+        bar.style.height = n ? `${Math.max(6, Math.round((n / dmax) * 100))}%` : "2px";
+        return h("div", { class: "pc-bar-col" }, bar);
+      }));
+      const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
+      const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
+      const hasData = Object.keys(st.byUser).length > 0;
+      const heat = h("div", { class: "pc-heat" });
+      heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
+      for (const d of dayOrder) {
+        heat.append(h("span", { class: "pc-heat-d", textContent: dayName(d) }));
+        for (let hr = 0; hr < 24; hr++) {
+          const n = grid[d][hr];
+          const cell = h("span", { class: "pc-cell", title: `${dayName(d)} ${hr} h: ${n}` });
+          if (n > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + (n / gmax) * 80)}%, transparent)`;
+          heat.append(cell);
+        }
+      }
+      const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id), join: 0, leave: 0, ms }]));
+      const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
+      statsHost.replaceChildren(
+        h("div", { class: "pc-sec-head" },
+          h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
+          h("span", { class: "pc-grow" }),
+          btn(t("stats.reset"), "ghost sm", () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
+        ...(hasData
+          ? [h("div", { class: "pc-kpis" }, kpi(sum("join"), t("stats.joins"), "join"), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "—", t("stats.time")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
+             h("div", { class: "pc-desc", textContent: t("stats.summary", { leaves: sum("leave"), avg: avgMs ? this.fmtDur(avgMs) : "—" }) }),
+             seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }),
+             h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
+             ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true))] : []),
+             h("div", { class: "pc-cols wide-left" },
+               section(`${t("stats.hours")} · ${t("stats.peak", { hour: peak })}`, h("div", { class: "pc-chart" }, bars, axis)),
+               section(`${t("stats.days")}${st.byDay.some(Boolean) ? ` · ${dayName(peakDay)}` : ""}`, h("div", { class: "pc-chart" }, dayBars, dayAxis))),
+             ...(gmax > 0 ? [section(t("stats.heat"), h("div", { class: "pc-chart" }, heat))] : [])]
+          : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
+    };
+
+    // ── history ──
+    const historyHost = h("div", { class: "pc-host" });
+    const renderHistory = () => {
+      if (!historyHost.isConnected && historyHost.dataset.built) { this.renderHistory = null; return; }
+      historyHost.dataset.built = "1";
+      const list = h("div", { class: "pc-history" });
+      if (!this.history.length) list.append(h("div", { class: "pc-empty", textContent: t("history.empty") }));
+      for (const e of this.history) {
+        const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
+        list.append(h("div", { class: `pc-hrow ${e.type}` },
+          e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
+          h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
+          h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
+          e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
+      }
+      historyHost.replaceChildren(
+        secHead(t("sec.history"), this.history.length, btn(t("history.clear"), "ghost sm", () => { this.history = []; this.saveHistory(); renderHistory(); })),
+        h("div", { class: "pc-desc", textContent: t("history.desc") }),
+        list);
+    };
+    this.renderHistory = renderHistory;
+
+    // ── following: one list for people, channels and squads ──
+    const followHost = h("div", { class: "pc-follow" });
+    const voiceCount = (cid) => Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}).length;
+
+    const userRow = (id, rule) => {
+      const upd = () => { this.save(); renderFollow(); };
+      const only_ = rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "";
+      const summary = [rule.vip ? t("vip.chip") : "", this.watchActive(id) ? t("watch.chip") : "", sndName(rule.sound), only_].filter(Boolean).join(" · ");
+      const onlyInput = h("input", { class: "pc-input", placeholder: "ID", value: rule.onlyChannel ?? "",
+        onchange: (e) => {
+          const v = e.target.value.trim();
+          if (v && !isId(v)) { e.target.value = rule.onlyChannel ?? ""; return BdApi.UI.showToast(t("invalidId"), { type: "error" }); }
+          rule.onlyChannel = v; upd();
+        } });
+      const swatches = h("div", { class: "pc-sub", style: "gap:6px" }, ["", ...SQUAD_COLORS].map((c) => {
+        const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, onclick: () => { rule.color = c; upd(); } });
+        if (c) d.style.background = c;
+        return d;
+      }));
+      return li({
+        key: `u${id}`, lead: avatarEl(id, "pc-avatar", 38), title: this.userName(id), meta: summary,
+        extras: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        accent: rule.color || null,
+        body: [
+          h("div", { class: "pc-fields" },
+            field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); })),
+            field(t("rule.onlyShort"), onlyInput, t("rule.only")),
+            field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
+            field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
+            field(t("vip.color"), swatches, null, "wide")),
+          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); }))],
+      });
+    };
+
+    const channelRow = (id, rule) => {
+      const lbl = this.channelLabel(id);
+      const upd = () => { this.save(); renderFollow(); };
+      const summary = [rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", sndName(rule.sound)].filter(Boolean).join(" · ");
+      const tags = h("div", { class: "pc-sub" });
+      if (rule.filterMode !== "off") {
+        if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
+        for (const uid of rule.filterUsers) {
+          tags.append(h("span", { class: "pc-tag" }, this.userName(uid),
+            h("b", { textContent: "✕", onclick: () => { rule.filterUsers = rule.filterUsers.filter((x) => x !== uid); upd(); } })));
+        }
+      }
+      return li({
+        key: `c${id}`, lead: channelEl(id, 36), title: lbl.title, meta: [lbl.sub.split(" · ")[0], summary].filter(Boolean).join(" · "),
+        extras: [chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        body: [
+          h("div", { class: "pc-fields" },
+            field(t("rule.filter"), select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; upd(); })),
+            field(t("rule.minShort"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; upd(); }), `${t("rule.minUsers")} — ${t("rule.minUsersDesc")}`),
+            field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); }))),
+          ...(rule.filterMode !== "off" ? [tags, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); upd(); }, searchUsers)] : []),
+          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; upd(); }))],
+      });
+    };
+
+    const squadRow = (sid, sq) => {
+      const touch = () => { this.save(); this.seedSquads(); };
+      const rings = []; // [member, avatar]: every avatar of the row gets a green ring while the person is in voice
+      const ringed = (m, size) => { const av = avatarEl(m, "pc-avatar sm", size); rings.push([m, av]); return av; };
+      const joinSlot = h("span", { class: "pc-sub", style: "gap:6px;flex-wrap:nowrap" });
+      const updateLive = () => {
+        const by = new Map();
+        for (const m of sq.members) { const c = this.current.get(m); if (c) by.set(c, (by.get(c) ?? 0) + 1); }
+        for (const [m, el] of rings) { const c = this.current.get(m); el.classList.toggle("live", !!c); el.title = c ? `${this.userName(m)} · ${this.ChannelStore.getChannel(c)?.name ?? ""}` : this.userName(m); }
+        const best = [...by.entries()].sort((a, b) => b[1] - a[1])[0];
+        if (!best) { row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); row_.metaEl.className = "pc-li-meta"; joinSlot.replaceChildren(); return; }
+        const [cid, n] = best;
+        const name = this.ChannelStore.getChannel(cid)?.name ?? cid;
+        row_.metaEl.className = `pc-li-meta live${n >= sq.minPresent ? " hot" : ""}`;
+        row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveAt", { n, total: sq.members.length, where: name }));
+        joinSlot.replaceChildren(btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)));
+      };
+      const palette = h("div", { class: "pc-sub", style: "gap:6px" }, SQUAD_COLORS.map((c) => {
+        const d = h("button", { class: `pc-swatch${c === sq.color ? " on" : ""}`, onclick: () => { sq.color = c; this.save(); renderFollow(); } });
+        d.style.background = c;
+        return d;
+      }));
+      const maxN = Math.max(2, sq.members.length);
+      sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
+      const val = h("span", { class: "pc-step-val", textContent: String(sq.minPresent) });
+      const step = (d) => { sq.minPresent = Math.min(maxN, Math.max(2, sq.minPresent + d)); val.textContent = String(sq.minPresent); touch(); updateLive(); };
+      const members = h("div", { class: "pc-members" });
+      if (!sq.members.length) members.append(h("div", { class: "pc-empty", textContent: t("squads.noMembers") }));
+      for (const m of sq.members) {
+        members.append(h("div", { class: "pc-member" }, ringed(m, 32), h("span", { textContent: this.userName(m) }),
+          h("b", { textContent: "✕", title: t("remove"), onclick: () => { sq.members = sq.members.filter((x) => x !== m); sq.minPresent = Math.min(sq.minPresent, Math.max(2, sq.members.length)); touch(); renderFollow(); } })));
+      }
+      const followed = Object.keys(cfg.users).filter((u) => !sq.members.includes(u));
+      let armed = false;
+      const del = btn(t("squads.delete"), "danger sm", () => {
+        if (!armed) { armed = true; del.textContent = t("squads.confirm"); setTimeout(() => { armed = false; del.textContent = t("squads.delete"); }, 3000); return; }
+        delete cfg.squads[sid]; touch(); renderFollow();
+      });
+      const row_ = li({
+        key: `s${sid}`, accent: sq.color, off: sq.enabled === false,
+        lead: h("div", { class: "pc-mini-stack" }, sq.members.slice(0, 3).map((m) => ringed(m, 32))),
+        title: sq.name, meta: "",
+        extras: [joinSlot, h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; row_.classList.toggle("off", !v); touch(); }))],
+        body: [
+          h("div", { class: "pc-fields" },
+            field(t("squads.name"), h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32,
+              onchange: (e) => { sq.name = e.target.value.trim() || sq.name; e.target.value = sq.name; row_.titleEl.textContent = sq.name; this.save(); } })),
+            field(t("squads.color"), palette),
+            field(t("squads.threshold"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) })), t("squads.thresholdUnit")),
+            field(t("rule.sound"), soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))),
+          h("div", { class: "pc-sect-title", textContent: t("squads.members", { n: sq.members.length }) }),
+          members,
+          addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); renderFollow(); }, (q) => searchUsers(q).filter((i) => !sq.members.includes(i.id))),
+          ...(followed.length ? [h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); renderFollow(); }))] : []),
+          h("div", { class: "pc-li-foot" }, h("span"), del)],
+      });
+      liveFns.push(updateLive);
+      updateLive();
+      return row_;
+    };
+
+    // "in voice now": followed people and squad members currently connected, grouped by channel, with one Join button each
+    const liveStrip = h("div", { class: "pc-live-strip" });
+    const renderLive = () => {
+      const byChannel = new Map();
+      const tracked = new Set([...Object.keys(cfg.users), ...Object.values(cfg.squads).flatMap((sq) => sq.members)]);
+      for (const uid of tracked) { const c = this.current.get(uid); if (c) (byChannel.get(c) ?? byChannel.set(c, []).get(c)).push(uid); }
+      liveStrip.replaceChildren();
+      if (!byChannel.size) { liveStrip.style.display = "none"; return; }
+      liveStrip.style.display = "";
+      liveStrip.append(h("div", { class: "pc-sect-title" }, h("span", { class: "pc-dot" }), t("live.title")));
+      for (const [cid, uids] of byChannel) {
+        const name = this.ChannelStore.getChannel(cid)?.name ?? cid;
+        liveStrip.append(h("div", { class: "pc-livepill" },
+          h("div", { class: "pc-mini-stack" }, uids.slice(0, 3).map((u) => avatarEl(u, "pc-avatar sm", 32))),
+          h("div", { class: "pc-livepill-main" },
+            h("div", { class: "pc-livepill-title", textContent: name }),
+            h("div", { class: "pc-li-meta", textContent: uids.slice(0, 3).map((u) => this.userName(u)).join(", ") + (uids.length > 3 ? ` +${uids.length - 3}` : "") })),
+          btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)),
+          btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))));
+      }
+    };
+
+    // one search box for everything: people and voice channels, told apart by their icon
+    const searchAll = (q) => [...searchUsers(q).slice(0, 5).map((i) => ({ ...i, kind: "user" })), ...searchVoiceChannels(q).slice(0, 4).map((i) => ({ ...i, kind: "channel" }))];
+    const addEntry = (id, item) => {
+      const kind = item?.kind ?? (this.ChannelStore?.getChannel(id) ? "channel" : "user");
+      if (kind === "channel") { cfg.channels[id] ??= this.newChannelRule({ join: true }); openRows.add(`c${id}`); }
+      else { cfg.users[id] ??= { join: true, leave: false }; openRows.add(`u${id}`); }
+      ui.filter = kind === "channel" ? "channels" : "users";
+      this.save(); renderFollow();
+    };
+
+    const renderFollow = () => {
+      liveFns.length = 0;
+      const counts = { users: Object.keys(cfg.users).length, channels: Object.keys(cfg.channels).length, squads: Object.keys(cfg.squads).length };
+      const total = counts.users + counts.channels + counts.squads;
+      const filters = h("div", { class: "pc-filters" },
+        ["all", "squads", "users", "channels"].map((k) => h("button", { class: `pc-fchip${ui.filter === k ? " on" : ""}`, onclick: () => { ui.filter = k; renderFollow(); } },
+          t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))),
+        h("span", { class: "pc-grow" }),
+        btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); openRows.add(`s${id}`); ui.filter = "squads"; renderFollow(); }));
+      followHost.replaceChildren(
+        h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)),
+        liveStrip);
+      liveFns.push(renderLive);
+      renderLive();
+      if (!total) {
+        followHost.append(h("div", { class: "pc-onb" },
+          h("div", { class: "pc-onb-title", textContent: t("onb.title") }),
+          ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) })))));
+        return;
+      }
+      followHost.append(filters);
+      // live first, then squads, people, channels
+      const entries = [];
+      if (ui.filter === "all" || ui.filter === "squads") for (const [id, sq] of Object.entries(cfg.squads)) entries.push({ kind: 0, live: sq.members.some((m) => this.current.has(m)), name: sq.name, make: () => squadRow(id, sq) });
+      if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
+      if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
+      entries.sort((a, b) => (b.live - a.live) || (a.kind - b.kind) || String(a.name).localeCompare(String(b.name)));
+      if (!entries.length) followHost.append(h("div", { class: "pc-empty", textContent: t(`empty.${ui.filter}`) }));
+      else followHost.append(h("div", { class: "pc-list grid" }, entries.map((e) => e.make())));
+    };
+
+    // ── habits ──
+    const habitsHost = h("div", { class: "pc-host" });
+    const renderHabits = () => {
+      const tracked = [...new Set([...Object.keys(cfg.users), ...Object.values(cfg.squads).flatMap((sq) => sq.members)])];
+      const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+      const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d));
+      const now = new Date();
+      const soon = this.forecast();
+      const hourLabel = (hr) => `${String(hr).padStart(2, "0")}:00`;
+      const inlineSw = (label, value, key, tip) => h("label", { class: "pc-inline-sw", title: tip }, h("span", { textContent: label }), sw(value, set(key)));
+
+      const chips = soon.length
+        ? soon.map((f) => h("div", { class: "pc-soon-chip" }, avatarEl(f.uid, "pc-avatar sm", 32),
+            h("div", { style: "min-width:0" }, h("div", { class: "pc-item-title", textContent: this.userName(f.uid) }),
+              h("div", { class: "pc-desc", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }))))
+        : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
+
+      const list = h("div", { class: "pc-list grid" });
+      for (const uid of tracked) {
+        const u = this.habits.users[uid];
+        const inVoice = this.current.has(uid);
+        const days = u ? this.habitDays(u) : null;
+        const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
+        const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
+        const ready = u && u.total >= HABIT_MIN_JOINS;
+        const meta = ready ? (() => { const sm = this.habitSummary(u); return t("habits.summary", { from: sm.from, to: sm.to, days: sm.days }); })() : t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS });
+        let body;
+        if (!ready) {
+          const bar = h("div", { class: "pc-progress" }, h("i"));
+          bar.firstChild.style.width = `${Math.round(((u?.total ?? 0) / HABIT_MIN_JOINS) * 100)}%`;
+          body = [bar];
+        } else {
+          const heat = h("div", { class: "pc-heat" });
+          heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
+          for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+            heat.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
+            for (let hr = 0; hr < 24; hr++) {
+              const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
+              const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
+              if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
+              heat.append(cell);
+            }
+          }
+          const span = Math.max(1, Math.round((Date.now() - u.since) / 864e5));
+          body = [heat, h("div", { class: "pc-desc", textContent: t("habits.observed", { n: u.total, d: span }) })];
+        }
+        list.append(li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid), badge], meta, body }));
+      }
+
+      habitsHost.replaceChildren(
+        secHead(t("sec.habits"), tracked.length,
+          btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
+        h("div", { class: "pc-desc", textContent: t("habits.desc") }),
+        h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
+        h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
+        h("div", { class: "pc-soon" }, chips),
+        ...(tracked.length ? [list] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
+    };
+
+    // ── activity: overview, habits and history behind one switcher ──
+    const activityView = () => {
+      const subs = { overview: statsHost, habits: habitsHost, history: historyHost };
+      const holder = h("div", { class: "pc-act-body" }, subs[ui.act]);
+      const nav = seg({ overview: t("act.overview"), habits: t("act.habits"), history: t("act.history") }, ui.act, (v) => { ui.act = v; holder.replaceChildren(subs[v]); if (v === "history") { this.renderHistory = renderHistory; renderHistory(); } });
+      return h("div", { class: "pc-act-view" }, nav, holder);
+    };
+
+    // keep live bits (presence rings, "in voice" badges, forecast) fresh while the panel is on screen
+    let liveTimer = null;
+    const refresh = () => {
+      if (root.isConnected) root.dataset.seen = "1";
+      else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); if (statsHost.isConnected) renderStats(); }, 400);
+    };
+    this.liveListeners?.add(refresh);
+
+    renderStats();
+    renderHistory();
+    renderHabits();
+    if (only === "follow") { renderFollow(); root.replaceChildren(followHost); }
+    else if (only === "activity") root.replaceChildren(activityView());
+    else root.replaceChildren(settingsView());
     return root;
   }
 };
