@@ -9,7 +9,7 @@
 
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
 
-[Plugins](#-plugins) · [Themes](#-themes) · [Installation](#-installation) · [Support](#-support-the-project) · [🇫🇷 Français](#-en-bref-français)
+[Plugins](#-plugins) · [Themes](#-themes) · [📚 VoiceRadar guide](Plugins/VoiceRadar/docs/README.md) · [Installation](#-installation) · [Support](#-support-the-project) · [🇫🇷 Français](#-en-bref-français)
 
 <img src="Themes/Eclipse/screenshots/eclipse-night-chat.png" alt="Eclipse, the true-black OLED Discord theme" width="820">
 
@@ -22,7 +22,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 
 - 🌑 **[Eclipse](Themes/Eclipse)** — true-black OLED/AMOLED Discord theme with a warm light mode and automatic day/night switching.
 - 🌗 **[EclipseSwitch](Plugins/EclipseSwitch)** — one-click day/night button and automatic schedule, the companion of Eclipse.
-- 🔔 **[VoiceRadar](Plugins/VoiceRadar)** — get notified when someone joins or leaves a Discord voice channel, even when you are not in it.
+- 🔔 **[VoiceRadar](Plugins/VoiceRadar)** — get notified when someone joins or leaves a Discord voice channel, even when you are not in it. [📚 Guide](Plugins/VoiceRadar/docs/README.md)
 
 ## 🧩 Plugins
 
