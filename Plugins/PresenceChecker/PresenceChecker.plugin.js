@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.7.1
+ * @version 0.8.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -17,6 +17,40 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Join",
     "toast.close": "Close",
+    "toast.joinMuted": "Join muted",
+    "rule.minUsers": "Only if at least this many people are connected",
+    "rule.minUsersDesc": "0 = always. Counts the person who just joined.",
+    "rule.only": "Only in this voice channel (ID, optional)",
+    "rule.sound": "Sound",
+    "rule.soundDefault": "Default sound",
+    "sec.quiet": "Quiet hours",
+    "quiet.on": "Enable quiet hours",
+    "quiet.desc": "Events are still saved in the history, but nothing pops up.",
+    "quiet.start": "From",
+    "quiet.end": "Until",
+    "quiet.weekend": "Different hours on weekends",
+    "quiet.weStart": "Weekend: from",
+    "quiet.weEnd": "Weekend: until",
+    "quiet.action": "During quiet hours",
+    "quiet.mute": "No notification",
+    "quiet.silent": "Silent toast",
+    "sec.stats": "Statistics",
+    "stats.desc": "Counted from every matching event since {date}.",
+    "stats.people": "Most active people",
+    "stats.channels": "Busiest channels",
+    "stats.hours": "Joins by hour of the day",
+    "stats.empty": "Nothing yet: stats fill up as followed events happen.",
+    "stats.reset": "Reset",
+    "stats.count": "{join} joins · {leave} leaves",
+    "sec.data": "Backup",
+    "data.desc": "Copy your followed channels and people to another PC, or restore them.",
+    "data.export": "Export (copy)",
+    "data.import": "Import…",
+    "data.exported": "Followed channels and people copied to the clipboard",
+    "data.importTitle": "Paste the exported text",
+    "data.importGo": "Import and merge",
+    "data.imported": "Imported {c} channels and {u} people",
+    "data.invalid": "This is not a valid PresenceChecker export",
     "btn.tip": "Followed channels and people",
     "btn.all": "All settings",
     "btn.allTip": "Open the full plugin settings (Settings → Plugins)",
@@ -113,6 +147,40 @@ const I18N = {
     "lang.auto": "Auto (Discord)",
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
+    "toast.joinMuted": "Rejoindre muet",
+    "rule.minUsers": "Seulement si au moins ce nombre de personnes sont connectées",
+    "rule.minUsersDesc": "0 = toujours. Compte la personne qui vient d'arriver.",
+    "rule.only": "Seulement dans ce salon vocal (ID, facultatif)",
+    "rule.sound": "Son",
+    "rule.soundDefault": "Son par défaut",
+    "sec.quiet": "Heures calmes",
+    "quiet.on": "Activer les heures calmes",
+    "quiet.desc": "Les événements restent dans l'historique, mais rien ne s'affiche.",
+    "quiet.start": "De",
+    "quiet.end": "Jusqu'à",
+    "quiet.weekend": "Horaires différents le week-end",
+    "quiet.weStart": "Week-end : de",
+    "quiet.weEnd": "Week-end : jusqu'à",
+    "quiet.action": "Pendant les heures calmes",
+    "quiet.mute": "Aucune notification",
+    "quiet.silent": "Toast silencieux",
+    "sec.stats": "Statistiques",
+    "stats.desc": "Comptées sur chaque événement suivi depuis le {date}.",
+    "stats.people": "Personnes les plus actives",
+    "stats.channels": "Salons les plus fréquentés",
+    "stats.hours": "Connexions par heure de la journée",
+    "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
+    "stats.reset": "Réinitialiser",
+    "stats.count": "{join} connexions · {leave} déconnexions",
+    "sec.data": "Sauvegarde",
+    "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
+    "data.export": "Exporter (copier)",
+    "data.import": "Importer…",
+    "data.exported": "Salons et personnes suivis copiés dans le presse-papiers",
+    "data.importTitle": "Colle le texte exporté",
+    "data.importGo": "Importer et fusionner",
+    "data.imported": "{c} salons et {u} personnes importés",
+    "data.invalid": "Ce n'est pas un export PresenceChecker valide",
     "btn.tip": "Salons et personnes suivis",
     "btn.all": "Tous les réglages",
     "btn.allTip": "Ouvrir les réglages complets du plugin (Paramètres → Plugins)",
@@ -210,6 +278,12 @@ const SOUND_IDS = ["user_join", "user_leave", "message1", "discodo", "call_ringi
 const MODE_IDS = ["discord", "windows", "both"];
 const FILTER_IDS = ["off", "allow", "deny"];
 const HISTORY_MAX = 100;
+const QUIET_ACTIONS = ["mute", "silent"];
+
+const toMinutes = (hhmm) => {
+  const [hh, mm] = String(hhmm).split(":").map(Number);
+  return (hh || 0) * 60 + (mm || 0);
+};
 
 const DEFAULTS = {
   channels: {}, // channelId -> { join, leave, filterMode, filterUsers[] }
@@ -227,6 +301,13 @@ const DEFAULTS = {
   batchSecs: 2, // grouping window for events close together (0 = off)
   toastSecs: 8, // in-app toast duration (0 = sticky)
   showButton: true, // quick access button in the title bar
+  quietOn: false, // quiet hours: events are recorded but nothing pops up
+  quietStart: "23:00",
+  quietEnd: "08:00",
+  quietWeekend: false, // use the weekend hours below on Saturday and Sunday
+  quietWeStart: "00:00",
+  quietWeEnd: "10:00",
+  quietAction: "mute", // "mute" | "silent" (toast without sound)
 };
 
 const CSS = `
@@ -237,6 +318,12 @@ const CSS = `
 .pc-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
 .pc-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.pc-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
+.pc-stat-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.pc-stat-row{display:flex;justify-content:space-between;gap:12px}
+.pc-bars{display:flex;align-items:flex-end;gap:3px;height:90px;margin:8px 0 4px}
+.pc-bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:var(--text-muted,#949ba4)}
+.pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2)}
 .pc-modal-actions{display:flex;align-items:center;gap:12px}
 .pc-modal-body{overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
@@ -330,6 +417,7 @@ module.exports = class PresenceChecker {
     this.cfg.channels = { ...(saved.channels ?? {}) };
     this.cfg.users = { ...(saved.users ?? {}) };
     this.history = Array.isArray(load("history")) ? load("history") : [];
+    this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) };
 
     // migrate settings from older versions
     if (!load("cfg")) {
@@ -348,11 +436,15 @@ module.exports = class PresenceChecker {
   }
 
   newChannelRule(extra = {}) {
-    return { join: false, leave: false, filterMode: "off", filterUsers: [], ...extra };
+    return { join: false, leave: false, filterMode: "off", filterUsers: [], minUsers: 0, sound: "", ...extra };
   }
 
   save() {
     BdApi.Data.save("PresenceChecker", "cfg", this.cfg);
+  }
+
+  saveStats() {
+    BdApi.Data.save("PresenceChecker", "stats", this.stats);
   }
 
   saveHistory() {
@@ -523,11 +615,21 @@ module.exports = class PresenceChecker {
     const cr = this.cfg.channels[channelId];
     const ur = this.cfg.users[uid];
     const okChannel = cr && cr[type] && this.passFilter(cr, uid);
-    const okUser = ur && ur[type];
+    // a followed person can be restricted to one voice channel
+    const okUser = ur && ur[type] && (!ur.onlyChannel || ur.onlyChannel === channelId);
     if (!okChannel && !okUser) return;
 
-    // the history records every matching event, even those muted by the anti-spam rules below
+    // the history and the stats record every matching event, even those muted by the rules below
     this.record(uid, channelId, type);
+    this.recordStats(uid, channelId, type);
+
+    // "only if at least N people are connected" applies to the channel rule, never to a followed person
+    if (!okUser && type === "join" && cr.minUsers > 0) {
+      const here = new Set(Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(channelId) ?? {}));
+      here.add(uid);
+      if (here.size < cr.minUsers) return;
+    }
+    const sound = (okUser && ur.sound) || (okChannel && cr.sound) || "";
 
     // anti-spam: minimum delay per person / channel / event type
     const key = `${uid}|${channelId}|${type}`;
@@ -535,7 +637,7 @@ module.exports = class PresenceChecker {
     if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) return;
     this.lastNotif.set(key, now);
 
-    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type);
+    if (this.cfg.batchSecs <= 0) return this.deliver([uid], channelId, type, sound);
 
     // anti-spam: merge events that happen close together
     const bk = `${channelId}|${type}`;
@@ -544,11 +646,36 @@ module.exports = class PresenceChecker {
       b = { users: new Set(), timer: null };
       b.timer = setTimeout(() => {
         this.buckets.delete(bk);
-        this.deliver([...b.users], channelId, type);
+        this.deliver([...b.users], channelId, type, sound);
       }, this.cfg.batchSecs * 1000);
       this.buckets.set(bk, b);
     }
     b.users.add(uid);
+  }
+
+  /** Cumulative counters behind the Statistics card. */
+  recordStats(uid, channelId, type) {
+    const st = this.stats;
+    const channel = this.ChannelStore.getChannel(channelId);
+    const u = (st.byUser[uid] ??= { name: this.userName(uid), join: 0, leave: 0 });
+    u.name = this.userName(uid);
+    u[type]++;
+    const c = (st.byChannel[channelId] ??= { name: channel?.name ?? channelId, join: 0, leave: 0 });
+    c.name = channel?.name ?? c.name;
+    c[type]++;
+    if (type === "join") st.byHour[new Date().getHours()]++;
+    this.saveStats();
+  }
+
+  /** "mute" | "silent" while quiet hours apply, otherwise null. */
+  quietState() {
+    const c = this.cfg;
+    if (!c.quietOn) return null;
+    const now = new Date();
+    const weekend = now.getDay() === 0 || now.getDay() === 6;
+    const [from, to] = weekend && c.quietWeekend ? [c.quietWeStart, c.quietWeEnd] : [c.quietStart, c.quietEnd];
+    const m = now.getHours() * 60 + now.getMinutes(), a = toMinutes(from), b = toMinutes(to);
+    return (a <= b ? m >= a && m < b : m >= a || m < b) ? c.quietAction : null;
   }
 
   /** Store an event in the persistent history (names are snapshotted: stores may forget them later). */
@@ -593,22 +720,24 @@ module.exports = class PresenceChecker {
     return this.t(`msg.${type}.${plural ? "many" : "one"}`, { names, where });
   }
 
-  deliver(ids, channelId, type) {
+  deliver(ids, channelId, type, sound = "") {
     if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return;
     if (this.cfg.skipDnd && this.isDnd()) return;
+    const quiet = this.quietState();
+    if (quiet === "mute") return;
 
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     const msg = this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
 
-    this.emit(msg, channelId, type, ids[0]);
+    this.emit(msg, channelId, type, ids[0], { sound, silent: quiet === "silent" });
   }
 
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
-  emit(msg, channelId, type, firstUid) {
+  emit(msg, channelId, type, firstUid, { sound = "", silent = false } = {}) {
     if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid);
     if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(msg, channelId);
-    if (this.cfg.sound) this.playSound(type);
+    if (this.cfg.sound && !silent) this.playSound(type, sound);
   }
 
   /** Fire a fake "join" notification so the user can preview their settings. */
@@ -638,6 +767,11 @@ module.exports = class PresenceChecker {
         class: "pc-btn sm",
         textContent: this.t("toast.join"),
         onclick: () => { this.joinChannel(channelId, true); dismiss(); },
+      }),
+      h("button", {
+        class: "pc-btn ghost sm",
+        textContent: this.t("toast.joinMuted"),
+        onclick: () => { this.joinChannel(channelId, true, true); dismiss(); },
       }));
     const toast = h("div", { class: `pc-toast ${type}` },
       avatar,
@@ -665,13 +799,19 @@ module.exports = class PresenceChecker {
   }
 
   /** Navigate to the channel; when `voice` is true also connect to it. */
-  joinChannel(channelId, voice) {
+  joinChannel(channelId, voice, muted = false) {
     const ch = this.ChannelStore?.getChannel(channelId);
     try {
       this.Transition?.transitionTo(`/channels/${ch?.guild_id ?? "@me"}/${channelId}`);
     } catch (e) { console.warn("[PresenceChecker] navigation failed", e); }
     if (!voice) return;
     try {
+      // mute first, so nothing is ever transmitted when arriving
+      if (muted) {
+        const media = BdApi.Webpack.getModule((m) => typeof m?.toggleSelfMute === "function", { searchExports: true });
+        const store = BdApi.Webpack.getStore("MediaEngineStore");
+        if (media && !store?.isSelfMute?.()) media.toggleSelfMute();
+      }
       this.ChannelActions?.selectVoiceChannel(channelId);
     } catch (e) { console.warn("[PresenceChecker] voice connection failed", e); }
   }
@@ -734,8 +874,8 @@ module.exports = class PresenceChecker {
   }
 
   /** Returns "discord" | "builtin" | "fallback" (Discord requested but beep used) | "none". */
-  playSound(type) {
-    const name = type === "leave" ? this.cfg.soundLeave : this.cfg.soundJoin;
+  playSound(type, override = "") {
+    const name = override || (type === "leave" ? this.cfg.soundLeave : this.cfg.soundJoin);
     if (this.cfg.soundSource === "discord") {
       if (this.tryDiscordSound(name)) return "discord";
       return this.playBuiltin(type) ? "fallback" : "none";
@@ -875,6 +1015,11 @@ module.exports = class PresenceChecker {
           },
         }),
         h("span", { class: "pc-desc", textContent: t("unit.s") }));
+    const plain = (value, min, max, onChange) =>
+      h("input", { class: "pc-input", type: "number", min, max, value, style: "width:80px",
+        onchange: (e) => { const v = Math.min(max, Math.max(min, Number(e.target.value) || 0)); e.target.value = v; onChange(v); } });
+    const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:120px", onchange: (e) => e.target.value && onChange(e.target.value) });
+    const soundPick = (value, onChange) => select({ "": t("rule.soundDefault"), ...Object.fromEntries(SOUND_IDS.map((id) => [id, t(`snd.${id}`)])) }, value || "", onChange);
     const chip = (label, on, onClick) => {
       const b = h("button", { class: "pc-chip" + (on ? " on" : ""), textContent: label });
       b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); onClick(now); };
@@ -941,6 +1086,80 @@ module.exports = class PresenceChecker {
         row(t("beh.batch"), t("beh.batchDesc"), num(cfg.batchSecs, 0, 60, set("batchSecs"))),
         row(t("beh.toastSecs"), t("beh.toastSecsDesc"), num(cfg.toastSecs, 0, 120, set("toastSecs"))));
 
+      // ── quiet hours ──
+      const quietRows = [
+        row(t("quiet.on"), t("quiet.desc"), sw(cfg.quietOn, set("quietOn"))),
+        row(t("quiet.start"), null, time(cfg.quietStart, set("quietStart"))),
+        row(t("quiet.end"), null, time(cfg.quietEnd, set("quietEnd"))),
+        row(t("quiet.weekend"), null, sw(cfg.quietWeekend, (v) => { cfg.quietWeekend = v; this.save(); build(); })),
+        ...(cfg.quietWeekend ? [row(t("quiet.weStart"), null, time(cfg.quietWeStart, set("quietWeStart"))), row(t("quiet.weEnd"), null, time(cfg.quietWeEnd, set("quietWeEnd")))] : []),
+        row(t("quiet.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.quietAction, set("quietAction"))),
+      ];
+      const cardQuiet = h("div", { class: "pc-card" }, h("h3", { textContent: t("sec.quiet") }), ...quietRows);
+
+      // ── statistics ──
+      const statsHost = h("div", { class: "pc-card" });
+      const renderStats = () => {
+        const st = this.stats;
+        const total = (o) => o.join + o.leave;
+        const top = (obj) => Object.values(obj).sort((a, b) => total(b) - total(a)).slice(0, 5);
+        const list = (items) => h("div", { class: "pc-stat-list" }, items.map((o) =>
+          h("div", { class: "pc-stat-row" }, h("span", { textContent: o.name }), h("span", { class: "pc-desc", textContent: t("stats.count", { join: o.join, leave: o.leave }) }))));
+        const max = Math.max(1, ...st.byHour);
+        const bars = h("div", { class: "pc-bars" }, st.byHour.map((n, hr) => {
+          const bar = h("div", { class: "pc-bar", title: `${String(hr).padStart(2, "0")}h: ${n}` });
+          bar.style.height = `${Math.round((n / max) * 100)}%`;
+          return h("div", { class: "pc-bar-col" }, bar, h("span", { textContent: hr % 6 === 0 ? String(hr) : "" }));
+        }));
+        statsHost.replaceChildren(
+          h("div", { class: "pc-item-head" }, h("h3", { textContent: t("sec.stats"), style: "margin:0;font-size:16px;font-weight:700" }),
+            btn(t("stats.reset"), "ghost sm", () => { this.stats = { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) }; this.saveStats(); renderStats(); })),
+          h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
+          ...(Object.keys(st.byUser).length
+            ? [h("div", { class: "pc-row-title", textContent: t("stats.people") }), list(top(st.byUser)),
+               h("div", { class: "pc-row-title", textContent: t("stats.channels") }), list(top(st.byChannel)),
+               h("div", { class: "pc-row-title", textContent: t("stats.hours") }), bars]
+            : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
+      };
+
+      // ── backup: export / import the followed channels and people ──
+      const exportData = async () => {
+        const text = JSON.stringify({ app: "PresenceChecker", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
+        try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
+        catch (e) { console.warn("[PresenceChecker] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      };
+      const importData = (text) => {
+        let data;
+        try { data = JSON.parse(text); } catch { data = null; }
+        if (!data || data.app !== "PresenceChecker" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
+        let c = 0, u = 0;
+        for (const [id, r] of Object.entries(data.channels ?? {})) {
+          if (!isId(id) || typeof r !== "object" || !r) continue;
+          cfg.channels[id] = this.newChannelRule({
+            join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off",
+            filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
+            minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "" });
+          c++;
+        }
+        for (const [id, r] of Object.entries(data.users ?? {})) {
+          if (!isId(id) || typeof r !== "object" || !r) continue;
+          cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "" };
+          u++;
+        }
+        this.save(); renderChannels(); renderUsers();
+        BdApi.UI.showToast(t("data.imported", { c, u }), { type: "success" });
+      };
+      const importBox = h("div", { class: "pc-sub", style: "flex-direction:column;align-items:stretch" });
+      const openImport = () => {
+        const area = h("textarea", { class: "pc-input", rows: 6, placeholder: t("data.importTitle"), style: "width:100%;font-family:monospace;font-size:12px" });
+        importBox.replaceChildren(area, btn(t("data.importGo"), "", () => { importData(area.value); importBox.replaceChildren(); }));
+        area.focus();
+      };
+      const cardData = h("div", { class: "pc-card" },
+        h("h3", { textContent: t("sec.data") }),
+        row(t("data.desc"), null, h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport))),
+        importBox);
+
       // ── followed channels ──
       const channelsHost = h("div", { class: "pc-card" });
       const renderChannels = () => {
@@ -962,7 +1181,10 @@ module.exports = class PresenceChecker {
           const filter = h("div", { class: "pc-sub" },
             select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; this.save(); renderChannels(); }));
 
-          const item = h("div", { class: "pc-item" }, head, flags, filter);
+          const extras = h("div", { class: "pc-opts" },
+            row(t("rule.minUsers"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; this.save(); })),
+            row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })));
+          const item = h("div", { class: "pc-item" }, head, flags, filter, extras);
           if (rule.filterMode !== "off") {
             const tags = h("div", { class: "pc-sub" });
             if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
@@ -1006,10 +1228,19 @@ module.exports = class PresenceChecker {
                 h("div", { class: "pc-item-title", textContent: this.userName(id) }),
                 h("div", { class: "pc-desc", textContent: id }))),
             btn(t("remove"), "danger sm", () => { delete cfg.users[id]; this.save(); renderUsers(); }));
+          const onlyInput = h("input", { class: "pc-input", placeholder: "ID", value: rule.onlyChannel ?? "", style: "width:190px",
+            onchange: (e) => {
+              const v = e.target.value.trim();
+              if (v && !isId(v)) { e.target.value = rule.onlyChannel ?? ""; return BdApi.UI.showToast(t("invalidId"), { type: "error" }); }
+              rule.onlyChannel = v; this.save();
+            } });
           usersHost.append(h("div", { class: "pc-item" }, head,
             h("div", { class: "pc-sub" },
               chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }),
-              chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); }))));
+              chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })),
+            h("div", { class: "pc-opts" },
+              row(t("rule.only"), null, onlyInput),
+              row(t("rule.sound"), null, soundPick(rule.sound, (v) => { rule.sound = v; this.save(); })))));
         }
         usersHost.append(addRow(t("ph.userId"), (v) => {
           cfg.users[v] ??= { join: true, leave: false };
@@ -1043,8 +1274,9 @@ module.exports = class PresenceChecker {
       renderChannels();
       renderUsers();
       renderHistory();
+      renderStats();
       if (only === "rules") root.replaceChildren(channelsHost, usersHost);
-      else root.replaceChildren(cardGeneral, cardNotif, cardRules, channelsHost, usersHost, historyHost);
+      else root.replaceChildren(cardGeneral, cardNotif, cardRules, cardQuiet, channelsHost, usersHost, statsHost, historyHost, cardData);
     };
 
     build();

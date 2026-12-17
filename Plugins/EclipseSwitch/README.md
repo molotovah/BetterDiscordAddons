@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.2.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.3.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -21,7 +21,13 @@ or just a quick **manual theme toggle** without opening the settings.
 ## ✨ Features
 
 - **One-click theme install** — a button in the plugin settings downloads the [Eclipse](../../Themes/Eclipse/README.md) theme from this repository straight into your BetterDiscord themes folder and enables it (and updates it later). Nothing is downloaded until you click.
-- **Title bar button** — one click cycles **Schedule → Day → Night → System**; the icon shows the current mode and a **right-click** opens the plugin options right there, without going through Settings → Plugins.
+- **Title bar button** — one click cycles **Schedule → Sun → Day → Night → System**; the icon shows the current mode and a **right-click** opens the plugin options right there, without going through Settings → Plugins.
+- **Sunrise / sunset mode** — day and night follow the real sun, computed locally from a city (about 35 built in) or your own latitude/longitude, with optional offsets. No network request, no location permission.
+- **Keyboard shortcut** — `Ctrl+Alt+D` (changeable) toggles day/night while Discord is focused.
+- **Smooth fade** — colours cross-fade when the theme changes instead of flashing.
+- **Smart rules** — force night while you are in a voice channel, or while a game is running.
+- **Update check** — tells you when a newer Eclipse theme is available and updates it in one click.
+- **Eclipse look options** — accent colour presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list) and OLED burn-in protection (slow pixel drift plus dimming after a few idle minutes).
 - **Schedule mode** — pick when the day starts and when the night starts (a night running past midnight works).
 - **System mode** — follows your operating system's light/dark setting, and reacts the moment it changes.
 - **Fixed Day / Night** — for when you just want to force one.
@@ -42,6 +48,8 @@ or just a quick **manual theme toggle** without opening the settings.
 **Does it work without Eclipse?** Yes, with any theme: it only changes Discord's light/dark setting. The theme download is optional.
 
 **What does the Install button do exactly?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks that it really is the Eclipse theme, and saves it as `Eclipse.theme.css` in your themes folder. That is the only network request the plugin makes, and only when you press the button.
+
+**Does the shortcut work when Discord is in the background?** No. It is a window-level shortcut, not an OS-global one.
 
 **Where does the button live?** In the title bar, left of the inbox icon. Turn it off in the settings if you prefer to use the schedule only. Other molotovah plugins, like PresenceChecker, put their buttons right next to it.
 

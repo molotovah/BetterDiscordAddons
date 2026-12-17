@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.1.2
+ * @version 1.2.0
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
@@ -20,6 +20,14 @@
          "Sync with computer"     → automatic: follows your OS, so day/night
                                     follows Windows/macOS/Linux dark-mode schedule
    That is the manual switch AND the automatic switch, in one place.
+   The companion plugin EclipseSwitch adds a title bar button, a schedule,
+   real sunrise/sunset times and a keyboard shortcut on top of that.
+
+   OPTIONS DRIVEN BY ECLIPSESWITCH (attributes it sets on <html>)
+     data-eclipse-burnin="on"           slow pixel drift + dimming when idle (OLED care)
+     data-eclipse-idle                  set while you are idle: dims the side panels
+     data-eclipse-density="compact|airy"  message and channel list spacing
+     data-eclipse-hide="rail members"   hide the server rail and/or member list
 
    CUSTOMISATION (Settings → BetterDiscord → Custom CSS)
      :root {
@@ -363,12 +371,16 @@ section[class*="panels_"] {
   border-radius: 8px;
 }
 
-/* ───────────── optional: OLED burn-in guard ─────────────
-   Static UI (server and channel lists) is what burns in. Uncomment to nudge those
-   areas by 1px every few minutes; the movement is imperceptible but spreads wear.
+/* ───────────── options driven by attributes on <html> ─────────────
+   Eclipse works on its own with the defaults above. The EclipseSwitch plugin can set these
+   attributes from its settings (you can also set them by hand with a snippet of JavaScript):
+     data-eclipse-burnin="on"                 OLED burn-in guard: pixel drift + dimming when idle
+     data-eclipse-density="compact" | "airy"  message spacing
+     data-eclipse-hide="rail members"         hide the server rail and/or the member list
+     data-eclipse-idle                        set by the plugin after a period without input */
 
-[class*="sidebar_"],
-nav[class*="wrapper_"] {
+/* burn-in guard: nudge the static areas by 1px every few minutes (imperceptible, spreads the wear) */
+html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"]) {
   animation: eclipse-shift 480s steps(1, end) infinite;
 }
 @keyframes eclipse-shift {
@@ -377,4 +389,39 @@ nav[class*="wrapper_"] {
   50%  { transform: translate(1px, 1px); }
   75%  { transform: translate(0, 1px); }
 }
-*/
+/* ...and dim the static chrome after a while without input, so it stops emitting at full strength */
+html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"]) {
+  transition: opacity 1.5s ease;
+}
+html[data-eclipse-burnin="on"][data-eclipse-idle] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"]) {
+  opacity: 0.35;
+}
+
+/* density */
+html[data-eclipse-density="compact"] [class*="cozyMessage_"][class*="groupStart_"] {
+  margin-top: 0.35rem;
+}
+html[data-eclipse-density="compact"] [class*="cozyMessage_"] {
+  padding-block: 0;
+}
+html[data-eclipse-density="airy"] [class*="cozyMessage_"][class*="groupStart_"] {
+  margin-top: 1.3rem;
+}
+html[data-eclipse-density="airy"] [class*="markup_"] {
+  line-height: 1.5;
+}
+
+/* immersive mode */
+html[data-eclipse-hide~="members"] [class*="membersWrap_"] {
+  display: none;
+}
+html[data-eclipse-hide~="rail"] {
+  --custom-guild-list-width: 0px; /* Discord's own grid reads this: the freed space goes to the channel list */
+}
+html[data-eclipse-hide~="rail"] nav[class*="guilds_"] {
+  display: none;
+}
+html[data-eclipse-hide~="rail"] [class*="sidebar_"] > [class*="sidebarList_"] {
+  grid-column: 1 / -1;
+  border-left: 0;
+}

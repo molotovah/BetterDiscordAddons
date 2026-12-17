@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that notifies you the moment someone joins or leaves a voice channel — even when you're not in it.**
 
-![Version](https://img.shields.io/badge/version-0.7.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.8.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js)
@@ -24,6 +24,12 @@ channel yourself. Handy to know when your friends are online in voice, to catch 
 - **Per-channel user filter** — notify for *everyone*, *only some users* or *everyone except some users*.
 - **Two notification styles, or both** — an in-app toast with a **Join** button, and/or a native Windows notification.
 - **Sounds** — a Discord sound or a built-in beep, with separate join/leave sounds and a volume slider.
+- **Smart alerts** — per channel, notify only when at least N people are connected; per person, notify only in one chosen voice channel.
+- **Quiet hours** — events are still recorded, but nothing pops up; separate weekday and weekend ranges, with a "silent toast" option.
+- **Custom sounds** — pick a different sound for any followed channel or person.
+- **Join muted** — a second button on the toast joins the channel with your microphone already muted.
+- **Statistics** — most active people, busiest channels and joins by hour of the day.
+- **Backup** — export your followed channels and people to the clipboard and import them on another PC.
 - **Anti-spam** — per-person repeat delay and grouping (“A, B and 2 others joined …”).
 - **Smart muting** — ignores the channel you are already in and “Do Not Disturb”.
 - **Recent activity** — a persistent history of the latest matching events, each with a Join button.
