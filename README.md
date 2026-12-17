@@ -24,7 +24,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- PLUGINS:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.5.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
+| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.5.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
 <!-- PLUGINS:END -->
 
 ## 🎨 Themes
@@ -32,7 +32,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- THEMES:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | OLED | `1.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**Eclipse**](Themes/Eclipse) | OLED | `1.0.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 <!-- THEMES:END -->
 
 ## 📦 Installation
@@ -55,9 +55,8 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 
 ## 🔄 Updates
 
-Each addon carries an `@updateUrl` pointing to this repository, and the tables above are regenerated automatically
-whenever an addon changes, so the versions listed here are always the latest ones. To update, simply download the
-file again and replace the old one.
+The tables above are regenerated automatically whenever an addon changes, so the versions listed here are always the
+latest ones. To update, download the file again and replace the old one (watch the repository to be notified of new releases).
 
 ## 💬 Feedback
 
@@ -73,7 +72,7 @@ Télécharge le fichier voulu dans les tableaux ci-dessus, place-le dans le doss
 ## 🛠️ For contributors
 
 - Plugins live in `Plugins/<Name>/<Name>.plugin.js`, themes in `Themes/<Name>/<Name>.theme.css`.
-- Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`, `@updateUrl`). Bump `@version` on every release.
+- Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`). Bump `@version` on every release.
 - The addon tables of this README are generated: run `node scripts/update-readme.js` (or let the GitHub Action do it).
   `node scripts/update-readme.js --check` validates the headers and fails while a `CHANGE_ME` placeholder remains.
 - Code comments are written in English; user-facing text must exist in English and French.

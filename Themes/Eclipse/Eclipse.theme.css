@@ -1,11 +1,11 @@
 /**
  * @name Eclipse
  * @author molotovah
- * @version 1.0.1
+ * @authorLink https://github.com/molotovah
+ * @version 1.0.2
  * @description OLED / AMOLED true-black Discord theme with a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic.
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Themes/Eclipse/Eclipse.theme.css
- * @updateUrl https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css
  */
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -30,9 +30,9 @@
 
 /* ───────────── user-tweakable settings ───────────── */
 :root {
-  --eclipse-night-accent: #8b7bff; /* violet */
-  --eclipse-day-accent: #5846e8;
-  --eclipse-radius: 12px;
+  --eclipse-night-accent: #8b7bff; /* Accent colour in night mode | DEFAULT: #8b7bff */
+  --eclipse-day-accent: #5846e8; /* Accent colour in day mode | DEFAULT: #5846e8 */
+  --eclipse-radius: 12px; /* Corner roundness of menus and the message box | DEFAULT: 12px */
 }
 
 /* ───────────── NIGHT tokens (Dark / Ash / Onyx) ─────────────
