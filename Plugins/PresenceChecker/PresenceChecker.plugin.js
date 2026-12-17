@@ -97,6 +97,10 @@ const I18N = {
     "stats.hours": "Joins by hour of the day",
     "stats.empty": "Nothing yet: stats fill up as followed events happen.",
     "stats.reset": "Reset",
+    "stats.joins": "Joins",
+    "stats.leaves": "Leaves",
+    "stats.peopleN": "People",
+    "stats.peak": "Peak: {hour}h",
     "stats.count": "{join} joins · {leave} leaves",
     "sec.data": "Backup",
     "data.desc": "Copy your followed channels and people to another PC, or restore them.",
@@ -286,6 +290,10 @@ const I18N = {
     "stats.hours": "Connexions par heure de la journée",
     "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
     "stats.reset": "Réinitialiser",
+    "stats.joins": "Connexions",
+    "stats.leaves": "Déconnexions",
+    "stats.peopleN": "Personnes",
+    "stats.peak": "Pic : {hour}h",
     "stats.count": "{join} connexions · {leave} déconnexions",
     "sec.data": "Sauvegarde",
     "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
@@ -450,11 +458,32 @@ const CSS = `
 .pc-modal{width:min(760px,92vw);height:min(760px,86vh);display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
-.pc-stat-list{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
-.pc-stat-row{display:flex;justify-content:space-between;gap:12px}
-.pc-bars{display:flex;align-items:flex-end;gap:3px;height:90px;margin:8px 0 4px}
-.pc-bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:var(--text-muted,#949ba4)}
-.pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2)}
+.pc-stat-list{display:flex;flex-direction:column;gap:10px}
+.pc-stat-row{display:flex;align-items:center;gap:10px}
+.pc-stat-rank{flex:none;width:20px;height:20px;border-radius:50%;background:var(--background-tertiary,#1e1f22);color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pc-stat-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pc-stat-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pc-stat-name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-stat-track{height:5px;border-radius:3px;background:var(--background-tertiary,#1e1f22);overflow:hidden}
+.pc-stat-track i{display:block;height:100%;border-radius:3px;background:var(--brand-500,#5865f2)}
+.pc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc-tile{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--brand-500,#5865f2)}
+.pc-tile.join{border-left-color:var(--status-positive,#23a55a)}
+.pc-tile.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-tile b{font-size:22px;line-height:1.1;color:var(--header-primary,#fff)}
+.pc-tile span{font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:640px){.pc-cols{grid-template-columns:1fr}}
+.pc-sect{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pc-sect-title{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-chart{background:var(--background-tertiary,#1e1f22);border-radius:8px;padding:12px 12px 6px}
+.pc-bars{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid var(--background-modifier-accent,#4e5058)}
+.pc-bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
+.pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2);opacity:.55}
+.pc-bar.peak{opacity:1}
+.pc-axis{display:flex;gap:3px;margin-top:4px;font-size:10px;color:var(--text-muted,#949ba4)}
+.pc-axis span{flex:1;text-align:left;white-space:nowrap;overflow:visible}
+.pc-card.pc-act{border:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-modal-actions{display:flex;align-items:center;gap:12px}
 .pc-modal-body{overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--text-normal)}
@@ -554,7 +583,7 @@ const CSS = `
 .pc-history{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--background-tertiary,#1e1f22);border-radius:6px;padding:8px 10px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
-.pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:84px}
+.pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:48px;font-variant-numeric:tabular-nums}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
 .pc-toasts{position:fixed;right:16px;bottom:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .pc-toast{pointer-events:auto;display:flex;gap:10px;align-items:center;min-width:260px;max-width:360px;padding:10px 12px;border-radius:8px;background:var(--background-floating,#111214);color:var(--text-normal,#dbdee1);box-shadow:0 8px 24px rgba(0,0,0,.45);border-left:4px solid var(--brand-500,#5865f2);animation:pc-in .18s ease-out}
@@ -1640,27 +1669,44 @@ module.exports = class PresenceChecker {
       const cardQuiet = h("div", { class: "pc-card" }, h("h3", { textContent: t("sec.quiet") }), ...quietRows);
 
       // ── statistics ──
-      const statsHost = h("div", { class: "pc-card" });
+      const statsHost = h("div", { class: "pc-card pc-act" });
       const renderStats = () => {
         const st = this.stats;
         const total = (o) => o.join + o.leave;
         const top = (obj) => Object.values(obj).sort((a, b) => total(b) - total(a)).slice(0, 5);
-        const list = (items) => h("div", { class: "pc-stat-list" }, items.map((o) =>
-          h("div", { class: "pc-stat-row" }, h("span", { textContent: o.name }), h("span", { class: "pc-desc", textContent: t("stats.count", { join: o.join, leave: o.leave }) }))));
+        const tops = (obj) => { const l = top(obj); const m = Math.max(1, ...l.map(total)); return { l, m }; };
+        const list = (obj) => {
+          const { l, m } = tops(obj);
+          return h("div", { class: "pc-stat-list" }, l.map((o, i) => {
+            const fill = h("i");
+            fill.style.width = `${Math.max(4, Math.round((total(o) / m) * 100))}%`;
+            return h("div", { class: "pc-stat-row" },
+              h("span", { class: "pc-stat-rank", textContent: String(i + 1) }),
+              h("div", { class: "pc-stat-main" },
+                h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("span", { class: "pc-desc", textContent: t("stats.count", { join: o.join, leave: o.leave }) })),
+                h("div", { class: "pc-stat-track" }, fill)));
+          }));
+        };
+        const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + o[k], 0);
+        const tile = (value, label, cls) => h("div", { class: `pc-tile ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
         const max = Math.max(1, ...st.byHour);
+        const peak = st.byHour.indexOf(Math.max(...st.byHour));
         const bars = h("div", { class: "pc-bars" }, st.byHour.map((n, hr) => {
-          const bar = h("div", { class: "pc-bar", title: `${String(hr).padStart(2, "0")}h: ${n}` });
-          bar.style.height = `${Math.round((n / max) * 100)}%`;
-          return h("div", { class: "pc-bar-col" }, bar, h("span", { textContent: hr % 6 === 0 ? String(hr) : "" }));
+          const bar = h("div", { class: `pc-bar${n && hr === peak ? " peak" : ""}`, title: `${String(hr).padStart(2, "0")}h: ${n}` });
+          bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 100))}%` : "2px";
+          return h("div", { class: "pc-bar-col" }, bar);
         }));
+        const axis = h("div", { class: "pc-axis" }, st.byHour.map((_, hr) => h("span", { textContent: hr % 3 === 0 ? String(hr) : "" })));
+        const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
+        const hasData = Object.keys(st.byUser).length > 0;
         statsHost.replaceChildren(
           h("div", { class: "pc-item-head" }, h("h3", { textContent: t("sec.stats"), style: "margin:0;font-size:16px;font-weight:700" }),
             btn(t("stats.reset"), "ghost sm", () => { this.stats = { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) }; this.saveStats(); renderStats(); })),
           h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
-          ...(Object.keys(st.byUser).length
-            ? [h("div", { class: "pc-row-title", textContent: t("stats.people") }), list(top(st.byUser)),
-               h("div", { class: "pc-row-title", textContent: t("stats.channels") }), list(top(st.byChannel)),
-               h("div", { class: "pc-row-title", textContent: t("stats.hours") }), bars]
+          ...(hasData
+            ? [h("div", { class: "pc-tiles" }, tile(sum("join"), t("stats.joins"), "join"), tile(sum("leave"), t("stats.leaves"), "leave"), tile(Object.keys(st.byUser).length, t("stats.peopleN"))),
+               h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser)), section(t("stats.channels"), list(st.byChannel))),
+               section(t("stats.hours"), h("div", { class: "pc-chart" }, bars, axis), h("div", { class: "pc-desc", textContent: t("stats.peak", { hour: peak }) }))]
             : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
       };
 
@@ -1791,7 +1837,7 @@ module.exports = class PresenceChecker {
       };
 
       // ── history ──
-      const historyHost = h("div", { class: "pc-card" });
+      const historyHost = h("div", { class: "pc-card pc-act" });
       const renderHistory = () => {
         if (!historyHost.isConnected && historyHost.dataset.built) { this.renderHistory = null; return; }
         historyHost.dataset.built = "1";
