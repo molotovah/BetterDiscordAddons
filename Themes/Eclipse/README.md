@@ -4,7 +4,7 @@
 
 **True-black nights, warm glare-free days, automatic day/night switch. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.1.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.2-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
 
@@ -90,6 +90,6 @@ Open **Settings → BetterDiscord → Custom CSS** and add any of:
 
 <div align="center">
 
-[← Back to all addons](../../README.md) · © molotovah, all rights reserved
+[← Back to all addons](../../README.md) · [💖 Support](https://paypal.me/molotovah) · © molotovah, all rights reserved
 
 </div>

@@ -2,8 +2,9 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.1.0
+ * @version 1.1.1
  * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
+ * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js
  */

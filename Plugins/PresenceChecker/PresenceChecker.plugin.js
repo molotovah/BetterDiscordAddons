@@ -2,8 +2,9 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.7.0
+ * @version 0.7.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
+ * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
  * @source https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker/PresenceChecker.plugin.js
  */

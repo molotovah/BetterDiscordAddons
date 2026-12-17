@@ -7,7 +7,9 @@
 [![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
 
-[Plugins](#-plugins) · [Themes](#-themes) · [Installation](#-installation) · [🇫🇷 Français](#-en-bref-français)
+[![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
+
+[Plugins](#-plugins) · [Themes](#-themes) · [Installation](#-installation) · [Support](#-support-the-project) · [🇫🇷 Français](#-en-bref-français)
 
 </div>
 
@@ -25,8 +27,8 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- PLUGINS:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. | `1.1.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.7.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. | `1.1.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**PresenceChecker**](Plugins/PresenceChecker) | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.7.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/PresenceChecker/PresenceChecker.plugin.js) |
 <!-- PLUGINS:END -->
 
 ## 🎨 Themes
@@ -34,7 +36,7 @@ free, actively maintained **BetterDiscord addons** by molotovah:
 <!-- THEMES:START -->
 | Name | Description | Version | Download |
 | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | OLED | `1.1.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**Eclipse**](Themes/Eclipse) | OLED | `1.1.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 <!-- THEMES:END -->
 
 ## 📦 Installation
@@ -63,6 +65,10 @@ latest ones. To update, download the file again and replace the old one (watch t
 ## 💬 Feedback
 
 Bug reports and ideas are welcome: open an [issue](../../issues).
+
+## 💖 Support the project
+
+Everything here is free. If an addon saves you time or you just like it, you can [buy me a coffee via PayPal](https://paypal.me/molotovah) — thank you!
 
 ## 🇫🇷 En bref (français)
 
