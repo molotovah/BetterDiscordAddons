@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.18.5
+ * @version 0.18.6
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -956,7 +956,7 @@ const CSS = `
 .pc-num{display:flex;align-items:center;gap:8px}
 .pc-btn{border:0;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
 .pc-btn:hover{filter:brightness(1.1)}
-.pc-btn.ghost{background:var(--pc-line)}
+.pc-btn.ghost{background:var(--pc-line);color:var(--pc-text)}
 .pc-btn.danger{background:var(--status-danger,#da373c)}
 .pc-about{display:flex;flex-direction:column;gap:14px}
 .pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--brand-500,#5865f2)}
@@ -1068,6 +1068,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.18.6", d: "2026-12-18", c: [
+    ["f", "Secondary buttons are readable with Discord's light theme", "Les boutons secondaires sont lisibles avec le thème clair de Discord"]] },
   { v: "0.18.5", d: "2026-12-18", c: [
     ["n", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
     ["n", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"],
