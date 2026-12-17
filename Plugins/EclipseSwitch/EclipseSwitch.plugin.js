@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.2
+ * @version 1.3.3
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -233,7 +233,7 @@ const DEFAULTS = {
   density: "normal", // "compact" | "normal" | "airy"
   hideRail: false,
   hideMembers: false,
-  burnin: false,
+  burnin: true,
   idleMinutes: 5,
 };
 

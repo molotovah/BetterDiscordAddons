@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.3.2-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.3.3-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -27,7 +27,7 @@ or just a quick **manual theme toggle** without opening the settings.
 - **Smooth fade** — colours cross-fade when the theme changes instead of flashing.
 - **Smart rules** — force night while you are in a voice channel, or while a game is running.
 - **Update check** — tells you when a newer Eclipse theme is available and updates it in one click.
-- **Eclipse look options** — accent colour presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list) and OLED burn-in protection (slow pixel drift plus dimming after a few idle minutes).
+- **Eclipse look options** — accent colour presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list) and OLED burn-in protection (slow pixel drift plus dimming after a few idle minutes) (on by default: it costs nothing and protects OLED panels; turn it off if you prefer).
 - **Schedule mode** — pick when the day starts and when the night starts (a night running past midnight works).
 - **System mode** — follows your operating system's light/dark setting, and reacts the moment it changes.
 - **Fixed Day / Night** — for when you just want to force one.

@@ -36,7 +36,7 @@ setting, and its companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitc
 - **Hairlines replace shadows** (shadows are invisible on black), so menus and cards stay readable.
 - **Message box** gets a soft outline and an accent glow while you type.
 - **No scripts, no dependencies** — pure CSS on top of Discord's own variables.
-- Optional **burn-in guard**: slow pixel drift of the static panels, plus dimming after a few idle minutes. Switch it on from EclipseSwitch.
+- Optional **burn-in guard**: slow pixel drift of the static panels, plus dimming after a few idle minutes. On by default for new EclipseSwitch installs (EclipseSwitch settings → Eclipse look).
 - Optional **look options** (via EclipseSwitch): accent presets or a custom colour, compact/normal/airy density, and an immersive mode that hides the server rail and/or member list.
 
 ## 🔀 Day / night switch
