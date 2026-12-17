@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates the addon tables of README.md (and the version badge of each addon README) from the meta headers of every
+ * Regenerates the addon table of README.md (and the version badge of each addon README) from the meta headers of every
  * plugin (Plugins/<Name>/<Name>.plugin.js) and theme (Themes/<Name>/<Name>.theme.css).
  *
  *   node scripts/update-readme.js          rewrite README.md
@@ -37,14 +37,22 @@ function scan(dir, ext) {
     .sort((a, b) => a.folder.localeCompare(b.folder));
 }
 
-function table(items, ext) {
+/** Bilingual descriptions are "English / Français": keep the English half (cut at the " / " nearest the middle, as the text itself may contain one). */
+function english(desc) {
+  const cuts = [...desc.matchAll(/ \/ /g)].map((m) => m.index);
+  if (!cuts.length) return desc;
+  const mid = desc.length / 2;
+  return desc.slice(0, cuts.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a)));
+}
+
+/** One table for every addon: themes first, then plugins. */
+function table(items) {
   if (!items.length) return "_Nothing here yet — stay tuned!_";
-  const rows = items.map(({ folder, meta }) => {
+  const rows = items.map(({ folder, meta, ext, type }) => {
     const raw = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${folder}/${meta.name}${ext}`;
-    const desc = (meta.description ?? "").split(" / ")[0]; // bilingual descriptions: keep the English half
-    return `| [**${meta.name}**](${folder}) | ${desc} | \`${meta.version}\` | [⬇ Download](${raw}) |`;
+    return `| [**${meta.name}**](${folder}) | ${type} | ${english(meta.description ?? "")} | \`${meta.version}\` | [⬇ Download](${raw}) |`;
   });
-  return ["| Name | Description | Version | Download |", "| --- | --- | :---: | :---: |", ...rows].join("\n");
+  return ["| Name | Type | Description | Version | Download |", "| --- | --- | --- | :---: | :---: |", ...rows].join("\n");
 }
 
 function main() {
@@ -68,8 +76,11 @@ function main() {
   const readme = fs.readFileSync(README, "utf8");
   const replaceBlock = (text, name, content) =>
     text.replace(new RegExp(`(<!-- ${name}:START -->)[\\s\\S]*?(<!-- ${name}:END -->)`), `$1\n${content}\n$2`);
-  let next = replaceBlock(readme, "PLUGINS", table(plugins, ".plugin.js"));
-  next = replaceBlock(next, "THEMES", table(themes, ".theme.css"));
+  const addons = [
+    ...themes.map((a) => ({ ...a, ext: ".theme.css", type: "Theme" })),
+    ...plugins.map((a) => ({ ...a, ext: ".plugin.js", type: "Plugin" })),
+  ];
+  const next = replaceBlock(readme, "ADDONS", table(addons));
 
   // every file to (re)write: [path, newContent, oldContent]
   const changes = [];
