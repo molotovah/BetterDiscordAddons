@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.1
+ * @version 1.3.2
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -190,6 +190,7 @@ const I18N = {
   },
 };
 
+const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel"];
 const MODES = ["auto", "sun", "day", "night", "system"];
 
 // The companion theme, fetched from the official repository only when the user asks for it
@@ -410,9 +411,11 @@ module.exports = class EclipseSwitch {
   forcedNight() {
     if (!["auto", "sun", "system"].includes(this.cfg.mode)) return false;
     try {
-      if (this.cfg.ruleVoice && BdApi.Webpack.getStore("SelectedChannelStore")?.getVoiceChannelId?.()) return true;
+      this.stores ??= {};
+      const store = (n) => (this.stores[n] ??= BdApi.Webpack.getStore(n)); // looked up once, not on every tick
+      if (this.cfg.ruleVoice && store("SelectedChannelStore")?.getVoiceChannelId?.()) return true;
       if (this.cfg.ruleGame) {
-        const games = BdApi.Webpack.getStore("RunningGameStore")?.getRunningGames?.();
+        const games = store("RunningGameStore")?.getRunningGames?.();
         if (games?.length) return true;
       }
     } catch (err) {
@@ -522,6 +525,7 @@ module.exports = class EclipseSwitch {
     attr("data-eclipse-density", c.density === "normal" ? "" : c.density);
     attr("data-eclipse-hide", [c.hideRail && "rail", c.hideMembers && "members"].filter(Boolean).join(" "));
     attr("data-eclipse-burnin", c.burnin ? "on" : "");
+    this.trackActivity(c.burnin);
     this.updateIdle();
   }
 
@@ -602,19 +606,31 @@ module.exports = class EclipseSwitch {
       e.preventDefault();
       this.toggleDayNight();
     };
+    // activity tracking only matters for the burn-in guard, so the listeners exist only while it is on,
+    // and the high-frequency events are throttled to one per second
     this.onActivity = () => {
-      this.lastActivity = Date.now();
+      const now = Date.now();
+      if (now - this.lastActivity < 1000) return;
+      this.lastActivity = now;
       if (document.documentElement.hasAttribute("data-eclipse-idle")) this.updateIdle();
     };
     document.addEventListener("keydown", this.onKey, true);
-    for (const ev of ["mousemove", "mousedown", "keydown", "wheel"]) window.addEventListener(ev, this.onActivity, { passive: true });
+    this.trackActivity(this.cfg.burnin);
+  }
+
+  trackActivity(on) {
+    if (!this.onActivity || on === !!this.tracking) return; // start() calls this again once the handler exists
+
+    this.tracking = on;
+    for (const ev of ACTIVITY_EVENTS) window[on ? "addEventListener" : "removeEventListener"](ev, this.onActivity, { passive: true });
+    if (on) this.lastActivity = Date.now();
   }
 
   stop() {
     clearInterval(this.timer);
     this.mql?.removeEventListener("change", this.onScheme);
     document.removeEventListener("keydown", this.onKey, true);
-    for (const ev of ["mousemove", "mousedown", "keydown", "wheel"]) window.removeEventListener(ev, this.onActivity);
+    this.trackActivity(false);
     this.clearLook();
     this.modal?.remove();
     this.modal = null;

@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.8.0
+ * @version 0.8.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -417,6 +417,7 @@ module.exports = class PresenceChecker {
     this.cfg.channels = { ...(saved.channels ?? {}) };
     this.cfg.users = { ...(saved.users ?? {}) };
     this.history = Array.isArray(load("history")) ? load("history") : [];
+    this.dirty = new Set();
     this.stats = load("stats") ?? { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0) };
 
     // migrate settings from older versions
@@ -443,12 +444,26 @@ module.exports = class PresenceChecker {
     BdApi.Data.save("PresenceChecker", "cfg", this.cfg);
   }
 
+  // history and stats change on every matching event: writes are coalesced (flushed on stop)
   saveStats() {
-    BdApi.Data.save("PresenceChecker", "stats", this.stats);
+    this.dirty.add("stats");
+    this.scheduleFlush();
   }
 
   saveHistory() {
-    BdApi.Data.save("PresenceChecker", "history", this.history);
+    this.dirty.add("history");
+    this.scheduleFlush();
+  }
+
+  scheduleFlush() {
+    this.flushTimer ??= setTimeout(() => this.flush(), 2000);
+  }
+
+  flush() {
+    clearTimeout(this.flushTimer);
+    this.flushTimer = null;
+    for (const key of this.dirty) BdApi.Data.save("PresenceChecker", key, key === "stats" ? this.stats : this.history);
+    this.dirty.clear();
   }
 
   // ───────────────────────── i18n ─────────────────────────
@@ -511,7 +526,9 @@ module.exports = class PresenceChecker {
     }
 
     this.handler = ({ voiceStates }) => {
+      if (!voiceStates?.length) return;
       const me = this.UserStore.getCurrentUser()?.id;
+      const settling = Date.now() - this.startedAt < 5000; // ignore the initial burst of events
       for (const s of voiceStates ?? []) {
         const uid = s.userId;
         const prev = this.current.has(uid) ? this.current.get(uid) : s.oldChannelId ?? null;
@@ -520,7 +537,7 @@ module.exports = class PresenceChecker {
         else this.current.delete(uid);
 
         if (uid === me || prev === next) continue;
-        if (Date.now() - this.startedAt < 5000) continue; // ignore the initial burst of events
+        if (settling) continue;
         if (prev) this.consider(uid, prev, "leave");
         if (next) this.consider(uid, next, "join");
       }
@@ -586,6 +603,7 @@ module.exports = class PresenceChecker {
 
   stop() {
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
+    this.flush();
     BdApi.ContextMenu.unpatch("channel-context", this.channelPatch);
     BdApi.ContextMenu.unpatch("user-context", this.userPatch);
     for (const b of this.buckets?.values() ?? []) clearTimeout(b.timer);
