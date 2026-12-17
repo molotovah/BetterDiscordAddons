@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting.**
 
-![Version](https://img.shields.io/badge/version-1.1.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -21,7 +21,7 @@ or just a quick **manual theme toggle** without opening the settings.
 ## ✨ Features
 
 - **One-click theme install** — a button in the plugin settings downloads the [Eclipse](../../Themes/Eclipse/README.md) theme from this repository straight into your BetterDiscord themes folder and enables it (and updates it later). Nothing is downloaded until you click.
-- **Title bar button** — one click cycles **Schedule → Day → Night → System**; the icon shows the current mode.
+- **Title bar button** — one click cycles **Schedule → Day → Night → System**; the icon shows the current mode and a **right-click** opens the plugin options right there, without going through Settings → Plugins.
 - **Schedule mode** — pick when the day starts and when the night starts (a night running past midnight works).
 - **System mode** — follows your operating system's light/dark setting, and reacts the moment it changes.
 - **Fixed Day / Night** — for when you just want to force one.

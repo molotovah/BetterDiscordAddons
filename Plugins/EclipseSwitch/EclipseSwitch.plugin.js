@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.1.1
+ * @version 1.2.0
  * @description Day/night switch for Discord: a one-click title bar button plus an automatic schedule. Companion of the Eclipse theme, works with any theme. / Bascule jour/nuit pour Discord : un bouton dans la barre de titre et un horaire automatique. Compagnon du thème Eclipse, compatible avec tous les thèmes.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -19,7 +19,9 @@ const I18N = {
     "mode.system": "System",
     "mode.day": "Day",
     "mode.night": "Night",
-    "tip": "Eclipse: {mode} (click to change)",
+    "tip": "Eclipse: {mode} (click to change, right-click for options)",
+    "modal.title": "EclipseSwitch options",
+    "modal.close": "Close",
     "toast.day": "Day theme enabled",
     "toast.night": "Night theme enabled",
     "toast.fail": "EclipseSwitch could not change Discord's theme (Discord was updated?). Use Settings → Appearance.",
@@ -59,7 +61,9 @@ const I18N = {
     "mode.system": "Système",
     "mode.day": "Jour",
     "mode.night": "Nuit",
-    "tip": "Eclipse : {mode} (clic pour changer)",
+    "tip": "Eclipse : {mode} (clic pour changer, clic droit pour les options)",
+    "modal.title": "Options d'EclipseSwitch",
+    "modal.close": "Fermer",
     "toast.day": "Thème jour activé",
     "toast.night": "Thème nuit activé",
     "toast.fail": "EclipseSwitch n'a pas pu changer le thème de Discord (mise à jour de Discord ?). Utilise Paramètres → Apparence.",
@@ -115,6 +119,12 @@ const CSS = `
   border:0;background:transparent;color:var(--interactive-normal,#b5bac1);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--interactive-hover,#fff);background:var(--background-modifier-hover,rgba(255,255,255,.08))}
 .es-btn svg{width:20px;height:20px}
+.es-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.es-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--background-primary,#313338);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden}
+.es-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--header-primary,#fff);border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
+.es-modal-x{border:0;background:transparent;color:var(--text-muted,#949ba4);font-size:16px;cursor:pointer}
+.es-modal-x:hover{color:var(--text-normal,#fff)}
+.es-modal-body{overflow:auto;padding:16px 18px}
 .es-wrap{display:flex;flex-direction:column;gap:14px;padding:4px 0 12px}
 .es-card{background:var(--background-secondary,#2b2d31);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:12px;padding:6px 16px}
 .es-card-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--header-secondary,#b5bac1);padding:12px 0 4px}
@@ -282,6 +292,7 @@ module.exports = class EclipseSwitch {
       class: "es-btn",
       title: this.t("tip", { mode: this.t(`mode.${mode}`) }),
       innerHTML: ICONS[mode],
+      oncontextmenu: (e) => { e.preventDefault(); this.openOptions(); },
       onclick: () => {
         this.cfg.mode = MODES[(MODES.indexOf(this.cfg.mode) + 1) % MODES.length];
         this.save();
@@ -291,6 +302,20 @@ module.exports = class EclipseSwitch {
     });
     getToolbar().append(this.button);
     this.button.style.order = "1";
+  }
+
+  /** Show the settings in a modal (right-click on the title bar button). */
+  openOptions() {
+    if (this.modal) return;
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
+    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    this.modal = h("div", { class: "es-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
+      h("div", { class: "es-modal" },
+        h("div", { class: "es-modal-head" }, h("span", { textContent: this.t("modal.title") }),
+          h("button", { class: "es-modal-x", textContent: "✕", title: this.t("modal.close"), onclick: close })),
+        h("div", { class: "es-modal-body" }, this.getSettingsPanel())));
+    document.addEventListener("keydown", onKey, true);
+    document.body.append(this.modal);
   }
 
   // ── lifecycle ──
@@ -309,6 +334,8 @@ module.exports = class EclipseSwitch {
   stop() {
     clearInterval(this.timer);
     this.mql?.removeEventListener("change", this.onScheme);
+    this.modal?.remove();
+    this.modal = null;
     this.button?.remove();
     this.button = null;
     releaseToolbar();
