@@ -22,9 +22,9 @@
 <!-- ADDONS:START -->
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | Theme | OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED | `1.2.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. | `1.4.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.17.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
+| [**Eclipse**](Themes/Eclipse) | Theme | OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode and automatic day/night switching. Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED | `1.2.3` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. | `1.4.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. | `0.17.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
