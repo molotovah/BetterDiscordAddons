@@ -2,7 +2,7 @@
  * @name PresenceChecker
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.8.1
+ * @version 0.8.2
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/PresenceChecker
@@ -807,7 +807,6 @@ module.exports = class PresenceChecker {
       const n = new Notification("PresenceChecker", { body: msg, silent: true });
       // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
       n.onclick = () => {
-        window.focus();
         this.joinChannel(channelId, false);
         n.close();
       };
@@ -816,12 +815,28 @@ module.exports = class PresenceChecker {
     }
   }
 
-  /** Navigate to the channel; when `voice` is true also connect to it. */
-  joinChannel(channelId, voice, muted = false) {
+  /** Bring the Discord window to the front, even from the tray, minimized or behind another window. */
+  focusApp() {
+    try {
+      const w = globalThis.DiscordNative?.window;
+      w?.restore?.();
+      w?.focus?.();
+    } catch (e) { console.warn("[PresenceChecker] could not focus the window", e); }
+    window.focus();
+  }
+
+  /** Open the channel in the UI. */
+  openChannel(channelId) {
     const ch = this.ChannelStore?.getChannel(channelId);
     try {
       this.Transition?.transitionTo(`/channels/${ch?.guild_id ?? "@me"}/${channelId}`);
     } catch (e) { console.warn("[PresenceChecker] navigation failed", e); }
+  }
+
+  /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
+  joinChannel(channelId, voice, muted = false) {
+    this.focusApp();
+    this.openChannel(channelId);
     if (!voice) return;
     try {
       // mute first, so nothing is ever transmitted when arriving
@@ -831,6 +846,8 @@ module.exports = class PresenceChecker {
         if (media && !store?.isSelfMute?.()) media.toggleSelfMute();
       }
       this.ChannelActions?.selectVoiceChannel(channelId);
+      // connecting can make Discord restore the previous view: open the voice channel again once it settled
+      setTimeout(() => { this.focusApp(); this.openChannel(channelId); }, 400);
     } catch (e) { console.warn("[PresenceChecker] voice connection failed", e); }
   }
 
