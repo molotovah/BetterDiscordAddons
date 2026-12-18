@@ -42,7 +42,7 @@ const I18N = {
     "squads.fromFollowed": "Add my followed people",
     "squads.threshold": "Alert from",
     "squads.thresholdUnit": "people in the same voice channel",
-    "squads.liveNone": "Nobody in voice right now",
+    "squads.liveNone": "Nobody in voice",
     "squads.live": "{n}/{total} in voice",
     "squads.liveAt": "{n}/{total} in {where}",
     "squads.enabled": "Active",
@@ -393,7 +393,7 @@ const I18N = {
     "squads.fromFollowed": "Ajouter mes personnes suivies",
     "squads.threshold": "Alerter à partir de",
     "squads.thresholdUnit": "personnes dans le même salon vocal",
-    "squads.liveNone": "Personne en vocal en ce moment",
+    "squads.liveNone": "Personne en vocal",
     "squads.live": "{n}/{total} en vocal",
     "squads.liveAt": "{n}/{total} dans {where}",
     "squads.enabled": "Actif",
@@ -972,6 +972,9 @@ const CSS = `
 .pc-li-meta.live .pc-dot{background:#f0b232}
 .pc-li-meta.hot .pc-dot{background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
 .pc-li-extra{display:flex;align-items:center;gap:6px;flex:none}
+.pc-li-act{display:flex;align-items:center;gap:6px;flex:none}
+.pc-li-act:empty{display:none}
+.pc-btn.pc-msg{display:inline-flex;align-items:center;gap:5px}
 .pc-li-body{display:none;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
 .pc-li.open .pc-li-body{display:flex}
 .pc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
@@ -1197,6 +1200,7 @@ const ICONS = {
   settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   chev: '<path d="m9 6 6 6-6 6"/>',
+  message: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.8A8 8 0 1 1 21 12z"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
@@ -2843,12 +2847,14 @@ module.exports = class VoiceRadar {
     };
     // ── list building blocks shared by following, squads and habits ──
     // A row shows who it is and the few switches used all the time; everything else opens on click.
-    const li = ({ key, lead, title, meta, extras = [], body, accent, off }) => {
+    const li = ({ key, lead, title, meta, extras = [], actions = [], body, accent, off }) => {
       const el = h("div", { class: `pc-li${openRows.has(key) ? " open" : ""}${off ? " off" : ""}` });
       if (accent) el.style.setProperty("--ac", accent);
       const titleEl = h("div", { class: "pc-li-title" }, title);
       const metaEl = h("div", { class: "pc-li-meta" }, meta);
       const extrasEl = h("div", { class: "pc-li-extra", onclick: (e) => e.stopPropagation() }, extras);
+      // top-right corner of the card: the one control that acts on the whole row (switch or Message), left of the chevron
+      const actionsEl = h("div", { class: "pc-li-act", onclick: (e) => e.stopPropagation() }, actions);
       const toggle = () => { const on = el.classList.toggle("open"); if (on) openRows.add(key); else openRows.delete(key); head.setAttribute("aria-expanded", String(on)); };
       const head = h("div", { class: "pc-li-head", role: "button", tabIndex: 0, onclick: toggle,
         onkeydown: (e) => {
@@ -2860,7 +2866,7 @@ module.exports = class VoiceRadar {
             if (next) { e.preventDefault(); next.focus(); }
           }
         } },
-        lead, h("div", { class: "pc-li-main" }, titleEl, metaEl), extrasEl, icon("chev", 18));
+        lead, h("div", { class: "pc-li-main" }, titleEl, metaEl), actionsEl, extrasEl, icon("chev", 18));
       head.setAttribute("aria-expanded", String(openRows.has(key)));
       el.append(head, h("div", { class: "pc-li-body" }, body));
       return Object.assign(el, { titleEl, metaEl, extrasEl });
@@ -3198,6 +3204,7 @@ module.exports = class VoiceRadar {
       return li({
         key: `u${id}`, lead: avatarEl(id, "pc-avatar", 38), title: this.userName(id), meta: summary,
         extras: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        actions: [h("button", { class: "pc-btn ghost sm pc-msg", title: t("msg.tip"), onclick: () => this.openDM(id) }, icon("message", 14), h("span", { textContent: t("msg.open") }))],
         accent: rule.color || null,
         body: [
           h("div", { class: "pc-fields" },
@@ -3206,7 +3213,7 @@ module.exports = class VoiceRadar {
             field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
             field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
             field(t("vip.color"), swatches, null, "wide")),
-          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, btn(t("msg.open"), "ghost sm", () => this.openDM(id)), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); })))],
+          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); }))],
       });
     };
 
@@ -3278,7 +3285,8 @@ module.exports = class VoiceRadar {
         key: `s${sid}`, accent: sq.color, off: sq.enabled === false,
         lead: h("div", { class: "pc-mini-stack" }, sq.members.slice(0, 3).map((m) => ringed(m, 32))),
         title: sq.name, meta: "",
-        extras: [joinSlot, h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; row_.classList.toggle("off", !v); touch(); }))],
+        extras: [joinSlot],
+        actions: [h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; row_.classList.toggle("off", !v); touch(); }))],
         body: [
           h("div", { class: "pc-fields" },
             field(t("squads.name"), h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32,
