@@ -73,6 +73,19 @@ for (const [name, tab, ui, open = [], typed] of shots) {
   console.log("wrote", `${name}.png`);
 }
 
+// the weekly activity summary report, built from the invented statistics against an empty starting point
+await page.evaluate(() => {
+  const i = window.__inst;
+  i.modal?.remove(); i.modal = null;
+  const cur = i.digestSnapshot();
+  const base = { ts: Date.now() - 7 * 864e5, join: 0, leave: 0, ms: 0, byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), prev: { join: Math.round(cur.join * 0.8), ms: Math.round(cur.ms * 0.85) } };
+  i.openDigest(i.buildDigest(base, cur, "weekly"));
+});
+await page.waitForTimeout(400);
+await page.locator(".pc-dg").screenshot({ path: path.join(out, "voiceradar-summary.png"), animations: "disabled" });
+console.log("wrote voiceradar-summary.png");
+await page.evaluate(() => { window.__inst.digestModal?.remove(); window.__inst.digestModal = null; });
+
 // toasts: a person joining, a squad alert and a leave, shown on a plain backdrop
 await page.evaluate(([lounge, raid, u]) => {
   const i = window.__inst;
