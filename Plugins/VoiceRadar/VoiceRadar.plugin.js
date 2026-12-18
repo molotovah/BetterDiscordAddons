@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.19.0
+ * @version 0.19.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -852,7 +852,11 @@ const CSS = `
 .pc-onb-step{display:flex;align-items:center;gap:12px;color:var(--text-muted,#949ba4);font-size:13px}
 .pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:#fff;font-weight:700;font-size:12px}
 .pc-opt-ico{display:inline-flex;color:var(--text-muted,#949ba4);width:32px;justify-content:center}
-.pc-opt-kind{margin-left:auto;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-opt-head{padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-opt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pc-opt-name{font-size:14px;font-weight:500;color:var(--pc-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-opt-name b{color:var(--brand-500,#5865f2);font-weight:700}
+.pc-opt-sub{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-split{display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px;align-items:start}
 .pc-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
 .pc-rail-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:9px 12px;border-radius:var(--pc-r2);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
@@ -905,7 +909,7 @@ const CSS = `
 .pc-grow{flex:1;min-width:0}
 .pc-combo{position:relative}
 .pc-combo .pc-input{width:100%;box-sizing:border-box}
-.pc-pop{position:fixed;max-height:260px;overflow:auto;z-index:3000;background:var(--pc-float);border:1px solid var(--pc-line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pc-pop{position:fixed;max-height:300px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;padding:4px 0;z-index:3000;background:var(--pc-float);border:1px solid var(--pc-line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .pc-tabs{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 .pc-tab:hover{color:var(--pc-text)}
@@ -985,8 +989,9 @@ const CSS = `
 .pc-badge.warn{background:#f0b232;color:#1a1300}
 .pc-badge.ok{background:#23a55a;color:#fff}
 .pc-badge.soft{background:color-mix(in srgb,var(--brand-500,#5865f2) 30%,transparent);color:var(--pc-text)}
-.pc-opt{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;font-size:14px}
-.pc-opt:hover{background:var(--pc-hover)}
+.pc-opt{display:flex;align-items:center;gap:10px;padding:7px 12px;margin:2px 6px;border-radius:6px;cursor:pointer;font-size:14px}
+.pc-opt.on,.pc-opt:hover{background:var(--pc-hover)}
+.pc-opt .pc-avatar{width:30px;height:30px;flex:none}
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--pc-line)}
 .pc-card input[type=range]{accent-color:var(--brand-500,#5865f2);width:150px}
 .pc-num{display:flex;align-items:center;gap:8px}
@@ -1117,6 +1122,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.19.1", d: "2026-12-19", c: [
+    ["i", "Search suggestions are laid out cleanly: name with the typed part highlighted, handle below, people and channels under their own headings", "Les suggestions de recherche sont mieux présentées : nom avec la partie saisie en évidence, pseudo en dessous, personnes et salons sous leur propre titre"],
+    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcourez les suggestions avec les flèches du clavier et ajoutez avec Entrée"]] },
   { v: "0.19.0", d: "2026-12-19", c: [
     ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe"],
     ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
@@ -2594,15 +2602,40 @@ module.exports = class VoiceRadar {
     const addRow = (placeholder, onAdd, search) => {
       const input = h("input", { class: "pc-input pc-grow", placeholder, autocomplete: "off", spellcheck: false });
       const pop = h("div", { class: "pc-pop", style: "display:none" });
-      let items = [];
+      let items = [], rows = [], active = 0;
       const choose = (id, item) => { pop.style.display = "none"; input.value = ""; onAdd(id, item); };
+      const setActive = (n) => {
+        if (!rows.length) return;
+        active = (n + rows.length) % rows.length;
+        rows.forEach((r, k) => r.classList.toggle("on", k === active));
+        rows[active].scrollIntoView({ block: "nearest" });
+      };
+      // the typed part of a name in bold, when the text keeps its length once normalised
+      const lit = (text, q) => {
+        const at = norm(text).length === text.length ? norm(text).indexOf(q) : -1;
+        return at < 0 ? text : [text.slice(0, at), h("b", { textContent: text.slice(at, at + q.length) }), text.slice(at + q.length)];
+      };
       const refresh = () => {
         const q = norm(input.value.trim());
         items = q.length >= 1 && search ? search(q).slice(0, 8) : [];
-        pop.replaceChildren(...items.map((i) => h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id, i); } },
-          i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : (i.kind ? h("span", { class: "pc-opt-ico" }, icon(i.kind === "channel" ? "volume" : "user", 16)) : null),
-          i.kind ? h("span", { class: "pc-opt-kind", textContent: t(i.kind === "channel" ? "flt.channels" : "flt.users") }) : null,
-          h("div", { style: "min-width:0" }, h("div", { textContent: i.label }), i.sub ? h("div", { class: "pc-desc", textContent: i.sub }) : null))));
+        // people first, then channels, each under a small heading when both kinds are listed
+        if (items.some((i) => i.kind)) items.sort((a, b) => (a.kind === "channel") - (b.kind === "channel"));
+        const mixed = new Set(items.map((i) => i.kind)).size > 1;
+        rows = [];
+        const nodes = [];
+        let last = null;
+        for (const i of items) {
+          if (mixed && i.kind !== last) nodes.push(h("div", { class: "pc-opt-head", textContent: t(i.kind === "channel" ? "flt.channels" : "flt.users") }));
+          last = i.kind;
+          const row = h("div", { class: "pc-opt", onmousedown: (e) => { e.preventDefault(); choose(i.id, i); }, onmousemove: () => { const k = rows.indexOf(row); if (k !== active) setActive(k); } },
+            i.avatar ? h("img", { class: "pc-avatar", src: i.avatar }) : (i.kind ? h("span", { class: "pc-opt-ico" }, icon(i.kind === "channel" ? "volume" : "user", 16)) : null),
+            h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name" }, lit(i.label, q)), i.sub ? h("div", { class: "pc-opt-sub", textContent: i.sub }) : null));
+          rows.push(row);
+          nodes.push(row);
+        }
+        pop.replaceChildren(...nodes);
+        active = 0;
+        rows[0]?.classList.add("on");
         pop.style.display = items.length ? "" : "none";
         if (!items.length) return;
         // fixed positioning escapes the scrolling modal/panel that would otherwise clip the list
@@ -2616,13 +2649,16 @@ module.exports = class VoiceRadar {
       const go = () => {
         const v = input.value.trim();
         if (isId(v)) return choose(v, null);
-        if (items.length) return choose(items[0].id, items[0]);
+        if (items.length) return choose(items[active]?.id ?? items[0].id, items[active] ?? items[0]);
         BdApi.UI.showToast(search ? t("search.none") : t("invalidId"), { type: "error" });
       };
       input.oninput = refresh;
       input.onblur = () => { pop.style.display = "none"; };
       // no `&&` shortcut here: a handler returning false cancels the keystroke and nothing could be typed
-      input.onkeydown = (e) => { if (e.key === "Enter") go(); };
+      input.onkeydown = (e) => {
+        if (e.key === "Enter") go();
+        else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) { e.preventDefault(); setActive(active + (e.key === "ArrowDown" ? 1 : -1)); }
+      };
       return h("div", { class: "pc-sub" }, h("div", { class: "pc-grow pc-combo" }, input, pop), btn(t("add"), "", go));
     };
     // suggestions come from what Discord already holds in memory: friends first, then every user it has seen
