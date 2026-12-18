@@ -1149,59 +1149,33 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
-  { v: "0.20.3", d: "2026-12-19", c: [
-    ["i", "The options of an open person, channel or squad are laid out as one tidy table: label on the left, control on the right, every line on the same level", "Les options d'une personne, d'un salon ou d'un groupe ouvert forment un tableau net : libellé à gauche, réglage à droite, toutes les lignes au même niveau"]] },
-  { v: "0.20.2", d: "2026-12-19", c: [
-    ["i", "Squads are grouped in one submenu in the user and channel menus, so the menu stays short with many squads", "Les groupes sont regroupés dans un seul sous-menu dans les menus d'une personne et d'un salon, pour que le menu reste court même avec beaucoup de groupes"]] },
-  { v: "0.20.1", d: "2026-12-19", c: [
-    ["i", "The channel menu says how many people each squad would receive", "Le menu du salon indique combien de personnes chaque groupe recevrait"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
-    ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]] },
-  { v: "0.19.2", d: "2026-12-19", c: [
-    ["f", "Typing in the Habits and History search no longer drops the cursor after each letter", "Taper dans la recherche des Habitudes et de l'Historique ne fait plus perdre le curseur après chaque lettre"],
-    ["i", "Search boxes have a clear button and a clear message when nothing matches", "Les champs de recherche ont un bouton pour effacer et un message clair quand rien ne correspond"]] },
+    ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]]},
   { v: "0.19.1", d: "2026-12-19", c: [
-    ["i", "Search suggestions are laid out cleanly: name with the typed part highlighted, handle below, people and channels under their own headings", "Les suggestions de recherche sont mieux présentées : nom avec la partie saisie en évidence, pseudo en dessous, personnes et salons sous leur propre titre"],
-    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcourez les suggestions avec les flèches du clavier et ajoutez avec Entrée"]] },
+    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcourez les suggestions avec les flèches du clavier et ajoutez avec Entrée"]]},
   { v: "0.19.0", d: "2026-12-19", c: [
     ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe"],
     ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
-    ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment"],
-    ["i", "Past summaries stay in the history and reopen with one click", "Les anciens résumés restent dans l'historique et se rouvrent d'un clic"]] },
-  { v: "0.18.6", d: "2026-12-18", c: [
-    ["f", "Secondary buttons are readable with Discord's light theme", "Les boutons secondaires sont lisibles avec le thème clair de Discord"]] },
+    ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment"]]},
   { v: "0.18.5", d: "2026-12-18", c: [
     ["n", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
-    ["n", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"],
-    ["i", "Support buttons are always visible at the bottom of the window", "Les boutons de soutien restent visibles en bas de la fenêtre"]] },
+    ["n", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"]]},
   { v: "0.18.4", d: "2026-12-18", c: [
-    ["n", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]] },
-  { v: "0.18.3", d: "2026-12-18", c: [
-    ["f", "The alert toast no longer covers the message bar buttons", "Le toast d'alerte ne cache plus les boutons de la barre de message"]] },
-  { v: "0.18.2", d: "2026-12-18", c: [
-    ["i", "Colours follow Discord's current theme", "Les couleurs suivent le thème actuel de Discord"],
-    ["f", "History list no longer has a scrollbar inside the window", "La liste d'historique n'a plus de barre de défilement imbriquée"],
-    ["f", "Sound settings no longer cut off the sound names and the volume", "Les réglages de sons ne coupent plus les noms et le volume"]] },
-  { v: "0.18.1", d: "2026-12-18", c: [
-    ["i", "Squad entries of the member menu are cleaner", "Les entrées de groupes du menu d'un membre sont plus nettes"]] },
+    ["n", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]]},
   { v: "0.18.0", d: "2026-12-18", c: [
     ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal"],
-    ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"],
-    ["i", "Member menu is split into Alerts, Squads and Actions sections", "Le menu d'un membre est découpé en sections Alertes, Groupes et Actions"],
-    ["i", "Radar icon for the title bar button and the Following tab", "Icône radar pour le bouton de la barre de titre et l'onglet Suivi"]] },
+    ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"]]},
   { v: "0.17.0", d: "2026-12-17", c: [
     ["n", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, vos réglages sont repris"],
-    ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]] },
+    ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]]},
   { v: "0.16.0", d: "2026-12-17", c: [
     ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur"],
-    ["n", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]] },
+    ["n", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]]},
   { v: "0.15.0", d: "2026-12-17", c: [
-    ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"]] },
-  { v: "0.14.0", d: "2026-12-17", c: [
-    ["i", "Collapsible one-line rows for channels, people and squads", "Lignes repliables sur une ligne pour salons, personnes et groupes"]] },
+    ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"]]},
   { v: "0.13.0", d: "2026-12-17", c: [
     ["n", "Voice sessions and durations, priority people, notify once, absence alert", "Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence"],
-    ["n", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]] },
+    ["n", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]]},
 ];
 
 const ICONS = {
