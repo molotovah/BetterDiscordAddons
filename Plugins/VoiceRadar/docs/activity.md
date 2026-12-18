@@ -9,6 +9,7 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 - Totals: **joins**, **time in voice** and **people**, with the number of leaves and the average session.
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration*.
 - **Time with you**: how long each person spent in voice while you were in the same channel.
+- Hover a person in these rankings to see when they are usually connected, click to open their weekday and hour map.
 - **Joins by hour** of the day (the peak hour is highlighted) and **by day of the week**.
 - **Reset** starts the counting again from today.
 
@@ -23,6 +24,7 @@ VoiceRadar learns when your followed people and squad members usually join voice
 - **Flag unusual times** puts an *unusual* badge on a join that happens at a rare time.
 - A person needs **5 observed joins** before the model gives a forecast; until then the row shows "Still learning".
 - **Learn habits** and **Reset habits** control or clear the model.
+- **No longer followed**: people you stopped following keep their learned habits (they come back if you follow them again) but are left out of every chart and forecast. This folded list lets you forget one person or clear them all.
 
 ## History
 

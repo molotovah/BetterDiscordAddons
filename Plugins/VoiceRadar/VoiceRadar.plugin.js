@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.21.0
+ * @version 0.22.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -71,6 +71,10 @@ const I18N = {
     "habits.summary": "Usually {from}–{to}h, mostly {days}",
     "habits.observed": "{n} joins over {d} days",
     "habits.reset": "Reset habits",
+    "habits.former": "No longer followed",
+    "habits.formerDesc": "Their habits are kept in case you follow them again, and left out of every chart and forecast.",
+    "habits.formerClear": "Clear all",
+    "habits.formerSure": "Click again to confirm",
     "habits.empty": "Follow people or create a squad: their habits will show up here.",
     "habits.cell": "{day} {hour}h · {pct}%",
     "habits.expected": "Expected now",
@@ -422,6 +426,10 @@ const I18N = {
     "habits.summary": "Plutôt de {from} h à {to} h, surtout {days}",
     "habits.observed": "{n} connexions sur {d} jours",
     "habits.reset": "Réinitialiser les habitudes",
+    "habits.former": "Plus suivies",
+    "habits.formerDesc": "Leurs habitudes sont gardées si tu les suis de nouveau, et exclues de tous les graphiques et prévisions.",
+    "habits.formerClear": "Tout vider",
+    "habits.formerSure": "Cliquer pour confirmer",
     "habits.empty": "Suis des personnes ou crée un groupe : leurs habitudes apparaîtront ici.",
     "habits.cell": "{day} {hour} h · {pct} %",
     "habits.expected": "Attendu maintenant",
@@ -972,6 +980,15 @@ const CSS = `
 .pc-li-meta.live .pc-dot{background:#f0b232}
 .pc-li-meta.hot .pc-dot{background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
 .pc-li-extra{display:flex;align-items:center;gap:6px;flex:none}
+.pc-stat-row.clickable{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
+.pc-stat-row.clickable:hover{background:var(--pc-hover)}
+.pc-stat-extra{display:none;margin:6px 0 4px 44px;padding:10px 12px;background:var(--pc-card);border-radius:8px;flex-direction:column;gap:8px}
+.pc-stat-item.open>.pc-stat-extra{display:flex}
+.pc-fold-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pc-fold{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.pc-fold .pc-ico{transition:transform var(--pc-dur) var(--pc-ease)}
+.pc-fold.open .pc-ico{transform:rotate(90deg)}
+.pc-former{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .pc-li-act{display:flex;align-items:center;gap:6px;flex:none}
 .pc-li-act:empty{display:none}
 .pc-btn.pc-msg{display:inline-flex;align-items:center;gap:5px}
@@ -1162,6 +1179,10 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.22.0", d: "2026-12-19", c: [
+    ["n", "Squads can be priority: their alerts get through quiet hours, focus mode and Do Not Disturb", "Les groupes peuvent être prioritaires : leurs alertes passent malgré les heures calmes, le mode concentration et Ne pas déranger"],
+    ["n", "In Activity, hover a person to see when they are usually connected and click for their weekday and hour map", "Dans Activité, survole une personne pour voir quand elle est en général connectée et clique pour sa carte jours et heures"],
+    ["n", "People you no longer follow get their own collapsed list in Habits, with a button to forget one or all of them", "Les personnes que tu ne suis plus ont leur propre liste repliée dans Habitudes, avec un bouton pour en oublier une ou toutes"]] },
   { v: "0.21.0", d: "2026-12-19", c: [
     ["n", "Message button on a person's row and on alerts about one person: it opens the private conversation, nothing is sent", "Bouton Message sur la ligne d'une personne et sur les alertes qui la concernent : il ouvre la conversation privée, rien n'est envoyé"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
@@ -1795,7 +1816,7 @@ module.exports = class VoiceRadar {
       const where = `${names}${guild ? ` (${guild.name})` : ""}`;
       const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
       this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
-      this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present });
+      this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip });
     }
   }
 
@@ -2378,7 +2399,7 @@ module.exports = class VoiceRadar {
     this.cfg.squads[id] = {
       name: this.t("squads.defaultName", { n: n + 1 }),
       color: SQUAD_COLORS[n % SQUAD_COLORS.length],
-      members: [...members], minPresent: 2, sound: "", enabled: true, scope: "channel",
+      members: [...members], minPresent: 2, sound: "", enabled: true, scope: "channel", vip: false,
     };
     this.save();
     this.seedSquads();
@@ -2664,6 +2685,36 @@ module.exports = class VoiceRadar {
     /** Name-or-ID match for the list filters: `q` is already normalised; an ID matches on any part of it. */
     const hit = (q, id, ...names) => !q || String(id ?? "").includes(q) || names.some((n) => norm(n).includes(q));
     const userHit = (q, id) => hit(q, id, this.userName(id), this.UserStore?.getUser(id)?.username);
+    // what a person's learned habits look like: the weekday x hour map, or the learning progress while there is too little data
+    const habitBody = (u) => {
+      const now = new Date();
+      const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
+      const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
+      if (!u || u.total < HABIT_MIN_JOINS) {
+        const bar = h("div", { class: "pc-progress" }, h("i"));
+        bar.firstChild.style.width = `${Math.round(((u?.total ?? 0) / HABIT_MIN_JOINS) * 100)}%`;
+        return [bar];
+      }
+      const days = this.habitDays(u);
+      const heat = h("div", { class: "pc-heat" });
+      heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
+      for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+        heat.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
+        for (let hr = 0; hr < 24; hr++) {
+          const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
+          const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
+          if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
+          heat.append(cell);
+        }
+      }
+      const span = Math.max(1, Math.round((Date.now() - u.since) / 864e5));
+      return [heat, h("div", { class: "pc-desc", textContent: t("habits.observed", { n: u.total, d: span }) })];
+    };
+    // one line telling when a person is usually connected ("Usually 19-22h, mostly Fri, Sat") or how far the learning is
+    const habitMeta = (u) => {
+      if (u && u.total >= HABIT_MIN_JOINS) { const sm = this.habitSummary(u); return t("habits.summary", { from: sm.from, to: sm.to, days: sm.days }); }
+      return t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS });
+    };
     /** Filter box for a list: keeps `ui[key]` and calls `redraw` as the user types. */
     const filterBox = (key, redraw) => {
       const input = h("input", { class: "pc-input", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
@@ -3004,7 +3055,7 @@ module.exports = class VoiceRadar {
       const total = (o) => o.join + o.leave;
       const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
       // a ranking row: full name on top with the figure that decides the order, a bar below; details in the tooltip
-      const list = (obj, icon_, timeOnly = false) => {
+      const list = (obj, icon_, timeOnly = false, people = false) => {
         const by = timeOnly ? (o) => o.ms : metric;
         const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
         const m = Math.max(1, ...entries.map(([, o]) => by(o)));
@@ -3013,16 +3064,28 @@ module.exports = class VoiceRadar {
           fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
           const figure = timeOnly || statSort === "time" ? this.fmtDur(o.ms ?? 0) : String(total(o));
           const detail = `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-          return h("div", { class: "pc-stat-row", title: detail },
+          const hab = people ? this.habits.users[id] : null;
+          const rowEl = h("div", { class: `pc-stat-row${people ? " clickable" : ""}`, title: people ? `${detail}\n${habitMeta(hab)}` : detail },
             icon_(id),
             h("div", { class: "pc-stat-main" },
               h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
               h("div", { class: "pc-stat-track" }, fill)));
+          if (!people) return rowEl;
+          // a person: hover shows when they are usually around, a click opens the weekday x hour map
+          const extra = h("div", { class: "pc-stat-extra" });
+          const wrap = h("div", { class: `pc-stat-item${openRows.has(`a${id}`) ? " open" : ""}` }, rowEl, extra);
+          const fillExtra = () => { if (!extra.childElementCount) extra.append(h("div", { class: "pc-desc", textContent: habitMeta(hab) }), ...habitBody(hab)); };
+          if (wrap.classList.contains("open")) fillExtra();
+          const toggle = () => { const on = wrap.classList.toggle("open"); if (on) { openRows.add(`a${id}`); fillExtra(); } else openRows.delete(`a${id}`); rowEl.setAttribute("aria-expanded", String(on)); };
+          rowEl.tabIndex = 0; rowEl.setAttribute("role", "button"); rowEl.setAttribute("aria-expanded", String(wrap.classList.contains("open")));
+          rowEl.onclick = toggle;
+          rowEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+          return wrap;
         }));
       };
       // heatmap of every followed person: how many days each weekday / hour slot had a join, summed
       const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
-      for (const u of Object.values(this.habits.users)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
+      for (const [uid, u] of Object.entries(this.habits.users)) if (this.isTracked(uid)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
       const gmax = Math.max(...grid.flat());
       const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
       const kpi = (value, label, cls) => h("div", { class: `pc-kpi ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
@@ -3071,8 +3134,8 @@ module.exports = class VoiceRadar {
           ? [h("div", { class: "pc-kpis" }, kpi(sum("join"), t("stats.joins"), "join"), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
              h("div", { class: "pc-desc", textContent: t("stats.summary", { leaves: sum("leave"), avg: avgMs ? this.fmtDur(avgMs) : "-" }) }),
              seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }),
-             h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34))), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
-             ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true))] : []),
+             h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34), false, true)), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
+             ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true, true))] : []),
              h("div", { class: "pc-cols wide-left" },
                section(`${t("stats.hours")} · ${t("stats.peak", { hour: peak })}`, h("div", { class: "pc-chart" }, bars, axis)),
                section(`${t("stats.days")}${st.byDay.some(Boolean) ? ` · ${dayName(peakDay)}` : ""}`, h("div", { class: "pc-chart" }, dayBars, dayAxis))),
@@ -3294,6 +3357,7 @@ module.exports = class VoiceRadar {
             field(t("squads.color"), palette),
             field(t("squads.threshold"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) })), t("squads.thresholdUnit")),
             field(t("squads.scope"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", (v) => { sq.scope = v; touch(); updateLive(); }), t("squads.scopeDesc")),
+            field(t("vip.label"), sw(!!sq.vip, (v) => { sq.vip = v; this.save(); }), t("vip.desc"), "inline"),
             field(t("rule.sound"), soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))),
           h("div", { class: "pc-sect-title", textContent: t("squads.members", { n: sq.members.length }) }),
           members,
@@ -3413,30 +3477,28 @@ module.exports = class VoiceRadar {
         const days = u ? this.habitDays(u) : null;
         const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
         const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
-        const ready = u && u.total >= HABIT_MIN_JOINS;
-        const meta = ready ? (() => { const sm = this.habitSummary(u); return t("habits.summary", { from: sm.from, to: sm.to, days: sm.days }); })() : t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS });
-        let body;
-        if (!ready) {
-          const bar = h("div", { class: "pc-progress" }, h("i"));
-          bar.firstChild.style.width = `${Math.round(((u?.total ?? 0) / HABIT_MIN_JOINS) * 100)}%`;
-          body = [bar];
-        } else {
-          const heat = h("div", { class: "pc-heat" });
-          heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
-          for (const d of [1, 2, 3, 4, 5, 6, 0]) {
-            heat.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
-            for (let hr = 0; hr < 24; hr++) {
-              const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
-              const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
-              if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
-              heat.append(cell);
-            }
-          }
-          const span = Math.max(1, Math.round((Date.now() - u.since) / 864e5));
-          body = [heat, h("div", { class: "pc-desc", textContent: t("habits.observed", { n: u.total, d: span }) })];
-        }
+        const meta = habitMeta(u);
+        const body = habitBody(u);
         list.append(li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid), badge], meta, body }));
       }
+
+      // people no longer followed: their habits are kept (they come back if you follow them again) but left out of every chart
+      const nameOf = (uid, u) => (this.UserStore?.getUser(uid) ? this.userName(uid) : (u.name || uid));
+      const formerAll = Object.keys(this.habits.users).filter((uid) => !this.isTracked(uid));
+      const formerShown = formerAll.filter((uid) => userHit(hq, uid) || norm(this.habits.users[uid].name).includes(hq));
+      const forget = (ids) => { for (const uid of ids) delete this.habits.users[uid]; this.dirty.add("habits"); this.flush(); renderHabits(); };
+      const armed = ui.hArm && Date.now() - ui.hArm < 5000;
+      const formerBlock = formerAll.length ? h("div", { class: "pc-former" },
+        h("div", { class: "pc-fold-row" },
+          h("button", { class: `pc-fold${ui.hFormer ? " open" : ""}`, onclick: () => { ui.hFormer = !ui.hFormer; renderHabits(); } }, icon("chev", 16), h("span", { textContent: t("habits.former") }), h("span", { class: "pc-count", textContent: String(formerAll.length) })),
+          ui.hFormer ? btn(armed ? t("habits.formerSure") : t("habits.formerClear"), armed ? "danger sm" : "ghost sm", () => {
+            if (armed) { ui.hArm = 0; forget(formerAll); } else { ui.hArm = Date.now(); setTimeout(() => { if (historyHostAlive()) renderHabits(); }, 5100); renderHabits(); }
+          }) : null),
+        ui.hFormer ? h("div", { class: "pc-desc", textContent: t("habits.formerDesc") }) : null,
+        ui.hFormer ? h("div", { class: "pc-list grid" }, formerShown.map((uid) => { const u = this.habits.users[uid];
+          return li({ key: `f${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: nameOf(uid, u), meta: habitMeta(u),
+            actions: [btn(t("remove"), "danger sm", () => forget([uid]))], body: habitBody(u) }); })) : null) : null;
+      const historyHostAlive = () => habitsHost.isConnected;
 
       habitsHost.replaceChildren(
         habitsSearch,
@@ -3446,7 +3508,8 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
         h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
         h("div", { class: "pc-soon" }, chips),
-        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
+        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
+        formerBlock);
     };
     const habitsSearch = filterBox("hq", () => renderHabits());
 

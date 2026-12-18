@@ -27,6 +27,8 @@ At the bottom of *Settings → Notifications*:
 
 Mark a followed person as **Priority** (on their row). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
 
+A [squad](squads.md) can be **Priority** too (in its options): its alerts get through in the same way.
+
 ## Smart alerts
 
 ![Smart alerts](../screenshots/voiceradar-settings-smart.png)
