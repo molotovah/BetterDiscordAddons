@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.19.2
+ * @version 0.20.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -53,6 +53,11 @@ const I18N = {
     "squads.inVoice": "In voice now",
     "menu.squad": "Squads",
     "menu.newSquad": "New squad with this person",
+    "menu.addAll": "Add the {n} people in voice to a squad",
+    "menu.addAllNone": "Nobody in voice to add to a squad",
+    "menu.allIn": "all in",
+    "menu.addedTo": "{n} added to {name}",
+    "menu.newSquadHere": "New squad with these people",
     "sec.habits": "Habits",
     "habits.desc": "Learned locally from the moments your followed people and squad members join voice, only while Discord is open. Nothing leaves your PC.",
     "habits.learn": "Learn habits",
@@ -394,6 +399,11 @@ const I18N = {
     "squads.inVoice": "En vocal",
     "menu.squad": "Groupes",
     "menu.newSquad": "Nouveau groupe avec cette personne",
+    "menu.addAll": "Ajouter les {n} personnes en vocal à un groupe",
+    "menu.addAllNone": "Personne en vocal à ajouter à un groupe",
+    "menu.allIn": "déjà tous",
+    "menu.addedTo": "{n} ajouté(s) à {name}",
+    "menu.newSquadHere": "Nouveau groupe avec ces personnes",
     "sec.habits": "Habitudes",
     "habits.desc": "Apprises localement à partir des moments où tes personnes suivies et les membres de groupes rejoignent un vocal, seulement quand Discord est ouvert. Rien ne quitte ton PC.",
     "habits.learn": "Apprendre les habitudes",
@@ -1129,6 +1139,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.20.0", d: "2026-12-19", c: [
+    ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]] },
   { v: "0.19.2", d: "2026-12-19", c: [
     ["f", "Typing in the Habits and History search no longer drops the cursor after each letter", "Taper dans la recherche des Habitudes et de l'Historique ne fait plus perdre le curseur après chaque lettre"],
     ["i", "Search boxes have a clear button and a clear message when nothing matches", "Les champs de recherche ont un bouton pour effacer et un message clair quand rien ne correspond"]] },
@@ -2352,17 +2364,37 @@ module.exports = class VoiceRadar {
     const children = tree?.props?.children;
     if (!Array.isArray(children)) return;
     const rule = this.cfg.channels[channel.id];
+    const t = (k, v) => this.t(k, v);
+    // people in voice right now (not me, not bots), to put them all in a squad at once
+    const me = this.UserStore?.getCurrentUser()?.id;
+    const here = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(channel.id) ?? {}).filter((id) => id !== me && !this.UserStore?.getUser(id)?.bot);
+    const items = [
+      { type: "toggle", id: "pc-join", label: t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
+      { type: "toggle", id: "pc-leave", label: t("menu.leaves"), checked: !!rule?.leave, action: () => this.setChannelFlag(channel.id, "leave") },
+      { type: "separator" },
+      { type: "text", id: "pc-ch-sec-squads", label: here.length ? t("menu.addAll", { n: here.length }) : t("menu.addAllNone"), disabled: true },
+    ];
+    if (here.length) {
+      for (const [sid, sq] of Object.entries(this.cfg.squads)) {
+        const missing = here.filter((id) => !sq.members.includes(id)).length;
+        items.push({
+          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, subtext: missing ? `+${missing}` : t("menu.allIn"), disabled: !missing,
+          action: () => {
+            sq.members.push(...here.filter((id) => !sq.members.includes(id)));
+            this.save();
+            this.seedSquads();
+            BdApi.UI.showToast(t("menu.addedTo", { n: missing, name: sq.name }), { type: "success" });
+          },
+        });
+      }
+      items.push({
+        type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"),
+        action: () => { const id = this.createSquad(here); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
+      });
+    }
     children.push(
       BdApi.ContextMenu.buildItem({ type: "separator" }),
-      BdApi.ContextMenu.buildItem({
-        type: "submenu",
-        label: "VoiceRadar",
-        id: "presence-checker-channel",
-        items: [
-          { type: "toggle", id: "pc-join", label: this.t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
-          { type: "toggle", id: "pc-leave", label: this.t("menu.leaves"), checked: !!rule?.leave, action: () => this.setChannelFlag(channel.id, "leave") },
-        ],
-      })
+      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", id: "presence-checker-channel", items })
     );
   }
 
