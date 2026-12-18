@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.20.3
+ * @version 0.20.4
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -945,6 +945,8 @@ const CSS = `
 .pc-list{display:flex;flex-direction:column;gap:6px}
 .pc-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
 .pc-list.grid .pc-li.open{grid-column:1/-1}
+.pc-list-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-list-head:first-child{margin-top:0}
 .pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
 .pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding-left:44px}
 .pc-list.grid .pc-li-extra:empty{display:none}
@@ -3325,13 +3327,25 @@ module.exports = class VoiceRadar {
     const listHost = h("div");
     const renderList = () => {
       const fq = norm(ui.q.trim());
-      // live first, then squads, people, channels
+      // squads, then people, then channels; inside each group the ones in voice come first, then by name
       const entries = [];
       if (ui.filter === "all" || ui.filter === "squads") for (const [id, sq] of Object.entries(cfg.squads)) if (hit(fq, id, sq.name) || sq.members.some((m) => userHit(fq, m))) entries.push({ kind: 0, live: sq.members.some((m) => this.current.has(m)), name: sq.name, make: () => squadRow(id, sq) });
       if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) if (userHit(fq, id)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
       if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) if (hit(fq, id, this.channelLabel(id).title, this.channelLabel(id).sub.split(" · ")[0])) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
-      entries.sort((a, b) => (b.live - a.live) || (a.kind - b.kind) || String(a.name).localeCompare(String(b.name)));
-      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, entries.map((e) => e.make())) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
+      entries.sort((a, b) => (a.kind - b.kind) || (b.live - a.live) || String(a.name).localeCompare(String(b.name)));
+      // with the "All" filter each kind gets a heading, so the list reads as three clear blocks
+      const kinds = new Set(entries.map((e) => e.kind));
+      const headKey = ["flt.squads", "flt.users", "flt.channels"];
+      const cells = [];
+      let lastKind = -1;
+      for (const e of entries) {
+        if (ui.filter === "all" && kinds.size > 1 && e.kind !== lastKind) {
+          cells.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[e.kind]) }), h("span", { class: "pc-count", textContent: String(entries.filter((x) => x.kind === e.kind).length) })));
+        }
+        lastKind = e.kind;
+        cells.push(e.make());
+      }
+      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, cells) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
     };
 
     // ── habits ──
