@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.20.4
+ * @version 0.21.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -319,6 +319,9 @@ const I18N = {
     "chip.join": "Joins",
     "chip.leave": "Leaves",
     "remove": "Remove",
+    "msg.open": "Message",
+    "msg.tip": "Open the private conversation (nothing is sent)",
+    "msg.fail": "Could not open the conversation",
     "add": "Add",
     "invalidId": "Invalid ID",
     "filter.off": "All users",
@@ -666,6 +669,9 @@ const I18N = {
     "chip.join": "Arrivées",
     "chip.leave": "Départs",
     "remove": "Retirer",
+    "msg.open": "Message",
+    "msg.tip": "Ouvrir la conversation privée (rien n'est envoyé)",
+    "msg.fail": "Impossible d'ouvrir la conversation",
     "add": "Ajouter",
     "invalidId": "ID invalide",
     "filter.off": "Tous les utilisateurs",
@@ -1151,6 +1157,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.21.0", d: "2026-12-19", c: [
+    ["n", "Message button on a person's row and on alerts about one person: it opens the private conversation, nothing is sent", "Bouton Message sur la ligne d'une personne et sur les alertes qui la concernent : il ouvre la conversation privée, rien n'est envoyé"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
     ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]]},
   { v: "0.19.1", d: "2026-12-19", c: [
@@ -1311,6 +1319,7 @@ module.exports = class VoiceRadar {
     this.PresenceStore = Webpack.getStore("PresenceStore");
     this.RelationshipStore = Webpack.getStore("RelationshipStore");
     this.LocaleStore = Webpack.getStore("LocaleStore");
+    this.PrivateChannels = Webpack.getModule((m) => typeof m?.ensurePrivateChannel === "function", { searchExports: true });
     this.ChannelActions = Webpack.getModule((m) => typeof m?.selectVoiceChannel === "function", { searchExports: true });
     this.Transition = Webpack.getModule((m) => typeof m?.transitionTo === "function", { searchExports: true }) ?? (() => {
       // recent Discord builds export the router function from a minified module: find it by its log message
@@ -1448,7 +1457,8 @@ module.exports = class VoiceRadar {
   /** The VoiceRadar window: Following, Activity and Settings, without going through Settings → Plugins. */
   openSettingsModal(tab = this.modalTab ?? "follow") {
     if (this.modal) return;
-    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; };
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; this.closeModal = null; };
+    this.closeModal = close;
     const onKey = (e) => {
       if (e.key === "Escape") { e.stopPropagation(); close(); }
       else if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "")) { // "/" jumps to the add box
@@ -2091,7 +2101,7 @@ module.exports = class VoiceRadar {
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     const msg = extra.msg ?? this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
 
-    this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: quiet === "silent" });
+    this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: quiet === "silent", single: ids.length === 1 && !extra.avatars?.length });
   }
 
   /** A notice that is not about a voice channel (absence, summary): same filters, no Join button. */
@@ -2099,7 +2109,7 @@ module.exports = class VoiceRadar {
     if (this.cfg.skipDnd && this.isDnd()) return;
     const quiet = this.quietState();
     if (quiet === "mute") return;
-    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true, action });
+    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true, action, single: !!uid });
   }
 
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
@@ -2135,9 +2145,12 @@ module.exports = class VoiceRadar {
 
     const dismiss = () => toast.remove();
     const close = h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: dismiss });
+    // a message button for alerts about one person (not a squad, not the summary)
+    const msgBtn = firstUid && extra.single
+      ? h("button", { class: "pc-btn ghost sm", textContent: this.t("msg.open"), title: this.t("msg.tip"), onclick: () => { this.openDM(firstUid); dismiss(); } }) : null;
     const actions = extra.action ? h("div", { class: "pc-toast-actions" },
       h("button", { class: "pc-btn sm", textContent: extra.action.label, onclick: () => { extra.action.run(); dismiss(); } }))
-      : extra.noJoin ? null : h("div", { class: "pc-toast-actions" },
+      : extra.noJoin ? (msgBtn ? h("div", { class: "pc-toast-actions" }, msgBtn) : null) : h("div", { class: "pc-toast-actions" },
       // the toast body is deliberately not clickable: joining requires an explicit click on this button
       h("button", {
         class: "pc-btn sm",
@@ -2148,7 +2161,8 @@ module.exports = class VoiceRadar {
         class: "pc-btn ghost sm",
         textContent: this.t("toast.joinMuted"),
         onclick: () => { this.joinChannel(channelId, true, true); dismiss(); },
-      }));
+      }),
+      msgBtn);
     const toast = h("div", { class: `pc-toast ${type}` },
       avatar,
       h("div", { class: "pc-toast-body" },
@@ -2194,6 +2208,20 @@ module.exports = class VoiceRadar {
   }
 
   /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
+  /** Open the private conversation with a person. It never sends anything: writing is up to the user. */
+  async openDM(uid) {
+    try {
+      const cid = await this.PrivateChannels?.ensurePrivateChannel(uid);
+      if (!cid) throw new Error("no conversation");
+      this.closeModal?.();
+      this.Transition?.transitionTo(`/channels/@me/${cid}`);
+      this.focusApp();
+    } catch (e) {
+      console.warn("[VoiceRadar] could not open the conversation", e);
+      BdApi.UI.showToast(this.t("msg.fail"), { type: "error" });
+    }
+  }
+
   joinChannel(channelId, voice, muted = false) {
     this.focusApp();
     this.openChannel(channelId);
@@ -3175,7 +3203,7 @@ module.exports = class VoiceRadar {
             field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
             field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
             field(t("vip.color"), swatches, null, "wide")),
-          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); }))],
+          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, btn(t("msg.open"), "ghost sm", () => this.openDM(id)), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); })))],
       });
     };
 

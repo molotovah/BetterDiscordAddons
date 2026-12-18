@@ -93,7 +93,7 @@ await page.evaluate(([lounge, raid, u]) => {
   document.body.style.background = "#14151a";
   i.cfg.toastSecs = 0;
   i.toastHost.replaceChildren();
-  i.showToast("Mira joined Lounge (Night Owls)", lounge, "join", u[0], { title: "VoiceRadar" });
+  i.showToast("Mira joined Lounge (Night Owls)", lounge, "join", u[0], { title: "VoiceRadar", single: true });
   i.showToast("Raid crew: Okami, Pixel, Rook in Raid Room (3/4)", raid, "join", u[1], { title: "★ Raid crew", avatars: [u[1], u[3], u[4]], color: "#5865f2" });
   i.showToast("Juno left Lounge (Night Owls)", lounge, "leave", u[2], { title: "VoiceRadar", noJoin: true });
 }, [CH.lounge, CH.raid, [0, 1, 2, 3, 4].map(U)]);
