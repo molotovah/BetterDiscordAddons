@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.20.2
+ * @version 0.20.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -241,7 +241,7 @@ const I18N = {
     "squads.scope.guild": "On the same server",
     "squads.scopeDesc": "On the same server: members in different voice channels of one server count together; the Join button goes to the fullest channel.",
     "watch.chip": "🔔 Once",
-    "rule.onlyShort": "Only in channel (name or ID)",
+    "rule.onlyShort": "Only in channel",
     "rule.minShort": "Min. people",
     "sec.smart": "Smart alerts",
     "absence.on": "Absence alert",
@@ -588,7 +588,7 @@ const I18N = {
     "squads.scope.guild": "Sur le même serveur",
     "squads.scopeDesc": "Sur le même serveur : les membres répartis dans plusieurs salons vocaux d'un même serveur comptent ensemble ; le bouton Rejoindre va vers le salon le plus peuplé.",
     "watch.chip": "🔔 Une fois",
-    "rule.onlyShort": "Seulement dans le salon (nom ou ID)",
+    "rule.onlyShort": "Seulement dans le salon",
     "rule.minShort": "Min. de personnes",
     "sec.smart": "Alertes intelligentes",
     "absence.on": "Alerte d'absence",
@@ -974,6 +974,14 @@ const CSS = `
 .pc-field>.pc-sub{flex-wrap:nowrap}
 .pc-field>.pc-sub .pc-select{flex:1;min-width:0}
 .pc-li-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* the options of an open row: one settings table, label on the left and control on the right, every row on the same level */
+.pc-li-body>.pc-fields{display:flex;flex-direction:column;gap:0;background:var(--pc-card);border-radius:var(--pc-r2);padding:0 14px}
+.pc-li-body>.pc-fields>.pc-field,.pc-li-body>.pc-fields>.pc-field.inline,.pc-li-body>.pc-fields>.pc-field.wide{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);align-items:center;gap:14px;align-self:stretch;min-height:44px;padding:8px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.06))}
+.pc-li-body>.pc-fields>.pc-field:last-child{border-bottom:0}
+.pc-li-body>.pc-fields .pc-field-l,.pc-li-body>.pc-fields>.pc-field.inline .pc-field-l{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--pc-text)}
+.pc-li-body>.pc-fields>.pc-field>.pc-switch{justify-self:start}
+.pc-li-body>.pc-fields>.pc-field>.pc-stepper{justify-self:start}
+.pc-li-body>.pc-li-foot{padding:0 14px}
 .pc-mini-stack{display:flex;flex:none}
 .pc-mini-stack .pc-avatar{box-sizing:border-box;margin-left:-10px;outline:2px solid var(--pc-card)}
 .pc-mini-stack .pc-avatar:first-child{margin-left:0}
@@ -1141,6 +1149,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.20.3", d: "2026-12-19", c: [
+    ["i", "The options of an open person, channel or squad are laid out as one tidy table: label on the left, control on the right, every line on the same level", "Les options d'une personne, d'un salon ou d'un groupe ouvert forment un tableau net : libellé à gauche, réglage à droite, toutes les lignes au même niveau"]] },
   { v: "0.20.2", d: "2026-12-19", c: [
     ["i", "Squads are grouped in one submenu in the user and channel menus, so the menu stays short with many squads", "Les groupes sont regroupés dans un seul sous-menu dans les menus d'une personne et d'un salon, pour que le menu reste court même avec beaucoup de groupes"]] },
   { v: "0.20.1", d: "2026-12-19", c: [
