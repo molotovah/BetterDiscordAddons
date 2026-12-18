@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.20.1
+ * @version 0.20.2
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -53,7 +53,7 @@ const I18N = {
     "squads.inVoice": "In voice now",
     "menu.squad": "Squads",
     "menu.newSquad": "New squad with this person",
-    "menu.addAll": "Add the {n} people in voice to a squad",
+    "menu.addAll": "Add the {n} people here to a squad",
     "menu.addAllNone": "Nobody in voice to add to a squad",
     "menu.allIn": "all in",
     "menu.toAdd": "{n} to add",
@@ -400,7 +400,7 @@ const I18N = {
     "squads.inVoice": "En vocal",
     "menu.squad": "Groupes",
     "menu.newSquad": "Nouveau groupe avec cette personne",
-    "menu.addAll": "Ajouter les {n} personnes en vocal à un groupe",
+    "menu.addAll": "Ajouter les {n} présents à un groupe",
     "menu.addAllNone": "Personne en vocal à ajouter à un groupe",
     "menu.allIn": "déjà tous",
     "menu.toAdd": "{n} à ajouter",
@@ -1141,6 +1141,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.20.2", d: "2026-12-19", c: [
+    ["i", "Squads are grouped in one submenu in the user and channel menus, so the menu stays short with many squads", "Les groupes sont regroupés dans un seul sous-menu dans les menus d'une personne et d'un salon, pour que le menu reste court même avec beaucoup de groupes"]] },
   { v: "0.20.1", d: "2026-12-19", c: [
     ["i", "The channel menu says how many people each squad would receive", "Le menu du salon indique combien de personnes chaque groupe recevrait"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
@@ -2376,25 +2378,27 @@ module.exports = class VoiceRadar {
       { type: "toggle", id: "pc-join", label: t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
       { type: "toggle", id: "pc-leave", label: t("menu.leaves"), checked: !!rule?.leave, action: () => this.setChannelFlag(channel.id, "leave") },
       { type: "separator" },
-      { type: "text", id: "pc-ch-sec-squads", label: here.length ? t("menu.addAll", { n: here.length }) : t("menu.addAllNone"), disabled: true },
     ];
-    if (here.length) {
-      for (const [sid, sq] of Object.entries(this.cfg.squads)) {
+    // one submenu line for all squads, so the menu stays short however many squads exist
+    if (!here.length) items.push({ type: "text", id: "pc-ch-sec-squads", label: t("menu.addAllNone"), disabled: true });
+    else {
+      const squadItems = Object.entries(this.cfg.squads).map(([sid, sq]) => {
         const missing = here.filter((id) => !sq.members.includes(id)).length;
-        items.push({
-          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, subtext: missing ? t("menu.toAdd", { n: missing }) : t("menu.allIn"), disabled: !missing,
+        return {
+          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} · ${missing ? t("menu.toAdd", { n: missing }) : t("menu.allIn")}`, disabled: !missing,
           action: () => {
             sq.members.push(...here.filter((id) => !sq.members.includes(id)));
             this.save();
             this.seedSquads();
             BdApi.UI.showToast(t("menu.addedTo", { n: missing, name: sq.name }), { type: "success" });
           },
-        });
-      }
-      items.push({
+        };
+      });
+      squadItems.push({
         type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"),
         action: () => { const id = this.createSquad(here); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
       });
+      items.push({ type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: squadItems });
     }
     children.push(
       BdApi.ContextMenu.buildItem({ type: "separator" }),
@@ -2453,9 +2457,9 @@ module.exports = class VoiceRadar {
     }
 
     // squads: add or remove this person, or start a new squad with them
-    items.push({ type: "separator" }, label("pc-u-sec-squads", t("menu.squad")));
+    const squadItems = [];
     for (const [sid, sq] of squads) {
-      items.push({
+      squadItems.push({
         type: "toggle", id: `pc-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, checked: sq.members.includes(user.id),
         action: () => {
           const i = sq.members.indexOf(user.id);
@@ -2465,10 +2469,11 @@ module.exports = class VoiceRadar {
         },
       });
     }
-    items.push({
+    squadItems.push({
       type: "text", id: "pc-sq-new", label: t("menu.newSquad"),
       action: () => { const id = this.createSquad([user.id]); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
     });
+    items.push({ type: "separator" }, { type: "submenu", id: "pc-u-squads", label: t("menu.squad"), subtext: inSquads ? t("menu.stSquads", { n: inSquads }) : "", items: squadItems });
 
     // actions that only make sense once the person is followed
     if (rule) {
