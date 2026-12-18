@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.18.6
+ * @version 0.19.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -262,6 +262,24 @@ const I18N = {
     "digest.time": "{t} in voice",
     "digest.top": "Most active: {name}",
     "digest.peak": "Peak: {when}",
+    "digest.view": "View summary",
+    "digest.preview": "Preview",
+    "digest.range": "{from} to {to}",
+    "digest.sinceLast": "Since {from}",
+    "digest.k.joins": "Connections",
+    "digest.k.time": "In voice",
+    "digest.k.people": "People",
+    "digest.vsDay": "vs yesterday",
+    "digest.vsWeek": "vs last week",
+    "digest.new": "first summary",
+    "digest.people": "Most active",
+    "digest.channels": "Busiest channels",
+    "digest.hours": "Connections by hour",
+    "digest.days": "Connections by day",
+    "digest.insight": "Busiest slot: {when}",
+    "digest.quiet": "A quiet period: nothing to report.",
+    "digest.open": "Open statistics",
+    "digest.joinsN": "{n} joins",
     "data.csvStats": "Stats (CSV)",
     "data.csvHistory": "History (CSV)",
     "data.csvCopied": "CSV copied to the clipboard",
@@ -583,6 +601,24 @@ const I18N = {
     "digest.time": "{t} en vocal",
     "digest.top": "Plus actif : {name}",
     "digest.peak": "Pic : {when}",
+    "digest.view": "Voir le résumé",
+    "digest.preview": "Aperçu",
+    "digest.range": "Du {from} au {to}",
+    "digest.sinceLast": "Depuis le {from}",
+    "digest.k.joins": "Connexions",
+    "digest.k.time": "En vocal",
+    "digest.k.people": "Personnes",
+    "digest.vsDay": "vs hier",
+    "digest.vsWeek": "vs semaine dernière",
+    "digest.new": "premier résumé",
+    "digest.people": "Les plus actifs",
+    "digest.channels": "Salons les plus fréquentés",
+    "digest.hours": "Connexions par heure",
+    "digest.days": "Connexions par jour",
+    "digest.insight": "Créneau le plus actif : {when}",
+    "digest.quiet": "Période calme : rien à signaler.",
+    "digest.open": "Ouvrir les statistiques",
+    "digest.joinsN": "{n} connexions",
     "data.csvStats": "Stats (CSV)",
     "data.csvHistory": "Historique (CSV)",
     "data.csvCopied": "CSV copié dans le presse-papiers",
@@ -1018,6 +1054,19 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-history{display:flex;flex-direction:column;gap:6px}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:6px;padding:8px 10px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
+.pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
+.pc-dg-head{display:flex;align-items:center;gap:12px}
+.pc-dg-titles{display:flex;flex-direction:column;line-height:1.25}
+.pc-dg-range{font-size:12px;font-weight:500;color:var(--text-muted,#949ba4)}
+.pc-dg-body{padding:18px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;min-height:0}
+.pc-dg .pc-kpi{gap:3px}
+.pc-dg-trend small{display:block;font-weight:500;color:var(--text-muted,#949ba4)}
+.pc-dg-trend{font-style:normal;font-size:11px;font-weight:600;color:var(--text-muted,#949ba4)}
+.pc-dg-trend.up{color:var(--status-positive,#23a55a)}
+.pc-dg-trend.down{color:var(--status-danger,#da373c)}
+.pc-dg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:13px;color:var(--pc-text)}
+.pc-dg-insight{font-weight:600}
+.pc-dg .pc-heart{display:inline-flex;color:var(--brand-500,#5865f2)}
 .pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--brand-500,#5865f2)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:48px;font-variant-numeric:tabular-nums}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
@@ -1068,6 +1117,11 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.19.0", d: "2026-12-19", c: [
+    ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe"],
+    ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
+    ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment"],
+    ["i", "Past summaries stay in the history and reopen with one click", "Les anciens résumés restent dans l'historique et se rouvrent d'un clic"]] },
   { v: "0.18.6", d: "2026-12-18", c: [
     ["f", "Secondary buttons are readable with Discord's light theme", "Les boutons secondaires sont lisibles avec le thème clair de Discord"]] },
   { v: "0.18.5", d: "2026-12-18", c: [
@@ -1449,6 +1503,8 @@ module.exports = class VoiceRadar {
     this.toastHost?.remove();
     this.modal?.remove();
     this.modal = null;
+    this.digestModal?.remove();
+    this.digestModal = null;
     this.button?.remove();
     this.button = null;
     releaseToolbar();
@@ -1758,11 +1814,13 @@ module.exports = class VoiceRadar {
       ts: Date.now(), join: sum("join"), leave: sum("leave"), ms: st.time.ms,
       byUser: Object.fromEntries(Object.entries(st.byUser).map(([id, o]) => [id, { name: o.name, join: o.join, ms: o.ms ?? 0 }])),
       byHour: [...st.byHour], byDay: [...st.byDay],
+      byChannel: Object.fromEntries(Object.entries(st.byChannel).map(([id, o]) => [id, { name: o.name, join: o.join, ms: o.ms ?? 0 }])),
     };
   }
 
-  takeDigestSnapshot() {
+  takeDigestSnapshot(prev = null) {
     this.digest = this.digestSnapshot();
+    if (prev) this.digest.prev = prev; // totals of the period that just ended, to show a trend next time
     this.dirty.add("digest");
     this.scheduleFlush();
   }
@@ -1778,20 +1836,121 @@ module.exports = class VoiceRadar {
     if (now - base.ts < days * 864e5 - 3600000 || new Date().getHours() < this.cfg.digestHour) return;
     const cur = this.digestSnapshot();
     if (cur.join < base.join) return this.takeDigestSnapshot(); // stats were reset meanwhile
-    this.takeDigestSnapshot();
+    const report = this.buildDigest(base, cur, mode);
+    this.takeDigestSnapshot({ join: report.joins, ms: report.ms });
+    if (!report.joins && !report.ms) return;
+    this.pushHistory({ ts: report.to, name: "", type: "digest", msg: report.msg, report });
+    this.notify(report.msg, { title: this.t(`digest.title.${mode}`), action: { label: this.t("digest.view"), run: () => this.openDigest(report) } });
+  }
+
+  /** Everything the summary shows, computed from two snapshots (base = start of the period, cur = now). */
+  buildDigest(base, cur, mode) {
     const joins = cur.join - base.join, ms = cur.ms - base.ms;
-    if (!joins && !ms) return;
-    const peakOf = (now_, was) => { const d = now_.map((n, i) => n - (was[i] ?? 0)); const m = Math.max(...d); return m > 0 ? d.indexOf(m) : -1; };
+    const delta = (now_, was) => now_.map((n, i) => Math.max(0, n - (was?.[i] ?? 0)));
+    const byHour = delta(cur.byHour, base.byHour), byDay = delta(cur.byDay, base.byDay);
+    const peakIdx = (a) => { const m = Math.max(...a); return m > 0 ? a.indexOf(m) : -1; };
+    const rank = (now_, was) => Object.entries(now_ ?? {})
+      .map(([id, o]) => ({ id, name: o.name, join: o.join - (was?.[id]?.join ?? 0), ms: (o.ms ?? 0) - (was?.[id]?.ms ?? 0) }))
+      .filter((o) => o.join > 0 || o.ms > 0).sort((a, b) => b.join - a.join || b.ms - a.ms).slice(0, 3);
+    const people = rank(cur.byUser, base.byUser), channels = rank(cur.byChannel, base.byChannel);
+    const hr = peakIdx(byHour), dy = peakIdx(byDay);
+    const dayName = (d) => new Intl.DateTimeFormat(this.lang(), { weekday: "long" }).format(new Date(2024, 0, 7 + d));
+    const when = [mode === "weekly" && dy >= 0 ? dayName(dy) : "", hr >= 0 ? `${hr} h` : ""].filter(Boolean).join(" ");
     const parts = [this.t("digest.joins", { n: joins })];
     if (ms > 0) parts.push(this.t("digest.time", { t: this.fmtDur(ms) }));
-    const top = Object.entries(cur.byUser).map(([id, o]) => [o.name, o.join - (base.byUser[id]?.join ?? 0)]).sort((a, b) => b[1] - a[1])[0];
-    if (top && top[1] > 0) parts.push(this.t("digest.top", { name: top[0] }));
-    const hr = peakOf(cur.byHour, base.byHour), dy = peakOf(cur.byDay, base.byDay);
-    const when = [mode === "weekly" && dy >= 0 ? new Intl.DateTimeFormat(this.lang(), { weekday: "long" }).format(new Date(2024, 0, 7 + dy)) : "", hr >= 0 ? `${hr} h` : ""].filter(Boolean).join(" ");
+    if (people[0]) parts.push(this.t("digest.top", { name: people[0].name }));
     if (when) parts.push(this.t("digest.peak", { when }));
-    const msg = parts.join(" · ");
-    this.pushHistory({ ts: now, name: "", type: "digest", msg });
-    this.notify(msg, { title: this.t(`digest.title.${mode}`) });
+    return { mode, from: base.ts, to: Date.now(), joins, ms, prev: base.prev ?? null, people: people, channels, byHour, byDay, peakHour: hr, peakDay: dy, peopleN: Object.keys(cur.byUser).filter((id) => cur.byUser[id].join - (base.byUser?.[id]?.join ?? 0) > 0).length, msg: parts.join(" · ") };
+  }
+
+  /** The summary as a report card: trend, time, top people and channels, hour chart. */
+  openDigest(r) {
+    if (this.digestModal) return;
+    const t = (k, v) => this.t(k, v);
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.digestModal?.remove(); this.digestModal = null; };
+    const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const lang = this.lang();
+    const dfmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" });
+    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    const range = cap(r.mode === "weekly" ? t("digest.range", { from: dfmt.format(r.from), to: dfmt.format(r.to) }) : new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(r.to));
+    const trend = (now_, was, fmt = String) => {
+      if (was == null) return h("em", { class: "pc-dg-trend flat", textContent: t("digest.new") });
+      const d = now_ - was;
+      const pct = was > 0 ? ` (${d >= 0 ? "+" : ""}${Math.round((d / was) * 100)} %)` : "";
+      return h("em", { class: `pc-dg-trend ${d > 0 ? "up" : d < 0 ? "down" : "flat"}` }, `${d > 0 ? "▲ +" : d < 0 ? "▼ -" : "= "}${d !== 0 ? fmt(Math.abs(d)) : ""}${pct}`, h("small", { textContent: t(r.mode === "weekly" ? "digest.vsWeek" : "digest.vsDay") }));
+    };
+    const kpi = (value, label, extra, cls) => h("div", { class: `pc-kpi ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }), extra);
+    const nameOf = (id, fallback) => (this.UserStore?.getUser(id) ? this.userName(id) : fallback);
+    const avatar = (id, o) => {
+      let url = null;
+      try { url = this.UserStore?.getUser(id)?.getAvatarURL?.(undefined, 64, false); } catch {}
+      if (url) return h("img", { class: "pc-avatar", src: url, alt: "" });
+      return h("div", { class: "pc-avatar pc-initial", textContent: (nameOf(id, o?.name) || "?").slice(0, 1).toUpperCase() });
+    };
+    const chIcon = (id, o) => {
+      const ch = this.ChannelStore?.getChannel(id);
+      const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
+      let url = null;
+      try { url = g?.getIconURL?.(64, false) ?? (g?.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=64` : null); } catch {}
+      if (url) return h("img", { class: "pc-avatar pc-guild", src: url, alt: "" });
+      return h("div", { class: "pc-avatar pc-guild pc-initial", textContent: (g?.name || ch?.name || o?.name || "?").slice(0, 1).toUpperCase() });
+    };
+    const rankList = (rows, lead) => {
+      const m = Math.max(1, ...rows.map((o) => o.join));
+      return h("div", { class: "pc-stat-list" }, rows.map((o) => {
+        const fill = h("i"); fill.style.width = `${Math.max(6, Math.round((o.join / m) * 100))}%`;
+        return h("div", { class: "pc-stat-row" }, lead(o.id, o),
+          h("div", { class: "pc-stat-main" },
+            h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: lead === avatar ? nameOf(o.id, o.name) : (this.ChannelStore?.getChannel(o.id)?.name ?? o.name) }), h("span", { class: "pc-stat-fig", textContent: `${t("digest.joinsN", { n: o.join })}${o.ms > 0 ? ` · ${this.fmtDur(o.ms)}` : ""}` })),
+            h("div", { class: "pc-stat-track" }, fill)));
+      }));
+    };
+    const chart = (data, labels, peak, cls) => {
+      const m = Math.max(1, ...data);
+      return h("div", { class: "pc-chart" },
+        h("div", { class: `pc-bars ${cls}` }, data.map((n, i) => {
+          const bar = h("div", { class: `pc-bar${n && i === peak ? " peak" : ""}`, title: `${labels[i]}: ${n}` });
+          bar.style.height = n ? `${Math.max(6, Math.round((n / m) * 100))}%` : "2px";
+          return h("div", { class: "pc-bar-col" }, bar);
+        })),
+        h("div", { class: `pc-axis ${cls}` }, labels.map((l) => h("span", { textContent: l }))));
+    };
+    const section = (title, ...kids) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...kids);
+    const dayFmt = new Intl.DateTimeFormat(lang, { weekday: "short" });
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    const hourAxis = Array.from({ length: 24 }, (_, i) => (i % 3 === 0 ? String(i) : ""));
+    const quiet = !r.joins && !r.ms;
+    const body = h("div", { class: "pc-dg-body" },
+      h("div", { class: "pc-kpis" },
+        kpi(r.joins, t("digest.k.joins"), trend(r.joins, r.prev?.join), "join"),
+        kpi(r.ms ? this.fmtDur(r.ms) : "-", t("digest.k.time"), trend(r.ms, r.prev?.ms, (v) => this.fmtDur(v))),
+        kpi(r.peopleN ?? r.people.length, t("digest.k.people"))),
+      quiet ? h("div", { class: "pc-empty", textContent: t("digest.quiet") }) : null,
+      r.people.length || r.channels.length ? h("div", { class: "pc-cols" },
+        r.people.length ? section(t("digest.people"), rankList(r.people, avatar)) : null,
+        r.channels.length ? section(t("digest.channels"), rankList(r.channels, chIcon)) : null) : null,
+      r.byHour.some(Boolean) ? section(t("digest.hours"), chart(r.byHour, hourAxis, r.peakHour, "")) : null,
+      r.mode === "weekly" && r.byDay.some(Boolean) ? section(t("digest.days"), chart(order.map((d) => r.byDay[d]), order.map((d) => dayFmt.format(new Date(2024, 0, 7 + d))), order.indexOf(r.peakDay), "pc-days")) : null);
+    const closeBtn = h("button", { class: "pc-toast-x", title: t("toast.close"), onclick: close }, icon("x", 16));
+    this.digestModal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.digestModal) close(); } },
+      h("div", { class: "pc-modal pc-dg", role: "dialog", "aria-label": t(`digest.title.${r.mode}`) },
+        h("div", { class: "pc-modal-head" },
+          h("div", { class: "pc-dg-head" }, h("span", { class: "pc-heart" }, icon("activity", 18)), h("div", { class: "pc-dg-titles" }, h("span", { class: "pc-modal-title", textContent: t(`digest.title.${r.mode}`) }), h("span", { class: "pc-dg-range", textContent: range }))),
+          closeBtn),
+        body,
+        h("div", { class: "pc-dg-foot" },
+          r.peakHour >= 0 ? h("span", { class: "pc-dg-insight", textContent: t("digest.insight", { when: [r.mode === "weekly" && r.peakDay >= 0 ? new Intl.DateTimeFormat(lang, { weekday: "long" }).format(new Date(2024, 0, 7 + r.peakDay)) : "", `${r.peakHour} h`].filter(Boolean).join(" ") }) }) : h("span"),
+          h("button", { class: "pc-btn", textContent: t("digest.open"), onclick: () => { close(); this.modalTab = "activity"; (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).act = "overview"; if (this.modal) this.refreshModal?.(); else this.openSettingsModal("activity"); } }))));
+    document.addEventListener("keydown", onKey, true);
+    document.body.append(this.digestModal);
+  }
+
+  /** Report for the current period so far, for the preview button (or the whole recorded time when no summary was taken yet). */
+  previewDigest() {
+    const cur = this.digestSnapshot();
+    const base = this.digest ?? { ts: this.stats.since, join: 0, leave: 0, ms: 0, byUser: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), byChannel: {} };
+    const mode = this.cfg.digest === "weekly" ? "weekly" : "daily";
+    this.openDigest(this.buildDigest(base, cur, mode));
   }
 
   // ───────────────────────── habits ─────────────────────────
@@ -1914,18 +2073,18 @@ module.exports = class VoiceRadar {
   }
 
   /** A notice that is not about a voice channel (absence, summary): same filters, no Join button. */
-  notify(msg, { uid = null, title, sound = "" } = {}) {
+  notify(msg, { uid = null, title, sound = "", action = null } = {}) {
     if (this.cfg.skipDnd && this.isDnd()) return;
     const quiet = this.quietState();
     if (quiet === "mute") return;
-    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true });
+    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true, action });
   }
 
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
   emit(msg, channelId, type, firstUid, { sound = "", silent = false, ...extra } = {}) {
     if (channelId) this.lastAlert = { cid: channelId, ts: Date.now() };
     if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid, extra);
-    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title);
+    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title, extra.action?.run);
     if (this.cfg.sound && !silent) this.playSound(type, sound);
   }
 
@@ -1954,7 +2113,9 @@ module.exports = class VoiceRadar {
 
     const dismiss = () => toast.remove();
     const close = h("button", { class: "pc-toast-x", textContent: "✕", title: this.t("toast.close"), onclick: dismiss });
-    const actions = extra.noJoin ? null : h("div", { class: "pc-toast-actions" },
+    const actions = extra.action ? h("div", { class: "pc-toast-actions" },
+      h("button", { class: "pc-btn sm", textContent: extra.action.label, onclick: () => { extra.action.run(); dismiss(); } }))
+      : extra.noJoin ? null : h("div", { class: "pc-toast-actions" },
       // the toast body is deliberately not clickable: joining requires an explicit click on this button
       h("button", {
         class: "pc-btn sm",
@@ -1979,12 +2140,12 @@ module.exports = class VoiceRadar {
     if (this.cfg.toastSecs > 0) setTimeout(dismiss, this.cfg.toastSecs * 1000);
   }
 
-  showWindows(msg, channelId, title) {
+  showWindows(msg, channelId, title, onOpen = null) {
     try {
       const n = new Notification(title ?? "VoiceRadar", { body: msg, silent: true });
       // web notifications cannot carry action buttons: a click only opens the channel, it never joins it
       n.onclick = () => {
-        if (channelId) this.joinChannel(channelId, false); else this.focusApp();
+        if (onOpen) { this.focusApp(); onOpen(); } else if (channelId) this.joinChannel(channelId, false); else this.focusApp();
         n.close();
       };
     } catch (e) {
@@ -2672,7 +2833,7 @@ module.exports = class VoiceRadar {
           if (v !== "off" && !this.digest) this.takeDigestSnapshot();
           resetView();
         })),
-        ...(cfg.digest !== "off" ? [sub(row(t("digest.hour"), null, unitInput(cfg.digestHour, 0, 23, "h", set("digestHour"))))] : []),
+        ...(cfg.digest !== "off" ? [sub(row(t("digest.hour"), null, unitInput(cfg.digestHour, 0, 23, "h", set("digestHour")))), sub(row(t("digest.preview"), null, btn(t("digest.view"), "ghost sm", () => this.previewDigest())))] : []),
         row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
       ])];
     };
@@ -2890,7 +3051,8 @@ module.exports = class VoiceRadar {
           e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
           h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
-          e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null));
+          e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null,
+          e.type === "digest" && e.report ? btn(t("digest.view"), "sm", () => this.openDigest(e.report)) : null));
       }
       if (!list.childElementCount) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("search.none") : t("history.empty") }));
       historyHost.replaceChildren(
