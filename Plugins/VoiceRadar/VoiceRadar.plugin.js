@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.20.0
+ * @version 0.20.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -56,6 +56,7 @@ const I18N = {
     "menu.addAll": "Add the {n} people in voice to a squad",
     "menu.addAllNone": "Nobody in voice to add to a squad",
     "menu.allIn": "all in",
+    "menu.toAdd": "{n} to add",
     "menu.addedTo": "{n} added to {name}",
     "menu.newSquadHere": "New squad with these people",
     "sec.habits": "Habits",
@@ -402,6 +403,7 @@ const I18N = {
     "menu.addAll": "Ajouter les {n} personnes en vocal à un groupe",
     "menu.addAllNone": "Personne en vocal à ajouter à un groupe",
     "menu.allIn": "déjà tous",
+    "menu.toAdd": "{n} à ajouter",
     "menu.addedTo": "{n} ajouté(s) à {name}",
     "menu.newSquadHere": "Nouveau groupe avec ces personnes",
     "sec.habits": "Habitudes",
@@ -1139,6 +1141,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.20.1", d: "2026-12-19", c: [
+    ["i", "The channel menu says how many people each squad would receive", "Le menu du salon indique combien de personnes chaque groupe recevrait"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
     ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]] },
   { v: "0.19.2", d: "2026-12-19", c: [
@@ -2378,7 +2382,7 @@ module.exports = class VoiceRadar {
       for (const [sid, sq] of Object.entries(this.cfg.squads)) {
         const missing = here.filter((id) => !sq.members.includes(id)).length;
         items.push({
-          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, subtext: missing ? `+${missing}` : t("menu.allIn"), disabled: !missing,
+          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, subtext: missing ? t("menu.toAdd", { n: missing }) : t("menu.allIn"), disabled: !missing,
           action: () => {
             sq.members.push(...here.filter((id) => !sq.members.includes(id)));
             this.save();
