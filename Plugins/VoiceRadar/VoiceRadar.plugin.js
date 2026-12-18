@@ -322,6 +322,7 @@ const I18N = {
     "msg.open": "Message",
     "msg.tip": "Open the private conversation (nothing is sent)",
     "msg.fail": "Could not open the conversation",
+    "msg.self": "This test alert is about you: real alerts open the conversation with the person",
     "add": "Add",
     "invalidId": "Invalid ID",
     "filter.off": "All users",
@@ -672,6 +673,7 @@ const I18N = {
     "msg.open": "Message",
     "msg.tip": "Ouvrir la conversation privée (rien n'est envoyé)",
     "msg.fail": "Impossible d'ouvrir la conversation",
+    "msg.self": "Cette alerte de test te concerne : les vraies alertes ouvrent la conversation avec la personne",
     "add": "Ajouter",
     "invalidId": "ID invalide",
     "filter.off": "Tous les utilisateurs",
@@ -2127,7 +2129,7 @@ module.exports = class VoiceRadar {
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     const msg = this.describe("join", me?.globalName || me?.username || "VoiceRadar", channel?.name ?? "test", guild?.name, false);
-    this.emit(msg, channelId, "join", me?.id);
+    this.emit(msg, channelId, "join", me?.id, { single: true });
   }
 
   // ───────────────────────── notifications ─────────────────────────
@@ -2210,6 +2212,7 @@ module.exports = class VoiceRadar {
   /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
   /** Open the private conversation with a person. It never sends anything: writing is up to the user. */
   async openDM(uid) {
+    if (uid === this.UserStore?.getCurrentUser()?.id) return BdApi.UI.showToast(this.t("msg.self"), { type: "info" }); // the test alert is about me
     try {
       const cid = await this.PrivateChannels?.ensurePrivateChannel(uid);
       if (!cid) throw new Error("no conversation");
