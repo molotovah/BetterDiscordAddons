@@ -344,6 +344,7 @@ const I18N = {
     "users.desc": "Notifies when the person joins or leaves any voice channel. Right-click a user to add them.",
     "users.empty": "Nobody followed.",
     "chip.connects": "Connections",
+    "chip.alertOn": "Alert on",
     "chip.disconnects": "Disconnections",
     "ph.userId": "User name or ID",
 
@@ -699,6 +700,7 @@ const I18N = {
     "users.desc": "Notifie quand la personne rejoint ou quitte n'importe quel vocal. Clic droit sur un utilisateur pour l'ajouter.",
     "users.empty": "Personne n'est suivi.",
     "chip.connects": "Connexions",
+    "chip.alertOn": "Alerter sur",
     "chip.disconnects": "Déconnexions",
     "ph.userId": "Pseudo ou ID de l'utilisateur",
 
@@ -1109,6 +1111,12 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--pc-line)}
 .pc-chip{border:1px solid var(--pc-line);background:transparent;color:var(--text-muted,#949ba4);border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer}
 .pc-chip.on{background:var(--brand-500,#5865f2);border-color:var(--brand-500,#5865f2);color:#fff}
+.pc-chip{display:inline-flex;align-items:center;gap:5px}
+.pc-chip .pc-ico{display:none}
+.pc-chip.on .pc-ico{display:block}
+.pc-extra-l{font-size:12px;color:var(--text-muted,#949ba4);margin-right:2px}
+.pc-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
+.pc-iconbtn:hover,.pc-iconbtn:focus-visible{background:var(--pc-hover);color:var(--header-primary,#fff)}
 .pc-tag{display:inline-flex;gap:6px;align-items:center;background:var(--pc-card2);border-radius:999px;padding:3px 6px 3px 10px;font-size:12px}
 .pc-tag b{cursor:pointer;color:var(--text-muted,#949ba4);font-weight:700}
 .pc-tag b:hover{color:var(--status-danger,#da373c)}
@@ -1221,6 +1229,7 @@ const ICONS = {
   settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   chev: '<path d="m9 6 6 6-6 6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   message: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.8A8 8 0 1 1 21 12z"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
@@ -2675,8 +2684,9 @@ module.exports = class VoiceRadar {
         testBtn("join", () => cur));
     };
     const chip = (label, on, onClick) => {
-      const b = h("button", { class: "pc-chip" + (on ? " on" : ""), textContent: label });
-      b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); onClick(now); };
+      // a tick shows the state without relying on colour alone: the chip reads as a checkbox, not as an action button
+      const b = h("button", { class: "pc-chip" + (on ? " on" : ""), role: "checkbox", "aria-checked": String(!!on) }, icon("check", 12), h("span", { textContent: label }));
+      b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); b.setAttribute("aria-checked", String(now)); onClick(now); };
       return b;
     };
     const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
@@ -3266,8 +3276,8 @@ module.exports = class VoiceRadar {
       }));
       return li({
         key: `u${id}`, lead: avatarEl(id, "pc-avatar", 38), title: this.userName(id), meta: summary,
-        extras: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-        actions: [h("button", { class: "pc-btn ghost sm pc-msg", title: t("msg.tip"), onclick: () => this.openDM(id) }, icon("message", 14), h("span", { textContent: t("msg.open") }))],
+        extras: [h("span", { class: "pc-extra-l", textContent: t("chip.alertOn") }), chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        actions: [h("button", { class: "pc-iconbtn", title: `${t("msg.open")}: ${t("msg.tip")}`, "aria-label": t("msg.open"), onclick: () => this.openDM(id) }, icon("message", 16))],
         accent: rule.color || null,
         body: [
           h("div", { class: "pc-fields" },
