@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.19.1
+ * @version 0.19.2
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -322,6 +322,8 @@ const I18N = {
     "ph.filterUser": "Name or ID of a user to add",
     "list.search": "Search by name or ID",
     "search.none": "No match: type a name or part of an ID, or paste a full ID",
+    "filter.none": "No result for \u201c{q}\u201d",
+    "filter.clear": "Clear the search",
     "ph.channelId": "Voice channel name or ID",
 
     "sec.users": "Followed people",
@@ -661,6 +663,8 @@ const I18N = {
     "ph.filterUser": "Pseudo ou ID d'un utilisateur à ajouter",
     "list.search": "Rechercher par nom ou ID",
     "search.none": "Aucun résultat : tape un pseudo ou un bout d'ID, ou colle un ID complet",
+    "filter.none": "Aucun résultat pour \u00ab {q} \u00bb",
+    "filter.clear": "Effacer la recherche",
     "ph.channelId": "Nom ou ID du salon vocal",
 
     "sec.users": "Personnes suivies",
@@ -835,7 +839,7 @@ const CSS = `
 .pc-add .pc-input{height:40px;padding-left:38px;border-radius:var(--pc-r2);font-size:14px}
 .pc-find{position:relative;margin:2px 0 4px}
 .pc-find>.pc-ico{position:absolute;left:12px;top:9px;color:var(--text-muted,#949ba4);pointer-events:none}
-.pc-find .pc-input{width:100%;box-sizing:border-box;height:34px;padding-left:36px;border-radius:var(--pc-r2)}
+.pc-find .pc-input{width:100%;box-sizing:border-box;height:34px;padding-left:36px;padding-right:34px;border-radius:var(--pc-r2)}
 .pc-filters{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .pc-fchip{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
 .pc-fchip:hover{background:var(--pc-hover);color:var(--pc-text)}
@@ -852,6 +856,9 @@ const CSS = `
 .pc-onb-step{display:flex;align-items:center;gap:12px;color:var(--text-muted,#949ba4);font-size:13px}
 .pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:#fff;font-weight:700;font-size:12px}
 .pc-opt-ico{display:inline-flex;color:var(--text-muted,#949ba4);width:32px;justify-content:center}
+.pc-find-x{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--pc-icon);cursor:pointer;align-items:center;justify-content:center}
+.pc-find.has-text .pc-find-x{display:flex}
+.pc-find-x:hover{background:var(--pc-hover);color:var(--pc-icon-hover)}
 .pc-opt-head{padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-opt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pc-opt-name{font-size:14px;font-weight:500;color:var(--pc-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1122,6 +1129,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.19.2", d: "2026-12-19", c: [
+    ["f", "Typing in the Habits and History search no longer drops the cursor after each letter", "Taper dans la recherche des Habitudes et de l'Historique ne fait plus perdre le curseur après chaque lettre"],
+    ["i", "Search boxes have a clear button and a clear message when nothing matches", "Les champs de recherche ont un bouton pour effacer et un message clair quand rien ne correspond"]] },
   { v: "0.19.1", d: "2026-12-19", c: [
     ["i", "Search suggestions are laid out cleanly: name with the typed part highlighted, handle below, people and channels under their own headings", "Les suggestions de recherche sont mieux présentées : nom avec la partie saisie en évidence, pseudo en dessous, personnes et salons sous leur propre titre"],
     ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcourez les suggestions avec les flèches du clavier et ajoutez avec Entrée"]] },
@@ -2595,8 +2605,18 @@ module.exports = class VoiceRadar {
     /** Filter box for a list: keeps `ui[key]` and calls `redraw` as the user types. */
     const filterBox = (key, redraw) => {
       const input = h("input", { class: "pc-input", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
-      input.oninput = () => { ui[key] = input.value; redraw(); };
-      return h("div", { class: "pc-find" }, icon("search", 16), input);
+      input.oninput = () => {
+        ui[key] = input.value;
+        const at = input.selectionStart;
+        redraw();
+        // redrawing a panel that holds the box detaches it: give the focus (and the caret) back so typing goes on
+        if (document.activeElement !== input) { input.focus(); try { input.setSelectionRange(at, at); } catch {} }
+      };
+      const clear = h("button", { class: "pc-find-x", title: t("filter.clear"), onclick: () => { input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); } }, icon("x", 14));
+      const box = h("div", { class: "pc-find" }, icon("search", 16), input, clear);
+      input.addEventListener("input", () => box.classList.toggle("has-text", !!input.value));
+      box.classList.toggle("has-text", !!input.value);
+      return box;
     };
     /** Text input that accepts an ID, or a name with live suggestions when `search(query)` is given. */
     const addRow = (placeholder, onAdd, search) => {
@@ -3090,7 +3110,7 @@ module.exports = class VoiceRadar {
           e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null,
           e.type === "digest" && e.report ? btn(t("digest.view"), "sm", () => this.openDigest(e.report)) : null));
       }
-      if (!list.childElementCount) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("search.none") : t("history.empty") }));
+      if (!list.childElementCount) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("filter.none", { q: ui.hiq.trim() }) : t("history.empty") }));
       historyHost.replaceChildren(
         historySearch,
         secHead(t("sec.history"), this.history.length, btn(t("history.clear"), "ghost sm", () => { this.history = []; this.saveHistory(); renderHistory(); })),
@@ -3286,7 +3306,7 @@ module.exports = class VoiceRadar {
       if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) if (userHit(fq, id)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
       if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) if (hit(fq, id, this.channelLabel(id).title, this.channelLabel(id).sub.split(" · ")[0])) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
       entries.sort((a, b) => (b.live - a.live) || (a.kind - b.kind) || String(a.name).localeCompare(String(b.name)));
-      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, entries.map((e) => e.make())) : h("div", { class: "pc-empty", textContent: fq ? t("search.none") : t(`empty.${ui.filter}`) }));
+      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, entries.map((e) => e.make())) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
     };
 
     // ── habits ──
@@ -3348,7 +3368,7 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
         h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
         h("div", { class: "pc-soon" }, chips),
-        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("search.none") })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
+        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]));
     };
     const habitsSearch = filterBox("hq", () => renderHabits());
 
