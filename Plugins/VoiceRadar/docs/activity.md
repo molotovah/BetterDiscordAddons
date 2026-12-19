@@ -10,9 +10,10 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration*.
 - Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view.
 - **Time with you**: how long each person spent in voice while you were in the same channel.
-- Hover a person in these rankings to see when they are usually connected, click to open their weekday and hour map.
 - **Joins by hour** of the day (the peak hour is highlighted) and **by day of the week**.
 - **Reset** starts the counting again from today.
+
+![A person opened in each ranking](../screenshots/voiceradar-activity-person.png)
 
 ## Habits
 
@@ -27,6 +28,8 @@ VoiceRadar learns when your followed people and squad members usually join voice
 - **Flag unusual times** puts an *unusual* badge on a join that happens at a rare time.
 - A person needs **5 observed joins** before the model gives a forecast; until then the person sits in the folded **Not enough data yet** list, with the last time they were seen.
 - **Learn habits** and **Reset habits** control or clear the model.
+
+![People without enough data are folded](../screenshots/voiceradar-habits-few.png)
 - **No longer followed**: people you stopped following keep their learned habits (they come back if you follow them again) but are left out of every chart and forecast. This folded list lets you forget one person or clear them all.
 
 ## History

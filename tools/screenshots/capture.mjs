@@ -29,7 +29,7 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, rows to open, optional text typed in the add box]
+// [file name, tab, ui state, rows to open, optional text typed in the add box, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
 const shots = [
   ["voiceradar-following", "follow", { act: "overview", q: "", filter: "all" }],
   ["voiceradar-search", "follow", { q: "raid", filter: "all" }],
@@ -38,25 +38,32 @@ const shots = [
   ["voiceradar-person", "follow", { q: "", filter: "users" }, [`u${U(3)}`]],
   ["voiceradar-channel", "follow", { q: "", filter: "channels" }, [`c${CH.raid}`]],
   ["voiceradar-activity", "activity", { act: "overview" }],
-  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [`h${U(0)}`]],
+  ["voiceradar-activity-person", "activity", { act: "overview" }, [`aa${U(0)}`, `at${U(1)}`], undefined, 290],
+  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [`h${U(0)}`], undefined, 215, [U(0), U(2), U(3), U(4)]],
+  ["voiceradar-habits-few", "activity", { act: "habits", hq: "", hFew: true }],
   ["voiceradar-history", "activity", { act: "history", hiq: "" }],
   ["voiceradar-settings-notifications", "settings", { cat: "notif" }],
   ["voiceradar-settings-sounds", "settings", { cat: "sound" }],
   ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
   ["voiceradar-settings-smart", "settings", { cat: "smart" }],
   ["voiceradar-settings-general", "settings", { cat: "general" }],
-  ["voiceradar-about", "about", { about: "changelog", clv: "0.18.0", clf: "all" }],
+  ["voiceradar-about", "about", { about: "changelog", clv: "0.23.0", clf: "all" }],
 ];
-for (const [name, tab, ui, open = [], typed] of shots) {
-  await page.evaluate(([tab, ui, open]) => {
+for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
+  await page.evaluate(([tab, ui, open, away]) => {
     const i = window.__inst;
+    i.current = new Map([...(window.__voiceNow ??= [...i.current])].filter(([u]) => !away.includes(u)));
     i.modal?.remove(); i.modal = null;
     i.openSettingsModal(tab); i.modal.remove(); i.modal = null; // creates the `ui` state
     Object.assign(i.ui, ui);
     i.openRows.clear(); open.forEach((k) => i.openRows.add(k));
     i.openSettingsModal(tab);
-  }, [tab, ui, open]);
-  if (open.length) await page.evaluate(() => document.querySelector(".pc-modal .pc-li.open")?.scrollIntoView({ block: "start" }));
+  }, [tab, ui, open, away]);
+  if (open.length && tab === "follow") await page.evaluate(() => document.querySelector(".pc-modal .pc-li.open")?.scrollIntoView({ block: "start" }));
+  if (scroll != null) await page.evaluate((y) => {
+    const box = [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
+    if (box) box.scrollTop = y;
+  }, scroll);
   if (typed) {
     const box = page.locator(".pc-modal .pc-add input").first();
     await box.focus();

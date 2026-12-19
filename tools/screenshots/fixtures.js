@@ -37,10 +37,13 @@
       const n = base > 0 ? Math.round((base + (d >= 5 ? 2 : 0)) * (0.6 + rnd()) * (i === 3 ? 0.5 : 1)) : 0;
       if (n > 0) { slots[`${d}-${h}`] = n; total += n; }
     }
-    hab.users[uid] = { name: users[uid].globalName, since: Date.now() - 45 * 864e5, total, slots, last: {}, lastSeen: Date.now() - 3600e3 };
+    hab.users[uid] = { name: users[uid].globalName, since: Date.now() - 45 * 864e5, total, slots, last: {}, lastSeen: Date.now() - 3600e3, lastLeft: Date.now() - (2 + i * 5) * 3600e3 };
   });
+  hab.users[uids[2]] = { name: users[uids[2]].globalName, since: Date.now() - 20 * 864e5, total: 2, slots: { "2-21": 1, "6-22": 1 }, last: {}, lastSeen: Date.now() - 26 * 3600e3, lastLeft: Date.now() - 25 * 3600e3 };
   hab.users[uids[5]].total = 3; hab.users[uids[5]].slots = { "3-21": 2, "5-22": 1 };
   inst.habits = hab;
+  // who is in voice right now, and since when (people already there at start-up have no start time)
+  inst.voiceSince = new Map([[uids[0], Date.now() - 42 * 60e3], [uids[2], Date.now() - 9 * 60e3], [uids[1], Date.now() - 75 * 60e3], [uids[3], null], [uids[4], Date.now() - 20 * 60e3]]);
 
   const st = inst.emptyStats();
   st.since = Date.now() - 30 * 864e5;
@@ -50,7 +53,9 @@
   st.byHour = [1, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 4, 3, 3, 4, 5, 8, 14, 22, 31, 36, 28, 12];
   st.byDay = [22, 11, 9, 12, 14, 28, 31];
   st.time = { ms: 3600e3 * 134, n: 121 };
-  st.together = { [uids[1]]: { name: "Okami", join: 0, leave: 0, ms: 3600e3 * 22 }, [uids[3]]: { name: "Pixel", join: 0, leave: 0, ms: 3600e3 * 17 }, [uids[2]]: { name: "Juno", join: 0, leave: 0, ms: 3600e3 * 9 } };
+  st.together = { [uids[1]]: 3600e3 * 22, [uids[3]]: 3600e3 * 17, [uids[2]]: 3600e3 * 9 };
+  st.togetherN = { [uids[1]]: 14, [uids[3]]: 11, [uids[2]]: 6 };
+  st.togetherBy = { [uids[1]]: { [chanList[2][0]]: 3600e3 * 16, [chanList[1][0]]: 3600e3 * 6 }, [uids[3]]: { [chanList[2][0]]: 3600e3 * 13, [chanList[0][0]]: 3600e3 * 4 }, [uids[2]]: { [chanList[0][0]]: 3600e3 * 9 } };
   inst.stats = st;
 
   const ev = (mins, uid, cid, type, dur) => ({ ts: Date.now() - mins * 60e3, uid, name: users[uid].globalName, cid, channel: channels[cid].name, guild: guilds[channels[cid].guild_id].name, type, dur });
