@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.22.3
+ * @version 0.22.4
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1187,6 +1187,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.22.4", d: "2026-12-19", c: [
+    ["f", "The word \"null\" no longer shows at the bottom of Habits, and missing names are fetched there too", "Le mot « null » ne s'affiche plus en bas d'Habitudes, et les noms manquants y sont aussi récupérés"]] },
   { v: "0.22.3", d: "2026-12-19", c: [
     ["f", "The \"Time with you\" list in Activity also fetches missing names instead of showing a number", "La liste « Temps avec toi » d'Activité récupère aussi les noms manquants au lieu d'afficher un numéro"]] },
   { v: "0.22.2", d: "2026-12-19", c: [
@@ -3547,7 +3549,8 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
         h("div", { class: "pc-soon" }, chips),
         ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
-        formerBlock);
+        ...(formerBlock ? [formerBlock] : [])); // replaceChildren would print a null child as the text "null"
+      this.resolveUsers(tracked, () => { if (habitsHost.isConnected) renderHabits(); });
     };
     const habitsSearch = filterBox("hq", () => renderHabits());
 
