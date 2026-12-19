@@ -1,0 +1,56 @@
+# Where each click leads
+
+A map of the whole window. Four tabs, never more than two levels deep, and every click either opens something in place or takes you to a Discord screen. Nothing is sent and no account action is taken for you.
+
+```
+Radar button (top bar) ......... opens the window on the last tab you used
+|
++- Following
+|   +- Add box ................ adds a person or a voice channel, opens its row
+|   +- In voice now ........... Join / Join muted: jumps to the channel in Discord
+|   +- Filters ................ All / Squads / People / Channels (and a search when the list is long)
+|   +- New squad .............. creates a squad and opens its row
+|   +- Row (click) ............ unfolds its settings in place; click again to fold
+|   |   +- Message icon ....... opens the private conversation in Discord
+|   |   +- Switch (squads) .... turns the whole squad on or off
+|   |   +- Alert chips ........ Connections / Disconnections for this row
+|   |   +- Remove ............. removes a person or channel at once; a squad asks to confirm
+|   +- Show all N ............. a group shows 6 cards; this opens the rest
+|
++- Activity
+|   +- Overview
+|   |   +- Person (click) ..... facts that the ranking does not show
+|   |   |   +- See habits ..... goes to Habits with that person opened
+|   |   +- Reset .............. restarts the statistics
+|   +- Habits
+|   |   +- Person (click) ..... weekday and hour map
+|   |   +- Remove (former) .... forgets a person you no longer follow
+|   |   +- Reset habits ....... forgets what was learned
+|   +- History
+|       +- Join ............... on a join entry, same as the alert button
+|       +- View summary ....... on a summary entry, opens the report
+|       +- Clear history ...... empties the list
+|
++- Settings ..................... five categories in a left rail: one page each
+|
++- About
+    +- Changelog ................ Older / Newer buttons, version picker
+    +- Support .................. Patreon or PayPal
+    +- Credits and license
+
+Alerts (toast / Windows notification)
+  Join, Join muted ............. jumps to the channel
+  Message ...................... opens the private conversation (alerts about one person only)
+  View summary ................. opens Activity for the activity report
+
+Discord right-click menus
+  Member ....................... one VoiceRadar entry: follow, priority, new squad, open in VoiceRadar
+  Voice channel ................ one VoiceRadar entry: follow, add everyone in it to a squad
+```
+
+## Rules the map follows
+
+- **One place for each thing.** Following is for who you follow; Activity is for what happened; Settings is for how alerts behave.
+- **Open in place.** A click on a row unfolds it where it is; it never replaces the page.
+- **One way across tabs.** The only link between tabs is *See habits* (Overview to Habits) and the summary notification (to Activity); both land on the item you came from.
+- **Long lists stay short.** Groups show six cards, secondary lists are folded, and a search appears when there is enough to search.

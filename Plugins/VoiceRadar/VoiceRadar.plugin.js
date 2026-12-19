@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.27.0
+ * @version 0.28.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -193,6 +193,8 @@ const I18N = {
     "cl.news": "{n} new features",
     "cl.newsOne": "1 new feature",
     "cl.onlyNew": "Only new features are listed here.",
+    "list.showAll": "Show all {n}",
+    "list.showLess": "Show less",
     "cl.older": "Older",
     "cl.newer": "Newer",
     "cl.installed": "Installed",
@@ -575,6 +577,8 @@ const I18N = {
     "cl.news": "{n} nouveautés",
     "cl.newsOne": "1 nouveauté",
     "cl.onlyNew": "Seules les nouveautés sont listées ici.",
+    "list.showAll": "Tout afficher ({n})",
+    "list.showLess": "Réduire",
     "cl.older": "Plus ancienne",
     "cl.newer": "Plus récente",
     "cl.installed": "Installée",
@@ -1026,6 +1030,10 @@ const CSS = `
 .pc-list.grid .pc-li.open{grid-column:1/-1}
 .pc-list-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-list-head:first-child{margin-top:0}
+.pc-more{grid-column:1/-1;display:flex;justify-content:center}
+.pc-filters .pc-find{flex:0 1 240px;min-width:150px}
+.pc-live-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px 16px}
+.pc-live-strip .pc-sect-title{grid-column:1/-1}
 .pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
 .pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding:0 12px 0 44px;flex-wrap:wrap;min-width:0}
 .pc-list.grid .pc-li-extra:empty{display:none}
@@ -1251,16 +1259,18 @@ const RADAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
-const CHANGELOG = [ // t: n new, i improved, f fixed
+const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.28.0", d: "2026-12-19", c: [
+    ["i", "Following is more compact: filters, search and New squad share one row, the search only shows when the list is long, groups show six cards with a Show all button, and several live channels sit in two columns", "Suivi plus compact : filtres, recherche et Nouveau groupe tiennent sur une ligne, la recherche n'apparaît que si la liste est longue, chaque groupe montre six cartes avec un bouton Tout afficher, et plusieurs salons en vocal s'affichent sur deux colonnes"]]},
   { v: "0.27.0", d: "2026-12-19", c: [
-    ["n", "The Support button offers a choice between PayPal and Patreon", "Le bouton Soutenir propose le choix entre PayPal et Patreon"],
+    ["i", "The Support button offers a choice between PayPal and Patreon", "Le bouton Soutenir propose le choix entre PayPal et Patreon"],
     ["i", "Release notes list only the new features of each version", "Les notes de version ne listent plus que les nouveautés de chaque version"]]},
   { v: "0.26.2", d: "2026-12-19", c: [
     ["f", "The alert buttons of a card keep a margin from the card edge", "Les boutons d'alerte d'une carte gardent une marge avec le bord de la carte"]]},
   { v: "0.26.1", d: "2026-12-19", c: [
     ["f", "In a narrow card, the Connections and Disconnections buttons wrap instead of running past the card edge", "Dans une carte étroite, les boutons Connexions et Déconnexions passent à la ligne au lieu de dépasser du bord de la carte"]]},
   { v: "0.26.0", d: "2026-12-19", c: [
-    ["n", "Release notes have two buttons that never move, Older and Newer, with a version picker between them to jump to any version", "Les notes de version ont deux boutons qui ne bougent jamais, Plus ancienne et Plus récente, avec un sélecteur de version entre les deux pour aller à n'importe quelle version"],
+    ["i", "Release notes have two buttons that never move, Older and Newer, with a version picker between them to jump to any version", "Les notes de version ont deux boutons qui ne bougent jamais, Plus ancienne et Plus récente, avec un sélecteur de version entre les deux pour aller à n'importe quelle version"],
     ["i", "Release notes redesigned: one column, a tag per change and a kind filter only when a version has several kinds", "Notes de version repensées : une seule colonne, une étiquette par modification et un filtre par type seulement quand une version en compte plusieurs"]]},
   { v: "0.25.1", d: "2026-12-19", c: [
     ["i", "Cleaner alignment in every tab: settings sit in bordered blocks with one text scale, cards have a visible edge in light and dark, section titles share one style, and the history rows line up", "Alignement plus net dans tous les onglets : les réglages sont dans des blocs encadrés avec une seule échelle de texte, les cartes ont un contour visible en clair comme en sombre, les titres de section partagent un même style et les lignes de l'historique s'alignent"]]},
@@ -1299,24 +1309,24 @@ const CHANGELOG = [ // t: n new, i improved, f fixed
     ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
     ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment"]]},
   { v: "0.18.5", d: "2026-12-18", c: [
-    ["n", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
-    ["n", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"]]},
+    ["i", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
+    ["i", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"]]},
   { v: "0.18.4", d: "2026-12-18", c: [
-    ["n", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]]},
+    ["i", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]]},
   { v: "0.18.0", d: "2026-12-18", c: [
     ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal"],
     ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"]]},
   { v: "0.17.0", d: "2026-12-17", c: [
-    ["n", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, vos réglages sont repris"],
+    ["i", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, vos réglages sont repris"],
     ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]]},
   { v: "0.16.0", d: "2026-12-17", c: [
     ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur"],
-    ["n", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]]},
+    ["i", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]]},
   { v: "0.15.0", d: "2026-12-17", c: [
     ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"]]},
   { v: "0.13.0", d: "2026-12-17", c: [
     ["n", "Voice sessions and durations, priority people, notify once, absence alert", "Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence"],
-    ["n", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]]},
+    ["i", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]]},
 ];
 
 const ICONS = {
@@ -3415,13 +3425,13 @@ module.exports = class VoiceRadar {
           let grp = null, last = "";
           for (const x of NEWS) {
             if (minorOf(x.v) !== last) { last = minorOf(x.v); const n = NEWS.filter((y) => minorOf(y.v) === last).length; grp = h("optgroup", { label: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }); pick.append(grp); }
-            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x.v === CHANGELOG[0].v ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
+            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x.v === NEWS[0].v ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
           }
           wrap.replaceChildren(
             h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${NEWS.length}` })), newer),
             h("div", { class: "pc-cl-head" },
               h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
-                  c.v === CHANGELOG[0].v ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
+                  c.v === NEWS[0].v ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
                   c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
                 h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.newsOne") : t("cl.news", { n: c.c.length })}` }))),
             h("div", { class: "pc-cl-list" }, c.c.map((x) =>
@@ -3644,6 +3654,7 @@ module.exports = class VoiceRadar {
         ["all", "squads", "users", "channels"].map((k) => h("button", { class: `pc-fchip${ui.filter === k ? " on" : ""}`, onclick: () => { ui.filter = k; renderFollow(); } },
           t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))),
         h("span", { class: "pc-grow" }),
+        total > 6 || ui.q ? followSearch : null,
         btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); openRows.add(`s${id}`); ui.filter = "squads"; renderFollow(); }));
       followHost.replaceChildren(
         h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)),
@@ -3656,7 +3667,7 @@ module.exports = class VoiceRadar {
           ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) })))));
         return;
       }
-      followHost.append(filters, followSearch, listHost);
+      followHost.append(filters, listHost);
       renderList();
     };
     // the list is redrawn on its own while typing, so the search box keeps its focus
@@ -3670,17 +3681,20 @@ module.exports = class VoiceRadar {
       if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) if (userHit(fq, id)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
       if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) if (hit(fq, id, this.channelLabel(id).title, this.channelLabel(id).sub.split(" · ")[0])) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
       entries.sort((a, b) => (a.kind - b.kind) || (b.live - a.live) || String(a.name).localeCompare(String(b.name)));
-      // with the "All" filter each kind gets a heading, so the list reads as three clear blocks
+      // with the "All" filter each kind gets a heading, and a group shows its first 6 cards until "Show all" is pressed
       const kinds = new Set(entries.map((e) => e.kind));
       const headKey = ["flt.squads", "flt.users", "flt.channels"];
+      const CAP = 6;
+      const capped = ui.filter === "all" && !fq;
+      const more = (ui.more ??= {});
       const cells = [];
-      let lastKind = -1;
-      for (const e of entries) {
-        if (ui.filter === "all" && kinds.size > 1 && e.kind !== lastKind) {
-          cells.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[e.kind]) }), h("span", { class: "pc-count", textContent: String(entries.filter((x) => x.kind === e.kind).length) })));
-        }
-        lastKind = e.kind;
-        cells.push(e.make());
+      for (const k of [0, 1, 2]) {
+        const group = entries.filter((e) => e.kind === k);
+        if (!group.length) continue;
+        if (ui.filter === "all" && kinds.size > 1) cells.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[k]) }), h("span", { class: "pc-count", textContent: String(group.length) })));
+        const fold = capped && group.length > CAP && !more[k];
+        for (const e of fold ? group.slice(0, CAP) : group) cells.push(e.make());
+        if (capped && group.length > CAP) cells.push(h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: group.length }) : t("list.showLess"), "ghost sm", () => { more[k] = !more[k]; renderList(); })));
       }
       listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, cells) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
     };
