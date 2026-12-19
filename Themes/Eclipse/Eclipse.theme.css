@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.5
+ * @version 1.2.6
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -274,6 +274,26 @@
 }
 [class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] {
   background: var(--eclipse-bg);
+}
+
+/* alignment: the sidebar is a subgrid that inherits the panel gap, which pushed the channel list 8px away from the
+   server rail (icons off-centre in their column). The gap only belongs between the two panels. */
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="sidebar_"] {
+  column-gap: 0;
+}
+/* alignment: both panels start on the same line (the chat used to sit one row lower than the sidebar) */
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] {
+  grid-row: titleBarEnd / end;
+}
+/* alignment: Discord draws a 1px top border on the page content inside the panel's own border, so every page
+   header (chat, friends, shop, quests) sat 1px below the channel list header and the two dividers did not meet */
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] > :is(main, div),
+[class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] > div > [class*="chat_"] {
+  border-top-width: 0;
+}
+/* alignment: the tab bar above the panels uses the gutter colour, not the panel colour (visible on the light theme) */
+[class*="baseLayer_"] [class*="base_"] > [class*="bar_"] [class*="tabBar_"] {
+  background: var(--eclipse-bg-lowest);
 }
 
 /* the channel list loses its own rounded corner and keeps a hairline next to the server rail */

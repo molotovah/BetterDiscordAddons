@@ -4,7 +4,7 @@
 
 **True-black nights, warm glare-free days, automatic day/night switch, and an OLED burn-in guard. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.2.5-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.6-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Burn-in guard](https://img.shields.io/badge/OLED-burn--in%20guard-f0b232?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
