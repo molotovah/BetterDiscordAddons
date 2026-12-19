@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.22.4
+ * @version 0.23.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -64,9 +64,23 @@ const I18N = {
     "habits.learn": "Learn habits",
     "habits.unusual": "Flag unusual times",
     "habits.unusualDesc": "Adds an “Unusual” badge when someone joins at a time they rarely do.",
-    "habits.soon": "Likely soon",
     "habits.soonItem": "around {hour} · {pct}%",
-    "habits.soonNone": "Nobody expected in the next 2 hours.",
+    "habits.now": "Now and soon",
+    "habits.nowNone": "Nobody in voice, nobody expected in the next 2 hours.",
+    "habits.liveItem": "{where} · for {t}",
+    "habits.seen": "Last seen {ago}",
+    "habits.neverSeen": "Not seen yet",
+    "habits.next": "Likely: {when} around {hour} · {pct}%",
+    "habits.whenToday": "today",
+    "habits.whenTomorrow": "tomorrow",
+    "habits.together": "Best times to find people",
+    "habits.togetherItem": "{day} {hour}h · about {n} people",
+    "habits.fewData": "Not enough data yet",
+    "habits.fewDataDesc": "Fewer than {n} joins seen. These people move up as soon as there is enough to tell.",
+    "ago.now": "just now",
+    "ago.min": "{n} min ago",
+    "ago.h": "{n} h ago",
+    "ago.d": "{n} d ago",
     "habits.learning": "Still learning · {n}/{need} joins seen",
     "habits.summary": "Usually {from}–{to}h, mostly {days}",
     "habits.observed": "{n} joins over {d} days",
@@ -420,9 +434,23 @@ const I18N = {
     "habits.learn": "Apprendre les habitudes",
     "habits.unusual": "Signaler les horaires inhabituels",
     "habits.unusualDesc": "Ajoute un badge « Inhabituel » quand quelqu'un se connecte à une heure où il le fait rarement.",
-    "habits.soon": "Probablement bientôt",
     "habits.soonItem": "vers {hour} · {pct} %",
-    "habits.soonNone": "Personne d'attendu dans les 2 prochaines heures.",
+    "habits.now": "Maintenant et bientôt",
+    "habits.nowNone": "Personne en vocal, personne d'attendu dans les 2 prochaines heures.",
+    "habits.liveItem": "{where} · depuis {t}",
+    "habits.seen": "Vu {ago}",
+    "habits.neverSeen": "Pas encore vu",
+    "habits.next": "Probable : {when} vers {hour} · {pct} %",
+    "habits.whenToday": "aujourd'hui",
+    "habits.whenTomorrow": "demain",
+    "habits.together": "Meilleurs moments pour trouver du monde",
+    "habits.togetherItem": "{day} {hour} h · environ {n} personnes",
+    "habits.fewData": "Pas encore assez de données",
+    "habits.fewDataDesc": "Moins de {n} connexions vues. Ces personnes remontent dès qu'il y a de quoi conclure.",
+    "ago.now": "à l'instant",
+    "ago.min": "il y a {n} min",
+    "ago.h": "il y a {n} h",
+    "ago.d": "il y a {n} j",
     "habits.learning": "Apprentissage en cours · {n}/{need} connexions vues",
     "habits.summary": "Plutôt de {from} h à {to} h, surtout {days}",
     "habits.observed": "{n} connexions sur {d} jours",
@@ -1187,6 +1215,11 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.23.0", d: "2026-12-19", c: [
+    ["n", "Habits opens with who is in voice now (where, for how long) and who is expected soon", "Habitudes s'ouvre sur les personnes en vocal (où, depuis combien de temps) et celles attendues bientôt"],
+    ["n", "Each person shows when they were last seen and when they are likely to connect next", "Chaque personne affiche sa dernière connexion et sa prochaine connexion probable"],
+    ["n", "Best times to find people: the slots where several followed people are usually in voice together", "Meilleurs moments pour trouver du monde : les créneaux où plusieurs personnes suivies sont souvent en vocal ensemble"],
+    ["i", "People without enough data are folded under their own heading; the detailed map opens on click", "Les personnes sans assez de données sont repliées sous leur propre titre ; la carte détaillée s'ouvre au clic"]]},
   { v: "0.22.4", d: "2026-12-19", c: [
     ["f", "The word \"null\" no longer shows at the bottom of Habits, and missing names are fetched there too", "Le mot « null » ne s'affiche plus en bas d'Habitudes, et les noms manquants y sont aussi récupérés"]] },
   { v: "0.22.3", d: "2026-12-19", c: [
@@ -1383,11 +1416,12 @@ module.exports = class VoiceRadar {
 
     // userId -> current voice channelId
     this.current = new Map();
+    this.voiceSince = new Map(); // userId -> when they entered voice (null if unknown)
     try {
       const all = this.VoiceStateStore?.getAllVoiceStates?.() ?? {};
       for (const users of Object.values(all)) {
         for (const [userId, st] of Object.entries(users)) {
-          if (st?.channelId) this.current.set(userId, st.channelId);
+          if (st?.channelId) { this.current.set(userId, st.channelId); this.voiceSince.set(userId, null); } // null: already there when the plugin started
         }
       }
     } catch (e) {
@@ -1411,6 +1445,12 @@ module.exports = class VoiceRadar {
         const next = s.channelId ?? null;
         if (next) this.current.set(uid, next);
         else this.current.delete(uid);
+        if (next && !prev) this.voiceSince.set(uid, Date.now());
+        if (!next) {
+          this.voiceSince.delete(uid);
+          const hu = this.habits.users[uid];
+          if (hu && prev && !settling) { hu.lastLeft = Date.now(); this.dirty.add("habits"); this.scheduleFlush(); } // "last seen"
+        }
 
         if (uid === me || prev === next) continue;
         if (settling) continue;
@@ -2088,6 +2128,36 @@ module.exports = class VoiceRadar {
       }
     }
     return out.sort((a, b) => b.pct - a.pct);
+  }
+
+  /** When the person was last in voice (ms), or null: the last leave, else the last join. */
+  lastSeen(u) { return u?.lastLeft ?? u?.lastSeen ?? null; }
+
+  /** First slot in the next 7 days where the person is likely to join (probability of at least 35 %). */
+  nextLikely(u) {
+    const days = this.habitDays(u), now = Date.now();
+    for (let k = 0; k < 168; k++) {
+      const at = new Date(now + k * 3600000), pr = this.slotProb(u, days, at.getDay(), at.getHours());
+      if (pr != null && pr >= 0.35) return { at, pct: Math.round(pr * 100) };
+    }
+    return null;
+  }
+
+  /** The three weekday / hour slots (one per day) where the most followed people are usually in voice together. */
+  bestSlots() {
+    const people = Object.entries(this.habits.users).filter(([uid, u]) => this.isTracked(uid) && u.total >= HABIT_MIN_JOINS);
+    if (people.length < 2) return [];
+    const grid = [];
+    for (const [, u] of people) {
+      const days = this.habitDays(u);
+      for (let d = 0; d < 7; d++) for (let hr = 0; hr < 24; hr++) {
+        const pr = this.slotProb(u, days, d, hr);
+        if (pr != null) (grid[d * 24 + hr] ??= { d, hr, sum: 0 }).sum += pr;
+      }
+    }
+    const bestPerDay = new Map();
+    for (const c of grid) if (c && c.sum >= 1.5 && (!bestPerDay.get(c.d) || c.sum > bestPerDay.get(c.d).sum)) bestPerDay.set(c.d, c);
+    return [...bestPerDay.values()].sort((a, b) => b.sum - a.sum).slice(0, 3).map((c) => ({ d: c.d, hr: c.hr, n: Math.round(c.sum) }));
   }
 
   /** Best 3-hour window and the two strongest weekdays, for the one-line summary. */
@@ -3502,25 +3572,61 @@ module.exports = class VoiceRadar {
       const hourLabel = (hr) => `${String(hr).padStart(2, "0")}:00`;
       const inlineSw = (label, value, key, tip) => h("label", { class: "pc-inline-sw", title: tip }, h("span", { textContent: label }), sw(value, set(key)));
 
-      const chips = soon.length
-        ? soon.map((f) => h("div", { class: "pc-soon-chip" }, avatarEl(f.uid, "pc-avatar sm", 32),
-            h("div", { style: "min-width:0" }, h("div", { class: "pc-item-title", textContent: this.userName(f.uid) }),
-              h("div", { class: "pc-desc", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }))))
-        : [h("div", { class: "pc-empty", textContent: t("habits.soonNone") })];
+      const ago = (ts) => {
+        const m = Math.floor((Date.now() - ts) / 60000);
+        if (m < 1) return t("ago.now");
+        if (m < 60) return t("ago.min", { n: m });
+        if (m < 1440) return t("ago.h", { n: Math.floor(m / 60) });
+        return t("ago.d", { n: Math.floor(m / 1440) });
+      };
+      const whereOf = (cid) => { const ch = this.ChannelStore?.getChannel(cid); const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null; return ch?.name ? `${ch.name}${g ? ` (${g.name})` : ""}` : "?"; };
+      const liveText = (uid) => { const cid = this.current.get(uid), since = this.voiceSince.get(uid); return since ? t("habits.liveItem", { where: whereOf(cid), t: this.fmtDur(Date.now() - since) }) : whereOf(cid); };
+      const whenText = (at) => {
+        const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), diff = Math.round((new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime() - day0) / 864e5);
+        return diff <= 0 ? t("habits.whenToday") : diff === 1 ? t("habits.whenTomorrow") : dayName(at.getDay());
+      };
+      const seenText = (u) => { const ts = this.lastSeen(u); return ts ? t("habits.seen", { ago: ago(ts) }) : t("habits.neverSeen"); };
 
-      const list = h("div", { class: "pc-list grid" });
+      // now and soon: who is in voice right now (with where and for how long), then who is expected within 2 hours
+      const liveIds = tracked.filter((uid) => this.current.has(uid));
+      const chip = (uid, text, badge) => h("div", { class: "pc-soon-chip" }, avatarEl(uid, "pc-avatar sm", 32),
+        h("div", { style: "min-width:0" }, h("div", { class: "pc-item-title" }, this.userName(uid, this.habits.users[uid]?.name), badge), h("div", { class: "pc-desc", textContent: text })));
+      const chips = liveIds.length || soon.length
+        ? [...liveIds.map((uid) => chip(uid, liveText(uid), h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }))),
+           ...soon.map((f) => chip(f.uid, t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct })))]
+        : [h("div", { class: "pc-empty", textContent: t("habits.nowNone") })];
+
+      // best times to find people (needs at least two people with enough data)
+      const slots = this.bestSlots();
+      const slotChips = slots.map((c) => h("div", { class: "pc-soon-chip" }, h("div", { class: "pc-item-title", textContent: t("habits.togetherItem", { day: dayName(c.d), hour: c.hr, n: c.n }) })));
+
+      // one card per person: live first, then expected, then the most recently seen; people without enough data fold below
+      const rank = (uid) => (this.current.has(uid) ? 0 : soon.some((f) => f.uid === uid) ? 1 : 2);
+      const bySeen = (a, b) => (this.lastSeen(this.habits.users[b]) ?? 0) - (this.lastSeen(this.habits.users[a]) ?? 0);
       const hq = norm(ui.hq.trim());
-      for (const uid of tracked) {
-        if (!userHit(hq, uid)) continue;
+      const shown = tracked.filter((uid) => userHit(hq, uid)).sort((a, b) => rank(a) - rank(b) || bySeen(a, b) || this.userName(a).localeCompare(this.userName(b)));
+      const ready = (uid) => (this.habits.users[uid]?.total ?? 0) >= HABIT_MIN_JOINS;
+      const card = (uid) => {
         const u = this.habits.users[uid];
         const inVoice = this.current.has(uid);
         const days = u ? this.habitDays(u) : null;
         const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
         const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
-        const meta = habitMeta(u);
-        const body = habitBody(u);
-        list.append(li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid), badge], meta, body }));
-      }
+        const nx = u && ready(uid) && !inVoice ? this.nextLikely(u) : null;
+        const lines = [h("div", { textContent: inVoice ? liveText(uid) : seenText(u) })];
+        if (nx) lines.push(h("div", { textContent: t("habits.next", { when: whenText(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) }));
+        else if (ready(uid)) lines.push(h("div", { textContent: habitMeta(u) }));
+        const meta = h("div", { style: "min-width:0" }, lines);
+        const body = [h("div", { class: "pc-desc", textContent: habitMeta(u) }), ...habitBody(u)];
+        return li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid, u?.name), badge], meta, body });
+      };
+      const list = h("div", { class: "pc-list grid" }, shown.filter(ready).map(card));
+      const fewIds = shown.filter((uid) => !ready(uid));
+      const fewBlock = fewIds.length ? h("div", { class: "pc-former" },
+        h("div", { class: "pc-fold-row" },
+          h("button", { class: `pc-fold${ui.hFew ? " open" : ""}`, onclick: () => { ui.hFew = !ui.hFew; renderHabits(); } }, icon("chev", 16), h("span", { textContent: t("habits.fewData") }), h("span", { class: "pc-count", textContent: String(fewIds.length) }))),
+        ui.hFew ? h("div", { class: "pc-desc", textContent: t("habits.fewDataDesc", { n: HABIT_MIN_JOINS }) }) : null,
+        ui.hFew ? h("div", { class: "pc-list grid" }, fewIds.map(card)) : null) : null;
 
       // people no longer followed: their habits are kept (they come back if you follow them again) but left out of every chart
       const nameOf = (uid, u) => (this.UserStore?.getUser(uid) ? this.userName(uid) : (u.name || uid));
@@ -3546,9 +3652,11 @@ module.exports = class VoiceRadar {
           btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
         h("div", { class: "pc-desc", textContent: t("habits.desc") }),
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
-        h("div", { class: "pc-sect-title", textContent: t("habits.soon") }),
+        h("div", { class: "pc-sect-title", textContent: t("habits.now") }),
         h("div", { class: "pc-soon" }, chips),
-        ...(tracked.length ? [list.childElementCount || !hq ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
+        ...(slotChips.length ? [h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon" }, slotChips)] : []),
+        ...(tracked.length ? [shown.length ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
+        ...(fewBlock ? [fewBlock] : []),
         ...(formerBlock ? [formerBlock] : [])); // replaceChildren would print a null child as the text "null"
       this.resolveUsers(tracked, () => { if (habitsHost.isConnected) renderHabits(); });
     };

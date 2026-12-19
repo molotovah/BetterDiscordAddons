@@ -19,10 +19,12 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 
 VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
 
-- Each person gets a **weekday × hour heatmap** and a one-line summary ("Usually 19–22h, mostly Fri, Sat").
-- **Likely soon** lists who is expected in the next two hours.
+- **Now and soon** shows who is in voice right now (where, and for how long), then who is expected in the next two hours.
+- **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
+- Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and, on click, a one-line summary ("Usually 19-22h, mostly Fri, Sat") with the **weekday × hour heatmap**.
+- Cards are sorted: in voice first, then expected, then most recently seen.
 - **Flag unusual times** puts an *unusual* badge on a join that happens at a rare time.
-- A person needs **5 observed joins** before the model gives a forecast; until then the row shows "Still learning".
+- A person needs **5 observed joins** before the model gives a forecast; until then the person sits in the folded **Not enough data yet** list, with the last time they were seen.
 - **Learn habits** and **Reset habits** control or clear the model.
 - **No longer followed**: people you stopped following keep their learned habits (they come back if you follow them again) but are left out of every chart and forecast. This folded list lets you forget one person or clear them all.
 
