@@ -40,9 +40,9 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | | |
 | --- | --- |
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
-| **Alerts** with **Join** and **Join muted** buttons, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
+| **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, quiet hours, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: statistics, long-term trends, learned habits with a forecast, history, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Insights**: statistics, a year of **trends** by week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
@@ -50,8 +50,10 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | Search by name or ID | Activity |
 | :---: | :---: |
 | ![Following list filtered by "raid"](screenshots/voiceradar-search.png) | ![Statistics](screenshots/voiceradar-activity.png) |
-| **Squads** | **Alerts** |
+| **Squads**, shareable with a code | **Alerts** |
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
+| **Trends** | **Habits** |
+| ![Joins per week and who is more or less active](screenshots/voiceradar-trends.png) | ![Who is in voice, who is expected, and why](screenshots/voiceradar-habits.png) |
 
 <sub>Pictures are rendered by GitHub Actions from the plugin itself, with invented people and channels.</sub>
 
@@ -62,6 +64,12 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 **I get nothing right after enabling the plugin.** Events in the first 5 seconds are ignored on purpose, to avoid false alerts while Discord loads voice states.
 
 **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
+
+**The Trends tab is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. Give it a few days; it keeps up to a year.
+
+**How do I share a squad?** Open the squad and press *Copy share code*, send the code to a friend, and they press *Import squad* in Following. The code holds only user IDs.
+
+**Does it send messages for me?** Never. The Message button only opens the private conversation.
 
 **Does it join channels by itself?** Never. A toast only connects you when you press **Join**; clicking a Windows notification only opens the channel.
 
