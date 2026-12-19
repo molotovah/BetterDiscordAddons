@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.4.3
+ * @version 1.5.0
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -27,66 +27,61 @@ const I18N = {
     "pop.night": "Night: always the dark theme",
     "pop.system": "System: follows your operating system",
     "pop.options": "Options",
+    "tab.daynight": "Day and night",
+    "tab.general": "General",
+    "tab.look": "Eclipse look",
+    "schedule.title": "Day and night start",
+    "sun.offsets": "Offset (minutes)",
+    "sun.afterRise": "After sunrise",
+    "sun.afterSet": "After sunset",
+    "rules.title": "Smart rules",
+    "look.style": "Style",
+    "look.interface": "Interface",
+    "look.needTheme": "These options need the Eclipse theme enabled (General tab).",
     "modal.title": "EclipseSwitch options",
     "modal.close": "Close",
     "toast.day": "Day theme enabled",
     "toast.night": "Night theme enabled",
     "toast.fail": "EclipseSwitch could not change Discord's theme (Discord was updated?). Use Settings → Appearance.",
-    "card.general": "General",
-    "card.schedule": "Schedule",
     "mode.title": "Mode",
-    "mode.desc": "Schedule uses the fixed times, Sun follows real sunrise and sunset, System follows your OS, Day and Night are fixed.",
     "button.title": "Title bar button",
-    "button.desc": "Click for a compact menu (Schedule, Sun, Day, Night, System), right-click for these options.",
+    "button.desc": "Right-click the button for these options.",
     "night.title": "Night theme",
-    "night.desc": "Which Discord dark theme to use at night. Midnight is the pure black one.",
+    "night.desc": "The Discord dark theme used at night. Midnight is pure black.",
     "night.dark": "Dark",
     "night.darker": "Darker",
     "night.midnight": "Midnight",
-    "day.start": "Day starts at",
-    "night.start": "Night starts at",
-    "schedule.desc": "Used by the Schedule mode. Checked every 30 seconds.",
     "now": "Right now",
     "now.day": "Day",
     "now.night": "Night",
-    "card.theme": "Eclipse theme",
     "theme.title": "Eclipse theme",
-    "theme.desc": "The OLED theme this plugin is made for. Downloaded from the official GitHub repository when you click, nothing is fetched automatically.",
+    "theme.desc": "Downloaded from the official repository only when you click.",
     "theme.missing": "Not installed",
     "theme.off": "Installed (v{version}), disabled",
-    "theme.on": "Installed and enabled (v{version})",
+    "theme.on": "Enabled (v{version})",
     "theme.install": "Install",
     "theme.update": "Update",
     "theme.busy": "Downloading…",
     "toast.themeOk": "Eclipse theme installed and enabled",
     "toast.themeFail": "Could not download the Eclipse theme: {error}",
     "mode.sun": "Sun",
-    "card.sun": "Sunrise and sunset",
     "sun.city": "City",
-    "sun.cityDesc": "Used by the Sun mode. Type a city name and pick it. The sun times are computed on your PC; only the text you type is sent to open-meteo.com to find the city.",
+    "sun.cityDesc": "Only the text you type is sent to open-meteo.com, to find the city.",
     "sun.search": "Search a city…",
     "sun.searching": "Searching…",
     "sun.noResult": "No city found",
     "sun.offline": "Search unavailable, showing built-in cities only",
-    "sun.chosen": "Selected: {name}",
-    "sun.riseOffset": "Day starts after sunrise (minutes)",
-    "sun.setOffset": "Night starts after sunset (minutes)",
-    "sun.today": "Today",
     "sun.polarDay": "Sun never sets today",
     "sun.polarNight": "Sun never rises today",
     "sun.range": "Sunrise {rise} · sunset {set}",
     "hotkey.title": "Keyboard shortcut",
-    "hotkey.desc": "Toggles day/night while Discord is focused. Click the field and press the keys; Backspace clears it.",
+    "hotkey.desc": "Toggles day/night. Click the field and press the keys; Backspace clears it.",
     "hotkey.placeholder": "Press a shortcut…",
     "hotkey.none": "None",
     "fade.title": "Smooth transition",
     "fade.desc": "Fades the colours instead of flashing when the theme changes.",
-    "card.rules": "Smart rules",
-    "rules.desc": "Force the night theme in some situations (only in Schedule, Sun and System modes).",
-    "rules.voice": "While in a voice channel",
-    "rules.game": "While a game is running",
-    "card.look": "Eclipse look",
-    "look.desc": "These options style the Eclipse theme, they do nothing with other themes.",
+    "rules.voice": "Night while in a voice channel",
+    "rules.game": "Night while a game is running",
     "accent.title": "Accent colour",
     "accent.default": "Default",
     "accent.custom": "Custom",
@@ -94,16 +89,13 @@ const I18N = {
     "density.compact": "Compact",
     "density.normal": "Normal",
     "density.airy": "Airy",
-    "hide.title": "Immersive mode",
-    "hide.desc": "Hide parts of the interface for a cleaner view.",
     "hide.rail": "Hide the server list",
     "hide.members": "Hide the member list",
     "burnin.title": "OLED burn-in guard",
     "burnin.desc": "Drifts static areas by 1 px every few minutes and dims them after a while without input.",
-    "burnin.idle": "Dim after (minutes without input)",
+    "burnin.idle": "Dim after (minutes)",
     "theme.check": "Check for updates",
-    "theme.checking": "Checking…",
-    "theme.latest": "Eclipse is up to date (v{version})",
+    "theme.latest": "Up to date (v{version})",
     "theme.available": "Update available: v{remote} (installed v{local})",
     "toast.checkFail": "Could not check for updates: {error}",
   },
@@ -121,66 +113,61 @@ const I18N = {
     "pop.night": "Nuit : toujours le thème sombre",
     "pop.system": "Système : suit le réglage de ton système",
     "pop.options": "Options",
+    "tab.daynight": "Jour et nuit",
+    "tab.general": "Général",
+    "tab.look": "Apparence Eclipse",
+    "schedule.title": "Début du jour et de la nuit",
+    "sun.offsets": "Décalage (minutes)",
+    "sun.afterRise": "Après le lever",
+    "sun.afterSet": "Après le coucher",
+    "rules.title": "Règles intelligentes",
+    "look.style": "Style",
+    "look.interface": "Interface",
+    "look.needTheme": "Ces options demandent le thème Eclipse activé (onglet Général).",
     "modal.title": "Options d'EclipseSwitch",
     "modal.close": "Fermer",
     "toast.day": "Thème jour activé",
     "toast.night": "Thème nuit activé",
     "toast.fail": "EclipseSwitch n'a pas pu changer le thème de Discord (mise à jour de Discord ?). Utilise Paramètres → Apparence.",
-    "card.general": "Général",
-    "card.schedule": "Horaire",
     "mode.title": "Mode",
-    "mode.desc": "Horaire utilise les heures fixes, Soleil suit le vrai lever et coucher du soleil, Système suit ton OS, Jour et Nuit sont fixes.",
     "button.title": "Bouton de la barre de titre",
-    "button.desc": "Un clic ouvre un menu compact (Horaire, Soleil, Jour, Nuit, Système), clic droit pour ces options.",
+    "button.desc": "Clic droit sur le bouton pour ces options.",
     "night.title": "Thème de nuit",
     "night.desc": "Le thème sombre de Discord utilisé la nuit. Minuit est le noir pur.",
     "night.dark": "Sombre",
     "night.darker": "Plus sombre",
     "night.midnight": "Minuit",
-    "day.start": "Le jour commence à",
-    "night.start": "La nuit commence à",
-    "schedule.desc": "Utilisé par le mode Horaire. Vérifié toutes les 30 secondes.",
     "now": "En ce moment",
     "now.day": "Jour",
     "now.night": "Nuit",
-    "card.theme": "Thème Eclipse",
     "theme.title": "Thème Eclipse",
-    "theme.desc": "Le thème OLED pour lequel ce plugin est fait. Téléchargé depuis le dépôt GitHub officiel quand tu cliques, rien n'est récupéré automatiquement.",
+    "theme.desc": "Téléchargé depuis le dépôt officiel seulement quand tu cliques.",
     "theme.missing": "Non installé",
     "theme.off": "Installé (v{version}), désactivé",
-    "theme.on": "Installé et activé (v{version})",
+    "theme.on": "Activé (v{version})",
     "theme.install": "Installer",
     "theme.update": "Mettre à jour",
     "theme.busy": "Téléchargement…",
     "toast.themeOk": "Thème Eclipse installé et activé",
     "toast.themeFail": "Impossible de télécharger le thème Eclipse : {error}",
     "mode.sun": "Soleil",
-    "card.sun": "Lever et coucher du soleil",
     "sun.city": "Ville",
-    "sun.cityDesc": "Utilisé par le mode Soleil. Tape le nom d'une ville et choisis-la. Les heures du soleil sont calculées sur ton PC ; seul le texte tapé est envoyé à open-meteo.com pour trouver la ville.",
+    "sun.cityDesc": "Seul le texte tapé est envoyé à open-meteo.com, pour trouver la ville.",
     "sun.search": "Rechercher une ville…",
     "sun.searching": "Recherche…",
     "sun.noResult": "Aucune ville trouvée",
     "sun.offline": "Recherche indisponible, villes intégrées seulement",
-    "sun.chosen": "Sélection : {name}",
-    "sun.riseOffset": "Le jour commence après le lever (minutes)",
-    "sun.setOffset": "La nuit commence après le coucher (minutes)",
-    "sun.today": "Aujourd'hui",
     "sun.polarDay": "Le soleil ne se couche pas aujourd'hui",
     "sun.polarNight": "Le soleil ne se lève pas aujourd'hui",
     "sun.range": "Lever {rise} · coucher {set}",
     "hotkey.title": "Raccourci clavier",
-    "hotkey.desc": "Bascule jour/nuit quand Discord a le focus. Clique le champ et appuie sur les touches ; Retour arrière l'efface.",
+    "hotkey.desc": "Bascule jour/nuit. Clique le champ et appuie sur les touches ; Retour arrière l'efface.",
     "hotkey.placeholder": "Appuie sur un raccourci…",
     "hotkey.none": "Aucun",
     "fade.title": "Transition douce",
     "fade.desc": "Fond enchaîné des couleurs au lieu d'un flash lors du changement de thème.",
-    "card.rules": "Règles intelligentes",
-    "rules.desc": "Forcer le thème nuit dans certaines situations (seulement en modes Horaire, Soleil et Système).",
-    "rules.voice": "Quand je suis dans un salon vocal",
-    "rules.game": "Quand un jeu est lancé",
-    "card.look": "Apparence d'Eclipse",
-    "look.desc": "Ces options habillent le thème Eclipse, elles ne font rien avec un autre thème.",
+    "rules.voice": "Nuit dans un salon vocal",
+    "rules.game": "Nuit pendant un jeu",
     "accent.title": "Couleur d'accent",
     "accent.default": "Par défaut",
     "accent.custom": "Perso",
@@ -188,16 +175,13 @@ const I18N = {
     "density.compact": "Compact",
     "density.normal": "Normal",
     "density.airy": "Aéré",
-    "hide.title": "Mode immersif",
-    "hide.desc": "Masque des parties de l'interface pour une vue plus épurée.",
     "hide.rail": "Masquer la liste des serveurs",
     "hide.members": "Masquer la liste des membres",
     "burnin.title": "Protection anti-burn-in OLED",
     "burnin.desc": "Décale les zones fixes de 1 px toutes les quelques minutes et les atténue après un moment sans activité.",
-    "burnin.idle": "Atténuer après (minutes sans activité)",
+    "burnin.idle": "Atténuer après (minutes)",
     "theme.check": "Vérifier les mises à jour",
-    "theme.checking": "Vérification…",
-    "theme.latest": "Eclipse est à jour (v{version})",
+    "theme.latest": "À jour (v{version})",
     "theme.available": "Mise à jour disponible : v{remote} (installée v{local})",
     "toast.checkFail": "Impossible de vérifier les mises à jour : {error}",
   },
@@ -302,6 +286,7 @@ const CSS = `
 --es-card2:var(--background-base-lower,var(--background-secondary,#2b2d31));
 --es-float:var(--background-surface-higher,var(--background-floating,#111214));
 --es-line:var(--border-normal,var(--background-modifier-accent,#4e5058));
+--es-edge:var(--border-strong,var(--border-normal,rgba(127,127,127,.35)));
 --es-border:var(--border-subtle,rgba(127,127,127,.2));
 --es-hover:var(--background-mod-subtle,var(--background-modifier-hover,rgba(255,255,255,.08)));
 --es-icon:var(--interactive-icon-default,var(--interactive-normal,#b5bac1));
@@ -321,26 +306,38 @@ const CSS = `
 .es-modes button::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;width:max-content;max-width:230px;padding:6px 9px;border-radius:7px;background:var(--es-float);border:1px solid var(--es-border);color:var(--es-text);font-size:12px;font-weight:500;line-height:1.35;text-align:left;white-space:normal;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s;z-index:1}
 .es-modes button:hover::after{opacity:1;transform:none;transition-delay:.15s}
 .es-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
-.es-modal{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--es-bg);border:1px solid var(--es-border);border-radius:16px;overflow:hidden}
+.es-modal{width:min(640px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--es-bg);border:1px solid var(--es-edge);border-radius:16px;overflow:hidden}
 .es-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--es-strong);border-bottom:1px solid var(--es-border)}
 .es-modal-x{border:0;background:transparent;color:var(--es-muted);font-size:16px;cursor:pointer}
 .es-modal-x:hover{color:var(--es-text)}
-.es-modal-body{overflow:auto;padding:16px 18px}
-.es-wrap{display:flex;flex-direction:column;gap:14px;padding:4px 0 12px}
-.es-card{background:var(--es-card2);border:1px solid var(--es-border);border-radius:12px;padding:6px 16px}
-.es-card-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--es-sub);padding:12px 0 4px}
-.es-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--es-border)}
-.es-card-title + .es-row{border-top:0}
-.es-row-title{color:var(--es-strong);font-size:15px;font-weight:500}
-.es-desc{color:var(--es-muted);font-size:13px;margin-top:2px;line-height:1.35}
-.es-seg{display:flex;background:var(--es-card);border-radius:8px;padding:3px;gap:2px}
-.es-seg button{border:0;background:transparent;color:var(--es-muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+.es-modal-body{overflow:auto;padding:16px 18px;height:min(440px,70vh)}
+.es-wrap{display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
+.es-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.es-tabs{display:flex;gap:2px;background:var(--es-card);border-radius:8px;padding:3px}
+.es-tabs button{border:0;background:transparent;color:var(--es-muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
+.es-tabs button:hover{color:var(--es-text)}
+.es-tabs button.on{background:var(--brand-500,#5865f2);color:#fff}
+.es-chip{font-size:12px;font-weight:600;color:var(--es-sub);border:1px solid var(--es-edge);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.es-sect{display:flex;flex-direction:column;gap:10px}
+.es-card-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--es-muted)}
+.es-card{background:var(--es-card2);border:1px solid var(--es-edge);border-radius:12px;overflow:hidden}
+.es-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 16px;border-top:1px solid var(--es-border)}
+.es-row:first-child{border-top:0}
+.es-row.sub{padding-left:48px;background:var(--es-hover)}
+.es-lab{flex:1;min-width:0}
+.es-row-title{color:var(--es-strong);font-size:14px;font-weight:500}
+.es-desc{color:var(--es-muted);font-size:12px;margin-top:2px;line-height:1.35;overflow-wrap:anywhere}
+.es-note{padding:10px 16px;font-size:12px;color:var(--es-muted)}
+.es-pair{display:flex;gap:12px;flex:none}
+.es-pair label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--es-muted)}
+.es-seg{display:flex;background:var(--es-card);border-radius:8px;padding:3px;gap:2px;flex:none}
+.es-seg button{border:0;background:transparent;color:var(--es-muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
 .es-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
 .es-select,.es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
 .es-act{border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.es-act.ghost{background:var(--es-hover);color:var(--es-text)}
 .es-act:hover{filter:brightness(1.1)}
 .es-act:disabled{opacity:.6;cursor:default}
-.es-theme{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .es-in{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px;width:110px}
 .es-key{width:170px;text-align:center;cursor:pointer}
 .es-sw{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:none}
@@ -349,14 +346,13 @@ const CSS = `
 .es-color{-webkit-appearance:none;appearance:none;width:24px;height:24px;padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
 .es-color::-webkit-color-swatch-wrapper{padding:0}
 .es-color::-webkit-color-swatch{border:0;border-radius:50%}
-.es-mini{color:var(--es-muted);font-size:13px}
-.es-city{position:relative;width:260px;flex:none}
+.es-city{position:relative;width:240px;flex:none}
 .es-city .es-in{width:100%;box-sizing:border-box}
 .es-pop{position:absolute;right:0;top:100%;margin-top:4px;width:100%;max-height:220px;overflow:auto;z-index:5;background:var(--es-float);border:1px solid var(--es-border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .es-opt{padding:7px 10px;cursor:pointer;font-size:14px;color:var(--es-text)}
 .es-opt:hover,.es-opt.on{background:var(--es-hover)}
 .es-opt small{display:block;color:var(--es-muted);font-size:12px}
-.es-note{padding:7px 10px;font-size:13px;color:var(--es-muted)}
+.es-pop .es-note{padding:7px 10px;font-size:13px}
 .es-switch{position:relative;width:40px;height:24px;flex:none}
 .es-switch input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
 .es-switch span{position:absolute;inset:0;border-radius:12px;background:var(--es-line);transition:background .15s}
@@ -754,9 +750,9 @@ module.exports = class EclipseSwitch {
 
     const sw = (checked, onChange) =>
       h("label", { class: "es-switch" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), h("span"));
-    const row = (title, desc, control) =>
-      h("div", { class: "es-row" },
-        h("div", {}, h("div", { class: "es-row-title", textContent: title }), desc && h("div", { class: "es-desc", textContent: desc })),
+    const row = (title, desc, control, cls = "") =>
+      h("div", { class: `es-row ${cls}`.trim() },
+        h("div", { class: "es-lab" }, h("div", { class: "es-row-title", textContent: title }), [].concat(desc || []).map((d) => h("div", { class: "es-desc", textContent: d }))),
         control);
     const select = (opts, value, onChange) => {
       const s = h("select", { class: "es-select", onchange: () => onChange(s.value) },
@@ -776,7 +772,8 @@ module.exports = class EclipseSwitch {
     };
     const time = (value, onChange) => h("input", { class: "es-time", type: "time", value, onchange: (e) => e.target.value && onChange(e.target.value) });
     const num = (value, onChange, step = 1) => h("input", { class: "es-in", type: "number", step, value, onchange: (e) => onChange(Number(e.target.value)) });
-    const card = (title, ...rows) => h("div", { class: "es-card" }, h("div", { class: "es-card-title", textContent: title }), rows);
+    const pair = (...fields) => h("div", { class: "es-pair" }, fields.map(([label, control]) => h("label", {}, label, control)));
+    const card = (title, ...rows) => h("div", { class: "es-sect" }, title && h("div", { class: "es-card-title", textContent: title }), h("div", { class: "es-card" }, rows.filter(Boolean)));
 
     // theme card
     const themeStatus = () => {
@@ -785,8 +782,8 @@ module.exports = class EclipseSwitch {
       if (this.remoteVersion) return newer(this.remoteVersion, i.version) ? t("theme.available", { remote: this.remoteVersion, local: i.version }) : t("theme.latest", { version: i.version });
       return t(i.enabled ? "theme.on" : "theme.off", { version: i.version });
     };
-    const busyButton = (label, work, okToast) => {
-      const b = h("button", { class: "es-act", textContent: label, onclick: async () => {
+    const busyButton = (label, work, okToast, ghost) => {
+      const b = h("button", { class: `es-act${ghost ? " ghost" : ""}`, textContent: label, onclick: async () => {
         b.disabled = true; b.textContent = t("theme.busy");
         try { await work(); if (okToast) BdApi.UI.showToast(t(okToast), { type: "success" }); }
         catch (err) { BdApi.UI.showToast(t(okToast ? "toast.themeFail" : "toast.checkFail", { error: err.message }), { type: "error", timeout: 6000 }); }
@@ -794,12 +791,12 @@ module.exports = class EclipseSwitch {
       } });
       return b;
     };
-    const installed = this.themeInfo().installed;
-    const themeControls = h("div", { class: "es-theme" },
-      h("div", { class: "es-desc", textContent: themeStatus() }),
-      h("div", { class: "es-sw" },
-        installed && busyButton(t("theme.check"), () => this.checkThemeUpdate()),
-        busyButton(t(installed ? "theme.update" : "theme.install"), () => this.installTheme(), "toast.themeOk")));
+    const info = this.themeInfo();
+    const outdated = info.installed && this.remoteVersion && newer(this.remoteVersion, info.version);
+    // one primary button: Install when missing, Update when a newer version was found, otherwise everything is ghost
+    const themeControls = h("div", { class: "es-sw" },
+      info.installed && busyButton(t("theme.check"), () => this.checkThemeUpdate(), null, true),
+      busyButton(t(info.installed ? "theme.update" : "theme.install"), () => this.installTheme(), "toast.themeOk", info.installed && !outdated));
 
     // hotkey capture field
     const keyField = h("input", { class: "es-in es-key", readOnly: true, value: cfg.hotkey || "", placeholder: t("hotkey.none") });
@@ -882,36 +879,55 @@ module.exports = class EclipseSwitch {
       onchange: (e) => { cfg.accent = e.target.value; this.save(); this.applyLook(); rerender(); } });
     const accents = h("div", { class: "es-sw" }, swatch("default"), ...Object.entries(ACCENTS).map(([id, c]) => swatch(id, c)), picker);
 
+    const tabs = { daynight: t("tab.daynight"), general: t("tab.general"), look: t("tab.look") };
+    const tab = (this.tab in tabs) ? this.tab : "daynight";
+    const smart = ["auto", "sun", "system"].includes(cfg.mode);
+    const themeOn = info.installed && info.enabled;
+
+    const pages = {
+      daynight: [
+        card(null,
+          row(t("mode.title"), null, seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { this.setMode(v); rerender(); })),
+          cfg.mode === "auto" && row(t("schedule.title"), null, pair(
+            [t("mode.day"), time(cfg.dayStart, set("dayStart", () => { this.sync(false, true); rerender(); }))],
+            [t("mode.night"), time(cfg.nightStart, set("nightStart", () => { this.sync(false, true); rerender(); }))])),
+          cfg.mode === "sun" && row(t("sun.city"), [sunText(), t("sun.cityDesc")], cityBox()),
+          cfg.mode === "sun" && row(t("sun.offsets"), null, pair(
+            [t("sun.afterRise"), num(cfg.riseOffset, set("riseOffset", () => this.sync(false, true)))],
+            [t("sun.afterSet"), num(cfg.setOffset, set("setOffset", () => this.sync(false, true)))])),
+          cfg.mode !== "day" && row(t("night.title"), t("night.desc"), select({ dark: t("night.dark"), darker: t("night.darker"), midnight: t("night.midnight") }, cfg.nightTheme, (v) => { cfg.nightTheme = v; this.save(); this.sync(true, false); }))),
+        smart && card(t("rules.title"),
+          row(t("rules.voice"), null, sw(cfg.ruleVoice, set("ruleVoice", () => this.sync(false, true)))),
+          row(t("rules.game"), null, sw(cfg.ruleGame, set("ruleGame", () => this.sync(false, true))))),
+      ],
+      general: [
+        card(null,
+          row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
+          row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
+          row(t("hotkey.title"), t("hotkey.desc"), keyField),
+          row(t("fade.title"), t("fade.desc"), sw(cfg.fade, set("fade")))),
+        card(t("theme.title"), row(themeStatus(), t("theme.desc"), themeControls)),
+      ],
+      look: [
+        !themeOn && h("div", { class: "es-note", textContent: t("look.needTheme") }),
+        card(t("look.style"),
+          row(t("accent.title"), null, accents),
+          row(t("density.title"), null, seg({ compact: t("density.compact"), normal: t("density.normal"), airy: t("density.airy") }, cfg.density, (v) => { cfg.density = v; this.save(); this.applyLook(); }))),
+        card(t("look.interface"),
+          row(t("hide.rail"), null, sw(cfg.hideRail, set("hideRail", () => this.applyLook()))),
+          row(t("hide.members"), null, sw(cfg.hideMembers, set("hideMembers", () => this.applyLook()))),
+          row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, set("burnin", () => { this.applyLook(); rerender(); }))),
+          cfg.burnin && row(t("burnin.idle"), null, num(cfg.idleMinutes, set("idleMinutes", () => this.applyLook())), "sub")),
+      ],
+    };
+
     const root = h("div", { class: "es-wrap" },
-      card(t("card.theme"),
-        row(t("theme.title"), t("theme.desc"), themeControls)),
-      card(t("card.general"),
-        row(t("lang.label"), null, select({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
-        row(t("mode.title"), t("mode.desc"), seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { this.setMode(v); rerender(); })),
-        row(t("night.title"), t("night.desc"), select({ dark: t("night.dark"), darker: t("night.darker"), midnight: t("night.midnight") }, cfg.nightTheme, (v) => { cfg.nightTheme = v; this.save(); this.sync(true, false); })),
-        row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
-        row(t("hotkey.title"), t("hotkey.desc"), keyField),
-        row(t("fade.title"), t("fade.desc"), sw(cfg.fade, set("fade")))),
-      card(t("card.schedule"),
-        row(t("day.start"), t("schedule.desc"), time(cfg.dayStart, set("dayStart", () => { this.sync(false, true); rerender(); }))),
-        row(t("night.start"), null, time(cfg.nightStart, set("nightStart", () => { this.sync(false, true); rerender(); }))),
-        row(t("now"), null, h("div", { class: "es-row-title", textContent: t(`now.${this.target()}`) }))),
-      card(t("card.sun"),
-        row(t("sun.city"), t("sun.cityDesc"), cityBox()),
-        row(t("sun.riseOffset"), null, num(cfg.riseOffset, set("riseOffset", () => this.sync(false, true)))),
-        row(t("sun.setOffset"), null, num(cfg.setOffset, set("setOffset", () => this.sync(false, true)))),
-        row(t("sun.today"), null, h("div", { class: "es-row-title", textContent: sunText() }))),
-      card(t("card.rules"),
-        row(t("rules.voice"), t("rules.desc"), sw(cfg.ruleVoice, set("ruleVoice", () => this.sync(false, true)))),
-        row(t("rules.game"), null, sw(cfg.ruleGame, set("ruleGame", () => this.sync(false, true))))),
-      card(t("card.look"),
-        row(t("accent.title"), t("look.desc"), accents),
-        row(t("density.title"), null, seg({ compact: t("density.compact"), normal: t("density.normal"), airy: t("density.airy") }, cfg.density, (v) => { cfg.density = v; this.save(); this.applyLook(); })),
-        row(t("hide.rail"), t("hide.desc"), sw(cfg.hideRail, set("hideRail", () => this.applyLook()))),
-        row(t("hide.members"), null, sw(cfg.hideMembers, set("hideMembers", () => this.applyLook()))),
-        row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, set("burnin", () => this.applyLook()))),
-        row(t("burnin.idle"), null, num(cfg.idleMinutes, set("idleMinutes", () => this.applyLook())))),
-    );
+      h("div", { class: "es-top" },
+        h("div", { class: "es-tabs", role: "tablist" },
+          Object.entries(tabs).map(([id, label]) => h("button", { class: id === tab ? "on" : "", role: "tab", "aria-selected": String(id === tab), textContent: label,
+            onclick: () => { this.tab = id; rerender(); } }))),
+        h("span", { class: "es-chip", textContent: `${t("now")}: ${t(`now.${this.target()}`)}` })),
+      pages[tab].filter(Boolean));
     return root;
   }
 };

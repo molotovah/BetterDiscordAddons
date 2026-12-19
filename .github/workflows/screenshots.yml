@@ -1,12 +1,13 @@
 name: Screenshots
 
-# Re-renders the VoiceRadar pictures whenever the plugin, the theme it is drawn on or the renderer changes.
+# Re-renders the VoiceRadar and EclipseSwitch pictures whenever the plugins, the theme it is drawn on or the renderer changes.
 # The renderer (tools/screenshots) runs the plugin in headless Chromium against invented data: no Discord, no account.
 on:
   push:
     branches: [main]
     paths:
       - "Plugins/VoiceRadar/VoiceRadar.plugin.js"
+      - "Plugins/EclipseSwitch/EclipseSwitch.plugin.js"
       - "Themes/Eclipse/Eclipse.theme.css"
       - "tools/screenshots/**"
       - "Themes/Eclipse/**"
@@ -43,11 +44,11 @@ jobs:
 
       - name: Commit
         run: |
-          if [ -n "$(git status --porcelain Plugins/VoiceRadar/screenshots)" ]; then
+          if [ -n "$(git status --porcelain Plugins/VoiceRadar/screenshots Plugins/EclipseSwitch/screenshots)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add Plugins/VoiceRadar/screenshots
-            git commit -m "docs: update VoiceRadar screenshots"
+            git add Plugins/VoiceRadar/screenshots Plugins/EclipseSwitch/screenshots
+            git commit -m "docs: update screenshots"
             git pull --rebase
             git push
           fi

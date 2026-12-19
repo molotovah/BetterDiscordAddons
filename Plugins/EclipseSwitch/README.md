@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting, and protects OLED screens from burn-in.**
 
-![Version](https://img.shields.io/badge/version-1.4.3-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.5.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -24,7 +24,7 @@ light theme by day, or a quick manual toggle.
 - **Pixel drift:** the server list, channel list and member list shift by 0 to 2 px every 4 minutes, so no edge stays on the same pixels. It is not noticeable.
 - **Idle dimming:** after a few minutes without keyboard or mouse input (**5 by default**, set it in *Dim after*), the static chrome fades to 35 % and returns as soon as you move.
 - **Almost no cost:** no animation runs. One 30-second timer does the work and the input listeners disarm themselves after each event.
-- **One switch:** *Eclipse look → OLED burn-in guard* turns it on or off. It works with the [Eclipse](../../Themes/Eclipse/README.md) theme, which carries the drift and dimming rules.
+- **One switch:** *Eclipse look → Interface → OLED burn-in guard* turns it on or off. It works with the [Eclipse](../../Themes/Eclipse/README.md) theme, which carries the drift and dimming rules.
 
 It reduces the risk, it does not remove it: also set a short *screen off* delay in your OS power settings.
 
@@ -34,16 +34,16 @@ It reduces the risk, it does not remove it: also set a short *screen off* delay 
 
 ![The title bar menu: one icon per mode, a tooltip explains each](screenshots/eclipseswitch-menu.png)
 
-| Options | Eclipse look |
-| :---: | :---: |
-| ![EclipseSwitch options](screenshots/eclipseswitch-settings.png) | ![Accent, density and burn-in options](screenshots/eclipseswitch-look.png) |
+| Day and night | General | Eclipse look |
+| :---: | :---: | :---: |
+| ![Mode, times and smart rules](screenshots/eclipseswitch-settings.png) | ![Language, button, shortcut and theme](screenshots/eclipseswitch-general.png) | ![Accent, density and burn-in options](screenshots/eclipseswitch-look.png) |
 
 </div>
 
 ## 📦 Install
 
 1. Download [`EclipseSwitch.plugin.js`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) into your BetterDiscord plugins folder and enable it.
-2. Optional: open the plugin settings and press **Install** in the *Eclipse theme* card, then set the night theme to **Midnight** (pure black).
+2. Optional: open the plugin settings and press **Install** in *General → Eclipse theme*, then set the night theme to **Midnight** (pure black).
 3. Click the sun/moon button in the title bar and pick a mode.
 
 ## ✨ Features
