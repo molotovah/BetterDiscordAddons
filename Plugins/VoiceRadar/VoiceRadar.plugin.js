@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.25.1
+ * @version 0.26.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -190,6 +190,8 @@ const I18N = {
     "about.tagline": "Know the moment your friends join a voice channel.",
     "cl.title": "Release notes",
     "cl.latest": "Latest",
+    "cl.older": "Older",
+    "cl.newer": "Newer",
     "cl.installed": "Installed",
     "cl.changes": "{n} changes",
     "cl.change": "1 change",
@@ -573,6 +575,8 @@ const I18N = {
     "about.tagline": "Sachez à la seconde où vos amis rejoignent un salon vocal.",
     "cl.title": "Notes de version",
     "cl.latest": "Dernière",
+    "cl.older": "Plus ancienne",
+    "cl.newer": "Plus récente",
     "cl.installed": "Installée",
     "cl.changes": "{n} modifications",
     "cl.change": "1 modification",
@@ -1135,35 +1139,35 @@ const CSS = `
 .pc-about .pc-seg{align-self:flex-start;flex:none}
 .pc-about .pc-seg button{white-space:nowrap;flex:none}
 .pc-about .pc-group{margin:0 0 12px}
-.pc-cl-wrap{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
-.pc-cl-rail{position:sticky;top:0;max-height:min(420px,calc(86vh - 330px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;display:flex;flex-direction:column;gap:2px;padding-right:4px}
-.pc-cl-group{font-size:11px;color:var(--text-muted,#949ba4);padding:10px 8px 4px;font-weight:600;letter-spacing:.02em}
-.pc-cl-group:first-child{padding-top:0}
-.pc-cl-item{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--pc-text);padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;text-align:left}
-.pc-cl-item:hover{background:var(--pc-hover)}
-.pc-cl-item.on{background:var(--pc-sel);color:var(--pc-strong)}
-.pc-cl-dot{width:8px;height:8px;border-radius:50%;background:var(--pc-line);flex:none}
-.pc-cl-item.on .pc-cl-dot{background:var(--brand-500,#5865f2);box-shadow:0 0 0 3px rgba(88,101,242,.25)}
-.pc-cl-v{flex:1;min-width:0}
-.pc-cl-n{font-size:11px;font-weight:500;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
-.pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
+.pc-cl{display:flex;flex-direction:column;gap:14px}
+.pc-cl-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:128px minmax(0,1fr) 128px;align-items:center;gap:10px;padding:8px 0;background:var(--pc-bg);border-bottom:1px solid var(--pc-edge)}
+.pc-cl-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:128px;white-space:nowrap}
+.pc-cl-nav:disabled{opacity:.4;cursor:default}
+.pc-cl-pick{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.pc-cl-pick .pc-select{font-size:14px;font-weight:600;max-width:100%;text-align:center}
+.pc-cl-pos{font-size:11px;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
+.pc-cl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pc-cl-title{display:flex;align-items:center;gap:8px}
+.pc-cl-title h2{margin:0;font-size:20px;font-weight:700;color:var(--pc-strong)}
+.pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 8px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
 .pc-cl-badge.plain{background:var(--pc-line);color:var(--pc-text)}
-.pc-cl-detail{background:var(--pc-card2);border-radius:12px;padding:18px 22px;min-width:0}
-.pc-cl-title{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.pc-cl-title h2{margin:0;font-size:24px;color:var(--pc-strong)}
-.pc-cl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--pc-line)}
-.pc-cl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pc-line);background:transparent;color:var(--pc-text);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.pc-cl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-cl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pc-line);background:transparent;color:var(--pc-text);border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer}
 .pc-cl-chip:hover{background:var(--pc-hover)}
 .pc-cl-chip.on{border-color:var(--brand-500,#5865f2);background:rgba(88,101,242,.15);color:var(--pc-strong)}
+.pc-cl-chip b{font-weight:600;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
 .pc-cl-cdot{width:7px;height:7px;border-radius:50%}
-.pc-cl-chip.new .pc-cl-cdot,.pc-cl-type.new::before{background:#4fb3ff}
-.pc-cl-chip.improved .pc-cl-cdot,.pc-cl-type.improved::before{background:#b69cff}
-.pc-cl-chip.fixed .pc-cl-cdot,.pc-cl-type.fixed::before{background:var(--status-positive,#23a55a)}
-.pc-cl-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--pc-line);font-size:14px;line-height:1.45}
-.pc-cl-row:last-child{border-bottom:0}
-.pc-cl-type{display:inline-flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:700;padding-top:2px}
-.pc-cl-type::before{content:"";width:7px;height:7px;border-radius:50%;margin-top:5px;flex:none}
-.pc-cl-type.new{color:#6cc1ff}.pc-cl-type.improved{color:#c3b0ff}.pc-cl-type.fixed{color:#5fd68c}
+.pc-cl-chip.new .pc-cl-cdot{background:#4fb3ff}
+.pc-cl-chip.improved .pc-cl-cdot{background:#b69cff}
+.pc-cl-chip.fixed .pc-cl-cdot{background:var(--status-positive,#23a55a)}
+.pc-cl-list{display:flex;flex-direction:column;background:var(--pc-card);border:1px solid var(--pc-edge);border-radius:12px;overflow:hidden}
+.pc-cl-row{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;gap:14px;padding:12px 16px;font-size:14px;line-height:1.5}
+.pc-cl-row+.pc-cl-row{border-top:1px solid var(--pc-edge)}
+.pc-cl-type{justify-self:start;min-width:72px;text-align:center;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:2px}
+.pc-cl-type.new{background:rgba(79,179,255,.16);color:#2f8fd8}
+.pc-cl-type.improved{background:rgba(182,156,255,.2);color:#7b5bd6}
+.pc-cl-type.fixed{background:rgba(35,165,90,.16);color:#1f8d4e}
+.theme-dark .pc-cl-type.new{color:#6cc1ff}.theme-dark .pc-cl-type.improved{color:#c3b0ff}.theme-dark .pc-cl-type.fixed{color:#5fd68c}
 .pc-sup-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px;background:var(--pc-card2);border-radius:12px;color:#ff6b9a}
 .pc-sup-card h2{margin:0;font-size:22px;color:var(--pc-strong)}
 .pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
@@ -1262,6 +1266,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.26.0", d: "2026-12-19", c: [
+    ["n", "Release notes have two buttons that never move, Older and Newer, with a version picker between them to jump to any version", "Les notes de version ont deux boutons qui ne bougent jamais, Plus ancienne et Plus récente, avec un sélecteur de version entre les deux pour aller à n'importe quelle version"],
+    ["i", "Release notes redesigned: one column, a tag per change and a kind filter only when a version has several kinds", "Notes de version repensées : une seule colonne, une étiquette par modification et un filtre par type seulement quand une version en compte plusieurs"]]},
   { v: "0.25.1", d: "2026-12-19", c: [
     ["i", "Cleaner alignment in every tab: settings sit in bordered blocks with one text scale, cards have a visible edge in light and dark, section titles share one style, and the history rows line up", "Alignement plus net dans tous les onglets : les réglages sont dans des blocs encadrés avec une seule échelle de texte, les cartes ont un contour visible en clair comme en sombre, les titres de section partagent un même style et les lignes de l'historique s'alignent"]]},
   { v: "0.25.0", d: "2026-12-19", c: [
@@ -3384,48 +3391,47 @@ module.exports = class VoiceRadar {
 
       const changelogView = () => {
         if (!CHANGELOG.some((c) => c.v === ui.clv)) ui.clv = CHANGELOG.some((c) => c.v === installed) ? installed : CHANGELOG[0].v;
-        const rail = h("nav", { class: "pc-cl-rail", "aria-label": t("cl.title") });
-        const detail = h("div", { class: "pc-cl-detail" });
+        const wrap = h("div", { class: "pc-cl" });
         const minorOf = (v) => v.split(".").slice(0, 2).join(".");
-        const select = (v) => { ui.clv = v; ui.clf = "all"; drawRail(); drawDetail(); detail.scrollTop = 0; };
-        const drawRail = () => {
-          rail.replaceChildren();
-          let last = "";
-          for (const c of CHANGELOG) {
-            if (minorOf(c.v) !== last) {
-              last = minorOf(c.v);
-              const n = CHANGELOG.filter((x) => minorOf(x.v) === last).length;
-              rail.append(h("div", { class: "pc-cl-group", textContent: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }));
-            }
-            const b = h("button", { class: `pc-cl-item${c.v === ui.clv ? " on" : ""}`, onclick: () => select(c.v) },
-              h("span", { class: "pc-cl-dot" }), h("span", { class: "pc-cl-v", textContent: `v${c.v}` }),
-              c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
-              h("span", { class: "pc-cl-n", textContent: String(c.c.length) }));
-            rail.append(b);
+        const idx = () => CHANGELOG.findIndex((x) => x.v === ui.clv);
+        const go = (i) => { if (i < 0 || i >= CHANGELOG.length) return; ui.clv = CHANGELOG[i].v; ui.clf = "all"; draw(); };
+        const draw = () => {
+          const i = idx(), c = CHANGELOG[i];
+          let filter = ui.clf ?? "all";
+          // the bar never moves: older on the left, newer on the right, the version picker between them
+          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= CHANGELOG.length - 1, title: CHANGELOG[i + 1] ? `v${CHANGELOG[i + 1].v}` : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
+          older.firstChild.style.transform = "rotate(180deg)";
+          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: CHANGELOG[i - 1] ? `v${CHANGELOG[i - 1].v}` : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
+          const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(CHANGELOG.findIndex((x) => x.v === pick.value)) });
+          let grp = null, last = "";
+          for (const x of CHANGELOG) {
+            if (minorOf(x.v) !== last) { last = minorOf(x.v); const n = CHANGELOG.filter((y) => minorOf(y.v) === last).length; grp = h("optgroup", { label: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }); pick.append(grp); }
+            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x === CHANGELOG[0] ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
           }
-        };
-        const drawDetail = () => {
-          const c = CHANGELOG.find((x) => x.v === ui.clv);
-          const filter = ui.clf ?? "all";
           const count = (k) => c.c.filter((x) => x[0] === k).length;
           const chips = h("div", { class: "pc-cl-chips" });
-          for (const k of ["all", "n", "i", "f"]) {
+          const kinds = ["n", "i", "f"].filter((k) => count(k));
+          if (kinds.length < 2) ui.clf = "all"; // a single kind needs no filter
+          filter = ui.clf ?? "all";
+          for (const k of kinds.length < 2 ? [] : ["all", ...kinds]) {
             const n = k === "all" ? c.c.length : count(k);
             if (k !== "all" && !n) continue;
-            chips.append(h("button", { class: `pc-cl-chip ${CL_TYPES[k] ?? "all"}${filter === k ? " on" : ""}`, onclick: () => { ui.clf = k; drawDetail(); } },
-              k === "all" ? null : h("span", { class: "pc-cl-cdot" }), t(`cl.${CL_TYPES[k] ?? "all"}`), h("span", { class: "pc-cl-n", textContent: String(n) })));
+            chips.append(h("button", { class: `pc-cl-chip ${CL_TYPES[k] ?? "all"}${filter === k ? " on" : ""}`, onclick: () => { ui.clf = k; draw(); } },
+              k === "all" ? null : h("span", { class: "pc-cl-cdot" }), t(`cl.${CL_TYPES[k] ?? "all"}`), h("b", { textContent: String(n) })));
           }
-          detail.replaceChildren(
-            h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
-              c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
-              c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
-            h("div", { class: "pc-desc", textContent: `${c.c.length === 1 ? t("cl.change") : t("cl.changes", { n: c.c.length })} · ${c.d}` }),
-            chips,
-            ...c.c.filter((x) => filter === "all" || x[0] === filter).map((x) =>
-              h("div", { class: "pc-cl-row" }, h("span", { class: `pc-cl-type ${CL_TYPES[x[0]]}`, textContent: t(`cl.${CL_TYPES[x[0]]}`) }), h("span", { class: "pc-cl-text", textContent: x[lang] }))));
+          wrap.replaceChildren(
+            h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${CHANGELOG.length}` })), newer),
+            h("div", { class: "pc-cl-head" },
+              h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
+                  c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
+                  c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
+                h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.change") : t("cl.changes", { n: c.c.length })}` })),
+              chips),
+            h("div", { class: "pc-cl-list" }, c.c.filter((x) => filter === "all" || x[0] === filter).map((x) =>
+              h("div", { class: "pc-cl-row" }, h("span", { class: `pc-cl-type ${CL_TYPES[x[0]]}`, textContent: t(`cl.${CL_TYPES[x[0]]}`) }), h("span", { textContent: x[lang] })))));
         };
-        drawRail(); drawDetail();
-        return h("div", { class: "pc-cl-wrap" }, rail, detail);
+        draw();
+        return wrap;
       };
 
       const supportView = () => h("div", { class: "pc-sup-card" },
