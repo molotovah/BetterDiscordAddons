@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.22.1
+ * @version 0.22.2
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1187,6 +1187,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.22.2", d: "2026-12-19", c: [
+    ["f", "Names missing from Discord's cache are now really fetched, so no ID is left in Activity", "Les noms absents du cache de Discord sont maintenant bien récupérés, plus aucun numéro ne reste dans Activité"]] },
   { v: "0.22.1", d: "2026-12-19", c: [
     ["f", "People Discord has not loaded no longer show as a number in Activity: their saved name is kept and missing names are fetched", "Les personnes que Discord n'a pas chargées ne s'affichent plus sous forme de numéro dans Activité : leur nom enregistré est conservé et les noms manquants sont récupérés"]] },
   { v: "0.22.0", d: "2026-12-19", c: [
@@ -2118,12 +2120,22 @@ module.exports = class VoiceRadar {
 
   /** Ask Discord for users missing from its cache, once each, then redraw so saved IDs turn into names. */
   resolveUsers(ids, done) {
-    const fetcher = (this.UserFetcher ??= BdApi.Webpack.getByKeys("getUser", "fetchProfile") ?? false);
+    // Discord's "fetch user by ID" helper has a minified export name: find it by what its code does
+    this.UserFetcher ??= (() => {
+      let fn = false;
+      BdApi.Webpack.getModule((m) => {
+        if (!m || (typeof m !== "object" && typeof m !== "function")) return false;
+        try { for (const k of Object.keys(m)) { const f = m[k]; if (typeof f === "function" && f.length === 1) { const src = String(f); if (src.length < 700 && src.includes("USER_UPDATE") && /\.USER\(\w+\)/.test(src) && src.includes("getUser")) { fn = f; return true; } } } } catch {}
+        return false;
+      });
+      return fn;
+    })();
+    const fetcher = this.UserFetcher;
     if (!fetcher) return;
     const todo = ids.filter((id) => /^\d{15,}$/.test(id) && !this.UserStore?.getUser(id) && !(this.userAsked ??= new Set()).has(id)).slice(0, 20);
     if (!todo.length) return;
     todo.forEach((id) => this.userAsked.add(id));
-    Promise.allSettled(todo.map((id) => fetcher.getUser(id))).then(() => done?.());
+    Promise.allSettled(todo.map((id) => fetcher(id))).then(() => done?.());
   }
 
   formatNames(ids) {
