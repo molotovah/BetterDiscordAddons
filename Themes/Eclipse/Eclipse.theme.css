@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.3.0
+ * @version 1.3.2
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -264,6 +264,11 @@
   --switch-background-selected-default: var(--eclipse-accent);
   --switch-background-selected-hover: var(--eclipse-accent-lo);
   --togglebutton-border-selected: var(--eclipse-accent);
+  /* BetterDiscord's own settings pages and BDFDB */
+  --bd-brand: var(--eclipse-accent);
+  --bd-brand-hover: var(--eclipse-accent-lo);
+  --bd-brand-active: var(--eclipse-accent-lo);
+  --bdfdb-blurple: var(--eclipse-accent);
   --mention-background: color-mix(in srgb, var(--eclipse-accent) 24%, transparent);
   --mention-foreground: var(--eclipse-link);
   --text-code-title: var(--eclipse-link);
@@ -448,6 +453,11 @@ section[class*="panels_"] {
 [class*="channelTextArea_"]:focus-within {
   border-color: var(--eclipse-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--eclipse-accent) 20%, transparent);
+}
+
+/* switches: Discord paints the "on" colour inline with its own blurple (#5865f2), which no variable reaches */
+[style*="background-color: rgb(88, 101, 242)"] {
+  background-color: var(--eclipse-accent) !important;
 }
 
 /* thin, quiet scrollbars */
