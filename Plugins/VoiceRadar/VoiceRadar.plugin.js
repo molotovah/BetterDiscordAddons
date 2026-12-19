@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.24.0
+ * @version 0.25.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -137,6 +137,9 @@ const I18N = {
     "stats.d.ofTheirs": "Of their voice time, with you",
     "stats.d.ofYours": "Of your time together",
     "stats.d.habits": "See habits",
+    "stats.d.sharedAvg": "Average shared session",
+    "stats.d.meet": "Where you meet",
+    "stats.d.meetVal": "{where} · {t}",
     "sec.data": "Backup",
     "data.desc": "Copy your followed channels and people to another PC, or restore them.",
     "data.export": "Export (copy)",
@@ -517,6 +520,9 @@ const I18N = {
     "stats.d.ofTheirs": "De son temps en vocal, avec toi",
     "stats.d.ofYours": "De ton temps ensemble",
     "stats.d.habits": "Voir ses habitudes",
+    "stats.d.sharedAvg": "Session commune moyenne",
+    "stats.d.meet": "Où vous vous retrouvez",
+    "stats.d.meetVal": "{where} · {t}",
     "sec.data": "Sauvegarde",
     "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
     "data.export": "Exporter (copier)",
@@ -1246,6 +1252,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.25.0", d: "2026-12-19", c: [
+    ["n", "Time with you now keeps where you were together: the average shared session and the channel where you meet most, per person (counted from this update on)", "Temps avec toi garde maintenant où vous étiez ensemble : la session commune moyenne et le salon où vous vous retrouvez le plus, par personne (compté à partir de cette mise à jour)"]]},
   { v: "0.24.0", d: "2026-12-19", c: [
     ["i", "In Overview, a person now opens facts that the ranking does not show: share of joins, time in voice, average session, favourite channel and last seen; or, under Time with you, the share of their voice time and of your time together", "Dans Aperçu, une personne ouvre maintenant des informations que le classement n'affiche pas : part des connexions, temps en vocal, session moyenne, salon préféré et dernière connexion ; ou, sous Temps avec toi, la part de son temps en vocal et de ton temps ensemble"],
     ["i", "The weekday and hour map stays in Habits, one click away", "La carte jours et heures reste dans Habitudes, à un clic"]]},
@@ -1345,6 +1353,8 @@ module.exports = class VoiceRadar {
     this.stats.byDay ??= Array(7).fill(0);
     this.stats.time ??= { ms: 0, n: 0 };
     this.stats.together ??= {};
+    this.stats.togetherBy ??= {}; // userId -> channelId -> ms spent together there
+    this.stats.togetherN ??= {}; // userId -> number of shared sessions
     this.digest = load("digest") ?? null; // stats snapshot taken at the last activity summary
 
     // migrate settings from older versions
@@ -1364,7 +1374,7 @@ module.exports = class VoiceRadar {
   }
 
   emptyStats() {
-    return { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: {} };
+    return { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: {}, togetherBy: {}, togetherN: {} };
   }
 
   newChannelRule(extra = {}) {
@@ -1470,6 +1480,7 @@ module.exports = class VoiceRadar {
     this.seedSquads();
     this.sessions = new Map(); // userId -> { cid, start } for people we watch, to measure voice sessions
     this.togetherSince = new Map(); // userId -> timestamp since they share my voice channel
+    this.togetherIn = new Map(); // userId -> the channel we share
     this.syncTogether();
     this.handler = ({ voiceStates }) => {
       if (!voiceStates?.length) return;
@@ -1770,6 +1781,16 @@ module.exports = class VoiceRadar {
     return dur;
   }
 
+  /** Add one shared session (`ms` long, in channel `cid`) to the "time with you" figures. */
+  bankTogether(uid, ms, cid) {
+    if (ms < 2000) return;
+    const st = this.stats;
+    st.together[uid] = (st.together[uid] ?? 0) + ms;
+    st.togetherN[uid] = (st.togetherN[uid] ?? 0) + 1;
+    if (cid) { const by = (st.togetherBy[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
+    this.saveStats();
+  }
+
   /** Time spent in the same voice channel as me, for the people I follow. */
   syncTogether() {
     const me = this.UserStore?.getCurrentUser()?.id;
@@ -1778,12 +1799,12 @@ module.exports = class VoiceRadar {
     for (const [uid, since] of [...this.togetherSince]) {
       if (mine && this.current.get(uid) === mine) continue;
       this.togetherSince.delete(uid);
-      const ms = now - since;
-      if (ms >= 2000) { this.stats.together[uid] = (this.stats.together[uid] ?? 0) + ms; this.saveStats(); }
+      this.bankTogether(uid, now - since, this.togetherIn.get(uid));
+      this.togetherIn.delete(uid);
     }
     if (!mine) return;
     for (const [uid, cid] of this.current) {
-      if (uid !== me && cid === mine && !this.togetherSince.has(uid) && this.isTracked(uid)) this.togetherSince.set(uid, now);
+      if (uid !== me && cid === mine && !this.togetherSince.has(uid) && this.isTracked(uid)) { this.togetherSince.set(uid, now); this.togetherIn.set(uid, cid); }
     }
   }
 
@@ -3240,9 +3261,12 @@ module.exports = class VoiceRadar {
           else { const last = this.lastSeen(this.habits.users[id]) ?? this.history.find((e) => e.uid === id && !e.squad && e.type !== "absence")?.ts; if (last) row(t("stats.d.last"), this.agoText(last)); }
         } else {
           const ms = st.together[id] ?? 0, all = Object.values(st.together).reduce((n, x) => n + x, 0);
-          if (o?.ms) row(t("stats.d.ofTheirs"), pct(ms, o.ms));
+          if (o?.ms && ms <= o.ms) row(t("stats.d.ofTheirs"), pct(ms, o.ms)); // the two clocks start at different times: skip an impossible share
           if (all) row(t("stats.d.ofYours"), pct(ms, all));
           if (o?.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
+          if (st.togetherN[id]) row(t("stats.d.sharedAvg"), this.fmtDur(ms / st.togetherN[id]));
+          const meet = Object.entries(st.togetherBy[id] ?? {}).sort(([, a], [, b]) => b - a)[0];
+          if (meet) row(t("stats.d.meet"), t("stats.d.meetVal", { where: this.channelWhere(meet[0]), t: this.fmtDur(meet[1]) }));
         }
         const go = btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id, o?.name); openRows.add(`h${id}`); ui.hFew = true; this.refreshModal?.(); });
         return [kv.length ? h("div", { class: "pc-kv" }, kv) : null, this.isTracked(id) ? h("div", {}, go) : null].filter(Boolean);
