@@ -40,7 +40,8 @@
     hab.users[uid] = { name: users[uid].globalName, since: Date.now() - 45 * 864e5, total, slots, last: {}, lastSeen: Date.now() - 3600e3, lastLeft: Date.now() - (2 + i * 5) * 3600e3 };
   });
   hab.users[uids[2]] = { name: users[uids[2]].globalName, since: Date.now() - 20 * 864e5, total: 2, slots: { "2-21": 1, "6-22": 1 }, last: {}, lastSeen: Date.now() - 26 * 3600e3, lastLeft: Date.now() - 25 * 3600e3 };
-  hab.users[uids[5]].total = 3; hab.users[uids[5]].slots = { "3-21": 2, "5-22": 1 };
+  // Sable is usually here on Thursdays around 20:00 (the clock reads Thursday 21:30) and has not shown up: the "later than usual" badge
+  hab.users[uids[5]] = { name: users[uids[5]].globalName, since: Date.now() - 45 * 864e5, total: 9, slots: { "4-20": 6, "5-21": 3 }, last: {}, lastSeen: Date.now() - 27 * 3600e3, lastLeft: Date.now() - 26 * 3600e3 };
   inst.habits = hab;
   // who is in voice right now, and since when (people already there at start-up have no start time)
   inst.voiceSince = new Map([[uids[0], Date.now() - 42 * 60e3], [uids[2], Date.now() - 9 * 60e3], [uids[1], Date.now() - 75 * 60e3], [uids[3], null], [uids[4], Date.now() - 20 * 60e3]]);
@@ -57,6 +58,18 @@
   st.togetherN = { [uids[1]]: 14, [uids[3]]: 11, [uids[2]]: 6 };
   st.togetherBy = { [uids[1]]: { [chanList[2][0]]: 3600e3 * 16, [chanList[1][0]]: 3600e3 * 6 }, [uids[3]]: { [chanList[2][0]]: 3600e3 * 13, [chanList[0][0]]: 3600e3 * 4 }, [uids[2]]: { [chanList[0][0]]: 3600e3 * 9 } };
   inst.stats = st;
+  // long-term record: 90 days, one person getting busier and one fading out
+  const trends = { days: {} };
+  for (let i = 89; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 864e5), key = inst.dayKey(d.getTime());
+    const wk = d.getDay() === 5 || d.getDay() === 6 ? 1.8 : 1, day = { j: 0, ms: 0, u: {} };
+    [[0, 1], [1, i < 20 ? 0.3 : 1.4], [2, 0.6], [3, i < 20 ? 2.2 : 0.8], [4, 0.7]].forEach(([n, w], k) => {
+      const j = Math.round(wk * w * (0.5 + rnd() * 1.6));
+      if (j) { day.u[uids[n]] = [j, j * (35 + Math.round(rnd() * 70)) * 60e3]; day.j += j; day.ms += day.u[uids[n]][1]; }
+    });
+    trends.days[key] = day;
+  }
+  inst.trends = trends;
 
   const ev = (mins, uid, cid, type, dur) => ({ ts: Date.now() - mins * 60e3, uid, name: users[uid].globalName, cid, channel: channels[cid].name, guild: guilds[channels[cid].guild_id].name, type, dur });
   inst.history = [ev(4, uids[2], chanList[0][0], "join"), ev(11, uids[4], chanList[2][0], "join"), ev(18, uids[3], chanList[2][0], "join"),

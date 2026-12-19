@@ -10,10 +10,12 @@ Radar button (top bar) ......... opens the window on the last tab you used
 |   +- In voice now ........... Join / Join muted: jumps to the channel in Discord
 |   +- Filters ................ All / Squads / People / Channels (and a search when the list is long)
 |   +- New squad .............. creates a squad and opens its row
+|   +- Import squad ........... opens a box: paste a share code, Import creates the squad
 |   +- Row (click) ............ unfolds its settings in place; click again to fold
 |   |   +- Message icon ....... opens the private conversation in Discord
 |   |   +- See habits ......... (person) goes to Habits with that person opened
 |   |   +- Switch (squads) .... turns the whole squad on or off
+|   |   +- Copy share code .... (squad) puts its code in the clipboard
 |   |   +- Alert chips ........ Connections / Disconnections for this row
 |   |   +- Remove ............. removes a person or channel at once; a squad asks to confirm
 |   +- Show all N ............. a group shows 6 cards; this opens the rest
@@ -23,6 +25,7 @@ Radar button (top bar) ......... opens the window on the last tab you used
 |   |   +- Person (click) ..... facts that the ranking does not show
 |   |   |   +- See habits ..... goes to Habits with that person opened
 |   |   +- Reset .............. restarts the statistics
+|   +- Trends ................. Weeks / Months switch, nothing else to click
 |   +- Habits
 |   |   +- Person (click) ..... weekday and hour map
 |   |   +- Open in Following .. (followed person) goes to Following with the row opened

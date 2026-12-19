@@ -25,6 +25,10 @@ Open the row to set:
 | **Sound** | A custom sound for this squad |
 | **Members** | The people in the squad. Add by name or ID, or from your followed list; remove with the cross |
 
+## Share a squad
+
+Open a squad and press **Copy share code**. Send the code (a line starting with `VR1:`) to a friend in any chat. They press **Import squad** in Following, paste it and press **Import**: they get the same members, name, colour and rules. The code holds no account information, only user IDs, and the importer checks everything it contains.
+
 ## How the count works
 
 With *in the same channel*, three of your four squad members in the same voice channel triggers the alert (if *Alert from* is 3). With *on the same server*, members in different channels of one server count together.

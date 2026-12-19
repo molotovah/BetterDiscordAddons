@@ -1,4 +1,4 @@
-# Activity: statistics, habits and history
+# Activity: statistics, trends, habits and history
 
 The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
 
@@ -15,6 +15,16 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 
 ![A person opened in each ranking](../screenshots/voiceradar-activity-person.png)
 
+## Trends
+
+![Trends](../screenshots/voiceradar-trends.png)
+
+A long-term record, kept for up to a year (one small entry per day, only on your PC). It starts when you update to 0.30.0, so give it a few days.
+
+- Switch between **Weeks** and **Months**: the last twelve of each, with joins as bars and the current period highlighted.
+- Three figures compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one): joins, time in voice and people.
+- **More active** and **Less active** list the people whose joins changed the most.
+
 ## Habits
 
 ![Habits](../screenshots/voiceradar-habits.png)
@@ -24,6 +34,9 @@ VoiceRadar learns when your followed people and squad members usually join voice
 - **Now and soon** shows who is in voice right now (where, and for how long), then who is expected in the next two hours.
 - **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
 - Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and, on click, a one-line summary ("Usually 19-22h, mostly Fri, Sat") with the **weekday × hour heatmap**.
+- Each card explains itself: open it to see why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
+- **Later than usual** appears when someone is normally in voice around now and has not shown up yet, with the hour they were expected.
+- **More active** or **Less active** compares the last 14 days with the 14 before (from the Trends record, so it needs a month of data).
 - Cards are sorted: in voice first, then expected, then most recently seen.
 - **Flag unusual times** puts an *unusual* badge on a join that happens at a rare time.
 - A person needs **5 observed joins** before the model gives a forecast; until then the person sits in the folded **Not enough data yet** list, with the last time they were seen.

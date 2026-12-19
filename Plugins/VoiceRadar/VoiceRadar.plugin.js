@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.29.1
+ * @version 0.30.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -194,6 +194,36 @@ const I18N = {
     "cl.news": "{n} new features",
     "cl.newsOne": "1 new feature",
     "cl.onlyNew": "Only new features are listed here.",
+    "act.trends": "Trends",
+    "tr.weeks": "Weeks",
+    "tr.months": "Months",
+    "tr.joinsWeek": "Joins this week",
+    "tr.joinsMonth": "Joins this month",
+    "tr.people": "People",
+    "tr.new": "new",
+    "tr.tip": "{j} joins, {time}",
+    "tr.chartWeeks": "Joins per week, last 12 weeks",
+    "tr.chartMonths": "Joins per month, last 12 months",
+    "tr.up": "More active than the same stretch before",
+    "tr.down": "Less active than the same stretch before",
+    "tr.none": "Nothing to note yet.",
+    "tr.since": "Kept since {date} ({n} days with activity), for up to a year.",
+    "tr.collecting": "Collecting from today.",
+    "tr.empty": "The long-term record fills in as people join voice. Come back in a few days.",
+    "habits.late": "Later than usual",
+    "habits.lateDesc": "Usually here around {hour}, not seen yet",
+    "habits.why": "{day} {hour}: present {n} weeks out of {weeks}",
+    "habits.moreActive": "More active",
+    "habits.lessActive": "Less active",
+    "habits.shiftUp": "More active lately: {cur} joins in 14 days, {prev} in the 14 before",
+    "habits.shiftDown": "Less active lately: {cur} joins in 14 days, {prev} in the 14 before",
+    "squads.share": "Copy share code",
+    "squads.shared": "Share code copied: send it to a friend",
+    "squads.import": "Import squad",
+    "squads.importPh": "Paste a squad share code",
+    "squads.importGo": "Import",
+    "squads.importOk": "Squad \"{name}\" imported",
+    "squads.importBad": "This is not a valid share code",
     "goto.follow": "Open in Following",
     "list.showAll": "Show all {n}",
     "list.showLess": "Show less",
@@ -578,6 +608,36 @@ const I18N = {
     "cl.news": "{n} nouveautés",
     "cl.newsOne": "1 nouveauté",
     "cl.onlyNew": "Seules les nouveautés sont listées ici.",
+    "act.trends": "Tendances",
+    "tr.weeks": "Semaines",
+    "tr.months": "Mois",
+    "tr.joinsWeek": "Connexions cette semaine",
+    "tr.joinsMonth": "Connexions ce mois-ci",
+    "tr.people": "Personnes",
+    "tr.new": "nouveau",
+    "tr.tip": "{j} connexions, {time}",
+    "tr.chartWeeks": "Connexions par semaine, 12 dernières semaines",
+    "tr.chartMonths": "Connexions par mois, 12 derniers mois",
+    "tr.up": "Plus actives que sur la même durée avant",
+    "tr.down": "Moins actives que sur la même durée avant",
+    "tr.none": "Rien à signaler pour l'instant.",
+    "tr.since": "Conservé depuis le {date} ({n} jours avec activité), jusqu'à un an.",
+    "tr.collecting": "Collecte à partir d'aujourd'hui.",
+    "tr.empty": "L'historique long terme se remplit au fil des connexions. Reviens dans quelques jours.",
+    "habits.late": "Plus tard que d'habitude",
+    "habits.lateDesc": "D'habitude là vers {hour}, pas encore vu",
+    "habits.why": "{day} {hour} : présent {n} semaines sur {weeks}",
+    "habits.moreActive": "Plus active",
+    "habits.lessActive": "Moins active",
+    "habits.shiftUp": "Plus active ces derniers temps : {cur} connexions en 14 jours, {prev} les 14 jours d'avant",
+    "habits.shiftDown": "Moins active ces derniers temps : {cur} connexions en 14 jours, {prev} les 14 jours d'avant",
+    "squads.share": "Copier le code de partage",
+    "squads.shared": "Code de partage copié : envoie-le à un ami",
+    "squads.import": "Importer un groupe",
+    "squads.importPh": "Colle un code de partage de groupe",
+    "squads.importGo": "Importer",
+    "squads.importOk": "Groupe « {name} » importé",
+    "squads.importBad": "Ce code de partage n'est pas valide",
     "goto.follow": "Voir dans Suivi",
     "list.showAll": "Tout afficher ({n})",
     "list.showLess": "Réduire",
@@ -1031,6 +1091,8 @@ const CSS = `
 .pc-list-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-list-head:first-child{margin-top:0}
 .pc-more{grid-column:1/-1;display:flex;justify-content:center}
+.pc-import{margin:-4px 0 4px}
+.pc-sect-stack{display:flex;flex-direction:column;gap:14px}
 .pc-filters .pc-find{flex:0 1 240px;min-width:150px}
 .pc-live-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px 16px}
 .pc-live-strip .pc-sect-title{grid-column:1/-1}
@@ -1260,6 +1322,10 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.30.0", d: "2026-12-19", c: [
+    ["n", "New Trends tab in Activity: a record kept for up to a year, with joins and time in voice by week or by month, a comparison with the previous period and the people who became more or less active", "Nouvel onglet Tendances dans Activité : un historique conservé jusqu'à un an, avec connexions et temps en vocal par semaine ou par mois, la comparaison avec la période précédente et les personnes devenues plus ou moins actives"],
+    ["n", "Share a squad with a friend: copy its share code, and import a code someone sent you from Following", "Partage un groupe avec un ami : copie son code de partage, et importe depuis Suivi un code qu'on t'a envoyé"],
+    ["n", "Finer forecasts in Habits: why a time is expected (present 5 weeks out of 7), a Later than usual badge when someone has not shown up at their usual hour, and a More or Less active badge from the last 14 days", "Prévisions plus fines dans Habitudes : pourquoi une heure est attendue (présent 5 semaines sur 7), un badge Plus tard que d'habitude quand quelqu'un n'est pas venu à son heure habituelle, et un badge Plus ou Moins active selon les 14 derniers jours"]]},
   { v: "0.29.1", d: "2026-12-19", c: [
     ["i", "Release notes have no hole between versions: a release without a new feature is folded into the entry before it (for example v0.25.0 to v0.28.0)", "Les notes de version n'ont plus de trou entre les versions : une version sans nouveauté est regroupée avec l'entrée précédente (par exemple v0.25.0 à v0.28.0)"]]},
   { v: "0.29.0", d: "2026-12-19", c: [
@@ -1383,6 +1449,8 @@ module.exports = class VoiceRadar {
     this.stats.togetherBy ??= {}; // userId -> channelId -> ms spent together there
     this.stats.togetherN ??= {}; // userId -> number of shared sessions
     this.digest = load("digest") ?? null; // stats snapshot taken at the last activity summary
+    this.trends = load("trends") ?? { days: {} }; // one small record per day, kept for a year: { "2026-12-19": { j: joins, ms: time in voice, u: { userId: [joins, ms] } } }
+    this.trends.days ??= {};
 
     // migrate settings from older versions
     if (!load("cfg")) {
@@ -1430,7 +1498,7 @@ module.exports = class VoiceRadar {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
-    for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest }[key]);
+    for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest, trends: this.trends }[key]);
     this.dirty.clear();
   }
 
@@ -1785,12 +1853,33 @@ module.exports = class VoiceRadar {
     return c;
   }
 
+  /** Local date key "YYYY-MM-DD" of a timestamp. */
+  dayKey(ts = Date.now()) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  /** Add to today's long-term record: field 0 = joins, 1 = time in voice (ms). Records older than a year are dropped. */
+  bumpTrend(uid, field, amount) {
+    const days = this.trends.days, key = this.dayKey();
+    if (!days[key]) {
+      days[key] = { j: 0, ms: 0, u: {} };
+      const keep = Object.keys(days).sort().slice(-400);
+      for (const k of Object.keys(days)) if (!keep.includes(k)) delete days[k];
+    }
+    const day = days[key];
+    if (field === 0) day.j += amount; else day.ms += amount;
+    (day.u[uid] ??= [0, 0])[field] += amount;
+    this.dirty.add("trends");
+    this.scheduleFlush();
+  }
+
   /** Cumulative counters behind the Statistics card. */
   recordStats(uid, channelId, type) {
     const st = this.stats;
     this.statUser(uid)[type]++;
     this.statChannel(channelId)[type]++;
-    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; }
+    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; this.bumpTrend(uid, 0, 1); }
     this.saveStats();
   }
 
@@ -1818,6 +1907,7 @@ module.exports = class VoiceRadar {
     st.time.ms += dur; st.time.n++;
     this.statUser(uid).ms += dur;
     this.statChannel(cid).ms += dur;
+    this.bumpTrend(uid, 1, dur);
     this.saveStats();
     return dur;
   }
@@ -2260,8 +2350,35 @@ module.exports = class VoiceRadar {
     const days = this.habitDays(u), now = Date.now();
     for (let k = 0; k < 168; k++) {
       const at = new Date(now + k * 3600000), pr = this.slotProb(u, days, at.getDay(), at.getHours());
-      if (pr != null && pr >= 0.35) return { at, pct: Math.round(pr * 100) };
+      if (pr != null && pr >= 0.35) return { at, pct: Math.round(pr * 100), n: u.slots[`${at.getDay()}-${at.getHours()}`] ?? 0, weeks: days[at.getDay()] };
     }
+    return null;
+  }
+
+  /** A person who is usually in voice around now but has not shown up: the hour (0-23) they were expected, or null. */
+  lateHour(uid, u) {
+    if (!u || this.current.has(uid) || !this.isTracked(uid)) return null;
+    const days = this.habitDays(u), now = new Date();
+    for (let k = 1; k <= 2; k++) {
+      const at = new Date(now.getTime() - k * 3600000), pr = this.slotProb(u, days, at.getDay(), at.getHours());
+      const slotStart = new Date(at).setMinutes(0, 0, 0);
+      if (pr != null && pr >= 0.5 && (this.lastSeen(u) ?? 0) < slotStart) return at.getHours();
+    }
+    return null;
+  }
+
+  /** Joins in the last 14 days against the 14 before, from the long-term record; null while there is too little to compare. */
+  activityShift(uid) {
+    const keys = Object.keys(this.trends.days).sort();
+    if (!keys.length || (Date.now() - new Date(`${keys[0]}T00:00:00`).getTime()) / 864e5 < 28) return null;
+    let cur = 0, prev = 0;
+    for (let i = 0; i < 28; i++) {
+      const n = this.trends.days[this.dayKey(Date.now() - i * 864e5)]?.u?.[uid]?.[0] ?? 0;
+      if (i < 14) cur += n; else prev += n;
+    }
+    if (cur + prev < 4) return null;
+    if (cur >= prev * 1.5 + 1) return { dir: "up", cur, prev };
+    if (cur <= prev * 0.5 - 1) return { dir: "down", cur, prev };
     return null;
   }
 
@@ -2634,6 +2751,32 @@ module.exports = class VoiceRadar {
     this.save();
     this.seedSquads();
     return id;
+  }
+
+  /** A squad as a short text code that can be pasted in any chat: "VR1:" + base64 of its settings. */
+  squadCode(sq) {
+    const data = { n: sq.name, c: sq.color, m: sq.members, p: sq.minPresent, s: sq.scope ?? "channel", v: !!sq.vip };
+    return `VR1:${btoa(unescape(encodeURIComponent(JSON.stringify(data))))}`;
+  }
+
+  /** Create a squad from a share code. Returns the new squad id, or null when the code is not valid. Everything is checked: a code is text from someone else. */
+  importSquad(code) {
+    try {
+      const m = /^VR1:([A-Za-z0-9+/=]+)$/.exec(String(code).trim());
+      if (!m) return null;
+      const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      const members = [...new Set(Array.isArray(d.m) ? d.m.filter((x) => /^\d{15,22}$/.test(x)) : [])].slice(0, 50);
+      if (!members.length) return null;
+      const id = this.createSquad(members), sq = this.cfg.squads[id];
+      if (typeof d.n === "string" && d.n.trim()) sq.name = d.n.trim().slice(0, 32);
+      if (SQUAD_COLORS.includes(d.c)) sq.color = d.c;
+      sq.minPresent = Math.min(Math.max(2, Number(d.p) | 0 || 2), Math.max(2, members.length));
+      if (d.s === "guild") sq.scope = "guild";
+      sq.vip = d.v === true;
+      this.save();
+      this.seedSquads();
+      return id;
+    } catch { return null; }
   }
 
   patchChannelMenu(tree, props) {
@@ -3403,6 +3546,72 @@ module.exports = class VoiceRadar {
           : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
     };
 
+    // ── trends: the long-term record, by week or by month ──
+    const trendsHost = h("div", { class: "pc-host" });
+    const renderTrends = () => {
+      ui.trp ??= "weeks";
+      const days = this.trends.days, keys = Object.keys(days).sort();
+      const byWeek = ui.trp === "weeks";
+      const mon = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+      // twelve buckets, the last one being the current week or month
+      const buckets = [];
+      const now = new Date();
+      for (let i = 11; i >= 0; i--) {
+        const from = byWeek ? new Date(mon(now).getTime() - i * 7 * 864e5) : new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const to = byWeek ? new Date(from.getTime() + 7 * 864e5) : new Date(from.getFullYear(), from.getMonth() + 1, 1);
+        buckets.push({ from, to, j: 0, ms: 0, u: {} });
+      }
+      for (const k of keys) {
+        const at = new Date(`${k}T12:00:00`).getTime(), b = buckets.find((x) => at >= x.from.getTime() && at < x.to.getTime());
+        if (!b) continue;
+        b.j += days[k].j; b.ms += days[k].ms;
+        for (const [uid, [j, ms]] of Object.entries(days[k].u ?? {})) { const o = (b.u[uid] ??= [0, 0]); o[0] += j; o[1] += ms; }
+      }
+      const cur = buckets[11];
+      // the current period is not over: compare it with the same stretch of the one before, not with all of it
+      const cut = buckets[10].from.getTime() + (now.getTime() - cur.from.getTime());
+      const prev = { j: 0, ms: 0, u: {} };
+      for (const k of keys) {
+        const at = new Date(`${k}T12:00:00`).getTime();
+        if (at < buckets[10].from.getTime() || at >= Math.min(cut, buckets[10].to.getTime())) continue;
+        prev.j += days[k].j; prev.ms += days[k].ms;
+        for (const [uid, [j, ms]] of Object.entries(days[k].u ?? {})) { const o = (prev.u[uid] ??= [0, 0]); o[0] += j; o[1] += ms; }
+      }
+      const label = (b) => byWeek ? new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" }).format(b.from) : new Intl.DateTimeFormat(this.lang(), { month: "short" }).format(b.from);
+      const delta = (a, b) => (!b ? (a ? t("tr.new") : "") : `${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}%`);
+      const kpi = (value, name, d) => h("div", { class: "pc-kpi" }, h("b", { textContent: String(value) }), h("span", { textContent: d ? `${name} · ${d}` : name }));
+      const people = Object.keys(cur.u).length;
+      const max = Math.max(1, ...buckets.map((b) => b.j));
+      const bars = h("div", { class: "pc-bars" }, buckets.map((b, i) => {
+        const bar = h("div", { class: `pc-bar${i === 11 ? " peak" : ""}`, title: `${label(b)}: ${t("tr.tip", { j: b.j, time: this.fmtDur(b.ms) })}` });
+        bar.style.height = b.j ? `${Math.max(6, Math.round((b.j / max) * 100))}%` : "2px";
+        return h("div", { class: "pc-bar-col" }, bar);
+      }));
+      const axis = h("div", { class: "pc-axis" }, buckets.map((b, i) => h("span", { textContent: i % 3 === 0 || i === 11 ? label(b) : "" })));
+      // who changed most against the previous period
+      const ids = new Set([...Object.keys(cur.u), ...Object.keys(prev.u)]);
+      const moves = [...ids].map((id) => ({ id, a: cur.u[id]?.[0] ?? 0, b: prev.u[id]?.[0] ?? 0 })).map((m) => ({ ...m, d: m.a - m.b }));
+      const mover = (m) => h("div", { class: "pc-stat-row" }, avatarEl(m.id, "pc-avatar", 28), h("span", { class: "pc-grow", textContent: this.userName(m.id) }), h("b", { textContent: `${m.d > 0 ? "+" : ""}${m.d}` }), h("span", { class: "pc-desc", textContent: `${m.b} → ${m.a}` }));
+      const ups = moves.filter((m) => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 3), downs = moves.filter((m) => m.d < 0).sort((a, b) => a.d - b.d).slice(0, 3);
+      const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
+      this.resolveUsers([...ids], () => renderTrends());
+      const since = keys[0] ? new Date(`${keys[0]}T12:00:00`) : null;
+      const empty = !keys.length;
+      trendsHost.replaceChildren(
+        h("div", { class: "pc-sec-head" },
+          h("div", { class: "pc-desc", textContent: since ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(since), n: keys.length }) : t("tr.collecting") }),
+          seg({ weeks: t("tr.weeks"), months: t("tr.months") }, ui.trp, (v) => { ui.trp = v; renderTrends(); })),
+        empty ? h("div", { class: "pc-empty", textContent: t("tr.empty") }) : h("div", { class: "pc-sect-stack" },
+          h("div", { class: "pc-kpis" },
+            kpi(cur.j, t(byWeek ? "tr.joinsWeek" : "tr.joinsMonth"), delta(cur.j, prev.j)),
+            kpi(this.fmtDur(cur.ms), t("stats.time"), delta(cur.ms, prev.ms)),
+            kpi(people, t("tr.people"), delta(people, Object.keys(prev.u).length))),
+          section(t(byWeek ? "tr.chartWeeks" : "tr.chartMonths"), h("div", { class: "pc-chart" }, bars, axis)),
+          h("div", { class: "pc-cols" },
+            section(t("tr.up"), ...(ups.length ? ups.map(mover) : [h("div", { class: "pc-desc", textContent: t("tr.none") })])),
+            section(t("tr.down"), ...(downs.length ? downs.map(mover) : [h("div", { class: "pc-desc", textContent: t("tr.none") })])))));
+    };
+
     // ── about: release notes, support, credits and license ──
     const link = (label, href, cls = "") => h("a", { class: `pc-btn ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
     const aboutView = () => {
@@ -3612,7 +3821,10 @@ module.exports = class VoiceRadar {
           members,
           addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); renderFollow(); }, (q) => searchUsers(q).filter((i) => !sq.members.includes(i.id))),
           ...(followed.length ? [h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); renderFollow(); }))] : []),
-          h("div", { class: "pc-li-foot" }, h("span"), del)],
+          h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
+            try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
+            catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
+          }), del)],
       });
       liveFns.push(updateLive);
       updateLive();
@@ -3660,6 +3872,7 @@ module.exports = class VoiceRadar {
           t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))),
         h("span", { class: "pc-grow" }),
         total > 6 || ui.q ? followSearch : null,
+        btn(t("squads.import"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderFollow(); if (ui.impOpen) followHost.querySelector(".pc-import input")?.focus(); }),
         btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); openRows.add(`s${id}`); ui.filter = "squads"; renderFollow(); }));
       followHost.replaceChildren(
         h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)),
@@ -3672,7 +3885,19 @@ module.exports = class VoiceRadar {
           ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) })))));
         return;
       }
-      followHost.append(filters, listHost);
+      followHost.append(filters);
+      if (ui.impOpen) {
+        const input = h("input", { class: "pc-input", placeholder: t("squads.importPh"), autocomplete: "off", spellcheck: false });
+        const go = () => {
+          const id = this.importSquad(input.value);
+          if (!id) return BdApi.UI.showToast(t("squads.importBad"), { type: "error" });
+          BdApi.UI.showToast(t("squads.importOk", { name: this.cfg.squads[id].name }), { type: "success" });
+          ui.impOpen = false; ui.filter = "squads"; openRows.add(`s${id}`); renderFollow();
+        };
+        input.onkeydown = (e) => { if (e.key === "Enter") go(); };
+        followHost.append(h("div", { class: "pc-import pc-sub" }, h("div", { class: "pc-grow" }, input), btn(t("squads.importGo"), "", go)));
+      }
+      followHost.append(listHost);
       renderList();
     };
     // the list is redrawn on its own while typing, so the search box keeps its focus
@@ -3748,16 +3973,23 @@ module.exports = class VoiceRadar {
         const inVoice = this.current.has(uid);
         const days = u ? this.habitDays(u) : null;
         const pNow = u && days ? this.slotProb(u, days, now.getDay(), now.getHours()) : null;
-        const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
+        const late = u ? this.lateHour(uid, u) : null;
+        const shift = u && ready(uid) ? this.activityShift(uid) : null;
+        const badge = inVoice ? h("span", { class: "pc-badge ok", textContent: t("habits.inVoice") }) : late != null ? h("span", { class: "pc-badge warn", textContent: t("habits.late") }) : (pNow != null && pNow >= 0.5 ? h("span", { class: "pc-badge soft", textContent: t("habits.expected") }) : null);
+        const shiftBadge = shift ? h("span", { class: `pc-badge ${shift.dir === "up" ? "ok" : "warn"}`, textContent: t(shift.dir === "up" ? "habits.moreActive" : "habits.lessActive") }) : null;
         const nx = u && ready(uid) && !inVoice ? this.nextLikely(u) : null;
         const lines = [h("div", { textContent: inVoice ? liveText(uid) : seenText(u) })];
         if (nx) lines.push(h("div", { textContent: t("habits.next", { when: whenText(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) }));
         else if (ready(uid)) lines.push(h("div", { textContent: habitMeta(u) }));
+        if (late != null) lines.push(h("div", { textContent: t("habits.lateDesc", { hour: hourLabel(late) }) }));
         const meta = h("div", { style: "min-width:0" }, lines);
         const body = [h("div", { class: "pc-desc", textContent: habitMeta(u) }), ...habitBody(u)];
+        // why the forecast says so, and what changed lately
+        if (nx) body.splice(1, 0, h("div", { class: "pc-desc", textContent: t("habits.why", { day: dayName(nx.at.getDay()), hour: hourLabel(nx.at.getHours()), n: nx.n, weeks: nx.weeks }) }));
+        if (shift) body.splice(1, 0, h("div", { class: "pc-desc", textContent: t(shift.dir === "up" ? "habits.shiftUp" : "habits.shiftDown", { cur: shift.cur, prev: shift.prev }) }));
         // a followed person can be edited in one click from here, the way Following leads to Habits
         if (cfg.users[uid]) body.push(h("div", { class: "pc-li-foot" }, h("span"), btn(t("goto.follow"), "ghost sm", () => { ui.filter = "users"; ui.q = ""; openRows.add(`u${uid}`); this.modalTab = "follow"; this.refreshModal?.(); })));
-        return li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid, u?.name), badge], meta, body });
+        return li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid, u?.name), badge, shiftBadge], meta, body });
       };
       const list = h("div", { class: "pc-list grid" }, shown.filter(ready).map(card));
       const fewIds = shown.filter((uid) => !ready(uid));
@@ -3801,9 +4033,9 @@ module.exports = class VoiceRadar {
 
     // ── activity: overview, habits and history behind one switcher ──
     const activityView = () => {
-      const subs = { overview: statsHost, habits: habitsHost, history: historyHost };
+      const subs = { overview: statsHost, trends: trendsHost, habits: habitsHost, history: historyHost };
       const holder = h("div", { class: "pc-act-body" }, subs[ui.act]);
-      const nav = seg({ overview: t("act.overview"), habits: t("act.habits"), history: t("act.history") }, ui.act, (v) => { ui.act = v; holder.replaceChildren(subs[v]); if (v === "history") { this.renderHistory = renderHistory; renderHistory(); } });
+      const nav = seg({ overview: t("act.overview"), trends: t("act.trends"), habits: t("act.habits"), history: t("act.history") }, ui.act, (v) => { ui.act = v; holder.replaceChildren(subs[v]); if (v === "trends") renderTrends(); if (v === "history") { this.renderHistory = renderHistory; renderHistory(); } });
       return h("div", { class: "pc-act-view" }, nav, holder);
     };
 
@@ -3818,6 +4050,7 @@ module.exports = class VoiceRadar {
     this.liveListeners?.add(refresh);
 
     renderStats();
+    renderTrends();
     renderHistory();
     renderHabits();
     if (only === "follow") { renderFollow(); root.replaceChildren(followHost); }
