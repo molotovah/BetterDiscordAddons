@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.23.0
+ * @version 0.23.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -986,6 +986,7 @@ const CSS = `
 .pc-swatch.on{border-color:var(--pc-text);box-shadow:0 0 0 2px var(--pc-card) inset}
 .pc-sw-label{display:flex}
 .pc-sec-head{display:flex;align-items:center;gap:8px}
+.pc-sec-head .pc-btn{flex:none;white-space:nowrap}
 .pc-sec-head h3{margin:0;font-size:16px;font-weight:700;color:var(--pc-strong)}
 .pc-count{background:var(--pc-card);color:var(--text-muted,#949ba4);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
 .pc-list{display:flex;flex-direction:column;gap:6px}
@@ -1058,15 +1059,22 @@ const CSS = `
 .pc-stepper button{border:0;background:transparent;color:var(--pc-text);width:32px;height:30px;font-size:16px;cursor:pointer}
 .pc-stepper button:hover{background:var(--pc-hover)}
 .pc-step-val{min-width:28px;text-align:center;font-weight:700}
-.pc-soon{display:flex;flex-wrap:wrap;gap:8px}
-.pc-soon-chip{display:flex;align-items:center;gap:8px;background:var(--pc-card);border-radius:10px;padding:6px 12px 6px 6px}
+.pc-soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.pc-soon.slots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.pc-soon-chip{display:flex;align-items:center;gap:8px;min-width:0;background:var(--pc-card);border-radius:10px;padding:6px 12px 6px 6px}
+.pc-soon-chip>div{min-width:0}
+.pc-soon-chip .pc-item-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--pc-strong)}
+.pc-soon-chip .pc-badge{margin-left:0;flex:none}
+.pc-soon-chip .pc-desc{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-soon-chip.slot{padding:8px 12px;font-size:14px;font-weight:500;color:var(--pc-strong)}
+.pc-soon-chip.slot small{font-size:12px;font-weight:400;color:var(--text-muted,#949ba4)}
 .pc-progress{height:6px;border-radius:3px;background:var(--pc-line);overflow:hidden}
 .pc-progress i{display:block;height:100%;background:var(--brand-500,#5865f2);border-radius:3px}
 .pc-heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;align-items:center}
 .pc-heat-h{font-size:10px;color:var(--text-muted,#949ba4);line-height:1}
 .pc-heat-d{font-size:11px;color:var(--text-muted,#949ba4)}
 .pc-heat-d.today{color:var(--pc-text);font-weight:700}
-.pc-cell{height:14px;border-radius:3px;background:var(--pc-card2)}
+.pc-cell{height:12px;border-radius:3px;background:color-mix(in srgb,var(--pc-text) 9%,transparent)}
 .pc-cell.now{outline:2px solid var(--pc-text);outline-offset:1px}
 .pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand-500,#5865f2)}
 .pc-stack{display:flex;flex:none}
@@ -1215,6 +1223,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.23.1", d: "2026-12-19", c: [
+    ["i", "Habits uses the same text sizes and header as Overview, with chips and cards on one grid and a more readable heatmap", "Habitudes reprend les mêmes tailles de texte et le même en-tête qu'Aperçu, avec chips et cartes sur une même grille et une heatmap plus lisible"]]},
   { v: "0.23.0", d: "2026-12-19", c: [
     ["n", "Habits opens with who is in voice now (where, for how long) and who is expected soon", "Habitudes s'ouvre sur les personnes en vocal (où, depuis combien de temps) et celles attendues bientôt"],
     ["n", "Each person shows when they were last seen and when they are likely to connect next", "Chaque personne affiche sa dernière connexion et sa prochaine connexion probable"],
@@ -3598,7 +3608,7 @@ module.exports = class VoiceRadar {
 
       // best times to find people (needs at least two people with enough data)
       const slots = this.bestSlots();
-      const slotChips = slots.map((c) => h("div", { class: "pc-soon-chip" }, h("div", { class: "pc-item-title", textContent: t("habits.togetherItem", { day: dayName(c.d), hour: c.hr, n: c.n }) })));
+      const slotChips = slots.map((c) => h("div", { class: "pc-soon-chip slot", textContent: t("habits.togetherItem", { day: dayName(c.d), hour: c.hr, n: c.n }) }));
 
       // one card per person: live first, then expected, then the most recently seen; people without enough data fold below
       const rank = (uid) => (this.current.has(uid) ? 0 : soon.some((f) => f.uid === uid) ? 1 : 2);
@@ -3648,13 +3658,12 @@ module.exports = class VoiceRadar {
 
       habitsHost.replaceChildren(
         habitsSearch,
-        secHead(t("sec.habits"), tracked.length,
+        h("div", { class: "pc-sec-head" }, h("div", { class: "pc-desc", textContent: t("habits.desc") }), h("span", { class: "pc-grow" }),
           btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
-        h("div", { class: "pc-desc", textContent: t("habits.desc") }),
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
         h("div", { class: "pc-sect-title", textContent: t("habits.now") }),
         h("div", { class: "pc-soon" }, chips),
-        ...(slotChips.length ? [h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon" }, slotChips)] : []),
+        ...(slotChips.length ? [h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon slots" }, slotChips)] : []),
         ...(tracked.length ? [shown.length ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
         ...(fewBlock ? [fewBlock] : []),
         ...(formerBlock ? [formerBlock] : [])); // replaceChildren would print a null child as the text "null"
