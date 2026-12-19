@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.25.0
+ * @version 0.25.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -863,7 +863,11 @@ const CSS = `
 --pc-sel:var(--background-mod-strong,var(--background-modifier-selected,rgba(255,255,255,.1)));
 --pc-icon:var(--interactive-icon-default,var(--interactive-normal,#b5bac1));
 --pc-icon-hover:var(--interactive-icon-hover,var(--interactive-hover,#fff));
+--pc-edge:color-mix(in srgb,var(--pc-line) 55%,transparent);
 }
+/* every card-like surface gets the same hairline, so it stays visible when its fill matches the page; accent borders below override the left edge */
+.pc-soon-chip,.pc-hrow,.pc-kpi,.pc-chart,.pc-tile,.pc-stat-extra,.pc-group{border:1px solid var(--pc-edge)}
+.pc-li{outline:1px solid var(--pc-edge);outline-offset:-1px} /* cards with an accent bar keep their 3px left border */
 #molotovah-toolbar{position:fixed;top:4px;right:219px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
 .pc-bar-btn{position:relative;height:32px;width:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--pc-icon);cursor:pointer;border-radius:6px}
 .pc-bar-btn:hover{color:var(--pc-icon-hover);background:var(--pc-hover)}
@@ -876,7 +880,7 @@ const CSS = `
 .pc-stat-row{display:flex;align-items:center;gap:10px}
 .pc-guild{border-radius:8px}
 .pc-stat-row .pc-avatar{width:28px;height:28px}
-.pc-hrow .pc-avatar{width:24px;height:24px}
+.pc-hrow .pc-avatar{width:24px;height:24px;flex:none}
 .pc-stat-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .pc-stat-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .pc-stat-name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -948,23 +952,25 @@ const CSS = `
 .pc-opt-name{font-size:14px;font-weight:500;color:var(--pc-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-opt-name b{color:var(--brand-500,#5865f2);font-weight:700}
 .pc-opt-sub{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pc-split{display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px;align-items:start}
+.pc-split{display:grid;grid-template-columns:196px minmax(0,1fr);gap:20px;align-items:start}
 .pc-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
 .pc-rail-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:9px 12px;border-radius:var(--pc-r2);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
 .pc-rail-i:hover{background:var(--pc-hover);color:var(--pc-text)}
 .pc-rail-i.on{background:var(--pc-sel);color:var(--pc-strong)}
 .pc-rail-body{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (max-width:700px){.pc-split{grid-template-columns:1fr}.pc-rail{position:static;flex-direction:row;flex-wrap:wrap}}
-.pc-group{background:var(--pc-card2);border-radius:12px;overflow:hidden}
-.pc-group-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-group{background:var(--pc-card);border-radius:12px;overflow:hidden}
+.pc-group-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-group-b{display:flex;flex-direction:column}
 .pc-group-b>*+*{border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
 .pc-group .pc-row{padding:11px 16px;min-height:44px}
-.pc-group .pc-row.sub{padding-left:32px;background:rgba(0,0,0,.12)}
+.pc-group .pc-row.sub{padding-left:32px;background:color-mix(in srgb,var(--pc-text) 4%,transparent)}
 .pc-group-note{padding:10px 16px;color:var(--text-muted,#949ba4);font-size:13px}
 .pc-pad{padding:12px 16px}
 .pc-fields.pc-pad{grid-template-columns:1fr 1fr}
 .pc-fields.pc-pad>.pc-field:nth-child(3){grid-column:1/-1}
+.pc-fields.pc-pad.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc-fields.pc-pad.c3>.pc-field:nth-child(3){grid-column:auto}
 .pc-fields .pc-sub>input[type=range]{flex:1;min-width:0}
 .pc-modal input[type=range]{accent-color:var(--brand-500,#5865f2)}
 .pc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -984,7 +990,9 @@ const CSS = `
 .pc-desc{color:var(--text-muted,#949ba4);font-size:13px}
 .pc-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pc-row-label{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pc-row-title{font-weight:500}
+.pc-row-title{font-size:14px;font-weight:500;color:var(--pc-strong)}
+.pc-row-label .pc-desc{font-size:12px}
+.pc-row>:last-child{flex:none}
 .pc-switch{position:relative;width:40px;height:24px;flex:none}
 .pc-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
 .pc-switch span{position:absolute;inset:0;background:var(--pc-line);border-radius:12px;transition:background .15s}
@@ -992,7 +1000,7 @@ const CSS = `
 .pc-switch input:checked+span{background:var(--status-positive,#23a55a)}
 .pc-switch input:checked+span::after{transform:translateX(16px)}
 .pc-seg{display:flex;background:var(--pc-card);border-radius:6px;padding:2px;gap:2px}
-.pc-seg button{white-space:nowrap;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:6px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.pc-seg button{white-space:nowrap;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 11px;border-radius:4px;cursor:pointer;font-size:13px}
 .pc-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
 .pc-select,.pc-input{background:var(--pc-card);color:var(--pc-text);border:1px solid var(--pc-line);border-radius:4px;padding:6px 8px;font-size:14px;outline:none}
 .pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
@@ -1013,7 +1021,7 @@ const CSS = `
 .pc-sw-label{display:flex}
 .pc-sec-head{display:flex;align-items:center;gap:8px}
 .pc-sec-head .pc-btn{flex:none;white-space:nowrap}
-.pc-sec-head h3{margin:0;font-size:16px;font-weight:700;color:var(--pc-strong)}
+.pc-sec-head h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-count{background:var(--pc-card);color:var(--text-muted,#949ba4);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
 .pc-list{display:flex;flex-direction:column;gap:6px}
 .pc-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
@@ -1086,6 +1094,7 @@ const CSS = `
 .pc-stepper button:hover{background:var(--pc-hover)}
 .pc-step-val{min-width:28px;text-align:center;font-weight:700}
 .pc-soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.pc-soon>.pc-empty{grid-column:1/-1}
 .pc-soon.slots{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .pc-soon-chip{display:flex;align-items:center;gap:8px;min-width:0;background:var(--pc-card);border-radius:10px;padding:6px 12px 6px 6px}
 .pc-soon-chip>div{min-width:0}
@@ -1138,7 +1147,7 @@ const CSS = `
 .pc-cl-v{flex:1;min-width:0}
 .pc-cl-n{font-size:11px;font-weight:500;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
 .pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
-.pc-cl-badge.plain{background:var(--pc-card2);color:var(--pc-text)}
+.pc-cl-badge.plain{background:var(--pc-line);color:var(--pc-text)}
 .pc-cl-detail{background:var(--pc-card2);border-radius:12px;padding:18px 22px;min-width:0}
 .pc-cl-title{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .pc-cl-title h2{margin:0;font-size:24px;color:var(--pc-strong)}
@@ -1187,7 +1196,7 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-tag b:hover{color:var(--status-danger,#da373c)}
 .pc-empty{color:var(--text-muted,#949ba4);font-size:13px;font-style:italic}
 .pc-history{display:flex;flex-direction:column;gap:6px}
-.pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:6px;padding:8px 10px;border-left:3px solid var(--status-positive,#23a55a)}
+.pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
 .pc-dg-head{display:flex;align-items:center;gap:12px}
@@ -1203,7 +1212,8 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-dg-insight{font-weight:600}
 .pc-dg .pc-heart{display:inline-flex;color:var(--brand-500,#5865f2)}
 .pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--brand-500,#5865f2)}
-.pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;min-width:48px;font-variant-numeric:tabular-nums}
+.pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;width:76px;font-variant-numeric:tabular-nums}
+.pc-hrow .pc-ph{width:24px;height:24px;flex:none}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
 .pc-toasts{position:fixed;right:16px;bottom:88px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .pc-toast{pointer-events:auto;display:flex;gap:10px;align-items:center;min-width:260px;max-width:360px;padding:10px 12px;border-radius:8px;background:var(--pc-float);color:var(--pc-text);box-shadow:0 8px 24px rgba(0,0,0,.45);border-left:4px solid var(--brand-500,#5865f2);animation:pc-in .18s ease-out}
@@ -1252,6 +1262,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.25.1", d: "2026-12-19", c: [
+    ["i", "Cleaner alignment in every tab: settings sit in bordered blocks with one text scale, cards have a visible edge in light and dark, section titles share one style, and the history rows line up", "Alignement plus net dans tous les onglets : les réglages sont dans des blocs encadrés avec une seule échelle de texte, les cartes ont un contour visible en clair comme en sombre, les titres de section partagent un même style et les lignes de l'historique s'alignent"]]},
   { v: "0.25.0", d: "2026-12-19", c: [
     ["n", "Time with you now keeps where you were together: the average shared session and the channel where you meet most, per person (counted from this update on)", "Temps avec toi garde maintenant où vous étiez ensemble : la session commune moyenne et le salon où vous vous retrouvez le plus, par personne (compté à partir de cette mise à jour)"]]},
   { v: "0.24.0", d: "2026-12-19", c: [
@@ -3133,7 +3145,7 @@ module.exports = class VoiceRadar {
         row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
       ], btn(t("notif.test"), "ghost sm", () => this.testNotification())),
       group(t("sec.antispam"), [
-        h("div", { class: "pc-fields pc-pad" },
+        h("div", { class: "pc-fields pc-pad c3" },
           field(t("beh.cooldown"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown")), t("beh.cooldownDesc")),
           field(t("beh.batch"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs")), t("beh.batchDesc")),
           field(t("beh.toastSecs"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")), t("beh.toastSecsDesc"))),
@@ -3449,11 +3461,11 @@ module.exports = class VoiceRadar {
         if (hiq && !(hit(hiq, e.uid, e.name, this.userName(e.uid)) || hit(hiq, e.cid, e.channel, e.guild))) continue;
         const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
         list.append(h("div", { class: `pc-hrow ${e.type}` },
-          e.uid ? avatarEl(e.uid, "pc-avatar", 30) : null,
+          e.uid ? avatarEl(e.uid, "pc-avatar", 30) : h("span", { class: "pc-ph" }),
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(e.ts) }),
           h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
-          e.type === "join" ? btn(t("toast.join"), "sm", () => this.joinChannel(e.cid, true)) : null,
-          e.type === "digest" && e.report ? btn(t("digest.view"), "sm", () => this.openDigest(e.report)) : null));
+          e.type === "join" ? btn(t("toast.join"), "ghost sm", () => this.joinChannel(e.cid, true)) : null,
+          e.type === "digest" && e.report ? btn(t("digest.view"), "ghost sm", () => this.openDigest(e.report)) : null));
       }
       if (!list.childElementCount) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("filter.none", { q: ui.hiq.trim() }) : t("history.empty") }));
       historyHost.replaceChildren(
@@ -3753,9 +3765,8 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-sec-head" }, h("div", { class: "pc-desc", textContent: t("habits.desc") }), h("span", { class: "pc-grow" }),
           btn(t("habits.reset"), "ghost sm", () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
         h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
-        h("div", { class: "pc-sect-title", textContent: t("habits.now") }),
-        h("div", { class: "pc-soon" }, chips),
-        ...(slotChips.length ? [h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon slots" }, slotChips)] : []),
+        h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: t("habits.now") }), h("div", { class: "pc-soon" }, chips)),
+        ...(slotChips.length ? [h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon slots" }, slotChips))] : []),
         ...(tracked.length ? [shown.length ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
         ...(fewBlock ? [fewBlock] : []),
         ...(formerBlock ? [formerBlock] : [])); // replaceChildren would print a null child as the text "null"
