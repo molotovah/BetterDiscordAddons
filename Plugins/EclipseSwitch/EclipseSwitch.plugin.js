@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.5.0
+ * @version 1.5.1
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -310,7 +310,7 @@ const CSS = `
 .es-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--es-strong);border-bottom:1px solid var(--es-border)}
 .es-modal-x{border:0;background:transparent;color:var(--es-muted);font-size:16px;cursor:pointer}
 .es-modal-x:hover{color:var(--es-text)}
-.es-modal-body{overflow:auto;padding:16px 18px;height:min(440px,70vh)}
+.es-modal-body{overflow:auto;padding:16px 18px;min-height:min(430px,70vh)}
 .es-wrap{display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
 .es-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .es-tabs{display:flex;gap:2px;background:var(--es-card);border-radius:8px;padding:3px}
