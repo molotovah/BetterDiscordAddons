@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.23.1
+ * @version 0.24.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -127,6 +127,16 @@ const I18N = {
     "stats.peopleN": "People",
     "stats.peak": "Peak: {hour}h",
     "stats.count": "{join} joins · {leave} leaves",
+    "stats.d.share": "Share of joins",
+    "stats.d.time": "Time in voice",
+    "stats.d.avg": "Average session",
+    "stats.d.fav": "Favourite channel",
+    "stats.d.favVal": "{where} · ×{n}",
+    "stats.d.last": "Last seen",
+    "stats.d.live": "In voice now",
+    "stats.d.ofTheirs": "Of their voice time, with you",
+    "stats.d.ofYours": "Of your time together",
+    "stats.d.habits": "See habits",
     "sec.data": "Backup",
     "data.desc": "Copy your followed channels and people to another PC, or restore them.",
     "data.export": "Export (copy)",
@@ -497,6 +507,16 @@ const I18N = {
     "stats.peopleN": "Personnes",
     "stats.peak": "Pic : {hour}h",
     "stats.count": "{join} connexions · {leave} déconnexions",
+    "stats.d.share": "Part des connexions",
+    "stats.d.time": "Temps en vocal",
+    "stats.d.avg": "Session moyenne",
+    "stats.d.fav": "Salon préféré",
+    "stats.d.favVal": "{where} · ×{n}",
+    "stats.d.last": "Dernière connexion",
+    "stats.d.live": "En vocal maintenant",
+    "stats.d.ofTheirs": "De son temps en vocal, avec toi",
+    "stats.d.ofYours": "De ton temps ensemble",
+    "stats.d.habits": "Voir ses habitudes",
     "sec.data": "Sauvegarde",
     "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
     "data.export": "Exporter (copier)",
@@ -1150,6 +1170,9 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-chip{display:inline-flex;align-items:center;gap:5px}
 .pc-chip .pc-ico{display:none}
 .pc-chip.on .pc-ico{display:block}
+.pc-kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;align-items:baseline}
+.pc-kv-l{font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-kv-v{font-size:13px;color:var(--pc-strong);min-width:0;overflow-wrap:anywhere}
 .pc-extra-l{font-size:12px;color:var(--text-muted,#949ba4);margin-right:2px}
 .pc-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
 .pc-iconbtn:hover,.pc-iconbtn:focus-visible{background:var(--pc-hover);color:var(--header-primary,#fff)}
@@ -1223,6 +1246,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.24.0", d: "2026-12-19", c: [
+    ["i", "In Overview, a person now opens facts that the ranking does not show: share of joins, time in voice, average session, favourite channel and last seen; or, under Time with you, the share of their voice time and of your time together", "Dans Aperçu, une personne ouvre maintenant des informations que le classement n'affiche pas : part des connexions, temps en vocal, session moyenne, salon préféré et dernière connexion ; ou, sous Temps avec toi, la part de son temps en vocal et de ton temps ensemble"],
+    ["i", "The weekday and hour map stays in Habits, one click away", "La carte jours et heures reste dans Habitudes, à un clic"]]},
   { v: "0.23.1", d: "2026-12-19", c: [
     ["i", "Habits uses the same text sizes and header as Overview, with chips and cards on one grid and a more readable heatmap", "Habitudes reprend les mêmes tailles de texte et le même en-tête qu'Aperçu, avec chips et cartes sur une même grille et une heatmap plus lisible"]]},
   { v: "0.23.0", d: "2026-12-19", c: [
@@ -2138,6 +2164,30 @@ module.exports = class VoiceRadar {
       }
     }
     return out.sort((a, b) => b.pct - a.pct);
+  }
+
+  /** "just now", "5 min ago", "3 h ago", "2 d ago". */
+  agoText(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return this.t("ago.now");
+    if (m < 60) return this.t("ago.min", { n: m });
+    if (m < 1440) return this.t("ago.h", { n: Math.floor(m / 60) });
+    return this.t("ago.d", { n: Math.floor(m / 1440) });
+  }
+
+  /** "channel (server)" for a channel ID, "?" when Discord does not know it. */
+  channelWhere(cid) {
+    const ch = this.ChannelStore?.getChannel(cid), g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
+    return ch?.name ? `${ch.name}${g ? ` (${g.name})` : ""}` : "?";
+  }
+
+  /** The channel a person joined most often, counted in the stored history (never squad summaries). */
+  favChannel(uid) {
+    const count = new Map();
+    for (const e of this.history) if (e.uid === uid && e.type === "join" && !e.squad && e.cid) count.set(e.cid, (count.get(e.cid) ?? 0) + 1);
+    let best = null;
+    for (const [cid, n] of count) if (!best || n > best.n) best = { cid, n };
+    return best;
   }
 
   /** When the person was last in voice (ms), or null: the last leave, else the last join. */
@@ -3174,7 +3224,31 @@ module.exports = class VoiceRadar {
       const total = (o) => o.join + o.leave;
       const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
       // a ranking row: full name on top with the figure that decides the order, a bar below; details in the tooltip
+      // details of one person, different for each ranking: what they do (activity) or what you do together
+      const personFacts = (id, kind) => {
+        const o = st.byUser[id], kv = [];
+        const row = (label, value) => kv.push(h("span", { class: "pc-kv-l", textContent: label }), h("span", { class: "pc-kv-v", textContent: value }));
+        const pct = (a, b) => `${Math.min(100, Math.round((a / b) * 100))} %`;
+        if (kind === "a") {
+          const joins = Object.values(st.byUser).reduce((n, x) => n + x.join, 0);
+          if (joins) row(t("stats.d.share"), pct(o.join, joins));
+          if (o.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
+          if (o.ms && o.leave) row(t("stats.d.avg"), this.fmtDur(o.ms / o.leave));
+          const fav = this.favChannel(id);
+          if (fav) row(t("stats.d.fav"), t("stats.d.favVal", { where: this.channelWhere(fav.cid), n: fav.n }));
+          if (this.current.has(id)) row(t("stats.d.live"), this.channelWhere(this.current.get(id)));
+          else { const last = this.lastSeen(this.habits.users[id]) ?? this.history.find((e) => e.uid === id && !e.squad && e.type !== "absence")?.ts; if (last) row(t("stats.d.last"), this.agoText(last)); }
+        } else {
+          const ms = st.together[id] ?? 0, all = Object.values(st.together).reduce((n, x) => n + x, 0);
+          if (o?.ms) row(t("stats.d.ofTheirs"), pct(ms, o.ms));
+          if (all) row(t("stats.d.ofYours"), pct(ms, all));
+          if (o?.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
+        }
+        const go = btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id, o?.name); openRows.add(`h${id}`); ui.hFew = true; this.refreshModal?.(); });
+        return [kv.length ? h("div", { class: "pc-kv" }, kv) : null, this.isTracked(id) ? h("div", {}, go) : null].filter(Boolean);
+      };
       const list = (obj, icon_, timeOnly = false, people = false) => {
+        const kind = timeOnly ? "t" : "a"; // which ranking a row belongs to: each one opens its own details
         const by = timeOnly ? (o) => o.ms : metric;
         const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
         const m = Math.max(1, ...entries.map(([, o]) => by(o)));
@@ -3183,19 +3257,19 @@ module.exports = class VoiceRadar {
           fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
           const figure = timeOnly || statSort === "time" ? this.fmtDur(o.ms ?? 0) : String(total(o));
           const detail = `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-          const hab = people ? this.habits.users[id] : null;
-          const rowEl = h("div", { class: `pc-stat-row${people ? " clickable" : ""}`, title: people ? `${detail}\n${habitMeta(hab)}` : detail },
+          const rowEl = h("div", { class: `pc-stat-row${people ? " clickable" : ""}`, title: detail },
             icon_(id),
             h("div", { class: "pc-stat-main" },
               h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: people ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
               h("div", { class: "pc-stat-track" }, fill)));
           if (!people) return rowEl;
-          // a person: hover shows when they are usually around, a click opens the weekday x hour map
+          // a person: a click opens facts that this ranking does not show (habits live in their own tab)
+          const key = `a${kind}${id}`;
           const extra = h("div", { class: "pc-stat-extra" });
-          const wrap = h("div", { class: `pc-stat-item${openRows.has(`a${id}`) ? " open" : ""}` }, rowEl, extra);
-          const fillExtra = () => { if (!extra.childElementCount) extra.append(h("div", { class: "pc-desc", textContent: habitMeta(hab) }), ...habitBody(hab)); };
+          const wrap = h("div", { class: `pc-stat-item${openRows.has(key) ? " open" : ""}` }, rowEl, extra);
+          const fillExtra = () => { if (!extra.childElementCount) extra.append(...personFacts(id, kind)); };
           if (wrap.classList.contains("open")) fillExtra();
-          const toggle = () => { const on = wrap.classList.toggle("open"); if (on) { openRows.add(`a${id}`); fillExtra(); } else openRows.delete(`a${id}`); rowEl.setAttribute("aria-expanded", String(on)); };
+          const toggle = () => { const on = wrap.classList.toggle("open"); if (on) { openRows.add(key); fillExtra(); } else openRows.delete(key); rowEl.setAttribute("aria-expanded", String(on)); };
           rowEl.tabIndex = 0; rowEl.setAttribute("role", "button"); rowEl.setAttribute("aria-expanded", String(wrap.classList.contains("open")));
           rowEl.onclick = toggle;
           rowEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
@@ -3582,14 +3656,8 @@ module.exports = class VoiceRadar {
       const hourLabel = (hr) => `${String(hr).padStart(2, "0")}:00`;
       const inlineSw = (label, value, key, tip) => h("label", { class: "pc-inline-sw", title: tip }, h("span", { textContent: label }), sw(value, set(key)));
 
-      const ago = (ts) => {
-        const m = Math.floor((Date.now() - ts) / 60000);
-        if (m < 1) return t("ago.now");
-        if (m < 60) return t("ago.min", { n: m });
-        if (m < 1440) return t("ago.h", { n: Math.floor(m / 60) });
-        return t("ago.d", { n: Math.floor(m / 1440) });
-      };
-      const whereOf = (cid) => { const ch = this.ChannelStore?.getChannel(cid); const g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null; return ch?.name ? `${ch.name}${g ? ` (${g.name})` : ""}` : "?"; };
+      const ago = (ts) => this.agoText(ts);
+      const whereOf = (cid) => this.channelWhere(cid);
       const liveText = (uid) => { const cid = this.current.get(uid), since = this.voiceSince.get(uid); return since ? t("habits.liveItem", { where: whereOf(cid), t: this.fmtDur(Date.now() - since) }) : whereOf(cid); };
       const whenText = (at) => {
         const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), diff = Math.round((new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime() - day0) / 864e5);

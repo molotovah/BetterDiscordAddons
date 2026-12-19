@@ -8,6 +8,7 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 
 - Totals: **joins**, **time in voice** and **people**, with the number of leaves and the average session.
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration*.
+- Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time. *See habits* opens their card in the Habits view.
 - **Time with you**: how long each person spent in voice while you were in the same channel.
 - Hover a person in these rankings to see when they are usually connected, click to open their weekday and hour map.
 - **Joins by hour** of the day (the peak hour is highlighted) and **by day of the week**.
