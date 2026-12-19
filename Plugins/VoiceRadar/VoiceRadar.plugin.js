@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.26.0
+ * @version 0.26.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1033,7 +1033,7 @@ const CSS = `
 .pc-list-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-list-head:first-child{margin-top:0}
 .pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
-.pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding-left:44px}
+.pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding-left:44px;flex-wrap:wrap;min-width:0}
 .pc-list.grid .pc-li-extra:empty{display:none}
 .pc-li{--ac:transparent;background:var(--pc-card);border-radius:10px;border-left:3px solid var(--ac);overflow:hidden;transition:opacity .15s}
 .pc-li.off{opacity:.55}
@@ -1266,6 +1266,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.26.1", d: "2026-12-19", c: [
+    ["f", "In a narrow card, the Connections and Disconnections buttons wrap instead of running past the card edge", "Dans une carte étroite, les boutons Connexions et Déconnexions passent à la ligne au lieu de dépasser du bord de la carte"]]},
   { v: "0.26.0", d: "2026-12-19", c: [
     ["n", "Release notes have two buttons that never move, Older and Newer, with a version picker between them to jump to any version", "Les notes de version ont deux boutons qui ne bougent jamais, Plus ancienne et Plus récente, avec un sélecteur de version entre les deux pour aller à n'importe quelle version"],
     ["i", "Release notes redesigned: one column, a tag per change and a kind filter only when a version has several kinds", "Notes de version repensées : une seule colonne, une étiquette par modification et un filtre par type seulement quand une version en compte plusieurs"]]},
