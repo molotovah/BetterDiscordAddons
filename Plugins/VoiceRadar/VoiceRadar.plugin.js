@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.30.0
+ * @version 0.30.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -220,11 +220,13 @@ const I18N = {
     "squads.share": "Copy share code",
     "squads.shared": "Share code copied: send it to a friend",
     "squads.import": "Import squad",
+    "squads.importShort": "Import",
     "squads.importPh": "Paste a squad share code",
     "squads.importGo": "Import",
     "squads.importOk": "Squad \"{name}\" imported",
     "squads.importBad": "This is not a valid share code",
     "goto.follow": "Open in Following",
+    "list.searchShort": "Search",
     "list.showAll": "Show all {n}",
     "list.showLess": "Show less",
     "cl.older": "Older",
@@ -634,11 +636,13 @@ const I18N = {
     "squads.share": "Copier le code de partage",
     "squads.shared": "Code de partage copié : envoie-le à un ami",
     "squads.import": "Importer un groupe",
+    "squads.importShort": "Importer",
     "squads.importPh": "Colle un code de partage de groupe",
     "squads.importGo": "Importer",
     "squads.importOk": "Groupe « {name} » importé",
     "squads.importBad": "Ce code de partage n'est pas valide",
     "goto.follow": "Voir dans Suivi",
+    "list.searchShort": "Rechercher",
     "list.showAll": "Tout afficher ({n})",
     "list.showLess": "Réduire",
     "cl.older": "Plus ancienne",
@@ -1093,12 +1097,15 @@ const CSS = `
 .pc-more{grid-column:1/-1;display:flex;justify-content:center}
 .pc-import{margin:-4px 0 4px}
 .pc-sect-stack{display:flex;flex-direction:column;gap:14px}
-.pc-filters .pc-find{flex:0 1 240px;min-width:150px}
+.pc-filters{flex-wrap:nowrap}
+.pc-filters .pc-find{flex:1 1 170px;min-width:120px;max-width:240px}
+.pc-filters .pc-btn,.pc-filters .pc-fchip{flex:none;white-space:nowrap}
 .pc-live-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px 16px}
 .pc-live-strip .pc-sect-title{grid-column:1/-1}
 .pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
 .pc-list.grid .pc-li-extra{order:5;flex-basis:100%;padding:0 12px 0 44px;flex-wrap:wrap;min-width:0}
 .pc-list.grid .pc-li-extra:empty{display:none}
+.pc-list.grid .pc-li:has(.pc-li-head .pc-mini-stack) .pc-li-extra{padding-left:82px}
 .pc-li{--ac:transparent;background:var(--pc-card);border-radius:10px;border-left:3px solid var(--ac);overflow:hidden;transition:opacity .15s}
 .pc-li.off{opacity:.55}
 .pc-li-head{display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:40px;cursor:pointer}
@@ -1144,8 +1151,9 @@ const CSS = `
 .pc-li-body>.pc-fields .pc-field-l,.pc-li-body>.pc-fields>.pc-field.inline .pc-field-l{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--pc-text)}
 .pc-li-body>.pc-fields>.pc-field>.pc-switch{justify-self:start}
 .pc-li-body>.pc-fields>.pc-field>.pc-stepper{justify-self:start}
-.pc-li-body>.pc-li-foot{padding:0 14px}
+.pc-li-body>.pc-li-foot,.pc-li-body>.pc-sect-title,.pc-li-body>.pc-members,.pc-li-body>.pc-sub{padding-left:14px;padding-right:14px}
 .pc-mini-stack{display:flex;flex:none}
+.pc-li-head .pc-mini-stack{width:70px}
 .pc-mini-stack .pc-avatar{box-sizing:border-box;margin-left:-10px;outline:2px solid var(--pc-card)}
 .pc-mini-stack .pc-avatar:first-child{margin-left:0}
 .pc-mini-stack .pc-initial{margin-left:-10px}
@@ -1322,6 +1330,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.30.1", d: "2026-12-19", c: [
+    ["i", "Following: squad cards line up with the others (title and buttons on the same column), the filter row stays on one line, and the settings of an opened squad share one left edge", "Suivi : les cartes de groupe s'alignent sur les autres (titre et boutons sur la même colonne), la ligne de filtres reste sur une seule ligne, et les réglages d'un groupe ouvert partagent le même bord gauche"]]},
   { v: "0.30.0", d: "2026-12-19", c: [
     ["n", "New Trends tab in Activity: a record kept for up to a year, with joins and time in voice by week or by month, a comparison with the previous period and the people who became more or less active", "Nouvel onglet Tendances dans Activité : un historique conservé jusqu'à un an, avec connexions et temps en vocal par semaine ou par mois, la comparaison avec la période précédente et les personnes devenues plus ou moins actives"],
     ["n", "Share a squad with a friend: copy its share code, and import a code someone sent you from Following", "Partage un groupe avec un ami : copie son code de partage, et importe depuis Suivi un code qu'on t'a envoyé"],
@@ -3090,8 +3100,8 @@ module.exports = class VoiceRadar {
       return t("habits.learning", { n: u?.total ?? 0, need: HABIT_MIN_JOINS });
     };
     /** Filter box for a list: keeps `ui[key]` and calls `redraw` as the user types. */
-    const filterBox = (key, redraw) => {
-      const input = h("input", { class: "pc-input", placeholder: t("list.search"), value: ui[key], autocomplete: "off", spellcheck: false });
+    const filterBox = (key, redraw, ph = "list.search") => {
+      const input = h("input", { class: "pc-input", placeholder: t(ph), value: ui[key], autocomplete: "off", spellcheck: false });
       input.oninput = () => {
         ui[key] = input.value;
         const at = input.selectionStart;
@@ -3872,7 +3882,7 @@ module.exports = class VoiceRadar {
           t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))),
         h("span", { class: "pc-grow" }),
         total > 6 || ui.q ? followSearch : null,
-        btn(t("squads.import"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderFollow(); if (ui.impOpen) followHost.querySelector(".pc-import input")?.focus(); }),
+        btn(t("squads.importShort"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderFollow(); if (ui.impOpen) followHost.querySelector(".pc-import input")?.focus(); }),
         btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); openRows.add(`s${id}`); ui.filter = "squads"; renderFollow(); }));
       followHost.replaceChildren(
         h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)),
@@ -3901,7 +3911,7 @@ module.exports = class VoiceRadar {
       renderList();
     };
     // the list is redrawn on its own while typing, so the search box keeps its focus
-    const followSearch = filterBox("q", () => renderList());
+    const followSearch = filterBox("q", () => renderList(), "list.searchShort"); // short: it shares a row with the filters
     const listHost = h("div");
     const renderList = () => {
       const fq = norm(ui.q.trim());
