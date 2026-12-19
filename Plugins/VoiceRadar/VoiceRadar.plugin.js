@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.26.2
+ * @version 0.27.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -190,17 +190,14 @@ const I18N = {
     "about.tagline": "Know the moment your friends join a voice channel.",
     "cl.title": "Release notes",
     "cl.latest": "Latest",
+    "cl.news": "{n} new features",
+    "cl.newsOne": "1 new feature",
+    "cl.onlyNew": "Only new features are listed here.",
     "cl.older": "Older",
     "cl.newer": "Newer",
     "cl.installed": "Installed",
-    "cl.changes": "{n} changes",
-    "cl.change": "1 change",
     "cl.group": "{n} versions",
     "cl.groupOne": "1 version",
-    "cl.all": "All",
-    "cl.new": "New",
-    "cl.improved": "Improved",
-    "cl.fixed": "Fixed",
     "cl.updated": "VoiceRadar was updated to v{version}. Here is what changed.",
     "sup.title": "VoiceRadar is free, made by one person",
     "sup.desc": "If it saves you from missing a call, a donation pays for the time spent on updates and new features. Every bit helps and is never expected.",
@@ -575,17 +572,14 @@ const I18N = {
     "about.tagline": "Sachez à la seconde où vos amis rejoignent un salon vocal.",
     "cl.title": "Notes de version",
     "cl.latest": "Dernière",
+    "cl.news": "{n} nouveautés",
+    "cl.newsOne": "1 nouveauté",
+    "cl.onlyNew": "Seules les nouveautés sont listées ici.",
     "cl.older": "Plus ancienne",
     "cl.newer": "Plus récente",
     "cl.installed": "Installée",
-    "cl.changes": "{n} modifications",
-    "cl.change": "1 modification",
     "cl.group": "{n} versions",
     "cl.groupOne": "1 version",
-    "cl.all": "Tout",
-    "cl.new": "Nouveau",
-    "cl.improved": "Amélioré",
-    "cl.fixed": "Corrigé",
     "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
     "sup.title": "VoiceRadar est gratuit, fait par une seule personne",
     "sup.desc": "S'il vous évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
@@ -1151,23 +1145,10 @@ const CSS = `
 .pc-cl-title h2{margin:0;font-size:20px;font-weight:700;color:var(--pc-strong)}
 .pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 8px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
 .pc-cl-badge.plain{background:var(--pc-line);color:var(--pc-text)}
-.pc-cl-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pc-cl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--pc-line);background:transparent;color:var(--pc-text);border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer}
-.pc-cl-chip:hover{background:var(--pc-hover)}
-.pc-cl-chip.on{border-color:var(--brand-500,#5865f2);background:rgba(88,101,242,.15);color:var(--pc-strong)}
-.pc-cl-chip b{font-weight:600;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
-.pc-cl-cdot{width:7px;height:7px;border-radius:50%}
-.pc-cl-chip.new .pc-cl-cdot{background:#4fb3ff}
-.pc-cl-chip.improved .pc-cl-cdot{background:#b69cff}
-.pc-cl-chip.fixed .pc-cl-cdot{background:var(--status-positive,#23a55a)}
 .pc-cl-list{display:flex;flex-direction:column;background:var(--pc-card);border:1px solid var(--pc-edge);border-radius:12px;overflow:hidden}
-.pc-cl-row{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;gap:14px;padding:12px 16px;font-size:14px;line-height:1.5}
+.pc-cl-row{display:grid;grid-template-columns:8px minmax(0,1fr);align-items:start;gap:14px;padding:12px 16px;font-size:14px;line-height:1.5}
 .pc-cl-row+.pc-cl-row{border-top:1px solid var(--pc-edge)}
-.pc-cl-type{justify-self:start;min-width:72px;text-align:center;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:2px}
-.pc-cl-type.new{background:rgba(79,179,255,.16);color:#2f8fd8}
-.pc-cl-type.improved{background:rgba(182,156,255,.2);color:#7b5bd6}
-.pc-cl-type.fixed{background:rgba(35,165,90,.16);color:#1f8d4e}
-.theme-dark .pc-cl-type.new{color:#6cc1ff}.theme-dark .pc-cl-type.improved{color:#c3b0ff}.theme-dark .pc-cl-type.fixed{color:#5fd68c}
+.pc-cl-bullet{width:8px;height:8px;border-radius:50%;background:#4fb3ff;margin-top:7px}
 .pc-sup-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px;background:var(--pc-card2);border-radius:12px;color:#ff6b9a}
 .pc-sup-card h2{margin:0;font-size:22px;color:var(--pc-strong)}
 .pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
@@ -1178,7 +1159,12 @@ a.pc-btn.ghost{color:var(--pc-text)}
 a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border-radius:8px}
 .pc-supbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;border-top:1px solid var(--pc-line);background:var(--pc-card2);font-size:13px;color:var(--pc-text)}
 .pc-supbar .pc-heart{color:#ff6b9a;display:inline-flex}
-.pc-supbar a.pc-btn{padding:5px 12px;font-size:12px}
+.pc-supbar .pc-btn{padding:5px 12px;font-size:12px}
+.pc-sup-wrap{position:relative}
+.pc-sup-menu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:190px;display:flex;flex-direction:column;padding:4px;background:var(--pc-float);border:1px solid var(--pc-edge);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+.pc-sup-menu[hidden]{display:none}
+.pc-sup-item{display:block;padding:8px 12px;border-radius:6px;color:var(--pc-text);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pc-sup-item:hover,.pc-sup-item:focus-visible{background:var(--pc-hover);color:var(--pc-strong);outline:none}
 .pc-btn.sm{padding:4px 10px;font-size:12px}
 .pc-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pc-item-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -1266,6 +1252,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.27.0", d: "2026-12-19", c: [
+    ["n", "The Support button offers a choice between PayPal and Patreon", "Le bouton Soutenir propose le choix entre PayPal et Patreon"],
+    ["i", "Release notes list only the new features of each version", "Les notes de version ne listent plus que les nouveautés de chaque version"]]},
   { v: "0.26.2", d: "2026-12-19", c: [
     ["f", "The alert buttons of a card keep a margin from the card edge", "Les boutons d'alerte d'une carte gardent une marge avec le bord de la carte"]]},
   { v: "0.26.1", d: "2026-12-19", c: [
@@ -1614,7 +1603,7 @@ module.exports = class VoiceRadar {
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; this.closeModal = null; };
     this.closeModal = close;
     const onKey = (e) => {
-      if (e.key === "Escape") { e.stopPropagation(); close(); }
+      if (e.key === "Escape" && !this.modal?.querySelector(".pc-sup-menu:not([hidden])")) { e.stopPropagation(); close(); } // with the support menu open, Escape only closes the menu
       else if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "")) { // "/" jumps to the add box
         const box = this.modal?.querySelector(".pc-add input");
         if (box) { e.preventDefault(); box.focus(); }
@@ -1646,8 +1635,22 @@ module.exports = class VoiceRadar {
     const supBar = h("div", { class: "pc-supbar" });
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
-      supBar.replaceChildren(h("span", { class: "pc-heart" }, icon("heart", 16)), h("span", { textContent: this.t("sup.bar") }),
-        h("a", { class: "pc-btn", href: PATREON_URL, target: "_blank", rel: "noreferrer noopener", textContent: `♥ ${this.t("sup.barBtn")}` }));
+      // the Support button opens a small menu: Patreon or PayPal
+      const menu = h("div", { class: "pc-sup-menu", role: "menu", hidden: true },
+        h("a", { class: "pc-sup-item", role: "menuitem", href: PATREON_URL, target: "_blank", rel: "noreferrer noopener", textContent: this.t("sup.patreon") }),
+        h("a", { class: "pc-sup-item", role: "menuitem", href: PAYPAL_URL, target: "_blank", rel: "noreferrer noopener", textContent: this.t("sup.paypal") }));
+      const supBtn = h("button", { class: "pc-btn", "aria-haspopup": "menu", "aria-expanded": "false", textContent: `♥ ${this.t("sup.barBtn")}` });
+      const closeMenu = () => { menu.hidden = true; supBtn.setAttribute("aria-expanded", "false"); document.removeEventListener("mousedown", away, true); document.removeEventListener("keydown", esc, true); };
+      const away = (e) => { if (!menu.contains(e.target) && e.target !== supBtn) closeMenu(); };
+      const esc = (e) => { if (e.key === "Escape") { e.stopPropagation(); closeMenu(); supBtn.focus(); } };
+      supBtn.onclick = () => {
+        if (!menu.hidden) return closeMenu();
+        menu.hidden = false; supBtn.setAttribute("aria-expanded", "true");
+        document.addEventListener("mousedown", away, true); document.addEventListener("keydown", esc, true);
+        menu.firstChild.focus();
+      };
+      menu.onclick = () => closeMenu();
+      supBar.replaceChildren(h("span", { class: "pc-heart" }, icon("heart", 16)), h("span", { textContent: this.t("sup.bar") }), h("div", { class: "pc-sup-wrap" }, supBtn, menu));
       title.textContent = "VoiceRadar";
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
@@ -3386,53 +3389,44 @@ module.exports = class VoiceRadar {
 
     // ── about: release notes, support, credits and license ──
     const link = (label, href, cls = "") => h("a", { class: `pc-btn ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
-    const CL_TYPES = { n: "new", i: "improved", f: "fixed" };
     const aboutView = () => {
       ui.about ??= "changelog";
       const lang = this.lang() === "fr" ? 2 : 1;
       const installed = this.localVersion();
       const holder = h("div", { class: "pc-about-body" });
 
+      // Exceptionally the release notes list only the new features: fixes and improvements stay in the data but are not shown,
+      // and a version with nothing new is skipped.
+      const NEWS = CHANGELOG.map((c) => ({ ...c, c: c.c.filter((x) => x[0] === "n") })).filter((c) => c.c.length);
       const changelogView = () => {
-        if (!CHANGELOG.some((c) => c.v === ui.clv)) ui.clv = CHANGELOG.some((c) => c.v === installed) ? installed : CHANGELOG[0].v;
+        const order = (v) => CHANGELOG.findIndex((x) => x.v === v);
+        if (!NEWS.some((c) => c.v === ui.clv)) ui.clv = (NEWS.find((c) => order(c.v) >= order(installed)) ?? NEWS[0]).v; // the installed version, or the closest older one that has news
         const wrap = h("div", { class: "pc-cl" });
         const minorOf = (v) => v.split(".").slice(0, 2).join(".");
-        const idx = () => CHANGELOG.findIndex((x) => x.v === ui.clv);
-        const go = (i) => { if (i < 0 || i >= CHANGELOG.length) return; ui.clv = CHANGELOG[i].v; ui.clf = "all"; draw(); };
+        const idx = () => NEWS.findIndex((x) => x.v === ui.clv);
+        const go = (i) => { if (i < 0 || i >= NEWS.length) return; ui.clv = NEWS[i].v; draw(); };
         const draw = () => {
-          const i = idx(), c = CHANGELOG[i];
-          let filter = ui.clf ?? "all";
+          const i = idx(), c = NEWS[i];
           // the bar never moves: older on the left, newer on the right, the version picker between them
-          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= CHANGELOG.length - 1, title: CHANGELOG[i + 1] ? `v${CHANGELOG[i + 1].v}` : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
+          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? `v${NEWS[i + 1].v}` : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
           older.firstChild.style.transform = "rotate(180deg)";
-          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: CHANGELOG[i - 1] ? `v${CHANGELOG[i - 1].v}` : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
-          const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(CHANGELOG.findIndex((x) => x.v === pick.value)) });
+          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? `v${NEWS[i - 1].v}` : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
+          const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(NEWS.findIndex((x) => x.v === pick.value)) });
           let grp = null, last = "";
-          for (const x of CHANGELOG) {
-            if (minorOf(x.v) !== last) { last = minorOf(x.v); const n = CHANGELOG.filter((y) => minorOf(y.v) === last).length; grp = h("optgroup", { label: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }); pick.append(grp); }
-            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x === CHANGELOG[0] ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
-          }
-          const count = (k) => c.c.filter((x) => x[0] === k).length;
-          const chips = h("div", { class: "pc-cl-chips" });
-          const kinds = ["n", "i", "f"].filter((k) => count(k));
-          if (kinds.length < 2) ui.clf = "all"; // a single kind needs no filter
-          filter = ui.clf ?? "all";
-          for (const k of kinds.length < 2 ? [] : ["all", ...kinds]) {
-            const n = k === "all" ? c.c.length : count(k);
-            if (k !== "all" && !n) continue;
-            chips.append(h("button", { class: `pc-cl-chip ${CL_TYPES[k] ?? "all"}${filter === k ? " on" : ""}`, onclick: () => { ui.clf = k; draw(); } },
-              k === "all" ? null : h("span", { class: "pc-cl-cdot" }), t(`cl.${CL_TYPES[k] ?? "all"}`), h("b", { textContent: String(n) })));
+          for (const x of NEWS) {
+            if (minorOf(x.v) !== last) { last = minorOf(x.v); const n = NEWS.filter((y) => minorOf(y.v) === last).length; grp = h("optgroup", { label: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }); pick.append(grp); }
+            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x.v === CHANGELOG[0].v ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
           }
           wrap.replaceChildren(
-            h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${CHANGELOG.length}` })), newer),
+            h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${NEWS.length}` })), newer),
             h("div", { class: "pc-cl-head" },
               h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
-                  c === CHANGELOG[0] ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
+                  c.v === CHANGELOG[0].v ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
                   c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
-                h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.change") : t("cl.changes", { n: c.c.length })}` })),
-              chips),
-            h("div", { class: "pc-cl-list" }, c.c.filter((x) => filter === "all" || x[0] === filter).map((x) =>
-              h("div", { class: "pc-cl-row" }, h("span", { class: `pc-cl-type ${CL_TYPES[x[0]]}`, textContent: t(`cl.${CL_TYPES[x[0]]}`) }), h("span", { textContent: x[lang] })))));
+                h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.newsOne") : t("cl.news", { n: c.c.length })}` }))),
+            h("div", { class: "pc-cl-list" }, c.c.map((x) =>
+              h("div", { class: "pc-cl-row" }, h("span", { class: "pc-cl-bullet" }), h("span", { textContent: x[lang] })))),
+            h("div", { class: "pc-desc", textContent: t("cl.onlyNew") }));
         };
         draw();
         return wrap;

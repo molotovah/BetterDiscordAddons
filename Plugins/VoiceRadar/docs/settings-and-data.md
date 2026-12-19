@@ -26,8 +26,8 @@ The **About** tab has three views:
 
 ![Release notes](../screenshots/voiceradar-about.png)
 
-- **Changelog**: release notes in the style of a release page. Versions are listed on the left, grouped by minor version, and the notes of the selected one are on the right. Filter them by **New**, **Improved** or **Fixed**. The notes **open by themselves after an update** so you see what changed.
-- **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A small support bar also stays at the bottom of the window.
+- **Changelog**: the new features of each version. Two buttons that never move, **Older** and **Newer**, step through the versions, and the picker between them jumps to any version. Fixes and improvements are left out, and a version with no new feature is skipped. The notes **open by themselves after an update** so you see what changed.
+- **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A small support bar also stays at the bottom of the window: its **Support** button opens a menu to choose Patreon or PayPal.
 - **Credits and license**: who made it, and the terms of use (personal, non-commercial use; reuse of the code needs written permission).
 
 ## Backup and export
