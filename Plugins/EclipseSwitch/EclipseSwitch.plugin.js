@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.4.2
+ * @version 1.4.3
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -502,12 +502,13 @@ module.exports = class EclipseSwitch {
   /** Make Discord match the target. `force` re-applies even if we already did. */
   async sync(force = false, announce = false) {
     const target = this.target();
-    if (!force && target === this.lastTarget) return;
-    this.lastTarget = target;
+    // while Discord is still loading (this.booting) we re-check every time: its own saved theme may land after ours
+    if (!force && !this.booting && target === this.lastTarget) return;
     const alreadyRight = target === "day" ? this.isLightNow() : !this.isLightNow();
-    if (alreadyRight && !force) return;
+    if (alreadyRight && !force) { this.lastTarget = target; return; }
     const ok = await this.applyTheme(target);
-    if (!ok) BdApi.UI.showToast(this.t("toast.fail"), { type: "error", timeout: 6000 });
+    if (ok) this.lastTarget = target; // a failed attempt (helper not loaded yet) must be retried, not remembered
+    if (!ok) { if (!this.booting) BdApi.UI.showToast(this.t("toast.fail"), { type: "error", timeout: 6000 }); }
     else if (announce) BdApi.UI.showToast(`${this.t(`mode.${this.cfg.mode}`)} · ${this.t(target === "day" ? "toast.day" : "toast.night")}`, { type: "success" });
   }
 
@@ -666,6 +667,13 @@ module.exports = class EclipseSwitch {
     BdApi.DOM.addStyle("EclipseSwitch", CSS);
     this.renderButton();
     this.applyLook();
+    // After a reload Discord applies its own saved theme (and loads its helpers) late: keep enforcing the target for 30 s
+    this.booting = true;
+    let tries = 0;
+    this.bootTimer = setInterval(() => {
+      this.sync(false, false);
+      if (++tries >= 20) { clearInterval(this.bootTimer); this.booting = false; }
+    }, 1500);
     this.sync(false, false);
     // one light timer: day/night boundaries, smart rules and the idle dimming
     // every 30 s is plenty for a schedule, idle dimming and a 4-minute pixel shift; a hidden window needs none of it
@@ -720,6 +728,8 @@ module.exports = class EclipseSwitch {
 
   stop() {
     clearInterval(this.timer);
+    clearInterval(this.bootTimer);
+    this.booting = false;
     this.mql?.removeEventListener("change", this.onScheme);
     document.removeEventListener("keydown", this.onKey, true);
     this.trackActivity(false);

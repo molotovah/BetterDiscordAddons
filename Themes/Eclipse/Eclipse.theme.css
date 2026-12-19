@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.6
+ * @version 1.2.7
  * @description OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. / Thème Discord OLED / AMOLED noir pur avec panneaux flottants arrondis, un mode clair chaleureux et une bascule jour/nuit automatique. Choisis Sombre ou Clair dans Apparence pour un réglage manuel, ou « Synchroniser avec l'ordinateur » pour l'automatique.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -291,9 +291,16 @@
 [class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] > div > [class*="chat_"] {
   border-top-width: 0;
 }
-/* alignment: the tab bar above the panels uses the gutter colour, not the panel colour (visible on the light theme) */
+/* alignment: the whole title bar (back/forward buttons and tab bar) uses the gutter colour, not a panel colour
+   (visible on the light theme) */
+[class*="baseLayer_"] [class*="base_"] > [class*="bar_"],
 [class*="baseLayer_"] [class*="base_"] > [class*="bar_"] [class*="tabBar_"] {
   background: var(--eclipse-bg-lowest);
+}
+/* the first server icon (Home) sat against the panel's rounded top corner and got clipped by it */
+nav[class*="guilds_"] {
+  box-sizing: border-box;
+  padding-top: 6px;
 }
 
 /* the channel list loses its own rounded corner and keeps a hairline next to the server rail */
