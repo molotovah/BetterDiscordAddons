@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.22.0
+ * @version 0.22.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1187,6 +1187,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.22.1", d: "2026-12-19", c: [
+    ["f", "People Discord has not loaded no longer show as a number in Activity: their saved name is kept and missing names are fetched", "Les personnes que Discord n'a pas chargées ne s'affichent plus sous forme de numéro dans Activité : leur nom enregistré est conservé et les noms manquants sont récupérés"]] },
   { v: "0.22.0", d: "2026-12-19", c: [
     ["n", "Squads can be priority: their alerts get through quiet hours, focus mode and Do Not Disturb", "Les groupes peuvent être prioritaires : leurs alertes passent malgré les heures calmes, le mode concentration et Ne pas déranger"],
     ["n", "In Activity, hover a person to see when they are usually connected and click for their weekday and hour map", "Dans Activité, survole une personne pour voir quand elle est en général connectée et clique pour sa carte jours et heures"],
@@ -1638,7 +1640,7 @@ module.exports = class VoiceRadar {
 
   statUser(uid) {
     const u = (this.stats.byUser[uid] ??= { name: this.userName(uid), join: 0, leave: 0, ms: 0 });
-    u.name = this.userName(uid);
+    u.name = this.userName(uid, u.name);
     return u;
   }
 
@@ -2034,7 +2036,7 @@ module.exports = class VoiceRadar {
     const key = `${d.getDay()}-${d.getHours()}`;
     const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
     const u = (this.habits.users[uid] ??= { name: this.userName(uid), since: d.getTime(), total: 0, slots: {}, last: {} });
-    u.name = this.userName(uid);
+    u.name = this.userName(uid, u.name);
     u.lastSeen = d.getTime(); // for the absence alert
     if (u.last[key] === day) return;
     u.last[key] = day;
@@ -2108,9 +2110,20 @@ module.exports = class VoiceRadar {
     try { return this.PresenceStore?.getStatus(me) === "dnd"; } catch { return false; }
   }
 
-  userName(uid) {
+  /** Display name from Discord's cache. A user Discord has not loaded falls back to `keep` (a name saved earlier), then to the raw ID. */
+  userName(uid, keep) {
     const u = this.UserStore?.getUser(uid);
-    return u?.globalName || u?.username || uid;
+    return u?.globalName || u?.username || keep || uid;
+  }
+
+  /** Ask Discord for users missing from its cache, once each, then redraw so saved IDs turn into names. */
+  resolveUsers(ids, done) {
+    const fetcher = (this.UserFetcher ??= BdApi.Webpack.getByKeys("getUser", "fetchProfile") ?? false);
+    if (!fetcher) return;
+    const todo = ids.filter((id) => /^\d{15,}$/.test(id) && !this.UserStore?.getUser(id) && !(this.userAsked ??= new Set()).has(id)).slice(0, 20);
+    if (!todo.length) return;
+    todo.forEach((id) => this.userAsked.add(id));
+    Promise.allSettled(todo.map((id) => fetcher.getUser(id))).then(() => done?.());
   }
 
   formatNames(ids) {
@@ -3078,7 +3091,7 @@ module.exports = class VoiceRadar {
           const rowEl = h("div", { class: `pc-stat-row${people ? " clickable" : ""}`, title: people ? `${detail}\n${habitMeta(hab)}` : detail },
             icon_(id),
             h("div", { class: "pc-stat-main" },
-              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
+              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: people ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
               h("div", { class: "pc-stat-track" }, fill)));
           if (!people) return rowEl;
           // a person: hover shows when they are usually around, a click opens the weekday x hour map
@@ -3122,6 +3135,7 @@ module.exports = class VoiceRadar {
       const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
       const hasData = Object.keys(st.byUser).length > 0;
+      this.resolveUsers(Object.keys(st.byUser), () => renderStats());
       const heat = h("div", { class: "pc-heat" });
       heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
       for (const d of dayOrder) {
@@ -3133,7 +3147,7 @@ module.exports = class VoiceRadar {
           heat.append(cell);
         }
       }
-      const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id), join: 0, leave: 0, ms }]));
+      const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id, this.stats.byUser[id]?.name), join: 0, leave: 0, ms }]));
       const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
       statsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
