@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.22.2
+ * @version 0.22.3
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1187,6 +1187,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed
+  { v: "0.22.3", d: "2026-12-19", c: [
+    ["f", "The \"Time with you\" list in Activity also fetches missing names instead of showing a number", "La liste « Temps avec toi » d'Activité récupère aussi les noms manquants au lieu d'afficher un numéro"]] },
   { v: "0.22.2", d: "2026-12-19", c: [
     ["f", "Names missing from Discord's cache are now really fetched, so no ID is left in Activity", "Les noms absents du cache de Discord sont maintenant bien récupérés, plus aucun numéro ne reste dans Activité"]] },
   { v: "0.22.1", d: "2026-12-19", c: [
@@ -3147,7 +3149,7 @@ module.exports = class VoiceRadar {
       const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
       const hasData = Object.keys(st.byUser).length > 0;
-      this.resolveUsers(Object.keys(st.byUser), () => renderStats());
+      this.resolveUsers([...Object.keys(st.byUser), ...Object.keys(st.together)], () => renderStats());
       const heat = h("div", { class: "pc-heat" });
       heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
       for (const d of dayOrder) {
