@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.29.0
+ * @version 0.29.1
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -189,6 +189,7 @@ const I18N = {
     "about.version": "Version {version}",
     "about.tagline": "Know the moment your friends join a voice channel.",
     "cl.title": "Release notes",
+    "cl.range": "v{from} to v{to}",
     "cl.latest": "Latest",
     "cl.news": "{n} new features",
     "cl.newsOne": "1 new feature",
@@ -199,8 +200,6 @@ const I18N = {
     "cl.older": "Older",
     "cl.newer": "Newer",
     "cl.installed": "Installed",
-    "cl.group": "{n} versions",
-    "cl.groupOne": "1 version",
     "cl.updated": "VoiceRadar was updated to v{version}. Here is what changed.",
     "sup.title": "VoiceRadar is free, made by one person",
     "sup.desc": "If it saves you from missing a call, a donation pays for the time spent on updates and new features. Every bit helps and is never expected.",
@@ -574,6 +573,7 @@ const I18N = {
     "about.version": "Version {version}",
     "about.tagline": "Sachez à la seconde où vos amis rejoignent un salon vocal.",
     "cl.title": "Notes de version",
+    "cl.range": "v{from} à v{to}",
     "cl.latest": "Dernière",
     "cl.news": "{n} nouveautés",
     "cl.newsOne": "1 nouveauté",
@@ -584,8 +584,6 @@ const I18N = {
     "cl.older": "Plus ancienne",
     "cl.newer": "Plus récente",
     "cl.installed": "Installée",
-    "cl.group": "{n} versions",
-    "cl.groupOne": "1 version",
     "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
     "sup.title": "VoiceRadar est gratuit, fait par une seule personne",
     "sup.desc": "S'il vous évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
@@ -1262,6 +1260,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.29.1", d: "2026-12-19", c: [
+    ["i", "Release notes have no hole between versions: a release without a new feature is folded into the entry before it (for example v0.25.0 to v0.28.0)", "Les notes de version n'ont plus de trou entre les versions : une version sans nouveauté est regroupée avec l'entrée précédente (par exemple v0.25.0 à v0.28.0)"]]},
   { v: "0.29.0", d: "2026-12-19", c: [
     ["n", "A person's row in Following has a See habits button, and a person's card in Habits has an Open in Following button, so you can move between the two in one click", "La ligne d'une personne dans Suivi a un bouton Voir ses habitudes, et sa carte dans Habitudes un bouton Voir dans Suivi : un clic pour passer de l'un à l'autre"],
     ["i", "Pressing Add with an empty box puts the cursor in the box instead of showing an error", "Appuyer sur Ajouter avec un champ vide place le curseur dans le champ au lieu d'afficher une erreur"]]},
@@ -3413,32 +3413,31 @@ module.exports = class VoiceRadar {
 
       // Exceptionally the release notes list only the new features: fixes and improvements stay in the data but are not shown,
       // and a version with nothing new is skipped.
+      // A release without a new feature joins the entry before it, so the list has no hole: each entry covers the versions from its own up to the next entry.
       const NEWS = CHANGELOG.map((c) => ({ ...c, c: c.c.filter((x) => x[0] === "n") })).filter((c) => c.c.length);
+      NEWS.forEach((c, i) => { const next = NEWS[i - 1]; c.hi = next ? CHANGELOG[CHANGELOG.findIndex((x) => x.v === next.v) + 1].v : CHANGELOG[0].v; });
+      const span = (c) => (c.hi === c.v ? `v${c.v}` : t("cl.range", { from: c.v, to: c.hi }));
+      const holds = (c, v) => CHANGELOG.findIndex((x) => x.v === v) <= CHANGELOG.findIndex((x) => x.v === c.v) && CHANGELOG.findIndex((x) => x.v === v) >= CHANGELOG.findIndex((x) => x.v === c.hi);
       const changelogView = () => {
         const order = (v) => CHANGELOG.findIndex((x) => x.v === v);
-        if (!NEWS.some((c) => c.v === ui.clv)) ui.clv = (NEWS.find((c) => order(c.v) >= order(installed)) ?? NEWS[0]).v; // the installed version, or the closest older one that has news
+        if (!NEWS.some((c) => c.v === ui.clv)) ui.clv = (NEWS.find((c) => holds(c, installed)) ?? NEWS[0]).v; // the entry that covers the installed version
         const wrap = h("div", { class: "pc-cl" });
-        const minorOf = (v) => v.split(".").slice(0, 2).join(".");
         const idx = () => NEWS.findIndex((x) => x.v === ui.clv);
         const go = (i) => { if (i < 0 || i >= NEWS.length) return; ui.clv = NEWS[i].v; draw(); };
         const draw = () => {
           const i = idx(), c = NEWS[i];
           // the bar never moves: older on the left, newer on the right, the version picker between them
-          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? `v${NEWS[i + 1].v}` : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
+          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? span(NEWS[i + 1]) : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
           older.firstChild.style.transform = "rotate(180deg)";
-          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? `v${NEWS[i - 1].v}` : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
+          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? span(NEWS[i - 1]) : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
           const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(NEWS.findIndex((x) => x.v === pick.value)) });
-          let grp = null, last = "";
-          for (const x of NEWS) {
-            if (minorOf(x.v) !== last) { last = minorOf(x.v); const n = NEWS.filter((y) => minorOf(y.v) === last).length; grp = h("optgroup", { label: `${last} · ${n === 1 ? t("cl.groupOne") : t("cl.group", { n })}` }); pick.append(grp); }
-            grp.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `v${x.v}${x.v === NEWS[0].v ? ` · ${t("cl.latest")}` : ""}${x.v === installed ? ` · ${t("cl.installed")}` : ""}` }));
-          }
+          for (const x of NEWS) pick.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `${span(x)}${x.v === NEWS[0].v ? ` · ${t("cl.latest")}` : ""}${holds(x, installed) ? ` · ${t("cl.installed")}` : ""}` }));
           wrap.replaceChildren(
             h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${NEWS.length}` })), newer),
             h("div", { class: "pc-cl-head" },
-              h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: `v${c.v}` }),
+              h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: span(c) }),
                   c.v === NEWS[0].v ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
-                  c.v === installed ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
+                  holds(c, installed) ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
                 h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.newsOne") : t("cl.news", { n: c.c.length })}` }))),
             h("div", { class: "pc-cl-list" }, c.c.map((x) =>
               h("div", { class: "pc-cl-row" }, h("span", { class: "pc-cl-bullet" }), h("span", { textContent: x[lang] })))),
