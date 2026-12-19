@@ -12,6 +12,7 @@ Radar button (top bar) ......... opens the window on the last tab you used
 |   +- New squad .............. creates a squad and opens its row
 |   +- Row (click) ............ unfolds its settings in place; click again to fold
 |   |   +- Message icon ....... opens the private conversation in Discord
+|   |   +- See habits ......... (person) goes to Habits with that person opened
 |   |   +- Switch (squads) .... turns the whole squad on or off
 |   |   +- Alert chips ........ Connections / Disconnections for this row
 |   |   +- Remove ............. removes a person or channel at once; a squad asks to confirm
@@ -24,6 +25,7 @@ Radar button (top bar) ......... opens the window on the last tab you used
 |   |   +- Reset .............. restarts the statistics
 |   +- Habits
 |   |   +- Person (click) ..... weekday and hour map
+|   |   +- Open in Following .. (followed person) goes to Following with the row opened
 |   |   +- Remove (former) .... forgets a person you no longer follow
 |   |   +- Reset habits ....... forgets what was learned
 |   +- History
@@ -52,5 +54,6 @@ Discord right-click menus
 
 - **One place for each thing.** Following is for who you follow; Activity is for what happened; Settings is for how alerts behave.
 - **Open in place.** A click on a row unfolds it where it is; it never replaces the page.
-- **One way across tabs.** The only link between tabs is *See habits* (Overview to Habits) and the summary notification (to Activity); both land on the item you came from.
+- **Two-way links between tabs.** A person is reachable from Following, Overview and Habits: *See habits* leads to Habits, *Open in Following* leads back to the row. The summary notification leads to Activity. Every link lands on the item you came from, opened.
+- **Checked by clicking.** Every button of every view was clicked in the real app: no error, no dead button, no tab left half-drawn.
 - **Long lists stay short.** Groups show six cards, secondary lists are folded, and a search appears when there is enough to search.

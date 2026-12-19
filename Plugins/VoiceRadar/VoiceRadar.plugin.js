@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.28.0
+ * @version 0.29.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -193,6 +193,7 @@ const I18N = {
     "cl.news": "{n} new features",
     "cl.newsOne": "1 new feature",
     "cl.onlyNew": "Only new features are listed here.",
+    "goto.follow": "Open in Following",
     "list.showAll": "Show all {n}",
     "list.showLess": "Show less",
     "cl.older": "Older",
@@ -577,6 +578,7 @@ const I18N = {
     "cl.news": "{n} nouveautés",
     "cl.newsOne": "1 nouveauté",
     "cl.onlyNew": "Seules les nouveautés sont listées ici.",
+    "goto.follow": "Voir dans Suivi",
     "list.showAll": "Tout afficher ({n})",
     "list.showLess": "Réduire",
     "cl.older": "Plus ancienne",
@@ -1260,6 +1262,9 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.29.0", d: "2026-12-19", c: [
+    ["n", "A person's row in Following has a See habits button, and a person's card in Habits has an Open in Following button, so you can move between the two in one click", "La ligne d'une personne dans Suivi a un bouton Voir ses habitudes, et sa carte dans Habitudes un bouton Voir dans Suivi : un clic pour passer de l'un à l'autre"],
+    ["i", "Pressing Add with an empty box puts the cursor in the box instead of showing an error", "Appuyer sur Ajouter avec un champ vide place le curseur dans le champ au lieu d'afficher une erreur"]]},
   { v: "0.28.0", d: "2026-12-19", c: [
     ["i", "Following is more compact: filters, search and New squad share one row, the search only shows when the list is long, groups show six cards with a Show all button, and several live channels sit in two columns", "Suivi plus compact : filtres, recherche et Nouveau groupe tiennent sur une ligne, la recherche n'apparaît que si la liste est longue, chaque groupe montre six cartes avec un bouton Tout afficher, et plusieurs salons en vocal s'affichent sur deux colonnes"]]},
   { v: "0.27.0", d: "2026-12-19", c: [
@@ -3007,6 +3012,7 @@ module.exports = class VoiceRadar {
       };
       const go = () => {
         const v = input.value.trim();
+        if (!v) { input.focus(); return; } // an empty box is not an error: just put the cursor there
         if (isId(v)) return choose(v, null);
         if (items.length) return choose(items[active]?.id ?? items[0].id, items[active] ?? items[0]);
         BdApi.UI.showToast(search ? t("search.none") : t("invalidId"), { type: "error" });
@@ -3520,7 +3526,7 @@ module.exports = class VoiceRadar {
             field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
             field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
             field(t("vip.color"), swatches, null, "wide")),
-          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); }))],
+          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id); ui.hFew = true; openRows.add(`h${id}`); this.modalTab = "activity"; this.refreshModal?.(); }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); })))],
       });
     };
 
@@ -3750,6 +3756,8 @@ module.exports = class VoiceRadar {
         else if (ready(uid)) lines.push(h("div", { textContent: habitMeta(u) }));
         const meta = h("div", { style: "min-width:0" }, lines);
         const body = [h("div", { class: "pc-desc", textContent: habitMeta(u) }), ...habitBody(u)];
+        // a followed person can be edited in one click from here, the way Following leads to Habits
+        if (cfg.users[uid]) body.push(h("div", { class: "pc-li-foot" }, h("span"), btn(t("goto.follow"), "ghost sm", () => { ui.filter = "users"; ui.q = ""; openRows.add(`u${uid}`); this.modalTab = "follow"; this.refreshModal?.(); })));
         return li({ key: `h${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid, u?.name), badge], meta, body });
       };
       const list = h("div", { class: "pc-list grid" }, shown.filter(ready).map(card));
