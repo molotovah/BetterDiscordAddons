@@ -39,10 +39,10 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 | | |
 | --- | --- |
-| **Follow** channels, people and **squads**, with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
+| **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, quiet hours, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: statistics, learned habits with a forecast, history, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Insights**: statistics, long-term trends, learned habits with a forecast, history, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
