@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting, and protects OLED screens from burn-in.**
 
-![Version](https://img.shields.io/badge/version-1.5.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.6.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -61,11 +61,12 @@ It reduces the risk, it does not remove it: also set a short *screen off* delay 
 - **Shortcut**: `Ctrl+Alt+D` (changeable) toggles day/night while Discord is focused.
 - **Smooth fade** between themes instead of a flash.
 - **Your manual choice sticks**: in Schedule mode the plugin only acts when the time of day changes.
+- **Always know what comes next**: the settings show the current state and the next switch (*Night · day at 07:00*), or the smart rule holding the night.
 - **Smart rules**: force night while you are in a voice channel or while a game is running.
 
 **Eclipse theme**
 
-- **Install and update** the theme from this repository in one click. Nothing is downloaded until you click.
+- **Install, update or enable** the theme from this repository in one click: the settings show only the action that applies, and the Eclipse look tab offers it right where it is needed. Nothing is downloaded until you click.
 - **Look options**: accent presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list).
 - **OLED burn-in guard**: pixel drift and idle dimming, on by default. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
 
