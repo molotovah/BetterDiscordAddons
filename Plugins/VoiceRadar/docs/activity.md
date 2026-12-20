@@ -1,19 +1,24 @@
 # Activity: statistics, trends, habits and history
 
-The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
+The **Activity** tab has four views: *Overview*, *Trends*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
 
 ## Overview
 
 ![Statistics](../screenshots/voiceradar-activity.png)
 
-- Totals: **joins**, **time in voice** and **people**, with the number of leaves and the average session.
-- **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration*.
+- Four figures: **joins** (hover for the number of leaves), **time in voice**, **average session** and **people**.
+- **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration* (switch at the top right).
 - Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view.
-- **Time with you**: how long each person spent in voice while you were in the same channel.
-- **Joins by hour** of the day (the peak hour is highlighted) and **by day of the week**.
+- **Time with you**: how long each person spent in voice while you were in the same channel, in two columns read top to bottom.
 - **Reset** starts the counting again from today.
 
 ![A person opened in each ranking](../screenshots/voiceradar-activity-person.png)
+
+### Weekly rhythm
+
+![Weekly rhythm](../screenshots/voiceradar-rhythm.png)
+
+One chart answers "when does it happen": a weekday × hour map of every followed person (from the learned habits), joins per hour above it and per day on its right. The title names the busiest slot, the brightest bars mark the peak hour and day, today is in bold and the current hour is outlined. The legend at the bottom reads from *Less* to *More*.
 
 ## Trends
 
@@ -21,8 +26,10 @@ The **Activity** tab has three views: *Overview*, *Habits* and *History*. Everyt
 
 A long-term record, kept for up to a year (one small entry per day, only on your PC). It starts when you update to 0.30.0, so give it a few days.
 
-- Switch between **Weeks** and **Months**: the last twelve of each, with joins as bars and the current period highlighted.
-- Three figures compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one): joins, time in voice and people.
+- Switch between **Days**, **Weeks** and **Months**. *Days* shows the last 14 days and compares the last 7 with the 7 before; a record younger than three weeks opens on it.
+- *Weeks* and *Months* show the last twelve, and compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one).
+- Three figures (joins, time in voice, people) carry a chip: green when it went up, red when it went down. Hover it to see what it is compared with.
+- The chart switches between **Joins** and **Duration**. A dashed line shows the average, and the period still running is hatched so a short bar does not read as a drop.
 - **More active** and **Less active** list the people whose joins changed the most.
 
 ## Habits

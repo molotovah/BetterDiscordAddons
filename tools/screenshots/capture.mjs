@@ -39,6 +39,7 @@ const shots = [
   ["voiceradar-channel", "follow", { q: "", filter: "channels" }, [`c${CH.raid}`]],
   ["voiceradar-activity", "activity", { act: "overview" }],
   ["voiceradar-activity-person", "activity", { act: "overview" }, [`aa${U(0)}`, `at${U(1)}`], undefined, 290],
+  ["voiceradar-rhythm", "activity", { act: "overview" }, [], undefined, 9999],
   ["voiceradar-trends", "activity", { act: "trends", trp: "weeks" }],
   ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [`h${U(0)}`], undefined, 215, [U(0), U(2), U(3), U(4)]],
   ["voiceradar-habits-few", "activity", { act: "habits", hq: "", hFew: true }, [], undefined, 9999, [U(2), U(3), U(4)]],

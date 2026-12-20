@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.30.1
+ * @version 0.31.0
  * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -117,15 +117,12 @@ const I18N = {
     "stats.desc": "Counted from every matching event since {date}.",
     "stats.people": "Most active people",
     "stats.channels": "Busiest channels",
-    "stats.hours": "Joins by hour of the day",
-    "stats.days": "Joins by day of the week",
     "stats.peakDay": "Busiest day: {day}",
     "stats.empty": "Nothing yet: stats fill up as followed events happen.",
     "stats.reset": "Reset",
     "stats.joins": "Joins",
     "stats.leaves": "Leaves",
     "stats.peopleN": "People",
-    "stats.peak": "Peak: {hour}h",
     "stats.count": "{join} joins · {leave} leaves",
     "stats.d.share": "Share of joins",
     "stats.d.time": "Time in voice",
@@ -197,13 +194,28 @@ const I18N = {
     "act.trends": "Trends",
     "tr.weeks": "Weeks",
     "tr.months": "Months",
-    "tr.joinsWeek": "Joins this week",
-    "tr.joinsMonth": "Joins this month",
     "tr.people": "People",
+    "stats.avg": "Average session",
+    "stats.rhythm": "Weekly rhythm",
+    "stats.peakSlot": "peak {day} around {hour}h",
+    "stats.hourTip": "{hour}h: {n} joins",
+    "stats.dayTip": "{day}: {n} joins",
+    "stats.less": "Less",
+    "stats.more": "More",
+    "tr.days": "Days",
+    "tr.joins.days": "Joins, last 7 days",
+    "tr.joins.weeks": "Joins this week",
+    "tr.joins.months": "Joins this month",
+    "tr.chart.days": "Last 14 days",
+    "tr.chart.weeks": "Last 12 weeks",
+    "tr.chart.months": "Last 12 months",
+    "tr.vs.days": "Compared with the 7 days before",
+    "tr.vs.weeks": "Compared with the same stretch of last week",
+    "tr.vs.months": "Compared with the same stretch of last month",
+    "tr.avg": "average {v}",
+    "tr.running": "in progress",
     "tr.new": "new",
     "tr.tip": "{j} joins, {time}",
-    "tr.chartWeeks": "Joins per week, last 12 weeks",
-    "tr.chartMonths": "Joins per month, last 12 months",
     "tr.up": "More active than the same stretch before",
     "tr.down": "Less active than the same stretch before",
     "tr.none": "Nothing to note yet.",
@@ -263,7 +275,6 @@ const I18N = {
     "act.overview": "Overview",
     "act.habits": "Habits",
     "act.history": "History",
-    "stats.summary": "{leaves} leaves · average session {avg}",
     "set.cat.notif": "Notifications",
     "set.cat.sound": "Sounds",
     "set.cat.calm": "Quiet & focus",
@@ -287,7 +298,6 @@ const I18N = {
     "stats.avg": "Avg. session",
     "stats.byTime": "Duration",
     "stats.together": "Time with you",
-    "stats.heat": "Busiest slots (everyone followed)",
     "watch.menu": "Notify me on their next connection (12 h)",
     "watch.alert": "{name} is here: {where}",
     "watch.title": "You wanted a heads-up",
@@ -533,15 +543,12 @@ const I18N = {
     "stats.desc": "Comptées sur chaque événement suivi depuis le {date}.",
     "stats.people": "Personnes les plus actives",
     "stats.channels": "Salons les plus fréquentés",
-    "stats.hours": "Connexions par heure de la journée",
-    "stats.days": "Connexions par jour de la semaine",
     "stats.peakDay": "Jour le plus actif : {day}",
     "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
     "stats.reset": "Réinitialiser",
     "stats.joins": "Connexions",
     "stats.leaves": "Déconnexions",
     "stats.peopleN": "Personnes",
-    "stats.peak": "Pic : {hour}h",
     "stats.count": "{join} connexions · {leave} déconnexions",
     "stats.d.share": "Part des connexions",
     "stats.d.time": "Temps en vocal",
@@ -613,13 +620,28 @@ const I18N = {
     "act.trends": "Tendances",
     "tr.weeks": "Semaines",
     "tr.months": "Mois",
-    "tr.joinsWeek": "Connexions cette semaine",
-    "tr.joinsMonth": "Connexions ce mois-ci",
     "tr.people": "Personnes",
+    "stats.avg": "Session moyenne",
+    "stats.rhythm": "Rythme de la semaine",
+    "stats.peakSlot": "pic {day} vers {hour}h",
+    "stats.hourTip": "{hour}h : {n} connexions",
+    "stats.dayTip": "{day} : {n} connexions",
+    "stats.less": "Moins",
+    "stats.more": "Plus",
+    "tr.days": "Jours",
+    "tr.joins.days": "Connexions, 7 derniers jours",
+    "tr.joins.weeks": "Connexions cette semaine",
+    "tr.joins.months": "Connexions ce mois-ci",
+    "tr.chart.days": "14 derniers jours",
+    "tr.chart.weeks": "12 dernières semaines",
+    "tr.chart.months": "12 derniers mois",
+    "tr.vs.days": "Comparé aux 7 jours d'avant",
+    "tr.vs.weeks": "Comparé à la même durée la semaine dernière",
+    "tr.vs.months": "Comparé à la même durée le mois dernier",
+    "tr.avg": "moyenne {v}",
+    "tr.running": "en cours",
     "tr.new": "nouveau",
     "tr.tip": "{j} connexions, {time}",
-    "tr.chartWeeks": "Connexions par semaine, 12 dernières semaines",
-    "tr.chartMonths": "Connexions par mois, 12 derniers mois",
     "tr.up": "Plus actives que sur la même durée avant",
     "tr.down": "Moins actives que sur la même durée avant",
     "tr.none": "Rien à signaler pour l'instant.",
@@ -679,7 +701,6 @@ const I18N = {
     "act.overview": "Aperçu",
     "act.habits": "Habitudes",
     "act.history": "Historique",
-    "stats.summary": "{leaves} déconnexions · session moyenne {avg}",
     "set.cat.notif": "Notifications",
     "set.cat.sound": "Sons",
     "set.cat.calm": "Calme et concentration",
@@ -703,7 +724,6 @@ const I18N = {
     "stats.avg": "Session moyenne",
     "stats.byTime": "Durée",
     "stats.together": "Temps avec toi",
-    "stats.heat": "Créneaux les plus actifs (tous les suivis)",
     "watch.menu": "Me prévenir à sa prochaine connexion (12 h)",
     "watch.alert": "{name} est là : {where}",
     "watch.title": "Tu voulais être prévenu",
@@ -1039,7 +1059,7 @@ const CSS = `
 .pc-fields.pc-pad.c3>.pc-field:nth-child(3){grid-column:auto}
 .pc-fields .pc-sub>input[type=range]{flex:1;min-width:0}
 .pc-modal input[type=range]{accent-color:var(--brand-500,#5865f2)}
-.pc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .pc-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--pc-card);border-left:3px solid var(--brand-500,#5865f2)}
 .pc-kpi.join{border-left-color:var(--status-positive,#23a55a)}
 .pc-kpi b{font-size:24px;line-height:1.1;color:var(--pc-strong)}
@@ -1187,6 +1207,28 @@ const CSS = `
 .pc-heat-d.today{color:var(--pc-text);font-weight:700}
 .pc-cell{height:12px;border-radius:3px;background:color-mix(in srgb,var(--pc-text) 9%,transparent)}
 .pc-cell.now{outline:2px solid var(--pc-text);outline-offset:1px}
+.pc-kpi-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pc-delta{font-size:12px;font-weight:700;line-height:18px;padding:0 7px;border-radius:999px;white-space:nowrap;color:var(--pc-text);background:color-mix(in srgb,var(--pc-text) 10%,transparent)}
+.pc-delta.up{color:var(--status-positive,#23a55a);background:color-mix(in srgb,var(--status-positive,#23a55a) 16%,transparent)}
+.pc-delta.down{color:var(--status-danger,#f23f43);background:color-mix(in srgb,var(--status-danger,#f23f43) 16%,transparent)}
+.pc-mv-ab{flex:none;font-size:12px;color:var(--text-muted,#949ba4);white-space:nowrap}
+.pc-stat-list.pc-grid2{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:10px 20px;align-items:start}
+@media (max-width:640px){.pc-stat-list.pc-grid2{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none!important}}
+.pc-rhythm{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr)) 64px;gap:3px 2px;align-items:center}
+.pc-rhythm .pc-cell{height:14px}
+.pc-rh-h{height:32px;display:flex;align-items:flex-end}
+.pc-rh-h i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--brand-500,#5865f2);opacity:.45}
+.pc-rh-d{display:flex;align-items:center;gap:6px;padding-left:8px;min-width:0}
+.pc-rh-d i{flex:none;height:8px;border-radius:0 3px 3px 0;background:var(--brand-500,#5865f2);opacity:.45}
+.pc-rh-h.peak i,.pc-rh-d.peak i{opacity:1}
+.pc-rh-d b{font-size:11px;font-weight:600;color:var(--text-muted,#949ba4)}
+.pc-legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:10px;font-size:10px;color:var(--text-muted,#949ba4)}
+.pc-legend .pc-cell{width:12px;height:12px}
+.pc-legend span:first-child{margin-right:3px}.pc-legend span:last-child{margin-left:3px}
+.pc-bars{position:relative}
+.pc-bar.partial{background:repeating-linear-gradient(-45deg,var(--brand-500,#5865f2) 0 5px,color-mix(in srgb,var(--brand-500,#5865f2) 55%,transparent) 5px 10px)}
+.pc-avg{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--pc-text) 45%,transparent);pointer-events:none}
+.pc-avg span{position:absolute;left:0;bottom:2px;font-size:10px;line-height:14px;padding:0 5px;border-radius:4px;color:var(--text-muted,#949ba4);background:var(--pc-card)}
 .pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand-500,#5865f2)}
 .pc-stack{display:flex;flex:none}
 .pc-stack img{width:30px;height:30px;border:2px solid var(--pc-float);margin-left:-10px}
@@ -1330,6 +1372,12 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.31.0", d: "2026-12-20", c: [
+    ["n", "Overview has a Weekly rhythm chart: one weekday by hour map with joins per hour on top, per day on the right, the busiest slot named in its title and a colour legend", "L'Aperçu a un graphique Rythme de la semaine : une seule carte jour par heure avec les connexions par heure au-dessus, par jour à droite, le créneau le plus actif nommé dans son titre et une légende de couleurs"],
+    ["n", "Trends can show Days: the last 14 days, the last 7 compared with the 7 before. A record younger than three weeks opens on it", "Tendances peut afficher les Jours : les 14 derniers jours, les 7 derniers comparés aux 7 d'avant. Un historique de moins de trois semaines s'ouvre dessus"],
+    ["n", "Trends chart switches between joins and time in voice, with a dashed average line", "Le graphique Tendances bascule entre connexions et temps en vocal, avec une ligne de moyenne en pointillés"],
+    ["i", "Overview is shorter: four figures (with the average session), the Joins / Duration switch moves to the top row and Time with you uses two columns", "L'Aperçu est plus court : quatre chiffres (avec la session moyenne), la bascule Connexions / Durée passe sur la ligne du haut et Temps avec toi utilise deux colonnes"],
+    ["i", "Trends: changes show as green or red chips, the period still running is hatched so a short bar does not look like a drop, and the more or less active lists use the same text sizes as Overview", "Tendances : les écarts s'affichent en pastilles vertes ou rouges, la période en cours est hachurée pour qu'une barre courte ne ressemble pas à une baisse, et les listes plus ou moins actives ont les mêmes tailles de texte que l'Aperçu"]]},
   { v: "0.30.1", d: "2026-12-19", c: [
     ["i", "Following: squad cards line up with the others (title and buttons on the same column), the filter row stays on one line, and the settings of an opened squad share one left edge", "Suivi : les cartes de groupe s'alignent sur les autres (titre et boutons sur la même colonne), la ligne de filtres reste sur une seule ligne, et les réglages d'un groupe ouvert partagent le même bord gauche"]]},
   { v: "0.30.0", d: "2026-12-19", c: [
@@ -3495,131 +3543,154 @@ module.exports = class VoiceRadar {
           return wrap;
         }));
       };
-      // heatmap of every followed person: how many days each weekday / hour slot had a join, summed
+      // weekly rhythm: one weekday x hour map of every followed person, joins by hour on top and by day on the right
       const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
       for (const [uid, u] of Object.entries(this.habits.users)) if (this.isTracked(uid)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
       const gmax = Math.max(...grid.flat());
       const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
-      const kpi = (value, label, cls) => h("div", { class: `pc-kpi ${cls ?? ""}` }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
-      const max = Math.max(1, ...st.byHour);
-      const peak = st.byHour.indexOf(Math.max(...st.byHour));
-      const bars = h("div", { class: "pc-bars" }, st.byHour.map((n, hr) => {
-        const bar = h("div", { class: `pc-bar${n && hr === peak ? " peak" : ""}`, title: `${String(hr).padStart(2, "0")}h: ${n}` });
-        bar.style.height = n ? `${Math.max(6, Math.round((n / max) * 100))}%` : "2px";
-        return h("div", { class: "pc-bar-col" }, bar);
-      }));
-      const axis = h("div", { class: "pc-axis" }, st.byHour.map((_, hr) => h("span", { textContent: hr % 3 === 0 ? String(hr) : "" })));
+      const kpi = (value, label, cls, title) => h("div", { class: `pc-kpi ${cls ?? ""}`, title: title ?? "" }, h("b", { textContent: String(value) }), h("span", { textContent: label }));
       // days of the week, Monday first (Date#getDay is 0 for Sunday)
       const dayOrder = [1, 2, 3, 4, 5, 6, 0];
       const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
       const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
-      const dmax = Math.max(1, ...st.byDay);
-      const peakDay = st.byDay.indexOf(Math.max(...st.byDay));
-      const dayBars = h("div", { class: "pc-bars pc-days" }, dayOrder.map((d) => {
-        const n = st.byDay[d];
-        const bar = h("div", { class: `pc-bar${n && d === peakDay ? " peak" : ""}`, title: `${dayName(d)}: ${n}` });
-        bar.style.height = n ? `${Math.max(6, Math.round((n / dmax) * 100))}%` : "2px";
-        return h("div", { class: "pc-bar-col" }, bar);
-      }));
-      const dayAxis = h("div", { class: "pc-axis pc-days" }, dayOrder.map((d) => h("span", { textContent: dayName(d) })));
+      const hMax = Math.max(1, ...st.byHour), dMax = Math.max(1, ...st.byDay);
+      const peakHour = st.byHour.indexOf(Math.max(...st.byHour)), peakDay = st.byDay.indexOf(Math.max(...st.byDay));
+      // the busiest slot of the map, or the busiest day and hour when habits are not learnt
+      let pk = st.byHour.some(Boolean) ? { d: peakDay, hr: peakHour } : null;
+      if (gmax > 0) { let best = 0; for (let d = 0; d < 7; d++) for (let hr = 0; hr < 24; hr++) if (grid[d][hr] > best) { best = grid[d][hr]; pk = { d, hr }; } }
+      const level = (n) => (n > 0 ? Math.max(1, Math.ceil((n / gmax) * 4)) : 0); // four steps, so the legend can show them
+      const tint = (el, lv) => { if (lv) el.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${[0, 30, 50, 75, 100][lv]}%, transparent)`; return el; };
+      const now = new Date();
+      const rhythm = h("div", { class: "pc-rhythm" }, h("span"), ...st.byHour.map((n, hr) => {
+        const i = h("i"); i.style.height = n ? `${Math.max(8, Math.round((n / hMax) * 100))}%` : "1px";
+        return h("div", { class: `pc-rh-h${n && hr === peakHour ? " peak" : ""}`, title: t("stats.hourTip", { hour: hr, n }) }, i);
+      }), h("span"));
+      for (const d of dayOrder) {
+        rhythm.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
+        for (let hr = 0; hr < 24; hr++) rhythm.append(tint(h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: `${dayName(d)} ${hr} h: ${grid[d][hr]}` }), level(grid[d][hr])));
+        const i = h("i"); i.style.width = `${st.byDay[d] ? Math.max(3, Math.round((st.byDay[d] / dMax) * 36)) : 0}px`;
+        rhythm.append(h("div", { class: `pc-rh-d${st.byDay[d] && d === peakDay ? " peak" : ""}`, title: t("stats.dayTip", { day: dayName(d), n: st.byDay[d] }) }, i, h("b", { textContent: st.byDay[d] ? String(st.byDay[d]) : "" })));
+      }
+      rhythm.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 3 === 0 ? String(hr) : "" })), h("span"));
+      const legend = gmax > 0 ? h("div", { class: "pc-legend" }, h("span", { textContent: t("stats.less") }), ...[0, 1, 2, 3, 4].map((lv) => tint(h("span", { class: "pc-cell" }), lv)), h("span", { textContent: t("stats.more") })) : null;
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
       const hasData = Object.keys(st.byUser).length > 0;
       this.resolveUsers([...Object.keys(st.byUser), ...Object.keys(st.together)], () => renderStats());
-      const heat = h("div", { class: "pc-heat" });
-      heat.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 6 === 0 ? String(hr) : "" })));
-      for (const d of dayOrder) {
-        heat.append(h("span", { class: "pc-heat-d", textContent: dayName(d) }));
-        for (let hr = 0; hr < 24; hr++) {
-          const n = grid[d][hr];
-          const cell = h("span", { class: "pc-cell", title: `${dayName(d)} ${hr} h: ${n}` });
-          if (n > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + (n / gmax) * 80)}%, transparent)`;
-          heat.append(cell);
-        }
-      }
       const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id, this.stats.byUser[id]?.name), join: 0, leave: 0, ms }]));
+      const together = list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true, true);
+      // two columns read top to bottom, so the ranking order stays obvious
+      if (together.childElementCount > 2) { together.classList.add("pc-grid2"); together.style.gridTemplateRows = `repeat(${Math.ceil(together.childElementCount / 2)}, auto)`; }
       const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
       statsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
-          h("div", { class: "pc-desc", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
-          h("span", { class: "pc-grow" }),
+          h("div", { class: "pc-desc pc-grow", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
+          hasData ? seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }) : null,
           btn(t("stats.reset"), "ghost sm", () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
         ...(hasData
-          ? [h("div", { class: "pc-kpis" }, kpi(sum("join"), t("stats.joins"), "join"), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
-             h("div", { class: "pc-desc", textContent: t("stats.summary", { leaves: sum("leave"), avg: avgMs ? this.fmtDur(avgMs) : "-" }) }),
-             seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }),
+          ? [h("div", { class: "pc-kpis" },
+               kpi(sum("join"), t("stats.joins"), "join", t("stats.count", { join: sum("join"), leave: sum("leave") })),
+               kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")),
+               kpi(avgMs ? this.fmtDur(avgMs) : "-", t("stats.avg")),
+               kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
              h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34), false, true)), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
-             ...(Object.keys(togetherObj).length ? [section(t("stats.together"), list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true, true))] : []),
-             h("div", { class: "pc-cols wide-left" },
-               section(`${t("stats.hours")} · ${t("stats.peak", { hour: peak })}`, h("div", { class: "pc-chart" }, bars, axis)),
-               section(`${t("stats.days")}${st.byDay.some(Boolean) ? ` · ${dayName(peakDay)}` : ""}`, h("div", { class: "pc-chart" }, dayBars, dayAxis))),
-             ...(gmax > 0 ? [section(t("stats.heat"), h("div", { class: "pc-chart" }, heat))] : [])]
+             ...(together.childElementCount ? [section(t("stats.together"), together)] : []),
+             section(`${t("stats.rhythm")}${pk ? ` · ${t("stats.peakSlot", { day: dayName(pk.d), hour: pk.hr })}` : ""}`, h("div", { class: "pc-chart" }, rhythm, legend))]
           : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
     };
 
-    // ── trends: the long-term record, by week or by month ──
+    // ── trends: the long-term record, by day, by week or by month ──
     const trendsHost = h("div", { class: "pc-host" });
     const renderTrends = () => {
-      ui.trp ??= "weeks";
       const days = this.trends.days, keys = Object.keys(days).sort();
-      const byWeek = ui.trp === "weeks";
-      const mon = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
-      // twelve buckets, the last one being the current week or month
-      const buckets = [];
+      const first = keys[0] ? new Date(`${keys[0]}T12:00:00`) : null;
+      // a young record has too few weeks to compare: start on days until three weeks are kept
+      ui.trp ??= !first || Date.now() - first.getTime() < 21 * 864e5 ? "days" : "weeks";
+      ui.trm ??= "count";
+      const mode = ui.trp, byDays = mode === "days", byWeek = mode === "weeks";
       const now = new Date();
-      for (let i = 11; i >= 0; i--) {
-        const from = byWeek ? new Date(mon(now).getTime() - i * 7 * 864e5) : new Date(now.getFullYear(), now.getMonth() - i, 1);
-        const to = byWeek ? new Date(from.getTime() + 7 * 864e5) : new Date(from.getFullYear(), from.getMonth() + 1, 1);
+      const mon = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+      // 14 days or 12 weeks / months, the last bucket holding today
+      const N = byDays ? 14 : 12, buckets = [];
+      for (let i = N - 1; i >= 0; i--) {
+        let from, to;
+        if (byDays) { from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i); to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1); }
+        else if (byWeek) { const m = mon(now); from = new Date(m.getFullYear(), m.getMonth(), m.getDate() - i * 7); to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 7); }
+        else { from = new Date(now.getFullYear(), now.getMonth() - i, 1); to = new Date(from.getFullYear(), from.getMonth() + 1, 1); }
         buckets.push({ from, to, j: 0, ms: 0, u: {} });
       }
+      const add = (o, rec) => { o.j += rec.j; o.ms += rec.ms; for (const [uid, [j, ms]] of Object.entries(rec.u ?? {})) { const x = (o.u[uid] ??= [0, 0]); x[0] += j; x[1] += ms; } };
       for (const k of keys) {
         const at = new Date(`${k}T12:00:00`).getTime(), b = buckets.find((x) => at >= x.from.getTime() && at < x.to.getTime());
-        if (!b) continue;
-        b.j += days[k].j; b.ms += days[k].ms;
-        for (const [uid, [j, ms]] of Object.entries(days[k].u ?? {})) { const o = (b.u[uid] ??= [0, 0]); o[0] += j; o[1] += ms; }
+        if (b) add(b, days[k]);
       }
-      const cur = buckets[11];
-      // the current period is not over: compare it with the same stretch of the one before, not with all of it
-      const cut = buckets[10].from.getTime() + (now.getTime() - cur.from.getTime());
-      const prev = { j: 0, ms: 0, u: {} };
-      for (const k of keys) {
-        const at = new Date(`${k}T12:00:00`).getTime();
-        if (at < buckets[10].from.getTime() || at >= Math.min(cut, buckets[10].to.getTime())) continue;
-        prev.j += days[k].j; prev.ms += days[k].ms;
-        for (const [uid, [j, ms]] of Object.entries(days[k].u ?? {})) { const o = (prev.u[uid] ??= [0, 0]); o[0] += j; o[1] += ms; }
+      // what is compared: the last 7 days with the 7 before, or the current week / month with the same stretch of the one before
+      const cur = { j: 0, ms: 0, u: {} }, prev = { j: 0, ms: 0, u: {} };
+      if (byDays) buckets.forEach((b, i) => add(i >= 7 ? cur : prev, b));
+      else {
+        add(cur, buckets[N - 1]);
+        const cut = buckets[N - 2].from.getTime() + (now.getTime() - buckets[N - 1].from.getTime());
+        for (const k of keys) {
+          const at = new Date(`${k}T12:00:00`).getTime();
+          if (at >= buckets[N - 2].from.getTime() && at < Math.min(cut, buckets[N - 2].to.getTime())) add(prev, days[k]);
+        }
       }
-      const label = (b) => byWeek ? new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" }).format(b.from) : new Intl.DateTimeFormat(this.lang(), { month: "short" }).format(b.from);
-      const delta = (a, b) => (!b ? (a ? t("tr.new") : "") : `${a >= b ? "+" : ""}${Math.round(((a - b) / b) * 100)}%`);
-      const kpi = (value, name, d) => h("div", { class: "pc-kpi" }, h("b", { textContent: String(value) }), h("span", { textContent: d ? `${name} · ${d}` : name }));
-      const people = Object.keys(cur.u).length;
-      const max = Math.max(1, ...buckets.map((b) => b.j));
+      const isCur = (i) => (byDays ? i >= 7 : i === N - 1);
+      const label = (b) => new Intl.DateTimeFormat(this.lang(), byDays || byWeek ? { day: "numeric", month: "short" } : { month: "short" }).format(b.from);
+      // a coloured chip: green when it went up, red when it went down, plain when unchanged
+      const chip_ = (a, b, text) => {
+        if (!a && !b) return null;
+        const cls = a > b ? " up" : a < b ? " down" : "";
+        return h("span", { class: `pc-delta${cls}`, title: t(`tr.vs.${mode}`), textContent: text });
+      };
+      const pct = (a, b) => (!b ? t("tr.new") : a === b ? "=" : `${a > b ? "+" : ""}${Math.round(((a - b) / b) * 100)} %`);
+      const kpi = (value, name, a, b) => h("div", { class: "pc-kpi" }, h("div", { class: "pc-kpi-top" }, h("b", { textContent: String(value) }), chip_(a, b, pct(a, b))), h("span", { textContent: name }));
+      const people = Object.keys(cur.u).length, peopleBefore = Object.keys(prev.u).length;
+      const val = (b) => (ui.trm === "time" ? b.ms : b.j);
+      const fig = (v) => (ui.trm === "time" ? this.fmtDur(v) : String(v));
+      const max = Math.max(1, ...buckets.map(val));
       const bars = h("div", { class: "pc-bars" }, buckets.map((b, i) => {
-        const bar = h("div", { class: `pc-bar${i === 11 ? " peak" : ""}`, title: `${label(b)}: ${t("tr.tip", { j: b.j, time: this.fmtDur(b.ms) })}` });
-        bar.style.height = b.j ? `${Math.max(6, Math.round((b.j / max) * 100))}%` : "2px";
+        // the last bucket is still running: hatched, so a short bar does not read as a drop
+        const bar = h("div", { class: `pc-bar${isCur(i) ? " peak" : ""}${i === N - 1 ? " partial" : ""}`, title: `${label(b)}: ${t("tr.tip", { j: b.j, time: this.fmtDur(b.ms) })}${i === N - 1 ? ` (${t("tr.running")})` : ""}` });
+        bar.style.height = val(b) ? `${Math.max(6, Math.round((val(b) / max) * 100))}%` : "2px";
         return h("div", { class: "pc-bar-col" }, bar);
       }));
-      const axis = h("div", { class: "pc-axis" }, buckets.map((b, i) => h("span", { textContent: i % 3 === 0 || i === 11 ? label(b) : "" })));
-      // who changed most against the previous period
+      // dashed average over the buckets the record covers (the empty ones before it started would drag it down), labelled on the left where bars are older and lower
+      const kept = buckets.filter((b) => first && b.to.getTime() > first.getTime());
+      if (kept.length >= 2) {
+        const avg = kept.reduce((n, b) => n + val(b), 0) / kept.length;
+        if (avg > 0) {
+          const line = h("div", { class: "pc-avg" }, h("span", { textContent: t("tr.avg", { v: fig(ui.trm === "time" ? avg : avg >= 10 ? Math.round(avg) : Math.round(avg * 10) / 10) }) }));
+          line.style.bottom = `${Math.round((avg / max) * 100)}%`;
+          bars.append(line);
+        }
+      }
+      const every = byDays ? 2 : 3;
+      const axis = h("div", { class: "pc-axis" }, buckets.map((b, i) => h("span", { textContent: (N - 1 - i) % every === 0 ? label(b) : "" })));
+      // who changed most between the two compared stretches
       const ids = new Set([...Object.keys(cur.u), ...Object.keys(prev.u)]);
       const moves = [...ids].map((id) => ({ id, a: cur.u[id]?.[0] ?? 0, b: prev.u[id]?.[0] ?? 0 })).map((m) => ({ ...m, d: m.a - m.b }));
-      const mover = (m) => h("div", { class: "pc-stat-row" }, avatarEl(m.id, "pc-avatar", 28), h("span", { class: "pc-grow", textContent: this.userName(m.id) }), h("b", { textContent: `${m.d > 0 ? "+" : ""}${m.d}` }), h("span", { class: "pc-desc", textContent: `${m.b} → ${m.a}` }));
+      const mover = (m) => h("div", { class: "pc-stat-row" }, avatarEl(m.id, "pc-avatar", 28),
+        h("span", { class: "pc-stat-name pc-grow", textContent: this.userName(m.id) }),
+        h("span", { class: "pc-mv-ab", textContent: `${m.b} → ${m.a}` }),
+        chip_(m.a, m.b, `${m.d > 0 ? "+" : ""}${m.d}`));
       const ups = moves.filter((m) => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 3), downs = moves.filter((m) => m.d < 0).sort((a, b) => a.d - b.d).slice(0, 3);
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
+      const moverList = (list) => (list.length ? h("div", { class: "pc-stat-list" }, list.map(mover)) : h("div", { class: "pc-desc", textContent: t("tr.none") }));
       this.resolveUsers([...ids], () => renderTrends());
-      const since = keys[0] ? new Date(`${keys[0]}T12:00:00`) : null;
-      const empty = !keys.length;
       trendsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
-          h("div", { class: "pc-desc", textContent: since ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(since), n: keys.length }) : t("tr.collecting") }),
-          seg({ weeks: t("tr.weeks"), months: t("tr.months") }, ui.trp, (v) => { ui.trp = v; renderTrends(); })),
-        empty ? h("div", { class: "pc-empty", textContent: t("tr.empty") }) : h("div", { class: "pc-sect-stack" },
+          h("div", { class: "pc-desc pc-grow", textContent: first ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(first), n: keys.length }) : t("tr.collecting") }),
+          seg({ days: t("tr.days"), weeks: t("tr.weeks"), months: t("tr.months") }, mode, (v) => { ui.trp = v; renderTrends(); })),
+        !keys.length ? h("div", { class: "pc-empty", textContent: t("tr.empty") }) : h("div", { class: "pc-sect-stack" },
           h("div", { class: "pc-kpis" },
-            kpi(cur.j, t(byWeek ? "tr.joinsWeek" : "tr.joinsMonth"), delta(cur.j, prev.j)),
-            kpi(this.fmtDur(cur.ms), t("stats.time"), delta(cur.ms, prev.ms)),
-            kpi(people, t("tr.people"), delta(people, Object.keys(prev.u).length))),
-          section(t(byWeek ? "tr.chartWeeks" : "tr.chartMonths"), h("div", { class: "pc-chart" }, bars, axis)),
-          h("div", { class: "pc-cols" },
-            section(t("tr.up"), ...(ups.length ? ups.map(mover) : [h("div", { class: "pc-desc", textContent: t("tr.none") })])),
-            section(t("tr.down"), ...(downs.length ? downs.map(mover) : [h("div", { class: "pc-desc", textContent: t("tr.none") })])))));
+            kpi(cur.j, t(`tr.joins.${mode}`), cur.j, prev.j),
+            kpi(this.fmtDur(cur.ms), t("stats.time"), cur.ms, prev.ms),
+            kpi(people, t("tr.people"), people, peopleBefore)),
+          h("div", { class: "pc-sect" },
+            h("div", { class: "pc-sec-head" }, h("div", { class: "pc-sect-title pc-grow", textContent: t(`tr.chart.${mode}`) }),
+              seg({ count: t("stats.joins"), time: t("stats.byTime") }, ui.trm, (v) => { ui.trm = v; renderTrends(); })),
+            h("div", { class: "pc-chart" }, bars, axis)),
+          h("div", { class: "pc-cols" }, section(t("tr.up"), moverList(ups)), section(t("tr.down"), moverList(downs)))));
     };
 
     // ── about: release notes, support, credits and license ──

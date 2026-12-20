@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.30.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.31.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -42,7 +42,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, quiet hours, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: statistics, a year of **trends** by week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
