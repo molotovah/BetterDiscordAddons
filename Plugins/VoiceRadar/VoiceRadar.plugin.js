@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.32.2
+ * @version 0.32.3
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -124,19 +124,16 @@ const I18N = {
     "stats.leaves": "Leaves",
     "stats.peopleN": "People",
     "stats.count": "{join} joins · {leave} leaves",
-    "stats.d.share": "Share of joins",
     "stats.d.time": "Time in voice",
     "stats.d.avg": "Average session",
     "stats.d.fav": "Favourite channel",
-    "stats.d.favVal": "{where} · ×{n}",
     "stats.d.last": "Last seen",
     "stats.d.live": "In voice now",
-    "stats.d.ofTheirs": "Of their voice time, with you",
-    "stats.d.ofYours": "Of your time together",
+    "stats.d.ofTheirs": "Their voice time with you",
     "stats.d.habits": "See habits",
-    "stats.d.sharedAvg": "Average shared session",
     "stats.d.meet": "Where you meet",
-    "stats.d.meetVal": "{where} · {t}",
+    "stats.d.sessions": "Sessions together",
+    "stats.d.sessionsVal": "{n} · {t} on average",
     "sec.data": "Backup",
     "data.desc": "Copy your followed channels and people to another PC, or restore them.",
     "data.export": "Export (copy)",
@@ -556,19 +553,16 @@ const I18N = {
     "stats.leaves": "Déconnexions",
     "stats.peopleN": "Personnes",
     "stats.count": "{join} connexions · {leave} déconnexions",
-    "stats.d.share": "Part des connexions",
     "stats.d.time": "Temps en vocal",
     "stats.d.avg": "Session moyenne",
     "stats.d.fav": "Salon préféré",
-    "stats.d.favVal": "{where} · ×{n}",
     "stats.d.last": "Dernière connexion",
     "stats.d.live": "En vocal maintenant",
-    "stats.d.ofTheirs": "De son temps en vocal, avec toi",
-    "stats.d.ofYours": "De ton temps ensemble",
+    "stats.d.ofTheirs": "Son temps vocal avec toi",
     "stats.d.habits": "Voir ses habitudes",
-    "stats.d.sharedAvg": "Session commune moyenne",
-    "stats.d.meet": "Où vous vous retrouvez",
-    "stats.d.meetVal": "{where} · {t}",
+    "stats.d.meet": "Salon commun",
+    "stats.d.sessions": "Sessions ensemble",
+    "stats.d.sessionsVal": "{n} · {t} en moyenne",
     "sec.data": "Sauvegarde",
     "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
     "data.export": "Exporter (copier)",
@@ -1008,7 +1002,7 @@ const CSS = `
 .pc-modal,.pc-root{--pc-ease:cubic-bezier(.2,.7,.3,1);--pc-dur:140ms;--pc-r1:6px;--pc-r2:10px;--pc-r3:16px}
 .pc-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pc-modal-title{font-weight:700;font-size:16px}
-.pc-pill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.pc-pill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
 .pc-pill:hover{filter:brightness(1.1)}
 .pc-bar-dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:50%;background:#f23f43;box-shadow:0 0 0 2px var(--pc-bg);animation:pc-pulse 2.4s ease-in-out infinite}
 @keyframes pc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
@@ -1030,7 +1024,7 @@ const CSS = `
 .pc-fchip{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
 .pc-fchip:hover{background:var(--pc-hover);color:var(--pc-text)}
 .pc-fchip.on{background:var(--pc-sel);color:var(--pc-strong)}
-.pc-fchip b{font-size:11px;opacity:.7}
+.pc-fchip b{font-size:11px;font-weight:500}
 .pc-live-strip{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#23a55a 9%,var(--pc-card));border:1px solid color-mix(in srgb,#23a55a 28%,transparent)}
 .pc-live-strip .pc-sect-title{display:flex;align-items:center}
 .pc-live-strip .pc-sect-title .pc-dot{width:8px;height:8px;border-radius:50%;background:#23a55a;margin-right:8px;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
@@ -1040,7 +1034,7 @@ const CSS = `
 .pc-onb{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;border:1px dashed var(--pc-line)}
 .pc-onb-title{font-weight:700;font-size:15px;color:var(--pc-strong)}
 .pc-onb-step{display:flex;align-items:center;gap:12px;color:var(--text-muted,#949ba4);font-size:13px}
-.pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:#fff;font-weight:700;font-size:12px}
+.pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff);font-weight:700;font-size:12px}
 .pc-opt-ico{display:inline-flex;color:var(--text-muted,#949ba4);width:32px;justify-content:center}
 .pc-find-x{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--pc-icon);cursor:pointer;align-items:center;justify-content:center}
 .pc-find.has-text .pc-find-x{display:flex}
@@ -1099,7 +1093,7 @@ const CSS = `
 .pc-switch input:checked+span::after{transform:translateX(16px)}
 .pc-seg{display:flex;background:var(--pc-card);border-radius:6px;padding:2px;gap:2px}
 .pc-seg button{white-space:nowrap;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:5px 11px;border-radius:4px;cursor:pointer;font-size:13px}
-.pc-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
+.pc-seg button.on{background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
 .pc-select,.pc-input{background:var(--pc-card);color:var(--pc-text);border:1px solid var(--pc-line);border-radius:4px;padding:6px 8px;font-size:14px;outline:none}
 .pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
 .pc-input[type=number]{width:72px}
@@ -1156,7 +1150,7 @@ const CSS = `
 .pc-stat-row.clickable:hover{background:var(--pc-hover)}
 .pc-stat-extra{display:none;margin:6px 0 4px 38px;padding:10px 12px;background:var(--pc-card);border-radius:8px;flex-direction:column;gap:8px}
 .pc-stat-item.open>.pc-stat-extra{display:flex}
-.pc-stat-extra .pc-kv{grid-template-columns:145px minmax(0,1fr)}
+.pc-stat-extra .pc-kv{grid-template-columns:118px minmax(0,1fr)}
 .pc-fold-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pc-fold{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .pc-fold .pc-ico{transition:transform var(--pc-dur) var(--pc-ease)}
@@ -1242,7 +1236,7 @@ const CSS = `
 .pc-bar.partial{background:repeating-linear-gradient(-45deg,var(--brand-500,#5865f2) 0 5px,color-mix(in srgb,var(--brand-500,#5865f2) 55%,transparent) 5px 10px)}
 .pc-avg{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--pc-text) 45%,transparent);pointer-events:none}
 .pc-avg span{position:absolute;left:0;bottom:2px;font-size:10px;line-height:14px;padding:0 5px;border-radius:4px;color:var(--text-muted,#949ba4);background:var(--pc-card)}
-.pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand-500,#5865f2)}
+.pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--pc-on-accent,#fff);background:var(--brand-500,#5865f2)}
 .pc-stack{display:flex;flex:none}
 .pc-stack img{width:30px;height:30px;border:2px solid var(--pc-float);margin-left:-10px}
 .pc-stack img:first-child{margin-left:0}
@@ -1256,10 +1250,10 @@ const CSS = `
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--pc-line)}
 .pc-card input[type=range]{accent-color:var(--brand-500,#5865f2);width:150px}
 .pc-num{display:flex;align-items:center;gap:8px}
-.pc-btn{border:0;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.pc-btn{border:0;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
 .pc-btn:hover{filter:brightness(1.1)}
 .pc-btn.ghost{background:var(--pc-line);color:var(--pc-text)}
-.pc-btn.danger{background:var(--status-danger,#da373c)}
+.pc-btn.danger{background:var(--status-danger,#da373c);color:#fff}
 .pc-about{display:flex;flex-direction:column;gap:14px}
 .pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--brand-500,#5865f2)}
 .pc-about-name{font-size:20px;font-weight:700;color:var(--pc-strong);line-height:1.2}
@@ -1287,7 +1281,7 @@ const CSS = `
 .pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
 .pc-sup-btns{justify-content:center;margin-top:6px}
 .pc-credits{display:flex;flex-direction:column;gap:4px;font-size:13px}
-a.pc-btn{display:inline-block;text-decoration:none;color:#fff}
+a.pc-btn{display:inline-block;text-decoration:none;color:var(--pc-on-accent,#fff)}
 a.pc-btn.ghost{color:var(--pc-text)}
 a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border-radius:8px}
 .pc-supbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;border-top:1px solid var(--pc-line);background:var(--pc-card2);font-size:13px;color:var(--pc-text)}
@@ -1304,7 +1298,7 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-item-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--pc-line)}
 .pc-chip{border:1px solid var(--pc-line);background:transparent;color:var(--text-muted,#949ba4);border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer}
-.pc-chip.on{background:var(--brand-500,#5865f2);border-color:var(--brand-500,#5865f2);color:#fff}
+.pc-chip.on{background:var(--brand-500,#5865f2);border-color:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
 .pc-chip{display:inline-flex;align-items:center;gap:5px}
 .pc-chip .pc-ico{display:none}
 .pc-chip.on .pc-ico{display:block}
@@ -1393,6 +1387,10 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.32.3", d: "2026-12-20", c: [
+    ["i", "Activity: a person's details only show what the row does not already say (no second share, no duration that repeats the figure, the shared average only after two sessions)", "Activité : le détail d'une personne ne montre que ce que la ligne ne dit pas déjà (plus de seconde part, plus de durée qui répète le chiffre, la moyenne commune seulement après deux sessions)"],
+    ["f", "Text on the accent colour is dark when the accent is light, so buttons and selected tabs stay easy to read with a light accent (Eclipse AMOLED)", "Le texte sur la couleur d'accent passe en sombre quand l'accent est clair : boutons et onglets choisis restent lisibles avec un accent clair (Eclipse AMOLED)"],
+    ["f", "Filter counts in Following are no longer faded", "Les compteurs des filtres de Suivi ne sont plus estompés"]]},
   { v: "0.32.2", d: "2026-12-20", c: [
     ["f", "Activity: the details of a person line up with their name, values start on one column in every card and a duration never breaks over two lines", "Activité : le détail d'une personne s'aligne sur son nom, les valeurs partent d'une même colonne dans chaque carte et une durée ne se coupe plus sur deux lignes"]]},
   { v: "0.32.1", d: "2026-12-20", c: [
@@ -1639,6 +1637,7 @@ module.exports = class VoiceRadar {
     this.soundMod = undefined;
 
     BdApi.DOM.addStyle("VoiceRadar", CSS);
+    this.syncAccentInk();
     this.toastHost = h("div", { class: "pc-toasts" });
     document.body.append(this.toastHost);
 
@@ -1774,8 +1773,19 @@ module.exports = class VoiceRadar {
   }
 
   /** The VoiceRadar window: Following, Activity and Settings, without going through Settings → Plugins. */
+  // text on the accent colour: black or white, whichever reads better (a light accent such as Eclipse's makes white text hard to read)
+  syncAccentInk() {
+    const m = getComputedStyle(document.documentElement).getPropertyValue("--brand-500").trim().match(/^#([0-9a-f]{6})$/i);
+    if (!m) return BdApi.DOM.removeStyle("VoiceRadar-ink");
+    const lin = (i) => { const v = parseInt(m[1].slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+    const ink = (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0b0b10" : "#fff";
+    if (ink !== this.accentInk) { this.accentInk = ink; BdApi.DOM.removeStyle("VoiceRadar-ink"); BdApi.DOM.addStyle("VoiceRadar-ink", `:root{--pc-on-accent:${ink}}`); } // own sheet: Discord rewrites the style attribute of <html>
+  }
+
   openSettingsModal(tab = this.modalTab ?? "follow") {
     if (this.modal) return;
+    this.syncAccentInk(); // the accent may have changed since start (theme, server colour)
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.refreshModal = null; this.closeModal = null; };
     this.closeModal = close;
     const onKey = (e) => {
@@ -1851,6 +1861,8 @@ module.exports = class VoiceRadar {
 
   stop() {
     this.stopSounds?.();
+    BdApi.DOM.removeStyle("VoiceRadar-ink");
+    this.accentInk = null;
     clearTimeout(this.tickStart);
     clearTimeout(this.updStart);
     clearTimeout(this.clTimer);
@@ -2615,6 +2627,7 @@ module.exports = class VoiceRadar {
   // ───────────────────────── notifications ─────────────────────────
 
   showToast(msg, channelId, type, firstUid, extra = {}) {
+    this.syncAccentInk();
     // one avatar normally, a small overlapping stack for a squad
     const avatarOf = (uid) => {
       try {
@@ -3549,22 +3562,19 @@ module.exports = class VoiceRadar {
         const row = (label, value) => kv.push(h("span", { class: "pc-kv-l", textContent: label }), h("span", { class: "pc-kv-v", textContent: value }));
         const pct = (a, b) => `${Math.min(100, Math.round((a / b) * 100))} %`;
         if (kind === "a") {
-          const joins = Object.values(st.byUser).reduce((n, x) => n + x.join, 0);
-          if (joins) row(t("stats.d.share"), pct(o.join, joins));
-          if (o.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
+          // the figure and the bar already give the rank: only facts the row does not show
+          if (o.ms && statSort !== "time") row(t("stats.d.time"), this.fmtDur(o.ms));
           if (o.ms && o.leave) row(t("stats.d.avg"), this.fmtDur(o.ms / o.leave));
           const fav = this.favChannel(id);
-          if (fav) row(t("stats.d.fav"), t("stats.d.favVal", { where: this.channelWhere(fav.cid), n: fav.n }));
+          if (fav) row(t("stats.d.fav"), this.channelWhere(fav.cid));
           if (this.current.has(id)) row(t("stats.d.live"), this.channelWhere(this.current.get(id)));
           else { const last = this.lastSeen(this.habits.users[id]) ?? this.history.find((e) => e.uid === id && !e.squad && e.type !== "absence")?.ts; if (last) row(t("stats.d.last"), this.agoText(last)); }
         } else {
-          const ms = st.together[id] ?? 0, all = Object.values(st.together).reduce((n, x) => n + x, 0);
+          const ms = st.together[id] ?? 0, n = st.togetherN[id] ?? 0;
           if (o?.ms && ms <= o.ms) row(t("stats.d.ofTheirs"), pct(ms, o.ms)); // the two clocks start at different times: skip an impossible share
-          if (all) row(t("stats.d.ofYours"), pct(ms, all));
-          if (o?.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
-          if (st.togetherN[id]) row(t("stats.d.sharedAvg"), this.fmtDur(ms / st.togetherN[id]));
+          if (n > 1) row(t("stats.d.sessions"), t("stats.d.sessionsVal", { n, t: this.fmtDur(ms / n) })); // one session would repeat the figure
           const meet = Object.entries(st.togetherBy[id] ?? {}).sort(([, a], [, b]) => b - a)[0];
-          if (meet) row(t("stats.d.meet"), t("stats.d.meetVal", { where: this.channelWhere(meet[0]), t: this.fmtDur(meet[1]).replace(/ /g, "\u00a0") })); // a duration never breaks over two lines
+          if (meet) row(t("stats.d.meet"), this.channelWhere(meet[0]));
         }
         const go = btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id, o?.name); openRows.add(`h${id}`); ui.hFew = true; this.refreshModal?.(); });
         return [kv.length ? h("div", { class: "pc-kv" }, kv) : null, h("div", { class: "pc-sub" }, this.isTracked(id) ? go : null, btn(t("msg.open"), "ghost sm", () => this.openDM(id)))].filter(Boolean);
