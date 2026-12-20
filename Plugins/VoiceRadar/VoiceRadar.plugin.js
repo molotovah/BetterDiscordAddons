@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.32.1
+ * @version 0.32.2
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1154,8 +1154,9 @@ const CSS = `
 .pc-li-extra{display:flex;align-items:center;gap:6px;flex:none}
 .pc-stat-row.clickable{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
 .pc-stat-row.clickable:hover{background:var(--pc-hover)}
-.pc-stat-extra{display:none;margin:6px 0 4px 44px;padding:10px 12px;background:var(--pc-card);border-radius:8px;flex-direction:column;gap:8px}
+.pc-stat-extra{display:none;margin:6px 0 4px 38px;padding:10px 12px;background:var(--pc-card);border-radius:8px;flex-direction:column;gap:8px}
 .pc-stat-item.open>.pc-stat-extra{display:flex}
+.pc-stat-extra .pc-kv{grid-template-columns:145px minmax(0,1fr)}
 .pc-fold-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pc-fold{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .pc-fold .pc-ico{transition:transform var(--pc-dur) var(--pc-ease)}
@@ -1392,6 +1393,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.32.2", d: "2026-12-20", c: [
+    ["f", "Activity: the details of a person line up with their name, values start on one column in every card and a duration never breaks over two lines", "Activité : le détail d'une personne s'aligne sur son nom, les valeurs partent d'une même colonne dans chaque carte et une durée ne se coupe plus sur deux lignes"]]},
   { v: "0.32.1", d: "2026-12-20", c: [
     ["i", "Faster on big servers: each voice event costs about 25 times less (followed people are looked up in one step, and only the people who moved are checked for time with you)", "Plus rapide sur les gros serveurs : chaque événement vocal coûte environ 25 fois moins (les personnes suivies sont trouvées en une étape, et seules les personnes qui ont bougé sont vérifiées pour le temps avec toi)"]]},
   { v: "0.32.0", d: "2026-12-20", c: [
@@ -3561,7 +3564,7 @@ module.exports = class VoiceRadar {
           if (o?.ms) row(t("stats.d.time"), this.fmtDur(o.ms));
           if (st.togetherN[id]) row(t("stats.d.sharedAvg"), this.fmtDur(ms / st.togetherN[id]));
           const meet = Object.entries(st.togetherBy[id] ?? {}).sort(([, a], [, b]) => b - a)[0];
-          if (meet) row(t("stats.d.meet"), t("stats.d.meetVal", { where: this.channelWhere(meet[0]), t: this.fmtDur(meet[1]) }));
+          if (meet) row(t("stats.d.meet"), t("stats.d.meetVal", { where: this.channelWhere(meet[0]), t: this.fmtDur(meet[1]).replace(/ /g, "\u00a0") })); // a duration never breaks over two lines
         }
         const go = btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id, o?.name); openRows.add(`h${id}`); ui.hFew = true; this.refreshModal?.(); });
         return [kv.length ? h("div", { class: "pc-kv" }, kv) : null, h("div", { class: "pc-sub" }, this.isTracked(id) ? go : null, btn(t("msg.open"), "ghost sm", () => this.openDM(id)))].filter(Boolean);
