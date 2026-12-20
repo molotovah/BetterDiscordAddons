@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.7.0
+ * @version 1.7.1
  * @description Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. / Bascule jour/nuit pour Discord (horaire, vrai lever et coucher du soleil, raccourci, règles) plus un accent aux couleurs du serveur, densité, mode immersif et anti-burn-in OLED pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -687,6 +687,7 @@ module.exports = class EclipseSwitch {
   clearLook() {
     const root = document.documentElement;
     for (const p of ["--eclipse-night-accent", "--eclipse-day-accent", "--eclipse-dx", "--eclipse-dy"]) root.style.removeProperty(p);
+    this.shiftStep = -1; // BetterDiscord keeps the instance on disable/enable: forget the step so start() sets the drift again
     for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle"]) root.removeAttribute(a);
   }
 

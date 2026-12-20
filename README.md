@@ -71,7 +71,7 @@
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. | `1.3.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. | `1.7.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. | `1.7.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.32.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
