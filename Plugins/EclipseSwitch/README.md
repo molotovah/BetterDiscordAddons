@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting, and protects OLED screens from burn-in.**
 
-![Version](https://img.shields.io/badge/version-1.6.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.7.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -67,6 +67,7 @@ It reduces the risk, it does not remove it: also set a short *screen off* delay 
 **Eclipse theme**
 
 - **Install, update or enable** the theme from this repository in one click: the settings show only the action that applies, and the Eclipse look tab offers it right where it is needed. Nothing is downloaded until you click.
+- **Server colour**: the accent takes the dominant colour of the open server's icon (orange on one server, blue on the next), cross-fading as you switch. Grey icons and private messages keep the default accent. Computed on your PC from the icon Discord already shows.
 - **Look options**: accent presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list).
 - **OLED burn-in guard**: pixel drift and idle dimming, on by default. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
 

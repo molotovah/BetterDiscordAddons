@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.6.0
+ * @version 1.7.0
  * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -91,6 +91,9 @@ const I18N = {
     "accent.title": "Accent colour",
     "accent.default": "Default",
     "accent.custom": "Custom",
+    "accent.server": "Server colour",
+    "accent.serverOn": "Follows the icon of {name}.",
+    "accent.serverDesc": "Takes the colour of the open server's icon. Messages and grey icons keep the default accent.",
     "density.title": "Message density",
     "density.compact": "Compact",
     "density.normal": "Normal",
@@ -183,6 +186,9 @@ const I18N = {
     "accent.title": "Couleur d'accent",
     "accent.default": "Par défaut",
     "accent.custom": "Perso",
+    "accent.server": "Couleur du serveur",
+    "accent.serverOn": "Suit l'icône de {name}.",
+    "accent.serverDesc": "Prend la couleur de l'icône du serveur ouvert. Les messages privés et les icônes grises gardent l'accent par défaut.",
     "density.title": "Densité des messages",
     "density.compact": "Compact",
     "density.normal": "Normal",
@@ -240,7 +246,7 @@ const DEFAULTS = {
   fade: true,
   ruleVoice: false, // force night while in a voice channel
   ruleGame: false, // force night while a game is running
-  accent: "default", // "default" | key of ACCENTS | "#rrggbb"
+  accent: "default", // "default" | "server" | key of ACCENTS | "#rrggbb"
   density: "normal", // "compact" | "normal" | "airy"
   hideRail: false,
   hideMembers: false,
@@ -264,6 +270,43 @@ const sunTimes = (date, lat, lon) => {
   return { rise: norm(720 - 4 * (lon + ha) - eq), set: norm(720 - 4 * (lon - ha) - eq) };
 };
 
+/** RGB (0-255) to HSL (hue in degrees, saturation and lightness 0-1). */
+const rgbToHsl = (r, g, b) => {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(hue * 60 + 360) % 360, s, l];
+};
+const hslToHex = (hue, s, l) => {
+  const k = (n) => (n + hue / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round((l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))) * 255).toString(16).padStart(2, "0");
+  return `#${f(0)}${f(8)}${f(4)}`;
+};
+/**
+ * The dominant colour of a server icon, made readable as an accent (medium light, saturated), or null when the icon
+ * is grey, black or white. Pixels are grouped by hue in 12 buckets of 30 degrees, each weighted by how colourful it is.
+ */
+const iconAccent = (img) => {
+  const n = 32, c = document.createElement("canvas");
+  c.width = c.height = n;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, n, n);
+  const d = ctx.getImageData(0, 0, n, n).data, bins = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    const [hue, s, l] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+    if (s < 0.25 || l < 0.12 || l > 0.92) continue;
+    const w = s * (1 - Math.abs(l - 0.5)), b = bins.get(Math.floor(hue / 30)) ?? { w: 0, r: 0, g: 0, b: 0 };
+    b.w += w; b.r += d[i] * w; b.g += d[i + 1] * w; b.b += d[i + 2] * w;
+    bins.set(Math.floor(hue / 30), b);
+  }
+  const best = [...bins.values()].sort((a, b) => b.w - a.w)[0];
+  if (!best || best.w < n * n * 0.03) return null; // a few coloured pixels on a grey logo are not a colour
+  const [hue, s] = rgbToHsl(best.r / best.w, best.g / best.w, best.b / best.w);
+  return hslToHex(hue, Math.max(0.55, Math.min(0.9, s)), 0.64);
+};
 const fmtMin = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const toMinutes = (hhmm) => {
   const [hh, mm] = String(hhmm).split(":").map(Number);
@@ -346,6 +389,7 @@ const CSS = `
 .es-chip b{color:var(--es-strong)}
 .es-need{border-top:1px solid var(--es-edge)}
 .es-need .es-row-title{font-weight:400;color:var(--es-text)}
+.es-srv{display:inline-flex;align-items:center;justify-content:center;background:var(--es-muted)}
 .es-dot.es-pick{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border:1.5px dashed var(--es-muted);color:var(--es-muted);font-size:15px;font-weight:600;line-height:1}
 .es-dot.es-pick.on{border:2px solid var(--es-text)}
 .es-dot.es-pick:hover{color:var(--es-text);border-color:var(--es-text)}
@@ -465,11 +509,16 @@ module.exports = class EclipseSwitch {
   }
 
   /** The smart rules can only push towards night, and never override a manual Day/Night. */
+  /** A Discord store, looked up once (not on every tick). */
+  store(name) {
+    this.stores ??= {};
+    return (this.stores[name] ??= BdApi.Webpack.getStore(name));
+  }
+
   forcedNight() {
     if (!["auto", "sun", "system"].includes(this.cfg.mode)) return false;
     try {
-      this.stores ??= {};
-      const store = (n) => (this.stores[n] ??= BdApi.Webpack.getStore(n)); // looked up once, not on every tick
+      const store = (n) => this.store(n);
       if (this.cfg.ruleVoice && store("SelectedChannelStore")?.getVoiceChannelId?.()) return true;
       if (this.cfg.ruleGame) {
         const games = store("RunningGameStore")?.getRunningGames?.();
@@ -584,7 +633,36 @@ module.exports = class EclipseSwitch {
 
   accentColor() {
     const a = this.cfg.accent;
+    if (a === "server") return this.serverColor ?? null; // no server open, or a grey icon: the theme's own accent
     return ACCENTS[a] ?? (/^#[0-9a-f]{6}$/i.test(a) ? a : null);
+  }
+
+  /** The accent taken from a server's icon, computed once per icon (the CDN serves it with CORS, as Discord shows it). */
+  async serverAccentFor(gid) {
+    const icon = this.store("GuildStore")?.getGuild?.(gid)?.icon;
+    if (!icon) return null;
+    const key = `${gid}:${icon}`;
+    this.iconCache ??= new Map();
+    if (!this.iconCache.has(key)) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = `https://cdn.discordapp.com/icons/${gid}/${icon}.png?size=64`;
+      this.iconCache.set(key, img.decode().then(() => iconAccent(img)).catch(() => null));
+    }
+    return this.iconCache.get(key);
+  }
+
+  /** Server accent: follow the open server, cross-fading like a theme change. Messages (no server) get the theme's accent. */
+  async updateServerAccent() {
+    if (this.cfg.accent !== "server") return;
+    const seq = (this.accentSeq = (this.accentSeq ?? 0) + 1);
+    const gid = this.store("SelectedGuildStore")?.getGuildId?.();
+    const color = gid ? await this.serverAccentFor(gid) : null;
+    if (seq !== this.accentSeq || this.cfg.accent !== "server" || color === this.serverColor) return; // a newer switch won
+    this.serverColor = color;
+    const change = () => this.applyLook();
+    if (this.cfg.fade && document.startViewTransition && !document.hidden) document.startViewTransition(change);
+    else change();
   }
 
   applyLook() {
@@ -716,6 +794,10 @@ module.exports = class EclipseSwitch {
     this.mql = window.matchMedia("(prefers-color-scheme: light)");
     this.onScheme = () => { if (this.cfg.mode === "system") this.sync(true, true); };
     this.mql.addEventListener("change", this.onScheme);
+    // server accent: one listener on the selected server, cheap (it only fires when you switch servers)
+    this.onGuild = () => this.updateServerAccent();
+    this.store("SelectedGuildStore")?.addChangeListener?.(this.onGuild);
+    this.updateServerAccent();
     // hotkey + activity tracking
     this.onKey = (e) => {
       if (this.capturing || !this.cfg.hotkey || comboOf(e) !== this.cfg.hotkey) return;
@@ -765,6 +847,7 @@ module.exports = class EclipseSwitch {
     clearInterval(this.bootTimer);
     this.booting = false;
     this.mql?.removeEventListener("change", this.onScheme);
+    this.store("SelectedGuildStore")?.removeChangeListener?.(this.onGuild);
     document.removeEventListener("keydown", this.onKey, true);
     this.trackActivity(false);
     this.clearLook();
@@ -916,7 +999,15 @@ module.exports = class EclipseSwitch {
         onchange: (e) => { cfg.accent = e.target.value; this.save(); this.applyLook(); rerender(); } }),
       customOn ? null : h("span", { textContent: "+" }));
     if (customOn) picker.style.background = cfg.accent;
-    const accents = h("div", { class: "es-sw" }, swatch("default"), ...Object.entries(ACCENTS).map(([id, c]) => swatch(id, c)), picker);
+    // server colour: a dot painted with the open server's colour, a small server glyph on it
+    const serverOn = cfg.accent === "server";
+    const serverDot = h("button", { class: `es-dot es-srv${serverOn ? " on" : ""}`, title: t("accent.server"), "aria-label": t("accent.server"),
+      innerHTML: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>',
+      onclick: () => { cfg.accent = "server"; this.save(); this.serverColor = undefined; this.updateServerAccent(); this.applyLook(); setTimeout(rerender, 150); } });
+    if (this.serverColor) serverDot.style.background = this.serverColor;
+    const accents = h("div", { class: "es-sw" }, swatch("default"), serverDot, ...Object.entries(ACCENTS).map(([id, c]) => swatch(id, c)), picker);
+    const guildName = this.store("GuildStore")?.getGuild?.(this.store("SelectedGuildStore")?.getGuildId?.())?.name;
+    const accentDesc = !serverOn ? null : this.serverColor && guildName ? t("accent.serverOn", { name: guildName }) : t("accent.serverDesc");
 
     const tabs = { daynight: t("tab.daynight"), general: t("tab.general"), look: t("tab.look") };
     const tab = (this.tab in tabs) ? this.tab : "daynight";
@@ -956,7 +1047,7 @@ module.exports = class EclipseSwitch {
       look: [
         !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), themeAction()),
         card(t("look.style"),
-          row(t("accent.title"), null, accents),
+          row(t("accent.title"), accentDesc, accents),
           row(t("density.title"), null, seg({ compact: t("density.compact"), normal: t("density.normal"), airy: t("density.airy") }, cfg.density, (v) => { cfg.density = v; this.save(); this.applyLook(); }))),
         card(t("look.interface"),
           row(t("hide.rail"), null, sw(cfg.hideRail, set("hideRail", () => this.applyLook()))),
