@@ -8,7 +8,7 @@ The **Activity** tab has four views: *Overview*, *Trends*, *Habits* and *History
 
 - Four figures: **joins** (hover for the number of leaves), **time in voice**, **average session** and **people**.
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration* (switch at the top right).
-- Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view.
+- Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view and *Message* opens your conversation with them.
 - **Time with you**: how long each person spent in voice while you were in the same channel, in two columns read top to bottom.
 - **Reset** starts the counting again from today.
 
@@ -30,7 +30,7 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 - *Weeks* and *Months* show the last twelve, and compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one).
 - Three figures (joins, time in voice, people) carry a chip: green when it went up, red when it went down. Hover it to see what it is compared with.
 - The chart switches between **Joins** and **Duration**. A dashed line shows the average, and the period still running is hatched so a short bar does not read as a drop.
-- **More active** and **Less active** list the people whose joins changed the most.
+- **More active** and **Less active** list the people whose joins changed the most. Click a person to open their habits.
 
 ## Habits
 
@@ -38,7 +38,7 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 
 VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
 
-- **Now and soon** shows who is in voice right now (where, and for how long), then who is expected in the next two hours.
+- **Now and soon** shows who is in voice right now (where, and for how long) with a **Join** button, then who is expected in the next two hours with a message icon.
 - **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
 - Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and, on click, a one-line summary ("Usually 19-22h, mostly Fri, Sat") with the **weekday × hour heatmap**.
 - Each card explains itself: open it to see why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
@@ -56,6 +56,11 @@ VoiceRadar learns when your followed people and squad members usually join voice
 
 ![History](../screenshots/voiceradar-history.png)
 
-The latest events that matched your rules, kept even when an alert was muted by quiet hours or focus mode. Each join has a **Join** button, each leave shows the session length. The search box filters by person, channel, server or ID.
+The latest events that matched your rules, kept even when an alert was muted by quiet hours or focus mode.
+
+- Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
+- Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
+- Each row has only the actions that make sense for it: **Join** on a join, **See summary** on a summary, and a message icon that opens the conversation with the person. Each leave shows the session length.
+- **Clear** asks for a second click within 5 seconds.
 
 Next: [Settings, backup and updates](settings-and-data.md).
