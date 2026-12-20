@@ -3,7 +3,7 @@
  * @author molotovah
  * @authorLink https://github.com/molotovah
  * @version 0.32.0
- * @description Get notified when someone joins or leaves a followed voice channel (or when a followed person connects), even if you are not in it. / Soyez notifié quand quelqu'un rejoint ou quitte un salon vocal suivi, même sans y être connecté.
+ * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/VoiceRadar

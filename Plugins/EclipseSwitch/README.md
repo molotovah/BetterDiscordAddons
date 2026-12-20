@@ -13,6 +13,12 @@
 
 ---
 
+- 🌅 **Dark mode on autopilot**: by schedule, by the real sunrise and sunset of your city, or by your OS.
+- 🎨 **Server colour (new)**: the accent takes the colour of the open server's icon, orange on one server, blue on the next.
+- 🕑 **Always know what comes next**: *"Night · day at 07:00"*, or the rule holding the night (voice channel, game).
+- 🛡️ **OLED burn-in guard**: the sidebars drift and dim, on by default.
+- ⚡ **One click**: mode menu in the title bar, a hotkey, and only the theme action that applies (Install, Update or Enable).
+
 **EclipseSwitch** is the companion of the [Eclipse](../../Themes/Eclipse/README.md) OLED theme, and works on its own too.
 It changes Discord's own **Appearance** setting for you, so any theme with a light and a dark variant follows along: automatic dark mode at night,
 light theme by day, or a quick manual toggle.

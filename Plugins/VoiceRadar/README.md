@@ -20,8 +20,15 @@
 ## 📖 Overview
 
 Follow a voice or stage channel, a friend, or a whole **squad**, and get an in-app toast, a Windows notification and/or a sound as soon
-as they connect or disconnect. Handy to know when friends are online in voice, to catch a gaming session starting, or to keep an eye on a
-community channel. Everything runs locally; nothing is sent anywhere.
+as they connect or disconnect, with **Join** one click away. Then let it learn: VoiceRadar knows when your friends usually show up, tells
+you who is expected tonight and draws the rhythm of your week. Everything runs locally; nothing is sent anywhere.
+
+- 🎯 **Never miss the session**: toast with *Join* and *Join muted*, Windows notification, sound, a global Join shortcut.
+- 👥 **Squads**: one alert when enough friends are together, shareable with a code.
+- 🧠 **Habits and forecasts**: *"Likely today around 21:00"*, *"later than usual"*, best times to find people.
+- 📊 **Insights**: weekly rhythm map, trends by day, week or month with green and red changes, history grouped by day.
+- ⚡ **One click everywhere**: Join and Message buttons wherever a person or a join appears.
+- 🌙 **Calm when you need it**: quiet hours, focus mode while gaming or in voice, priority people, anti-spam.
 
 > Formerly *PresenceChecker*. Your settings are migrated automatically; delete the old `PresenceChecker.plugin.js` from your plugins folder.
 
@@ -42,7 +49,8 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, quiet hours, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Quick actions**: Join, Join muted and Message in one click from alerts, the live strip, Habits and History | [Navigation](docs/navigation.md) |
 | **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
@@ -54,6 +62,8 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
 | **Trends** | **Habits** |
 | ![Joins per week and who is more or less active](screenshots/voiceradar-trends.png) | ![Who is in voice, who is expected, and why](screenshots/voiceradar-habits.png) |
+| **Weekly rhythm** | **History by day** |
+| ![Weekday by hour map with totals](screenshots/voiceradar-rhythm.png) | ![History grouped by day with Join and Message](screenshots/voiceradar-history.png) |
 
 <sub>Pictures are rendered by GitHub Actions from the plugin itself, with invented people and channels.</sub>
 
@@ -65,7 +75,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
 
-**The Trends tab is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. Give it a few days; it keeps up to a year.
+**The Trends tab is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. It opens on the last 14 days until three weeks are kept, and keeps up to a year.
 
 **How do I share a squad?** Open the squad and press *Copy share code*, send the code to a friend, and they press *Import squad* in Following. The code holds only user IDs.
 

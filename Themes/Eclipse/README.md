@@ -19,6 +19,11 @@
 (deeper contrast, lower power draw, less glare); by day it switches to a warm ivory instead of harsh blue-white.
 It follows Discord's own **Dark / Light / Sync with computer** setting. Pure CSS: no script, no dependency.
 
+- 🖤 **Three nights**: pure black *Midnight*, lifted *Darker*, soft grey *Dark*.
+- 🎨 **Your colour, or the server's**: pick an accent, or let [EclipseSwitch](../../Plugins/EclipseSwitch) take the colour of each server's icon as you browse.
+- 🧊 **Floating rounded panels** aligned to the pixel, a compact, normal or airy density, and an immersive mode that hides the server or member list.
+- 🌗 **Automatic day and night** with EclipseSwitch: schedule, real sunset of your city, or your OS.
+
 ## 🛡️ OLED burn-in guard
 
 Static interface is what burns in OLED panels: the server list, the channel list, the member list and the title bar sit in the same place for hours.

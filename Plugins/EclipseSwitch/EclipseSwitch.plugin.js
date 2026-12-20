@@ -3,7 +3,7 @@
  * @author molotovah
  * @authorLink https://github.com/molotovah
  * @version 1.7.0
- * @description Day/night switch for Discord (button, schedule, sunrise/sunset, hotkey, smart rules) plus accent, density, immersive and burn-in options for the Eclipse theme. / Bascule jour/nuit pour Discord (bouton, horaire, lever/coucher du soleil, raccourci, règles) et options d'accent, densité, immersion et anti-burn-in pour le thème Eclipse.
+ * @description Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. / Bascule jour/nuit pour Discord (horaire, vrai lever et coucher du soleil, raccourci, règles) plus un accent aux couleurs du serveur, densité, mode immersif et anti-burn-in OLED pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
