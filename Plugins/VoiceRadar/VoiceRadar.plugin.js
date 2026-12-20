@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.32.3
+ * @version 0.32.4
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -1387,6 +1387,8 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.32.4", d: "2026-12-20", c: [
+    ["f", "After an update or a reload, the previous copy of the plugin is fully stopped: no leftover window behind the new one, no old look coming back", "Après une mise à jour ou un rechargement, l'ancienne copie du plugin est bien arrêtée : plus de fenêtre fantôme derrière la nouvelle, plus d'ancien style qui revient"]]},
   { v: "0.32.3", d: "2026-12-20", c: [
     ["i", "Activity: a person's details only show what the row does not already say (no second share, no duration that repeats the figure, the shared average only after two sessions)", "Activité : le détail d'une personne ne montre que ce que la ligne ne dit pas déjà (plus de seconde part, plus de durée qui répète le chiffre, la moyenne commune seulement après deux sessions)"],
     ["f", "Text on the accent colour is dark when the accent is light, so buttons and selected tabs stay easy to read with a light accent (Eclipse AMOLED)", "Le texte sur la couleur d'accent passe en sombre quand l'accent est clair : boutons et onglets choisis restent lisibles avec un accent clair (Eclipse AMOLED)"],
@@ -1607,6 +1609,11 @@ module.exports = class VoiceRadar {
   // ───────────────────────── lifecycle ─────────────────────────
 
   start() {
+    // a reload can leave the previous copy running (its window, its timers, its old CSS written back on every render): stop it first
+    const before = window.VoiceRadarLive;
+    if (before && before !== this) { try { before.stop(); } catch (e) { console.error("[VoiceRadar] previous copy did not stop", e); } }
+    window.VoiceRadarLive = this;
+    for (const el of document.querySelectorAll(".pc-modal-back,.pc-toasts")) el.remove(); // windows and toasts left by a copy that is gone
     const { Webpack } = BdApi;
     const isDisp = (m) =>
       m && typeof m.subscribe === "function" && typeof m.unsubscribe === "function" && typeof m.dispatch === "function";
@@ -1879,6 +1886,7 @@ module.exports = class VoiceRadar {
     this.buckets?.clear();
     this.current?.clear();
     this.toastHost?.remove();
+    this.closeModal?.(); // also drops its keyboard listener
     this.modal?.remove();
     this.modal = null;
     this.digestModal?.remove();
@@ -1888,6 +1896,7 @@ module.exports = class VoiceRadar {
     releaseToolbar();
     this.renderHistory = null;
     BdApi.DOM.removeStyle("VoiceRadar");
+    if (window.VoiceRadarLive === this) delete window.VoiceRadarLive;
     try { this.audioCtx?.close(); } catch {}
     this.audioCtx = null;
   }
@@ -3086,7 +3095,7 @@ module.exports = class VoiceRadar {
 
   /** What Settings → Plugins shows: the whole interface lives in the VoiceRadar window. */
   getSettingsPanel() {
-    BdApi.DOM.addStyle("VoiceRadar", CSS);
+    if (window.VoiceRadarLive === this) BdApi.DOM.addStyle("VoiceRadar", CSS);
     const t = (k, v) => this.t(k, v);
     const open = (label, cls, tab) => h("button", { class: `pc-btn ${cls}`, textContent: label, onclick: () => this.openSettingsModal(tab) });
     return h("div", { class: "pc-root" }, h("div", { class: "pc-card" },
@@ -3097,7 +3106,7 @@ module.exports = class VoiceRadar {
 
   /** One view of the VoiceRadar window: "follow", "activity" or "settings". */
   buildPanel({ only = "follow" } = {}) {
-    BdApi.DOM.addStyle("VoiceRadar", CSS);
+    if (window.VoiceRadarLive === this) BdApi.DOM.addStyle("VoiceRadar", CSS);
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k) => (v) => { cfg[k] = v; this.save(); };
