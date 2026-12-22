@@ -2,7 +2,8 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.3.1
+ * @version 2.3.2
+ * @license GPL-3.0-only
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -190,8 +191,8 @@ const I18N = {
     "cred.bd": "Built for BetterDiscord, thanks to its developers and community. City search by open-meteo.com.",
     "cred.source": "Source code and guide",
     "cred.bug": "Report a problem",
-    "lic.title": "All rights reserved",
-    "lic.desc": "Free for personal, non-commercial use. Copying or reusing the code needs the author's written permission.",
+    "lic.title": "GPL-3.0 license",
+    "lic.desc": "Free software under the GNU GPL v3. You may use, modify and share it; a version you share must stay under the same license, with its source code.",
     "lic.full": "Read the license",
   },
   fr: {
@@ -371,8 +372,8 @@ const I18N = {
     "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à sa communauté. Recherche de villes par open-meteo.com.",
     "cred.source": "Code source et guide",
     "cred.bug": "Signaler un problème",
-    "lic.title": "Tous droits réservés",
-    "lic.desc": "Gratuit pour un usage personnel et non commercial. Copier ou réutiliser le code demande l'accord écrit de l'auteur.",
+    "lic.title": "Licence GPL-3.0",
+    "lic.desc": "Logiciel libre sous licence GNU GPL v3. Tu peux l'utiliser, le modifier et le partager ; une version que tu partages doit rester sous la même licence, avec son code source.",
     "lic.full": "Lire la licence",
   },
 };
@@ -387,6 +388,8 @@ const PAYPAL_URL = "https://paypal.me/molotovah";
 
 // Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed)
 const CHANGELOG = [
+  { v: "2.3.2", d: "2026-12-22", c: [
+    ["i", "EclipseSwitch is now free software under the GPL-3.0 license: you may modify and share it", "EclipseSwitch est maintenant un logiciel libre sous licence GPL-3.0 : tu peux le modifier et le partager"]] },
   { v: "2.3.1", d: "2026-12-22", c: [
     ["f", "After a restart, Discord could stay in Dark instead of the chosen night theme (Midnight or Darker)", "Après un redémarrage, Discord pouvait rester en Sombre au lieu du thème de nuit choisi (Minuit ou Plus sombre)"]] },
   { v: "2.3.0", d: "2026-12-22", c: [

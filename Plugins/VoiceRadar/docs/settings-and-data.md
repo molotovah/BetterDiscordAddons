@@ -37,7 +37,7 @@ The **About** page has four views:
 - **Changelog**: the new features of each version. Two buttons that never move, **Older** and **Newer**, step through the versions, and the picker between them jumps to any version. Fixes and improvements are left out, and a version with no new feature is folded into the entry before it (for example *v0.25.0 to v0.28.0*), so no version number is missing. The notes **open by themselves after an update** so you see what changed.
 - **Report a problem**: see below.
 - **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A **Support** button also stays at the bottom of the navigation, with a menu to choose Patreon or PayPal.
-- **Credits and license**: who made it, and the terms of use (personal, non-commercial use; reuse of the code needs written permission).
+- **Credits and license**: who made it, and the license (GPL-3.0: free to use, modify and share under the same license).
 
 ## Report a problem
 

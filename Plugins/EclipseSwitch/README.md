@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-2.3.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.3.2-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -131,6 +131,6 @@ English and French, following Discord's language or your choice.
 
 <div align="center">
 
-[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, all rights reserved
+[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, [GPL-3.0](../../LICENSE)
 
 </div>

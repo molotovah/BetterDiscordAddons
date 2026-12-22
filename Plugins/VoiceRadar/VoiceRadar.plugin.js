@@ -2,7 +2,8 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.38.0
+ * @version 0.38.1
+ * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -342,7 +343,7 @@ const I18N = {
     "cred.bd": "Built for BetterDiscord, thanks to its developers and the plugin community.",
     "cred.source": "Source code and guide",
     "lic.title": "License",
-    "lic.desc": "All rights reserved. You may install and use VoiceRadar for personal, non-commercial use and read its source. Copying, modifying, redistributing or reusing the code needs written permission from the author.",
+    "lic.desc": "Free software under the GNU GPL v3. You may use, modify and share it; a version you share must stay under the same license, with its source code.",
     "lic.full": "Read the full license",
     "flt.all": "All",
     "flt.users": "People",
@@ -866,7 +867,7 @@ const I18N = {
     "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à la communauté des plugins.",
     "cred.source": "Code source et guide",
     "lic.title": "Licence",
-    "lic.desc": "Tous droits réservés. Tu peux installer et utiliser VoiceRadar à titre personnel et non commercial, et lire son code source. Copier, modifier, redistribuer ou réutiliser le code nécessite l'accord écrit de l'auteur.",
+    "lic.desc": "Logiciel libre sous licence GNU GPL v3. Tu peux l'utiliser, le modifier et le partager ; une version que tu partages doit rester sous la même licence, avec son code source.",
     "lic.full": "Lire la licence complète",
     "flt.all": "Tout",
     "flt.users": "Personnes",
@@ -1778,6 +1779,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.38.1", d: "2026-12-22", c: [
+    ["i", "VoiceRadar is now free software under the GPL-3.0 license: you may modify and share it", "VoiceRadar est maintenant un logiciel libre sous licence GPL-3.0 : tu peux le modifier et le partager"]]},
   { v: "0.38.0", d: "2026-12-22", c: [
     ["n", "Activity: one click per row. A row opens the person, channel, squad or summary it is about, with an arrow at its end, on every page", "Activité : un seul clic par ligne. Une ligne ouvre la personne, le salon, le groupe ou le résumé dont elle parle, avec une flèche au bout, sur toutes les pages"],
     ["n", "Overview: a With you view ranks who you spend time with and where you meet", "Aperçu : une vue Avec toi classe les personnes avec qui tu passes du temps et les salons où vous vous retrouvez"],

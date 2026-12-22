@@ -4,7 +4,7 @@
 
 **Free [BetterDiscord](https://betterdiscord.app) addons that make Discord yours: never miss a voice call again, a true-black OLED theme that takes the colour of each server, and dark mode that follows the sun.**
 
-[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-5865F2?style=for-the-badge)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/molotovah)
 [![Patreon](https://img.shields.io/badge/Support-Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/molotovah)
@@ -77,9 +77,9 @@
 <!-- ADDONS:START -->
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.3.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.38.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
+| [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.3.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.38.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
@@ -119,6 +119,6 @@ Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscor
 
 <div align="center">
 
-© 2026 molotovah · [All rights reserved](LICENSE): personal use only, no copying or redistribution
+© 2026 molotovah · [GPL-3.0](LICENSE): free to use, modify and share under the same license
 
 </div>

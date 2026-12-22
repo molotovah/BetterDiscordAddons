@@ -4,7 +4,7 @@
 
 **Every panel in real `#000000`, shapes drawn with thin outlines instead of lit fills, a calm paper day mode and a burn-in guard. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-2.0.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.1-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Burn-in guard](https://img.shields.io/badge/OLED-burn--in%20guard-f0b232?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
@@ -128,6 +128,6 @@ EclipseSwitch's options set attributes on `<html>`, which you can also set yours
 
 <div align="center">
 
-[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, all rights reserved
+[← Back to all addons](../../README.md) · 💖 Support: [Patreon](https://www.patreon.com/molotovah) · [PayPal](https://paypal.me/molotovah) · © molotovah, [GPL-3.0](../../LICENSE)
 
 </div>
