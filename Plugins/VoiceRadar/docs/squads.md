@@ -4,7 +4,7 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 
 ## Create a squad
 
-- Click **+ New squad** in the Following tab, or
+- Click **+ New squad** on the Following page, or
 - right-click a user → **VoiceRadar** → **New squad with this person**. The same menu lists your squads as tick boxes, to add or remove that person in one click.
 - right-click a voice channel → **VoiceRadar** → pick a squad (or **New squad with these people**) to add everyone currently in that channel, except you and bots. Each squad shows how many people would be added.
 
@@ -12,9 +12,9 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 
 ![A squad's options](../screenshots/voiceradar-squad.png)
 
-On the closed row you see the live state ("3/4 in Raid Room"), the **Join** and **Join muted** buttons and an on/off switch. When members are spread over several channels the row says so ("2 in Lounge · 1 in Chill").
+On the row you see the live state ("3/4 in Raid Room"), the **Join** button and an on/off switch. When members are spread over several channels the row says so ("2 in Lounge · 1 in Chill").
 
-Open the row to set:
+Click the row to open its panel and set:
 
 | Option | What it does |
 | --- | --- |
@@ -22,6 +22,8 @@ Open the row to set:
 | **Colour** | Colours the squad's toast and its row |
 | **Alert from** | The number of members that must be together before you are alerted |
 | **Count members** | *In the same channel* (default), or *on the same server*: the alert then names every channel and **Join** goes to the fullest one |
+| **Priority** | Gets through a pause, quiet hours, focus mode and Do Not Disturb |
+| **Only at certain hours** | Alerts between the two times only |
 | **Sound** | A custom sound for this squad |
 | **Members** | The people in the squad. Add by name or ID, or from your followed list; remove with the cross |
 

@@ -14,24 +14,24 @@ You can also follow a person: right-click a user and choose **VoiceRadar**. You 
 
 ## The window
 
-Click the **radar icon** in the title bar (next to the EclipseSwitch button, if you use it). The window has five tabs. The line under its title says who is around, or why alerts are held back.
+Click the **radar icon** in the title bar (next to the EclipseSwitch button, if you use it). Every page is in the navigation on the left. The line under the page title says who is around, or why alerts are held back.
 
-![The Live tab](../screenshots/voiceradar-live.png)
+![The Live page](../screenshots/voiceradar-live.png)
 
-| Tab | What it is for |
+| Page | What it is for |
 | --- | --- |
 | **Live** | The radar, active channels, missed alerts and the next 12 hours, see [Live](live.md) |
 | **Following** | Everything you follow: people, channels and squads |
-| **Activity** | Statistics, learned habits and the history of recent events |
-| **Settings** | Five categories: Notifications, Sounds, Quiet & focus, Smart alerts, General |
+| **Overview**, **Trends**, **Habits**, **History** | Statistics, long-term changes, learned habits and recent events, see [Activity](activity.md) |
+| **Settings** | Six categories: Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General |
 | **About** | Release notes (browsed by version, opened automatically after an update), ways to support the project, credits and the license |
 
 Tips:
 
-- Press `/` in the window to jump to the add box, and `1` to `5` to switch tabs.
-- Click any avatar to open that person's card.
+- Press `/` in the window to jump to the add box, `1` to `8` to change page and `Ctrl+K` to [search everything](navigation.md#search).
+- Click any avatar to open that person's panel.
 - The green number on the radar icon is how many people you follow are in voice. Right-click the icon to pause alerts for an hour.
-- Click a row to open its options; use the arrow keys to move between rows.
+- Click a row to open its options in the side panel.
 - A **red dot on the radar icon** means a newer version of the plugin is published, see [updates](settings-and-data.md#updates).
 
 ## What an alert looks like

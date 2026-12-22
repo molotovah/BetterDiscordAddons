@@ -1,6 +1,6 @@
-# Live: the radar and a person's card
+# Live: the radar and the side panel
 
-The first tab answers two questions: who is in voice now, and who is about to be.
+The first page answers two questions: who is in voice now, and who is about to be.
 
 ![Live](../screenshots/voiceradar-live.png)
 
@@ -12,11 +12,13 @@ You are in the centre. The distance from you is time:
 - **Second ring**: people who usually arrive within 2 hours.
 - **Outer ring**, dimmed: people who usually arrive within 12 hours.
 
-Point at an avatar to read where the person is, or at what time they are expected and how likely it is. Click it to open their card. Forecasts come from [Habits](activity.md#habits) and need 5 observed joins per person.
+Point at an avatar to read where the person is, or at what time they are expected and how likely it is. Click it to open their panel. Forecasts come from [Habits](activity.md#habits) and need 5 observed joins per person.
 
 ## In voice now
 
 One card per active channel: the server, how many people are inside, since when, the people you follow and how many others are there. **Join** and **Join muted** connect you; if you are already there, the card says so. Followed channels show up even when nobody you follow is inside.
+
+When a channel has a user limit and is **full**, *Tell me when there is room* sends one alert as soon as a place opens, within the next two hours.
 
 ## Missed alerts
 
@@ -26,20 +28,24 @@ Whatever was held back by a pause, quiet hours, focus mode or Do Not Disturb is 
 
 A timeline with one column per hour. Each person stands once, at the hour they usually arrive.
 
-## A person's card
+## The side panel
 
-![A person's card](../screenshots/voiceradar-card.png)
+![A person's panel](../screenshots/voiceradar-card.png)
 
-Click an avatar in Live, Following, Habits or History, or right-click a person you follow in Discord and choose **See their card**. It gathers what the plugin knows about them:
+Click an avatar anywhere, or right-click a person you follow in Discord and choose **See their card**. Channels and squads have the same panel. It has two tabs.
 
-- where they are now, or when they were last seen;
-- Join, Join muted, Message, the alert switches and a shortcut to their alert settings;
+**Profile** gathers what the plugin knows about a person:
+
+- where they are now, or when they were last seen, with Join, Join muted and Message;
 - joins, time in voice, average session and time with you;
-- when they usually connect, with the weekday and hour map;
-- their last 14 days, day by day;
+- a **private note**, kept on your PC and never sent;
+- when they usually connect, with the weekday and hour map, and their last 14 days;
+- good to know: favourite channel, days in a row, why a time is expected, more or less active, where you usually meet;
 - who they are **often with**: followed people already in the channel when they join, or the other way round (counted from version 0.33.0 on);
 - their latest events.
 
-`Escape` closes the card, then the window.
+**Alerts** holds every option, see [Following](following.md#a-person).
+
+`Escape` closes the panel, then the window.
 
 Next: [Following people and channels](following.md).

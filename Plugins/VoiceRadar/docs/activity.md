@@ -1,6 +1,6 @@
 # Activity: statistics, trends, habits and history
 
-The **Activity** tab has four views: *Overview*, *Trends*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
+The **Activity** part of the navigation has four pages: *Overview*, *Trends*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
 
 ## Overview
 
@@ -8,11 +8,11 @@ The **Activity** tab has four views: *Overview*, *Trends*, *Habits* and *History
 
 - Four figures: **joins** (hover for the number of leaves), **time in voice**, **average session** and **people**.
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration* (switch at the top right).
-- Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view and *Message* opens your conversation with them.
+- Click a person or a channel to open their [panel](live.md#the-side-panel): favourite channel, average shared session, where you meet most, latest events.
 - **Time with you**: how long each person spent in voice while you were in the same channel, in two columns read top to bottom.
+- **Your voice time**: your own time in voice over the last 14 days, counted from version 0.34.0 on.
+- **Records**: the longest session (from version 0.34.0 on), the busiest day and the longest run of days in a row still going.
 - **Reset** starts the counting again from today (it asks for a second click).
-
-![A person opened in each ranking](../screenshots/voiceradar-activity-person.png)
 
 ### Weekly rhythm
 
@@ -30,7 +30,7 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 - *Weeks* and *Months* show the last twelve, and compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one).
 - Three figures (joins, time in voice, people) carry a chip: green when it went up, red when it went down. Hover it to see what it is compared with.
 - The chart switches between **Joins** and **Duration**. A dashed line shows the average, and the period still running is hatched so a short bar does not read as a drop.
-- **More active** and **Less active** list the people whose joins changed the most. Click a person to open their habits.
+- **More active** and **Less active** list the people whose joins changed the most. Click a person to open their panel.
 
 ## Habits
 
@@ -38,10 +38,10 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 
 VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
 
-- Who is in voice now and who is expected soon is in the [Live](live.md) tab.
+- Who is in voice now and who is expected soon is in the [Live](live.md) page.
 - **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
-- Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and, on click, a one-line summary ("Usually 19-22h, mostly Fri, Sat") with the **weekday × hour heatmap**.
-- Each card explains itself: open it to see why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
+- Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and a one-line summary ("Usually 19-22h, mostly Fri, Sat"). Click it to open the [panel](live.md#the-side-panel) with the **weekday × hour heatmap**.
+- The panel explains why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
 - **Later than usual** appears when someone is normally in voice around now and has not shown up yet, with the hour they were expected.
 - **More active** or **Less active** compares the last 14 days with the 14 before (from the Trends record, so it needs a month of data).
 - Cards are sorted: in voice first, then expected, then most recently seen.

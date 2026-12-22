@@ -1,5 +1,13 @@
 # Settings, backup and updates
 
+## Appearance
+
+![Appearance settings](../screenshots/voiceradar-settings-look.png)
+
+- **Accent colour**: follow your Discord theme, or pick one of six colours.
+- **Density**: *Comfortable*, or *Compact* for more lines on screen.
+- **Animations**: the radar sweep and the transitions.
+
 ## General
 
 ![General settings](../screenshots/voiceradar-settings-general.png)
@@ -22,19 +30,19 @@ One click installs the update.
 
 ## About: release notes, support and license
 
-The **About** tab has three views:
+The **About** page has three views:
 
 ![Release notes](../screenshots/voiceradar-about.png)
 
 - **Changelog**: the new features of each version. Two buttons that never move, **Older** and **Newer**, step through the versions, and the picker between them jumps to any version. Fixes and improvements are left out, and a version with no new feature is folded into the entry before it (for example *v0.25.0 to v0.28.0*), so no version number is missing. The notes **open by themselves after an update** so you see what changed.
-- **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A small support bar also stays at the bottom of the window: its **Support** button opens a menu to choose Patreon or PayPal.
+- **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A **Support** button also stays at the bottom of the navigation, with a menu to choose Patreon or PayPal.
 - **Credits and license**: who made it, and the terms of use (personal, non-commercial use; reuse of the code needs written permission).
 
 ## Backup and export
 
 In *General → Backup*:
 
-- **Export (copy)** copies your followed channels and people to the clipboard; **Import…** restores them, for example on another PC.
+- **Export (copy)** copies your followed channels, people and squads, with their options and your private notes, to the clipboard; **Import…** restores them, for example on another PC.
 - **Stats (CSV)** and **History (CSV)** copy the statistics or the history as CSV, ready to paste into a spreadsheet.
 
 ## Privacy

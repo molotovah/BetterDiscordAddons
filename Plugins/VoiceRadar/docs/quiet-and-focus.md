@@ -31,7 +31,7 @@ At the bottom of *Settings → Notifications*:
 
 ## Priority people
 
-Mark a followed person as **Priority** (on their row). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
+Mark a followed person as **Priority** (in the Alerts tab of their panel). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
 
 A [squad](squads.md) can be **Priority** too (in its options): its alerts get through in the same way.
 
@@ -45,6 +45,6 @@ A [squad](squads.md) can be **Priority** too (in its options): its alerts get th
 
 ![Weekly activity summary](../screenshots/voiceradar-summary.png)
 
-Per channel you can also require a minimum number of people (*Min. people*), and per person restrict alerts to one channel (*Only in channel*); see [Following](following.md).
+Per channel you can also require a minimum number of people (*Min. people*), and per person restrict alerts to one channel (*Only in this voice channel*), and give a person, a channel or a squad its own hours (*Only at certain hours*); see [Following](following.md).
 
 Next: [Activity](activity.md).

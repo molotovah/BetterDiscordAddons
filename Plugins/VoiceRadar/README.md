@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.33.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.34.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -47,21 +47,22 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 | | |
 | --- | --- |
-| **Live**: a radar of who is in voice and who is expected, active channels with Join, missed alerts, the next 12 hours, and a **card for each person** | [Live](docs/live.md) |
+| **Live**: a radar of who is in voice and who is expected, active channels with Join, missed alerts, the next 12 hours, and an alert when a full channel has room | [Live](docs/live.md) |
+| **One side panel** for each person, channel and squad: figures, habits, private note and every alert option, with hours of their own | [Live](docs/live.md) |
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, a pause button, quiet hours, a recap of missed alerts, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
 | **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
-| **Quick actions**: Join, Join muted and Message in one click from alerts, Live, a person's card and History | [Navigation](docs/navigation.md) |
-| **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
+| **Quick actions**: Join, Join muted and Message in one click from alerts, Live, Following, a person's panel and History, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |
+| **Yours**: accent colour, density, backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
 
-| **Live** | **A person's card** |
+| **Live** | **A person's panel** |
 | :---: | :---: |
 | ![Radar, active channels and missed alerts](screenshots/voiceradar-live.png) | ![State, figures, habits and company of one person](screenshots/voiceradar-card.png) |
-| **Search by name or ID** | **Activity** |
-| ![Following list filtered by "raid"](screenshots/voiceradar-search.png) | ![Statistics](screenshots/voiceradar-activity.png) |
+| **Search everything** | **Activity** |
+| ![Search over people, channels, squads, settings and actions](screenshots/voiceradar-palette.png) | ![Statistics](screenshots/voiceradar-activity.png) |
 | **Squads**, shareable with a code | **Alerts** |
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
 | **Trends** | **Habits** |
@@ -79,7 +80,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
 
-**The Trends tab is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. It opens on the last 14 days until three weeks are kept, and keeps up to a year.
+**The Trends page is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. It opens on the last 14 days until three weeks are kept, and keeps up to a year.
 
 **How do I share a squad?** Open the squad and press *Copy share code*, send the code to a friend, and they press *Import squad* in Following. The code holds only user IDs.
 

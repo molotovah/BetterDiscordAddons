@@ -15,7 +15,7 @@ const plugin = read("Plugins", "VoiceRadar", "VoiceRadar.plugin.js");
 const theme = read("Themes", "Eclipse", "Eclipse.theme.css");
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 2, locale: "en-US", timezoneId: "Europe/Paris", colorScheme: "dark" });
+const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2, locale: "en-US", timezoneId: "Europe/Paris", colorScheme: "dark" });
 const page = await context.newPage();
 // a fixed clock keeps the pictures identical from one run to the next
 await page.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
@@ -29,7 +29,7 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, rows to open, optional text typed in the add box, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
+// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the add box, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
 const shots = [
   ["voiceradar-live", "live", {}],
   ["voiceradar-following", "follow", { act: "overview", q: "", filter: "all" }],
@@ -39,16 +39,16 @@ const shots = [
   ["voiceradar-person", "follow", { q: "", filter: "users" }, [`u${U(3)}`]],
   ["voiceradar-channel", "follow", { q: "", filter: "channels" }, [`c${CH.raid}`]],
   ["voiceradar-activity", "activity", { act: "overview" }],
-  ["voiceradar-activity-person", "activity", { act: "overview" }, [`aa${U(0)}`, `at${U(1)}`], undefined, 290],
   ["voiceradar-rhythm", "activity", { act: "overview" }, [], undefined, 9999],
   ["voiceradar-trends", "activity", { act: "trends", trp: "weeks" }],
-  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [`h${U(0)}`], undefined, 215, [U(0), U(2), U(3), U(4)]],
+  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [], undefined, undefined, [U(0), U(2), U(3), U(4)]],
   ["voiceradar-habits-few", "activity", { act: "habits", hq: "", hFew: true }, [], undefined, 9999, [U(2), U(3), U(4)]],
   ["voiceradar-history", "activity", { act: "history", hiq: "" }],
   ["voiceradar-settings-notifications", "settings", { cat: "notif" }],
   ["voiceradar-settings-sounds", "settings", { cat: "sound" }],
   ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
   ["voiceradar-settings-smart", "settings", { cat: "smart" }],
+  ["voiceradar-settings-look", "settings", { cat: "look" }],
   ["voiceradar-settings-general", "settings", { cat: "general" }],
   ["voiceradar-about", "about", { about: "changelog", clv: "0.23.0", clf: "all" }],
 ];
@@ -56,13 +56,11 @@ for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
   await page.evaluate(([tab, ui, open, away]) => {
     const i = window.__inst;
     i.current = new Map([...(window.__voiceNow ??= [...i.current])].filter(([u]) => !away.includes(u)));
-    i.modal?.remove(); i.modal = null;
-    i.openSettingsModal(tab); i.modal.remove(); i.modal = null; // creates the `ui` state
-    Object.assign(i.ui, ui);
-    i.openRows.clear(); open.forEach((k) => i.openRows.add(k));
+    i.closeModal?.();
+    Object.assign(i.state(), ui);
     i.openSettingsModal(tab);
+    for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad" }[k[0]], k.slice(1), "alerts");
   }, [tab, ui, open, away]);
-  if (open.length && tab === "follow") await page.evaluate(() => document.querySelector(".pc-modal .pc-li.open")?.scrollIntoView({ block: "start" }));
   if (scroll != null) await page.evaluate((y) => {
     const box = [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
     if (box) box.scrollTop = y;
@@ -94,6 +92,13 @@ await page.evaluate((u) => {
 await page.waitForTimeout(400);
 await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-card.png"), animations: "disabled" });
 console.log("wrote voiceradar-card.png");
+
+// the search box
+await page.evaluate(() => { const i = window.__inst; i.modal?.remove(); i.modal = null; i.sheet = null; i.openSettingsModal("live"); i.openPalette(); });
+await page.locator(".pc-pal-in").pressSequentially("ra");
+await page.waitForTimeout(400);
+await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-palette.png"), animations: "disabled" });
+console.log("wrote voiceradar-palette.png");
 
 // the weekly activity summary report, built from the invented statistics against an empty starting point
 await page.evaluate(() => {

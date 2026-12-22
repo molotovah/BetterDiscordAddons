@@ -82,6 +82,11 @@
   hab.users[uids[6]] = { name: users[uids[6]].globalName, since: Date.now() - 45 * 864e5, total: 12, slots: { "4-22": 5, "5-20": 7 }, last: {}, lastSeen: Date.now() - 40 * 60e3, lastLeft: Date.now() - 35 * 60e3 };
   hab.users[uids[5]].slots = { "4-20": 6, "5-0": 3 };
   cfg.squads.sqdemo2.members.push(uids[7]);
+  st.best = { uid: uids[1], cid: chanList[2][0], ms: 5.2 * 3600e3, ts: Date.now() - 6 * 864e5 };
+  st.mine = Object.fromEntries([95, 0, 140, 60, 0, 210, 180, 45, 0, 120, 75, 0, 160, 50].map((m, i) => [inst.dayKey(Date.now() - (13 - i) * 864e5), m * 60e3]));
+  cfg.notes = { [uids[1]]: "Raid leader, free on Fridays" };
+  Object.assign(cfg.users[uids[5]], { from: "18:00", to: "23:30" });
+  channels[chanList[0][0]].userLimit = 2;
   inst.missed = { recapAt: Date.now(), list: [
     { ts: Date.now() - 11 * 60e3, uid: uids[4], ids: [uids[4]], cid: chanList[2][0], type: "join", msg: "Rook joined Raid Room (Sunday Raid)", reason: "focus" },
     { ts: Date.now() - 35 * 60e3, uid: uids[6], ids: [uids[6]], cid: chanList[1][0], type: "leave", msg: "Tango left Game Night (Night Owls)", reason: "snooze" }] };

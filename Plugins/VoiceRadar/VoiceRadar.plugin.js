@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.33.0
+ * @version 0.34.0
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -14,6 +14,59 @@
 
 const I18N = {
   en: {
+    "quiet.mute": "No notification",
+    "quiet.silent": "Silent toast",
+    "toast.pos.br": "Bottom right",
+    "toast.pos.bl": "Bottom left",
+    "toast.pos.tr": "Top right",
+    "toast.pos.tl": "Top left",
+    "mode.discord": "In Discord",
+    "mode.windows": "Windows",
+    "mode.both": "Both",
+    "nav.search": "Search",
+    "pal.ph": "Search a person, a channel, a setting or an action",
+    "pal.pages": "Pages",
+    "pal.people": "People",
+    "pal.channels": "Voice channels",
+    "pal.squads": "Squads",
+    "pal.settings": "Settings",
+    "pal.actions": "Actions",
+    "pal.join": "Join {name}",
+    "pal.hint": "Arrows to move, Enter to open, Escape to close",
+    "sheet.profile": "Profile",
+    "sheet.alerts": "Alerts",
+    "sheet.now": "Now",
+    "sheet.unfollowed": "You do not follow this person. Follow them to choose alerts.",
+    "sheet.channelOff": "You do not follow this channel. Follow it to choose alerts.",
+    "sheet.nobody": "Nobody is in this channel.",
+    "sheet.about": "Good to know",
+    "hours.on": "Only at certain hours",
+    "hours.desc": "Outside these hours nothing pops up, the history still records it.",
+    "note.label": "Private note",
+    "note.ph": "Only you can read it, for example: plays support, free on Fridays",
+    "room.full": "Full",
+    "room.notify": "Tell me when there is room",
+    "room.on": "Waiting for room",
+    "room.title": "There is room",
+    "room.alert": "A place opened in {where} ({n}/{max})",
+    "mine.title": "Your voice time",
+    "mine.week": "{t} in the last 7 days",
+    "mine.empty": "Counted from this version on, the next time you join voice.",
+    "rec.title": "Records",
+    "rec.session": "Longest session",
+    "rec.day": "Busiest day",
+    "rec.streak": "Current best streak",
+    "rec.dayN": "{n} joins",
+    "rec.streakN": "{n} days in a row",
+    "set.cat.look": "Appearance",
+    "look.accent": "Accent colour",
+    "look.accentDesc": "The first choice follows your Discord theme.",
+    "look.auto": "Theme colour",
+    "look.density": "Density",
+    "look.dense": "Compact",
+    "look.cosy": "Comfortable",
+    "look.motion": "Animations",
+    "look.motionDesc": "The radar sweep and transitions.",
     "tab.live": "Live",
     "live.none": "None of the people you follow are in voice right now.",
     "live.here": "You are here",
@@ -23,7 +76,6 @@ const I18N = {
     "live.otherOne": "+1 other",
     "live.for": "for {t}",
     "live.soon": "Expected soon",
-    "live.later": "Later",
     "live.soonNone": "Nobody is expected in the next 2 hours.",
     "live.next": "Next 12 hours",
     "live.nextDesc": "When the people you follow usually arrive, from their habits.",
@@ -66,10 +118,6 @@ const I18N = {
     "recap.on": "Recap of missed alerts",
     "recap.desc": "One notification when alerts come back, instead of losing what happened during quiet hours, focus, a pause or Do Not Disturb.",
     "toast.pos": "Toast position",
-    "toast.pos.br": "Bottom right",
-    "toast.pos.bl": "Bottom left",
-    "toast.pos.tr": "Top right",
-    "toast.pos.tl": "Top left",
     "btn.count": "Live counter on the button",
     "btn.countDesc": "Shows how many people you follow are in voice.",
     "person.open": "See their card",
@@ -78,7 +126,6 @@ const I18N = {
     "person.often": "Often with",
     "person.oftenTip": "{n} times in the same channel",
     "person.sessions": "Latest events",
-    "person.settings": "Alert settings",
     "person.when": "When they connect",
     "person.last14": "Last 14 days",
     "lang.label": "Language",
@@ -97,9 +144,6 @@ const I18N = {
     "toast.close": "Close",
     "toast.joinMuted": "Join muted",
     "tab.follow": "Following",
-    "sec.squads": "Squads",
-    "squads.desc": "Group friends together and get one alert when enough of them are in the same voice channel, instead of one per person.",
-    "squads.empty": "No squad yet. Create one to know when your friends gather.",
     "squads.new": "New squad",
     "squads.defaultName": "Squad {n}",
     "squads.namePh": "Squad name",
@@ -110,14 +154,12 @@ const I18N = {
     "squads.threshold": "Alert from",
     "squads.thresholdUnit": "people in the same voice channel",
     "squads.liveNone": "Nobody in voice",
-    "squads.live": "{n}/{total} in voice",
     "squads.liveAt": "{n}/{total} in {where}",
     "squads.enabled": "Active",
     "squads.delete": "Delete",
     "squads.confirm": "Click again to confirm",
     "squads.color": "Colour",
     "squads.alert": "{names} in {where} ({n}/{total})",
-    "squads.inVoice": "In voice now",
     "menu.squad": "Squads",
     "menu.newSquad": "New squad with this person",
     "menu.addAll": "Add the {n} people here to a squad",
@@ -126,7 +168,6 @@ const I18N = {
     "menu.toAdd": "{n} to add",
     "menu.addedTo": "{n} added to {name}",
     "menu.newSquadHere": "New squad with these people",
-    "sec.habits": "Habits",
     "habits.desc": "Learned locally from the moments your followed people and squad members join voice, only while Discord is open. Nothing leaves your PC.",
     "habits.learn": "Learn habits",
     "habits.unusual": "Flag unusual times",
@@ -162,40 +203,24 @@ const I18N = {
     "badge.unusual": "Unusual",
     "badge.unusualTip": "They rarely join at this time",
 
-    "rule.minUsers": "Only if at least this many people are connected",
     "rule.minUsersDesc": "0 = always. Counts the person who just joined.",
     "rule.only": "Only in this voice channel (name or ID, optional)",
     "rule.sound": "Sound",
     "rule.soundDefault": "Default sound",
     "sec.quiet": "Quiet hours",
-    "quiet.on": "Enable quiet hours",
     "quiet.desc": "Events are still saved in the history, but nothing pops up.",
-    "quiet.start": "From",
-    "quiet.end": "Until",
     "quiet.weekend": "Different hours on weekends",
-    "quiet.weStart": "Weekend: from",
-    "quiet.weEnd": "Weekend: until",
     "quiet.action": "During quiet hours",
-    "quiet.mute": "No notification",
-    "quiet.silent": "Silent toast",
-    "sec.stats": "Statistics",
     "stats.desc": "Counted from every matching event since {date}.",
     "stats.people": "Most active people",
     "stats.channels": "Busiest channels",
-    "stats.peakDay": "Busiest day: {day}",
     "stats.empty": "Nothing yet: stats fill up as followed events happen.",
     "stats.reset": "Reset",
     "stats.joins": "Joins",
-    "stats.leaves": "Leaves",
     "stats.peopleN": "People",
     "stats.count": "{join} joins · {leave} leaves",
-    "stats.d.time": "Time in voice",
-    "stats.d.avg": "Average session",
     "stats.d.fav": "Favourite channel",
-    "stats.d.last": "Last seen",
-    "stats.d.live": "In voice now",
     "stats.d.ofTheirs": "Their voice time with you",
-    "stats.d.habits": "See habits",
     "stats.d.meet": "Where you meet",
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
@@ -221,15 +246,9 @@ const I18N = {
     "unknownChannel": "Unknown channel (server not loaded?)",
     "unit.s": "s",
 
-    "sec.general": "General",
-    "sec.notif": "Notifications",
     "notif.test": "Test notification",
-    "notif.testBtn": "Send",
     "notif.type": "Notification type",
     "notif.typeDesc": "The in-app toast has a Join button. Clicking a Windows notification opens the channel without joining it.",
-    "mode.discord": "In Discord",
-    "mode.windows": "Windows",
-    "mode.both": "Both",
     "sound.enable": "Play a sound",
     "sound.source": "Sound source",
     "sound.sourceDesc": "If the Discord sound stays silent, use the built-in beep.",
@@ -246,7 +265,6 @@ const I18N = {
     "about.nav.support": "Support",
     "about.nav.credits": "Credits and license",
     "about.version": "Version {version}",
-    "about.tagline": "Know the moment your friends join a voice channel.",
     "cl.title": "Release notes",
     "cl.range": "v{from} to v{to}",
     "cl.latest": "Latest",
@@ -257,7 +275,6 @@ const I18N = {
     "tr.weeks": "Weeks",
     "tr.months": "Months",
     "tr.people": "People",
-    "stats.avg": "Average session",
     "stats.rhythm": "Weekly rhythm",
     "stats.peakSlot": "peak {day} around {hour}h",
     "stats.hourTip": "{hour}h: {n} joins",
@@ -293,13 +310,11 @@ const I18N = {
     "habits.shiftDown": "Less active lately: {cur} joins in 14 days, {prev} in the 14 before",
     "squads.share": "Copy share code",
     "squads.shared": "Share code copied: send it to a friend",
-    "squads.import": "Import squad",
     "squads.importShort": "Import",
     "squads.importPh": "Paste a squad share code",
     "squads.importGo": "Import",
     "squads.importOk": "Squad \"{name}\" imported",
     "squads.importBad": "This is not a valid share code",
-    "goto.follow": "Open in Following",
     "list.searchShort": "Search",
     "list.showAll": "Show all {n}",
     "list.showLess": "Show less",
@@ -360,7 +375,6 @@ const I18N = {
     "stats.avg": "Avg. session",
     "stats.byTime": "Duration",
     "stats.together": "Time with you",
-    "watch.menu": "Notify me on their next connection (12 h)",
     "watch.alert": "{name} is here: {where}",
     "watch.title": "You wanted a heads-up",
     "watch.row": "Notify once",
@@ -368,7 +382,6 @@ const I18N = {
     "vip.label": "Priority",
     "vip.desc": "Always alert, even during quiet hours, focus mode or Do Not Disturb.",
     "vip.color": "Colour",
-    "vip.chip": "★ Priority",
     "rule.filter": "Filter",
     "squads.name": "Name",
     "squads.part": "{n} in {where}",
@@ -376,10 +389,7 @@ const I18N = {
     "squads.scope.channel": "In the same channel",
     "squads.scope.guild": "On the same server",
     "squads.scopeDesc": "On the same server: members in different voice channels of one server count together; the Join button goes to the fullest channel.",
-    "watch.chip": "🔔 Once",
-    "rule.onlyShort": "Only in channel",
     "rule.minShort": "Min. people",
-    "sec.smart": "Smart alerts",
     "absence.on": "Absence alert",
     "absence.desc": "Warn when someone you follow regularly has not been in voice for a while.",
     "absence.days": "Days without a connection",
@@ -407,7 +417,6 @@ const I18N = {
     "digest.view": "View summary",
     "digest.preview": "Preview",
     "digest.range": "{from} to {to}",
-    "digest.sinceLast": "Since {from}",
     "digest.k.joins": "Connections",
     "digest.k.time": "In voice",
     "digest.k.people": "People",
@@ -438,7 +447,6 @@ const I18N = {
     "snd.user_moved": "Moved",
     "snd.reconnect": "Reconnect",
 
-    "sec.behavior": "Behavior",
     "beh.skipOwn": "Ignore my current voice channel",
     "beh.skipOwnDesc": "No notification for the channel I am already connected to.",
     "beh.skipDnd": "Ignore while on “Do Not Disturb”",
@@ -449,9 +457,6 @@ const I18N = {
     "beh.toastSecs": "Discord toast duration",
     "beh.toastSecsDesc": "0 = stays until closed.",
 
-    "sec.channels": "Followed voice channels",
-    "channels.desc": "Right-click a voice channel to add it, or enter its ID.",
-    "channels.empty": "No channel followed.",
     "chip.join": "Joins",
     "chip.leave": "Leaves",
     "remove": "Remove",
@@ -472,15 +477,9 @@ const I18N = {
     "filter.clear": "Clear the search",
     "ph.channelId": "Voice channel name or ID",
 
-    "sec.users": "Followed people",
-    "users.desc": "Notifies when the person joins or leaves any voice channel. Right-click a user to add them.",
-    "users.empty": "Nobody followed.",
     "chip.connects": "Connections",
-    "chip.alertOn": "Alert on",
     "chip.disconnects": "Disconnections",
-    "ph.userId": "User name or ID",
 
-    "sec.history": "Recent activity",
     "history.desc": "Last events matching your rules (kept even if a notification was muted).",
     "history.empty": "No activity yet.",
     "history.yesterday": "Yesterday",
@@ -508,6 +507,59 @@ const I18N = {
     "menu.ignore": "Ignore in “{channel}”",
   },
   fr: {
+    "quiet.mute": "Aucune notification",
+    "quiet.silent": "Toast silencieux",
+    "toast.pos.br": "En bas à droite",
+    "toast.pos.bl": "En bas à gauche",
+    "toast.pos.tr": "En haut à droite",
+    "toast.pos.tl": "En haut à gauche",
+    "mode.discord": "Dans Discord",
+    "mode.windows": "Windows",
+    "mode.both": "Les deux",
+    "nav.search": "Rechercher",
+    "pal.ph": "Chercher une personne, un salon, un réglage ou une action",
+    "pal.pages": "Pages",
+    "pal.people": "Personnes",
+    "pal.channels": "Salons vocaux",
+    "pal.squads": "Groupes",
+    "pal.settings": "Réglages",
+    "pal.actions": "Actions",
+    "pal.join": "Rejoindre {name}",
+    "pal.hint": "Flèches pour bouger, Entrée pour ouvrir, Échap pour fermer",
+    "sheet.profile": "Profil",
+    "sheet.alerts": "Alertes",
+    "sheet.now": "Maintenant",
+    "sheet.unfollowed": "Tu ne suis pas cette personne. Suis-la pour choisir ses alertes.",
+    "sheet.channelOff": "Tu ne suis pas ce salon. Suis-le pour choisir ses alertes.",
+    "sheet.nobody": "Personne dans ce salon.",
+    "sheet.about": "Bon à savoir",
+    "hours.on": "Seulement à certaines heures",
+    "hours.desc": "Hors de ces heures rien ne s'affiche, l'historique garde la trace.",
+    "note.label": "Note privée",
+    "note.ph": "Toi seul peux la lire, par exemple : joue support, libre le vendredi",
+    "room.full": "Complet",
+    "room.notify": "Me prévenir quand une place se libère",
+    "room.on": "En attente d'une place",
+    "room.title": "Une place s'est libérée",
+    "room.alert": "Une place est libre dans {where} ({n}/{max})",
+    "mine.title": "Ton temps en vocal",
+    "mine.week": "{t} sur les 7 derniers jours",
+    "mine.empty": "Compté à partir de cette version, dès ta prochaine connexion en vocal.",
+    "rec.title": "Records",
+    "rec.session": "Plus longue session",
+    "rec.day": "Journée la plus active",
+    "rec.streak": "Meilleure série en cours",
+    "rec.dayN": "{n} connexions",
+    "rec.streakN": "{n} jours d'affilée",
+    "set.cat.look": "Apparence",
+    "look.accent": "Couleur d'accent",
+    "look.accentDesc": "Le premier choix suit ton thème Discord.",
+    "look.auto": "Couleur du thème",
+    "look.density": "Densité",
+    "look.dense": "Compacte",
+    "look.cosy": "Confortable",
+    "look.motion": "Animations",
+    "look.motionDesc": "Le balayage du radar et les transitions.",
     "tab.live": "En direct",
     "live.none": "Aucune des personnes que tu suis n'est en vocal pour le moment.",
     "live.here": "Tu es ici",
@@ -517,7 +569,6 @@ const I18N = {
     "live.otherOne": "+1 autre",
     "live.for": "depuis {t}",
     "live.soon": "Attendus bientôt",
-    "live.later": "Plus tard",
     "live.soonNone": "Personne n'est attendu dans les 2 prochaines heures.",
     "live.next": "12 prochaines heures",
     "live.nextDesc": "Quand les personnes que tu suis arrivent en général, d'après leurs habitudes.",
@@ -560,10 +611,6 @@ const I18N = {
     "recap.on": "Récapitulatif des alertes manquées",
     "recap.desc": "Une seule notification au retour des alertes, au lieu de perdre ce qui s'est passé pendant les heures calmes, la concentration, une pause ou Ne pas déranger.",
     "toast.pos": "Position des toasts",
-    "toast.pos.br": "En bas à droite",
-    "toast.pos.bl": "En bas à gauche",
-    "toast.pos.tr": "En haut à droite",
-    "toast.pos.tl": "En haut à gauche",
     "btn.count": "Compteur en direct sur le bouton",
     "btn.countDesc": "Affiche combien de personnes suivies sont en vocal.",
     "person.open": "Voir sa fiche",
@@ -572,7 +619,6 @@ const I18N = {
     "person.often": "Souvent avec",
     "person.oftenTip": "{n} fois dans le même salon",
     "person.sessions": "Derniers événements",
-    "person.settings": "Réglages d'alerte",
     "person.when": "Quand cette personne se connecte",
     "person.last14": "14 derniers jours",
     "lang.label": "Langue",
@@ -591,9 +637,6 @@ const I18N = {
     "toast.close": "Fermer",
     "toast.joinMuted": "Rejoindre muet",
     "tab.follow": "Suivi",
-    "sec.squads": "Groupes de suivi",
-    "squads.desc": "Regroupe des amis et reçois une seule alerte quand assez d'entre eux sont dans le même salon vocal, au lieu d'une par personne.",
-    "squads.empty": "Aucun groupe. Crée-en un pour savoir quand tes amis se retrouvent.",
     "squads.new": "Nouveau groupe",
     "squads.defaultName": "Groupe {n}",
     "squads.namePh": "Nom du groupe",
@@ -604,14 +647,12 @@ const I18N = {
     "squads.threshold": "Alerter à partir de",
     "squads.thresholdUnit": "personnes dans le même salon vocal",
     "squads.liveNone": "Personne en vocal",
-    "squads.live": "{n}/{total} en vocal",
     "squads.liveAt": "{n}/{total} dans {where}",
     "squads.enabled": "Actif",
     "squads.delete": "Supprimer",
     "squads.confirm": "Re-clique pour confirmer",
     "squads.color": "Couleur",
     "squads.alert": "{names} dans {where} ({n}/{total})",
-    "squads.inVoice": "En vocal",
     "menu.squad": "Groupes",
     "menu.newSquad": "Nouveau groupe avec cette personne",
     "menu.addAll": "Ajouter les {n} présents à un groupe",
@@ -620,7 +661,6 @@ const I18N = {
     "menu.toAdd": "{n} à ajouter",
     "menu.addedTo": "{n} ajouté(s) à {name}",
     "menu.newSquadHere": "Nouveau groupe avec ces personnes",
-    "sec.habits": "Habitudes",
     "habits.desc": "Apprises localement à partir des moments où tes personnes suivies et les membres de groupes rejoignent un vocal, seulement quand Discord est ouvert. Rien ne quitte ton PC.",
     "habits.learn": "Apprendre les habitudes",
     "habits.unusual": "Signaler les horaires inhabituels",
@@ -656,40 +696,24 @@ const I18N = {
     "badge.unusual": "Inhabituel",
     "badge.unusualTip": "Cette personne se connecte rarement à cette heure",
 
-    "rule.minUsers": "Seulement si au moins ce nombre de personnes sont connectées",
     "rule.minUsersDesc": "0 = toujours. Compte la personne qui vient d'arriver.",
     "rule.only": "Seulement dans ce salon vocal (nom ou ID, facultatif)",
     "rule.sound": "Son",
     "rule.soundDefault": "Son par défaut",
     "sec.quiet": "Heures calmes",
-    "quiet.on": "Activer les heures calmes",
     "quiet.desc": "Les événements restent dans l'historique, mais rien ne s'affiche.",
-    "quiet.start": "De",
-    "quiet.end": "Jusqu'à",
     "quiet.weekend": "Horaires différents le week-end",
-    "quiet.weStart": "Week-end : de",
-    "quiet.weEnd": "Week-end : jusqu'à",
     "quiet.action": "Pendant les heures calmes",
-    "quiet.mute": "Aucune notification",
-    "quiet.silent": "Toast silencieux",
-    "sec.stats": "Statistiques",
     "stats.desc": "Comptées sur chaque événement suivi depuis le {date}.",
     "stats.people": "Personnes les plus actives",
     "stats.channels": "Salons les plus fréquentés",
-    "stats.peakDay": "Jour le plus actif : {day}",
     "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
     "stats.reset": "Réinitialiser",
     "stats.joins": "Connexions",
-    "stats.leaves": "Déconnexions",
     "stats.peopleN": "Personnes",
     "stats.count": "{join} connexions · {leave} déconnexions",
-    "stats.d.time": "Temps en vocal",
-    "stats.d.avg": "Session moyenne",
     "stats.d.fav": "Salon préféré",
-    "stats.d.last": "Dernière connexion",
-    "stats.d.live": "En vocal maintenant",
     "stats.d.ofTheirs": "Son temps vocal avec toi",
-    "stats.d.habits": "Voir ses habitudes",
     "stats.d.meet": "Salon commun",
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
@@ -715,15 +739,9 @@ const I18N = {
     "unknownChannel": "Salon inconnu (serveur non chargé ?)",
     "unit.s": "s",
 
-    "sec.general": "Général",
-    "sec.notif": "Notifications",
     "notif.test": "Notification de test",
-    "notif.testBtn": "Envoyer",
     "notif.type": "Type de notification",
     "notif.typeDesc": "Le toast Discord a un bouton Rejoindre. Un clic sur la notification Windows ouvre le salon sans s'y connecter.",
-    "mode.discord": "Dans Discord",
-    "mode.windows": "Windows",
-    "mode.both": "Les deux",
     "sound.enable": "Jouer un son",
     "sound.source": "Source du son",
     "sound.sourceDesc": "Si le son Discord reste muet, utilise le bip intégré.",
@@ -740,7 +758,6 @@ const I18N = {
     "about.nav.support": "Soutien",
     "about.nav.credits": "Crédits et licence",
     "about.version": "Version {version}",
-    "about.tagline": "Sachez à la seconde où vos amis rejoignent un salon vocal.",
     "cl.title": "Notes de version",
     "cl.range": "v{from} à v{to}",
     "cl.latest": "Dernière",
@@ -751,7 +768,6 @@ const I18N = {
     "tr.weeks": "Semaines",
     "tr.months": "Mois",
     "tr.people": "Personnes",
-    "stats.avg": "Session moyenne",
     "stats.rhythm": "Rythme de la semaine",
     "stats.peakSlot": "pic {day} vers {hour}h",
     "stats.hourTip": "{hour}h : {n} connexions",
@@ -787,13 +803,11 @@ const I18N = {
     "habits.shiftDown": "Moins active ces derniers temps : {cur} connexions en 14 jours, {prev} les 14 jours d'avant",
     "squads.share": "Copier le code de partage",
     "squads.shared": "Code de partage copié : envoie-le à un ami",
-    "squads.import": "Importer un groupe",
     "squads.importShort": "Importer",
     "squads.importPh": "Colle un code de partage de groupe",
     "squads.importGo": "Importer",
     "squads.importOk": "Groupe « {name} » importé",
     "squads.importBad": "Ce code de partage n'est pas valide",
-    "goto.follow": "Voir dans Suivi",
     "list.searchShort": "Rechercher",
     "list.showAll": "Tout afficher ({n})",
     "list.showLess": "Réduire",
@@ -854,7 +868,6 @@ const I18N = {
     "stats.avg": "Session moyenne",
     "stats.byTime": "Durée",
     "stats.together": "Temps avec toi",
-    "watch.menu": "Me prévenir à sa prochaine connexion (12 h)",
     "watch.alert": "{name} est là : {where}",
     "watch.title": "Tu voulais être prévenu",
     "watch.row": "Prévenir une fois",
@@ -862,7 +875,6 @@ const I18N = {
     "vip.label": "Prioritaire",
     "vip.desc": "Alerte toujours, même pendant les heures calmes, le mode concentration ou Ne pas déranger.",
     "vip.color": "Couleur",
-    "vip.chip": "★ Prioritaire",
     "rule.filter": "Filtre",
     "squads.name": "Nom",
     "squads.part": "{n} dans {where}",
@@ -870,10 +882,7 @@ const I18N = {
     "squads.scope.channel": "Dans le même salon",
     "squads.scope.guild": "Sur le même serveur",
     "squads.scopeDesc": "Sur le même serveur : les membres répartis dans plusieurs salons vocaux d'un même serveur comptent ensemble ; le bouton Rejoindre va vers le salon le plus peuplé.",
-    "watch.chip": "🔔 Une fois",
-    "rule.onlyShort": "Seulement dans le salon",
     "rule.minShort": "Min. de personnes",
-    "sec.smart": "Alertes intelligentes",
     "absence.on": "Alerte d'absence",
     "absence.desc": "Prévient quand une personne suivie régulièrement n'est pas venue en vocal depuis un moment.",
     "absence.days": "Jours sans connexion",
@@ -901,7 +910,6 @@ const I18N = {
     "digest.view": "Voir le résumé",
     "digest.preview": "Aperçu",
     "digest.range": "Du {from} au {to}",
-    "digest.sinceLast": "Depuis le {from}",
     "digest.k.joins": "Connexions",
     "digest.k.time": "En vocal",
     "digest.k.people": "Personnes",
@@ -932,7 +940,6 @@ const I18N = {
     "snd.user_moved": "Déplacement",
     "snd.reconnect": "Reconnexion",
 
-    "sec.behavior": "Comportement",
     "beh.skipOwn": "Ignorer mon salon vocal actuel",
     "beh.skipOwnDesc": "Pas de notification pour le salon où je suis déjà connecté.",
     "beh.skipDnd": "Ignorer en mode « Ne pas déranger »",
@@ -943,9 +950,6 @@ const I18N = {
     "beh.toastSecs": "Durée du toast Discord",
     "beh.toastSecsDesc": "0 = reste affiché jusqu'à la fermeture.",
 
-    "sec.channels": "Salons vocaux suivis",
-    "channels.desc": "Clic droit sur un salon vocal pour l'ajouter, ou saisis son ID.",
-    "channels.empty": "Aucun salon suivi.",
     "chip.join": "Arrivées",
     "chip.leave": "Départs",
     "remove": "Retirer",
@@ -966,15 +970,9 @@ const I18N = {
     "filter.clear": "Effacer la recherche",
     "ph.channelId": "Nom ou ID du salon vocal",
 
-    "sec.users": "Personnes suivies",
-    "users.desc": "Notifie quand la personne rejoint ou quitte n'importe quel vocal. Clic droit sur un utilisateur pour l'ajouter.",
-    "users.empty": "Personne n'est suivi.",
     "chip.connects": "Connexions",
-    "chip.alertOn": "Alerter sur",
     "chip.disconnects": "Déconnexions",
-    "ph.userId": "Pseudo ou ID de l'utilisateur",
 
-    "sec.history": "Activité récente",
     "history.desc": "Derniers évènements correspondant à tes règles (conservés même si la notification était coupée).",
     "history.empty": "Aucune activité pour l'instant.",
     "history.yesterday": "Hier",
@@ -1076,6 +1074,10 @@ const DEFAULTS = {
   snoozeUntil: 0, // timestamp: alerts are paused until then
   recap: true, // one notification listing what was held back, once alerts are back
   toastPos: "br", // corner of the toasts: "br" | "bl" | "tr" | "tl"
+  notes: {}, // userId -> private note
+  accent: "", // "" follows the Discord theme, else a hex colour
+  density: "cosy", // "cosy" | "dense"
+  motion: true, // radar sweep and transitions
   showCount: true, // number of followed people in voice on the title bar button
 };
 
@@ -1092,20 +1094,20 @@ const CSS = `
 --pc-sel:var(--background-mod-strong,var(--background-modifier-selected,rgba(255,255,255,.1)));
 --pc-icon:var(--interactive-icon-default,var(--interactive-normal,#b5bac1));
 --pc-icon-hover:var(--interactive-icon-hover,var(--interactive-hover,#fff));
+--pc-accent:var(--brand-500,#5865f2);
 --pc-edge:color-mix(in srgb,var(--pc-line) 55%,transparent);
 }
 /* every card-like surface gets the same hairline, so it stays visible when its fill matches the page */
-.pc-soon-chip,.pc-hrow,.pc-kpi,.pc-chart,.pc-tile,.pc-stat-extra,.pc-group{border:1px solid var(--pc-edge)}
+.pc-soon-chip,.pc-hrow,.pc-kpi,.pc-chart,.pc-group{border:1px solid var(--pc-edge)}
 .pc-li{outline:1px solid color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:-1px} /* --ac: the colour chosen for a person or a squad */
 #molotovah-toolbar{position:fixed;top:4px;right:219px;height:32px;z-index:9999;display:flex;-webkit-app-region:no-drag}
 .pc-bar-btn{position:relative;height:32px;width:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--pc-icon);cursor:pointer;border-radius:6px}
 .pc-bar-btn:hover{color:var(--pc-icon-hover);background:var(--pc-hover)}
 .pc-bar-btn svg{width:20px;height:20px}
 .pc-modal-back{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:pc-in .15s ease}
-.pc-modal{color:var(--pc-text);position:relative;width:min(880px,94vw);height:min(800px,88vh);display:flex;flex-direction:column;background:var(--pc-bg);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45)}
+.pc-modal{color:var(--pc-text);position:relative;width:min(1100px,94vw);height:min(780px,88vh);display:flex;flex-direction:column;background:var(--pc-bg);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45)}
 .pc-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 10px;font-weight:700;font-size:16px;color:var(--pc-strong)}
 .pc-dg .pc-modal-head{padding-bottom:14px;border-bottom:1px solid var(--pc-edge)}
-.pc-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
 .pc-stat-list{display:flex;flex-direction:column;gap:10px}
 .pc-stat-row{display:flex;align-items:center;gap:10px}
 .pc-guild{border-radius:8px}
@@ -1115,13 +1117,7 @@ const CSS = `
 .pc-stat-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .pc-stat-name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-stat-track{height:5px;border-radius:3px;background:var(--pc-card);overflow:hidden}
-.pc-stat-track i{display:block;height:100%;border-radius:3px;background:var(--brand-500,#5865f2)}
-.pc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.pc-tile{background:var(--pc-card);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--brand-500,#5865f2)}
-.pc-tile.join{border-left-color:var(--status-positive,#23a55a)}
-.pc-tile.leave{border-left-color:var(--status-danger,#da373c)}
-.pc-tile b{font-size:22px;line-height:1.1;color:var(--pc-strong)}
-.pc-tile span{font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-stat-track i{display:block;height:100%;border-radius:3px;background:var(--pc-accent)}
 .pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:640px){.pc-cols{grid-template-columns:1fr}}
 .pc-sect{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -1129,28 +1125,23 @@ const CSS = `
 .pc-chart{background:var(--pc-card);border-radius:8px;padding:12px 12px 6px}
 .pc-bars{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid var(--pc-line)}
 .pc-bar-col{flex:1;height:100%;display:flex;align-items:flex-end}
-.pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--brand-500,#5865f2);opacity:.55}
+.pc-bar{width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--pc-accent);opacity:.55}
 .pc-bar.peak{opacity:1}
 .pc-bars.pc-days{height:70px;gap:6px;padding:0 4px}
 .pc-axis.pc-days{gap:6px;padding:0 4px}
 .pc-axis.pc-days span{text-align:center;overflow:hidden;text-transform:capitalize}
 .pc-axis{display:flex;gap:3px;margin-top:4px;font-size:10px;color:var(--text-muted,#949ba4)}
 .pc-axis span{flex:1;text-align:left;white-space:nowrap;overflow:visible}
-.pc-card.pc-act{border:1px solid var(--border-subtle,rgba(255,255,255,.08))}
 .pc-modal,.pc-root{--pc-ease:cubic-bezier(.2,.7,.3,1);--pc-dur:140ms;--pc-r1:6px;--pc-r2:10px;--pc-r3:16px}
 .pc-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pc-modal-title{font-weight:700;font-size:16px}
-.pc-pill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
+.pc-pill{border:0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;cursor:pointer;background:var(--pc-accent);color:var(--pc-on-accent,#fff)}
 .pc-pill:hover{filter:brightness(1.1)}
 .pc-bar-dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:50%;background:#f23f43;box-shadow:0 0 0 2px var(--pc-bg);animation:pc-pulse 2.4s ease-in-out infinite}
 @keyframes pc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-.pc-modal :focus-visible,.pc-root :focus-visible{outline:2px solid var(--brand-500,#5865f2);outline-offset:2px}
-.pc-li-head:focus-visible{outline-offset:-2px}
-.pc-li-head>.pc-ico:last-child{color:var(--text-muted,#949ba4);transition:transform var(--pc-dur) var(--pc-ease)}
-.pc-li.open .pc-li-head>.pc-ico:last-child{transform:rotate(90deg)}
+.pc-modal :focus-visible,.pc-root :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
 .pc-test{display:inline-flex;align-items:center;gap:6px}
-.pc-follow,.pc-stats,.pc-host,.pc-act-view{display:flex;flex-direction:column;gap:14px}
-.pc-act-view>.pc-seg{align-self:flex-start}
+.pc-follow,.pc-stats,.pc-host{display:flex;flex-direction:column;gap:14px}
 .pc-add{position:relative}
 .pc-add>.pc-ico{position:absolute;left:13px;top:12px;color:var(--text-muted,#949ba4);z-index:1;pointer-events:none}
 .pc-add .pc-sub{flex-wrap:nowrap}
@@ -1163,11 +1154,10 @@ const CSS = `
 .pc-fchip:hover{background:var(--pc-hover);color:var(--pc-text)}
 .pc-fchip.on{background:var(--pc-sel);color:var(--pc-strong)}
 .pc-fchip b{font-size:11px;font-weight:500}
-.pc-livepill-title{font-weight:600;font-size:14px;color:var(--pc-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-onb{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;border:1px dashed var(--pc-line)}
 .pc-onb-title{font-weight:700;font-size:15px;color:var(--pc-strong)}
 .pc-onb-step{display:flex;align-items:center;gap:12px;color:var(--text-muted,#949ba4);font-size:13px}
-.pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff);font-weight:700;font-size:12px}
+.pc-onb-step span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pc-accent);color:var(--pc-on-accent,#fff);font-weight:700;font-size:12px}
 .pc-opt-ico{display:inline-flex;color:var(--text-muted,#949ba4);width:32px;justify-content:center}
 .pc-find-x{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--pc-icon);cursor:pointer;align-items:center;justify-content:center}
 .pc-find.has-text .pc-find-x{display:flex}
@@ -1175,29 +1165,17 @@ const CSS = `
 .pc-opt-head{padding:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-opt-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pc-opt-name{font-size:14px;font-weight:500;color:var(--pc-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pc-opt-name b{color:var(--brand-500,#5865f2);font-weight:700}
+.pc-opt-name b{color:var(--pc-accent);font-weight:700}
 .pc-opt-sub{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pc-split{display:grid;grid-template-columns:196px minmax(0,1fr);gap:20px;align-items:start}
-.pc-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
-.pc-rail-i{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:9px 12px;border-radius:var(--pc-r2);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
-.pc-rail-i:hover{background:var(--pc-hover);color:var(--pc-text)}
-.pc-rail-i.on{background:var(--pc-sel);color:var(--pc-strong)}
-.pc-rail-body{display:flex;flex-direction:column;gap:14px;min-width:0}
-@media (max-width:700px){.pc-split{grid-template-columns:1fr}.pc-rail{position:static;flex-direction:row;flex-wrap:wrap}}
 .pc-group{background:var(--pc-card);border-radius:12px;overflow:hidden}
 .pc-group-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
 .pc-group-b{display:flex;flex-direction:column}
 .pc-group-b>*+*{border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
-.pc-group .pc-row{padding:11px 16px;min-height:44px}
+.pc-group .pc-row{box-sizing:border-box;padding:11px 16px;min-height:52px}
 .pc-group .pc-row.sub{padding-left:32px;background:color-mix(in srgb,var(--pc-text) 4%,transparent)}
 .pc-group-note{padding:10px 16px;color:var(--text-muted,#949ba4);font-size:13px}
 .pc-pad{padding:12px 16px}
-.pc-fields.pc-pad{grid-template-columns:1fr 1fr}
-.pc-fields.pc-pad>.pc-field:nth-child(3){grid-column:1/-1}
-.pc-fields.pc-pad.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pc-fields.pc-pad.c3>.pc-field:nth-child(3){grid-column:auto}
-.pc-fields .pc-sub>input[type=range]{flex:1;min-width:0}
-.pc-modal input[type=range]{accent-color:var(--brand-500,#5865f2)}
+.pc-modal input[type=range]{accent-color:var(--pc-accent)}
 .pc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .pc-kpi{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--pc-card)}
 .pc-kpi b{font-size:24px;line-height:1.1;color:var(--pc-strong)}
@@ -1206,7 +1184,6 @@ const CSS = `
 .pc-cols.wide-left{grid-template-columns:2fr 1fr}
 @media (max-width:700px){.pc-cols.wide-left{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pc-modal *,.pc-root *,.pc-bar-dot,.pc-toast{animation:none!important;transition:none!important}}
-.pc-modal-actions{display:flex;align-items:center;gap:12px}
 .pc-modal-body{flex:1;min-height:0;overflow:auto;padding:16px 18px}
 .pc-root{display:flex;flex-direction:column;gap:16px;padding:4px 2px;color:var(--pc-text)}
 .pc-card{background:var(--pc-card2);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px}
@@ -1228,18 +1205,13 @@ const CSS = `
 .pc-seg button:hover{color:var(--pc-text)}
 .pc-seg button.on{background:var(--pc-bg);color:var(--pc-strong);box-shadow:0 0 0 1px var(--pc-edge)}
 .pc-select,.pc-input{background:var(--pc-card);color:var(--pc-text);border:1px solid var(--pc-line);border-radius:8px;padding:6px 8px;font-size:14px;outline:none}
-.pc-input:focus,.pc-select:focus{border-color:var(--brand-500,#5865f2)}
+.pc-input:focus,.pc-select:focus{border-color:var(--pc-accent)}
 .pc-input[type=number]{width:72px}
 .pc-grow{flex:1;min-width:0}
 .pc-combo{position:relative}
 .pc-combo .pc-input{width:100%;box-sizing:border-box}
 .pc-pop{position:fixed;max-height:300px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;padding:4px 0;z-index:3000;background:var(--pc-float);border:1px solid var(--pc-line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.pc-tabs{display:flex;gap:4px;padding:8px 18px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08))}
-.pc-tab{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text-muted,#949ba4);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.pc-tab:hover{color:var(--pc-text)}
-.pc-tab.on{color:var(--pc-text);border-bottom-color:var(--brand-500,#5865f2)}
 .pc-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 12px;text-align:center;color:var(--text-muted,#949ba4);border:1px dashed var(--pc-line);border-radius:10px}
-.pc-hero-ico{font-size:30px}
 .pc-swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
 .pc-swatch.none{background:var(--pc-line)}
 .pc-swatch.on{border-color:var(--pc-text);box-shadow:0 0 0 2px var(--pc-card) inset}
@@ -1259,29 +1231,14 @@ const CSS = `
 .pc-filters{flex-wrap:nowrap}
 .pc-filters .pc-find{flex:1 1 170px;min-width:120px;max-width:240px}
 .pc-filters .pc-btn,.pc-filters .pc-fchip{flex:none;white-space:nowrap}
-.pc-list.grid .pc-li-head{flex-wrap:wrap;row-gap:6px}
-.pc-list.grid .pc-li-extra{order:5;box-sizing:border-box;flex-basis:100%;padding:0 0 0 44px;flex-wrap:wrap;min-width:0}
-.pc-list.grid .pc-li-extra:empty{display:none}
-.pc-list.grid .pc-li:has(.pc-li-head .pc-mini-stack) .pc-li-extra{padding-left:82px}
 .pc-li{--ac:var(--pc-line);background:var(--pc-card);border-radius:12px;overflow:hidden;transition:opacity .15s}
 .pc-li.off{opacity:.55}
-.pc-li-head{display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:40px;cursor:pointer}
-.pc-li-head:hover{background:var(--pc-hover)}
 .pc-li-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pc-li-title{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--pc-strong);overflow:hidden;white-space:nowrap}
-.pc-li-title .pc-badge{margin-left:2px}
 .pc-li-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-li-meta:empty{display:none}
-.pc-li-meta .pc-dot{width:7px;height:7px;border-radius:50%;background:var(--text-muted,#949ba4);flex:none}
 .pc-li-meta.live{color:var(--pc-text)}
-.pc-li-meta.live .pc-dot{background:#f0b232}
-.pc-li-meta.hot .pc-dot{background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.25)}
-.pc-li-extra{display:flex;align-items:center;gap:6px;flex:none}
 .pc-stat-row.clickable{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
 .pc-stat-row.clickable:hover{background:var(--pc-hover)}
-.pc-stat-extra{display:none;margin:6px 0 4px 38px;padding:10px 12px;background:var(--pc-card);border-radius:8px;flex-direction:column;gap:8px}
-.pc-stat-item.open>.pc-stat-extra{display:flex}
-.pc-stat-extra .pc-kv{grid-template-columns:118px minmax(0,1fr)}
 .pc-fold-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pc-fold{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .pc-fold .pc-ico{transition:transform var(--pc-dur) var(--pc-ease)}
@@ -1289,29 +1246,9 @@ const CSS = `
 .pc-former{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .pc-li-act{display:flex;align-items:center;gap:6px;flex:none}
 .pc-li-act:empty{display:none}
-.pc-btn.pc-msg{display:inline-flex;align-items:center;gap:5px}
-.pc-li-body{display:none;flex-direction:column;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}
-.pc-li.open .pc-li-body{display:flex}
-.pc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
-.pc-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.pc-field.inline{flex-direction:row;align-items:center;justify-content:space-between;align-self:end}
-.pc-field.wide{grid-column:1/-1}
-.pc-field-l{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
-.pc-field.inline .pc-field-l{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--pc-text)}
-.pc-field>.pc-input,.pc-field>.pc-select{width:100%;box-sizing:border-box}
-.pc-field>.pc-sub{flex-wrap:nowrap}
-.pc-field>.pc-sub .pc-select{flex:1;min-width:0}
 .pc-li-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 /* the options of an open row: one settings table, label on the left and control on the right, every row on the same level */
-.pc-li-body>.pc-fields{display:flex;flex-direction:column;gap:0;background:var(--pc-card);border-radius:var(--pc-r2);padding:0 14px}
-.pc-li-body>.pc-fields>.pc-field,.pc-li-body>.pc-fields>.pc-field.inline,.pc-li-body>.pc-fields>.pc-field.wide{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);align-items:center;gap:14px;align-self:stretch;min-height:44px;padding:8px 0;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.06))}
-.pc-li-body>.pc-fields>.pc-field:last-child{border-bottom:0}
-.pc-li-body>.pc-fields .pc-field-l,.pc-li-body>.pc-fields>.pc-field.inline .pc-field-l{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--pc-text)}
-.pc-li-body>.pc-fields>.pc-field>.pc-switch{justify-self:start}
-.pc-li-body>.pc-fields>.pc-field>.pc-stepper{justify-self:start}
-.pc-li-body>.pc-li-foot,.pc-li-body>.pc-sect-title,.pc-li-body>.pc-members,.pc-li-body>.pc-sub{padding-left:14px;padding-right:14px}
 .pc-mini-stack{display:flex;flex:none}
-.pc-li-head .pc-mini-stack{width:70px}
 .pc-mini-stack .pc-avatar{box-sizing:border-box;margin-left:-10px;outline:2px solid var(--pc-card)}
 .pc-mini-stack .pc-avatar:first-child{margin-left:0}
 .pc-mini-stack .pc-initial{margin-left:-10px}
@@ -1331,13 +1268,12 @@ const CSS = `
 .pc-soon.slots{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .pc-soon-chip{display:flex;align-items:center;gap:8px;min-width:0;background:var(--pc-card);border-radius:10px;padding:6px 12px 6px 6px}
 .pc-soon-chip>div{min-width:0}
-.pc-soon-chip .pc-item-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--pc-strong)}
 .pc-soon-chip .pc-badge{margin-left:0;flex:none}
 .pc-soon-chip .pc-desc{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-soon-chip.slot{padding:8px 12px;font-size:14px;font-weight:500;color:var(--pc-strong)}
 .pc-soon-chip.slot small{font-size:12px;font-weight:400;color:var(--text-muted,#949ba4)}
 .pc-progress{height:6px;border-radius:3px;background:var(--pc-line);overflow:hidden}
-.pc-progress i{display:block;height:100%;background:var(--brand-500,#5865f2);border-radius:3px}
+.pc-progress i{display:block;height:100%;background:var(--pc-accent);border-radius:3px}
 .pc-heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;align-items:center}
 .pc-heat-h{font-size:10px;color:var(--text-muted,#949ba4);line-height:1}
 .pc-heat-d{font-size:11px;color:var(--text-muted,#949ba4)}
@@ -1354,40 +1290,40 @@ const CSS = `
 .pc-rhythm{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr)) 64px;gap:3px 2px;align-items:center}
 .pc-rhythm .pc-cell{height:14px}
 .pc-rh-h{height:32px;display:flex;align-items:flex-end}
-.pc-rh-h i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--brand-500,#5865f2);opacity:.45}
+.pc-rh-h i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--pc-accent);opacity:.45}
 .pc-rh-d{display:flex;align-items:center;gap:6px;padding-left:8px;min-width:0}
-.pc-rh-d i{flex:none;height:8px;border-radius:0 3px 3px 0;background:var(--brand-500,#5865f2);opacity:.45}
+.pc-rh-d i{flex:none;height:8px;border-radius:0 3px 3px 0;background:var(--pc-accent);opacity:.45}
 .pc-rh-h.peak i,.pc-rh-d.peak i{opacity:1}
 .pc-rh-d b{font-size:11px;font-weight:600;color:var(--text-muted,#949ba4)}
 .pc-legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:10px;font-size:10px;color:var(--text-muted,#949ba4)}
 .pc-legend .pc-cell{width:12px;height:12px}
 .pc-legend span:first-child{margin-right:3px}.pc-legend span:last-child{margin-left:3px}
 .pc-bars{position:relative}
-.pc-bar.partial{background:repeating-linear-gradient(-45deg,var(--brand-500,#5865f2) 0 5px,color-mix(in srgb,var(--brand-500,#5865f2) 55%,transparent) 5px 10px)}
+.pc-bar.partial{background:repeating-linear-gradient(-45deg,var(--pc-accent) 0 5px,color-mix(in srgb,var(--pc-accent) 55%,transparent) 5px 10px)}
 .pc-avg{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--pc-text) 45%,transparent);pointer-events:none}
 .pc-avg span{position:absolute;left:0;bottom:2px;font-size:10px;line-height:14px;padding:0 5px;border-radius:4px;color:var(--text-muted,#949ba4);background:var(--pc-card)}
-.pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--pc-on-accent,#fff);background:var(--brand-500,#5865f2)}
+.pc-initial{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--pc-on-accent,#fff);background:var(--pc-accent)}
 .pc-stack{display:flex;flex:none}
 .pc-stack img{width:30px;height:30px;border:2px solid var(--pc-float);margin-left:-10px}
 .pc-stack img:first-child{margin-left:0}
 .pc-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:none;background:var(--pc-line);color:var(--pc-text)}
 .pc-badge.warn{background:#f0b232;color:#1a1300}
 .pc-badge.ok{background:#23a55a;color:#fff}
-.pc-badge.soft{background:color-mix(in srgb,var(--brand-500,#5865f2) 30%,transparent);color:var(--pc-text)}
+.pc-badge.soft{background:color-mix(in srgb,var(--pc-accent) 30%,transparent);color:var(--pc-text)}
 .pc-opt{display:flex;align-items:center;gap:10px;padding:7px 12px;margin:2px 6px;border-radius:6px;cursor:pointer;font-size:14px}
 .pc-opt.on,.pc-opt:hover{background:var(--pc-hover)}
 .pc-opt .pc-avatar{width:30px;height:30px;flex:none}
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--pc-line)}
-.pc-card input[type=range]{accent-color:var(--brand-500,#5865f2);width:150px}
+.pc-card input[type=range]{accent-color:var(--pc-accent);width:150px}
 .pc-num{display:flex;align-items:center;gap:8px}
-.pc-btn{border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:var(--pc-on-accent,#fff)}
+.pc-btn{border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--pc-accent);color:var(--pc-on-accent,#fff)}
 .pc-btn:hover{filter:brightness(1.1)}
 .pc-btn.ghost{background:color-mix(in srgb,var(--pc-text) 12%,transparent);color:var(--pc-text)}
 .pc-btn.ghost:hover{filter:none;background:color-mix(in srgb,var(--pc-text) 19%,transparent)}
 .pc-btn:active{transform:translateY(1px)}
 .pc-btn.danger{background:var(--status-danger,#da373c);color:#fff}
 .pc-about{display:flex;flex-direction:column;gap:14px}
-.pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--brand-500,#5865f2)}
+.pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--pc-accent)}
 .pc-about-name{font-size:20px;font-weight:700;color:var(--pc-strong);line-height:1.2}
 .pc-about .pc-seg{align-self:flex-start;flex:none}
 .pc-about .pc-seg button{white-space:nowrap;flex:none}
@@ -1416,8 +1352,6 @@ const CSS = `
 a.pc-btn{display:inline-block;text-decoration:none;color:var(--pc-on-accent,#fff)}
 a.pc-btn.ghost{color:var(--pc-text)}
 a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border-radius:8px}
-.pc-supbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 18px;border-top:1px solid var(--pc-edge);font-size:12px;color:var(--text-muted,#949ba4)}
-.pc-supbar .pc-heart{color:#ff6b9a;display:inline-flex}
 .pc-sup-wrap{position:relative}
 .pc-sup-menu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:190px;display:flex;flex-direction:column;padding:4px;background:var(--pc-float);border:1px solid var(--pc-edge);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
 .pc-sup-menu[hidden]{display:none}
@@ -1425,18 +1359,15 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-sup-item:hover,.pc-sup-item:focus-visible{background:var(--pc-hover);color:var(--pc-strong);outline:none}
 .pc-btn.sm{padding:4px 10px;font-size:12px}
 .pc-sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pc-item-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.pc-item-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--pc-line)}
 .pc-chip{border:1px solid var(--pc-line);background:transparent;color:var(--text-muted,#949ba4);border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer}
-.pc-chip.on{background:color-mix(in srgb,var(--brand-500,#5865f2) 20%,transparent);border-color:color-mix(in srgb,var(--brand-500,#5865f2) 65%,transparent);color:var(--pc-strong)}
+.pc-chip.on{background:color-mix(in srgb,var(--pc-accent) 20%,transparent);border-color:color-mix(in srgb,var(--pc-accent) 65%,transparent);color:var(--pc-strong)}
 .pc-chip{display:inline-flex;align-items:center;gap:5px}
 .pc-chip .pc-ico{display:none}
 .pc-chip.on .pc-ico{display:inline-flex}
 .pc-kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;align-items:baseline}
 .pc-kv-l{font-size:12px;color:var(--text-muted,#949ba4)}
 .pc-kv-v{font-size:13px;color:var(--pc-strong);min-width:0;overflow-wrap:anywhere}
-.pc-extra-l{font-size:12px;color:var(--text-muted,#949ba4);margin-right:2px}
 .pc-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
 .pc-iconbtn:hover,.pc-iconbtn:focus-visible{background:var(--pc-hover);color:var(--pc-strong)}
 .pc-tag{display:inline-flex;gap:6px;align-items:center;background:var(--pc-card2);border-radius:999px;padding:3px 6px 3px 10px;font-size:12px}
@@ -1448,10 +1379,9 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-history .pc-hrow-time{width:auto;min-width:44px;white-space:nowrap}
 .pc-hdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--status-positive,#23a55a)}
 .pc-hrow.leave .pc-hdot{background:var(--status-danger,#da373c)}
-.pc-hrow.absence .pc-hdot,.pc-hrow.digest .pc-hdot{background:var(--brand-500,#5865f2)}
+.pc-hrow.absence .pc-hdot,.pc-hrow.digest .pc-hdot{background:var(--pc-accent)}
 .pc-hrow-acts{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
 .pc-hrow-acts .pc-iconbtn,.pc-iconph{width:28px;height:28px;flex:none}
-.pc-supbar[hidden]{display:none!important}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
@@ -1466,8 +1396,8 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-dg-trend.down{color:var(--status-danger,#da373c)}
 .pc-dg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:13px;color:var(--pc-text)}
 .pc-dg-insight{font-weight:600}
-.pc-dg .pc-heart{display:inline-flex;color:var(--brand-500,#5865f2)}
-.pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--brand-500,#5865f2)}
+.pc-dg .pc-heart{display:inline-flex;color:var(--pc-accent)}
+.pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--pc-accent)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;width:76px;font-variant-numeric:tabular-nums}
 .pc-hrow .pc-ph{width:24px;height:24px;flex:none}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
@@ -1477,7 +1407,7 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-toasts.tl{right:auto;left:16px;bottom:auto;top:56px}
 .pc-toast{--tc:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:flex;gap:12px;align-items:center;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 14px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
 .pc-toast.leave{--tc:var(--status-danger,#da373c)}
-.pc-toast.info{--tc:var(--brand-500,#5865f2)}
+.pc-toast.info{--tc:var(--pc-accent)}
 .pc-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);transform-origin:left;animation:pc-left linear forwards}
 .pc-toast.held .pc-toast-bar{animation-play-state:paused}
 @keyframes pc-left{to{transform:scaleX(0)}}
@@ -1493,7 +1423,7 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-bar-btn.paused svg{opacity:.4}
 .pc-bar-btn.paused::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;border-radius:1px;background:currentColor;transform:rotate(-45deg)}
 .pc-bar-n{position:absolute;right:0;bottom:1px;min-width:14px;height:14px;box-sizing:border-box;padding:0 3px;border-radius:7px;background:#1f8b4c;color:#fff;font-size:10px;font-weight:700;line-height:14px;text-align:center}
-.pc-logo{display:flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:10px;color:var(--brand-500,#5865f2);background:color-mix(in srgb,var(--brand-500,#5865f2) 16%,transparent)}
+.pc-logo{display:flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:10px;color:var(--pc-accent);background:color-mix(in srgb,var(--pc-accent) 16%,transparent)}
 .pc-logo.big{width:64px;height:64px;border-radius:16px}
 .pc-head-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pc-head-status{font-size:12px;font-weight:400;color:var(--text-muted,#949ba4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1508,13 +1438,12 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-sect-title,.pc-list-head{display:flex;align-items:center}
 .pc-sect-title .pc-count,.pc-list-head .pc-count{display:inline-flex;align-items:center;height:16px;line-height:1}
 .pc-avatar.pc-guild{border-radius:10px}
-.pc-avatar.pc-initial{background:var(--brand-500,#5865f2)}
+.pc-avatar.pc-initial{background:var(--pc-accent)}
 .pc-avatar.pc-guild.pc-initial{background:color-mix(in srgb,var(--pc-text) 14%,var(--pc-card));color:var(--pc-strong)}
-.pc-li-head .pc-guild{width:32px!important;height:32px!important}
 .pc-li-meta.hot{padding-left:3px}
 .pc-av-btn{display:inline-flex;align-items:center;flex:none;padding:0;border:0;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
 .pc-av-btn .pc-avatar{transition:box-shadow var(--pc-dur) var(--pc-ease)}
-.pc-av-btn:hover .pc-avatar{box-shadow:0 0 0 2px var(--brand-500,#5865f2)}
+.pc-av-btn:hover .pc-avatar{box-shadow:0 0 0 2px var(--pc-accent)}
 .pc-hrow .pc-av-btn .pc-avatar{width:24px;height:24px}
 .pc-live{display:flex;flex-direction:column;gap:20px}
 .pc-live-top{display:grid;grid-template-columns:336px minmax(0,1fr);gap:20px;align-items:start}
@@ -1522,20 +1451,20 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 @media (max-width:800px){.pc-live-top{grid-template-columns:minmax(0,1fr)}}
 .pc-radar-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px 0 12px;border:1px solid var(--pc-edge);border-radius:16px;background:var(--pc-card)}
 .pc-radar{position:relative;width:304px;height:304px;border-radius:50%}
-.pc-ring{position:absolute;left:50%;top:50%;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--brand-500,#5865f2) 30%,transparent);pointer-events:none}
-.pc-sweep{position:absolute;inset:16px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 270deg,color-mix(in srgb,var(--brand-500,#5865f2) 34%,transparent) 360deg);animation:pc-sweep 7s linear infinite}
+.pc-ring{position:absolute;left:50%;top:50%;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--pc-accent) 30%,transparent);pointer-events:none}
+.pc-sweep{position:absolute;inset:16px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 270deg,color-mix(in srgb,var(--pc-accent) 34%,transparent) 360deg);animation:pc-sweep 7s linear infinite}
 @keyframes pc-sweep{to{transform:rotate(360deg)}}
 .pc-blip{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
 .pc-blip .pc-avatar{display:flex;width:30px!important;height:30px!important;box-shadow:0 0 0 2px var(--pc-card)}
 .pc-blip.on .pc-avatar{box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--status-positive,#23a55a)}
 .pc-blip.far .pc-avatar{width:26px!important;height:26px!important;filter:saturate(.45) brightness(.8)}
 .pc-blip:hover{z-index:2}
-.pc-blip:hover .pc-avatar{filter:none;box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--brand-500,#5865f2)}
+.pc-blip:hover .pc-avatar{filter:none;box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--pc-accent)}
 .pc-radar-leg{display:flex;gap:16px;font-size:12px;color:var(--text-muted,#949ba4)}
 .pc-radar-leg span{display:inline-flex;align-items:center;gap:6px}
 .pc-radar-leg b{color:var(--pc-strong)}
 .pc-radar-leg i{width:8px;height:8px;border-radius:50%;background:var(--status-positive,#23a55a)}
-.pc-radar-leg i.near{background:var(--brand-500,#5865f2)}
+.pc-radar-leg i.near{background:var(--pc-accent)}
 .pc-radar-leg i.far{background:transparent;box-shadow:inset 0 0 0 2px var(--text-muted,#949ba4)}
 .pc-chan{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--pc-edge);border-radius:12px;background:var(--pc-card)}
 .pc-chan-top{display:flex;align-items:center;gap:12px}
@@ -1561,7 +1490,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-tl-h{align-self:stretch;padding:5px 0 3px;border-top:1px solid var(--pc-line);text-align:center;font-size:11px;color:var(--text-muted,#949ba4);white-space:nowrap}
 .pc-tl-col.has .pc-tl-h{color:var(--pc-strong);font-weight:600}
 .pc-sheet-back{position:absolute;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(0,0,0,.45);animation:pc-fade .15s ease}
-.pc-sheet{width:min(420px,100%);box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:18px;background:var(--pc-bg);border-left:1px solid var(--pc-edge);outline:none;animation:pc-slide .2s var(--pc-ease)}
+.pc-sheet{width:min(440px,100%);box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:18px;background:var(--pc-bg);border-left:1px solid var(--pc-edge);outline:none;animation:pc-slide .2s var(--pc-ease)}
 .pc-sheet>*{flex:none}
 .pc-sheet:focus-visible{outline:none}
 .pc-sheet-head{display:flex;align-items:flex-start;gap:14px}
@@ -1576,6 +1505,109 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-sheet-heat{display:flex;flex-direction:column;gap:10px;padding:12px}
 @keyframes pc-fade{from{opacity:0}}
 @keyframes pc-slide{from{transform:translateX(24px);opacity:0}}
+/* window shell: navigation on the left, one page on the right */
+.pc-app{flex-direction:row}
+.pc-side{flex:none;width:212px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 10px 10px;border-right:1px solid var(--pc-edge);background:color-mix(in srgb,var(--pc-text) 3%,var(--pc-bg))}
+.pc-brand{display:flex;align-items:center;gap:10px;padding:0 6px;color:var(--pc-strong)}
+.pc-side .pc-logo{width:32px;height:32px;border-radius:9px}
+.pc-nav-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px 0 10px;border:1px solid var(--pc-edge);border-radius:8px;background:var(--pc-card);color:var(--text-muted,#949ba4);font-size:13px;cursor:pointer}
+.pc-nav-search:hover{border-color:var(--pc-line);color:var(--pc-text)}
+.pc-nav-search span:nth-child(2){flex:1;text-align:left}
+.pc-nav-search kbd{font:inherit;font-size:11px;color:var(--text-muted,#949ba4)}
+.pc-nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:2px}
+.pc-nav-h{padding:14px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-nav-i{flex:none;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease),color var(--pc-dur)}
+.pc-nav-i span:not(.pc-ico){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-nav-i:hover{background:var(--pc-hover);color:var(--pc-text)}
+.pc-nav-i.on{background:color-mix(in srgb,var(--pc-accent) 18%,transparent);color:var(--pc-strong)}
+.pc-nav-i.on .pc-ico{color:var(--pc-accent)}
+.pc-nav-i.sub{min-height:30px;padding-left:38px;font-size:13px}
+.pc-nav-subs{display:flex;flex-direction:column;gap:2px}
+.pc-nav-subs[hidden]{display:none}
+.pc-nav-n{min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:9px;background:#1f8b4c;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.pc-nav-n:empty{display:none}
+.pc-nav-foot .pc-sup-wrap{display:block}
+.pc-support .pc-ico{color:#ff6b9a}
+.pc-sup-menu.left{right:auto;left:0;z-index:30}
+.pc-page{flex:1;min-width:0;display:flex;flex-direction:column}
+.pc-page-head{flex:none;display:flex;align-items:center;gap:12px;padding:16px 18px 12px 24px}
+.pc-page-title{margin:0;font-size:20px;font-weight:700;line-height:1.25;color:var(--pc-strong)}
+.pc-app .pc-modal-body{padding:8px 24px 24px}
+.pc-app .pc-root{padding:0}
+.pc-app .pc-modal-body,.pc-sheet,.pc-pal-list{scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
+.pc-settings{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.pc-row.flash{animation:pc-flash 1.6s ease}
+@keyframes pc-flash{0%,60%{background:color-mix(in srgb,var(--pc-accent) 22%,transparent)}}
+/* one-line rows of Following */
+.pc-frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto 92px 16px;align-items:center;gap:14px;min-height:56px;box-sizing:border-box;padding:8px 14px;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
+.pc-frow:hover,.pc-pcard[role=button]:hover,.pc-rec.clickable:hover{background:var(--pc-hover)}
+.pc-frow:focus-visible{outline-offset:-2px!important}
+.pc-frow.off>:not(.pc-frow-tog){opacity:.5}
+.pc-frow>.pc-ico,.pc-pcard>.pc-ico{color:var(--text-muted,#949ba4)}
+.pc-frow-title{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--pc-strong)}
+.pc-frow-title>span:not(.pc-ico):not(.pc-badge){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-frow-title .pc-badge{flex:none;margin-left:2px}
+.pc-frow-dot{flex:none;width:8px;height:8px;border-radius:50%}
+.pc-frow-tag{color:var(--status-warning,#f0b232)}
+.pc-frow-meta{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-frow-meta.live{color:var(--status-positive,#23a55a)}
+.theme-light .pc-frow-meta.live{color:#146c37}
+.theme-light .pc-frow-tag{color:#8a5a00}
+.pc-frow-tog{display:flex;align-items:center;gap:6px}
+.pc-frow-tog .pc-chip .pc-ico{display:inline-flex;visibility:hidden}
+.pc-frow-tog .pc-chip.on .pc-ico{visibility:visible}
+.pc-frow-tog .pc-chip{padding:3px 14px 3px 8px;white-space:nowrap}
+.pc-frow-act{display:flex;justify-content:flex-end}
+.pc-frow .pc-avatar.pc-guild{width:36px!important;height:36px!important}
+.pc-frow .pc-av-btn .pc-avatar{width:36px;height:36px}
+.pc-av-btn.on .pc-avatar{box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--status-positive,#23a55a)}
+.pc-pcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--pc-edge);border-radius:12px;background:var(--pc-card)}
+.pc-pcard[role=button]{cursor:pointer}
+.pc-pcard-meta{font-size:12px;line-height:1.4;color:var(--text-muted,#949ba4)}
+.pc-rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:10px 14px}
+.pc-rec b{font-size:14px;color:var(--pc-strong)}
+.pc-rec .pc-mv-ab{grid-column:1/-1}
+.pc-rec.clickable{cursor:pointer}
+.pc-link{display:block;max-width:100%;padding:0;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--pc-strong);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.pc-link:hover{text-decoration:underline}
+/* side panel */
+.pc-seg.wide{align-self:stretch}
+.pc-seg.wide button{flex:1}
+.pc-sheet .pc-row{padding:11px 14px}
+.pc-stackrow{flex-direction:column;align-items:stretch!important;gap:8px}
+.pc-stackbox{display:flex;flex-direction:column;gap:8px}
+.pc-sheet .pc-group{overflow:visible}
+.pc-sheet .pc-sub .pc-select{flex:1;min-width:0}
+.pc-note{width:100%;box-sizing:border-box;font-size:13px;padding:9px 12px}
+.pc-member{padding:0 6px 0 0}
+.pc-member .plain{gap:8px;padding:3px;font-size:13px}
+.pc-member .plain:last-child{padding-right:6px}
+.pc-x{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
+.pc-x:hover,.pc-x:focus-visible{color:#fff;background:var(--status-danger,#da373c)}
+.pc-swatches{gap:8px}
+.pc-swatch{width:20px;height:20px}
+.pc-swatch.none{background:linear-gradient(135deg,transparent 46%,var(--status-danger,#da373c) 46% 54%,transparent 54%),var(--pc-line)}
+.pc-swatch.on{border-color:var(--pc-strong)}
+/* search */
+.pc-pal-back{position:absolute;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;padding-top:72px;background:rgba(0,0,0,.5);animation:pc-fade .12s ease}
+.pc-pal{display:flex;flex-direction:column;width:min(560px,90%);max-height:min(520px,75%);overflow:hidden;border:1px solid var(--pc-line);border-radius:14px;background:var(--pc-float);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.pc-pal-top{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--pc-edge);color:var(--text-muted,#949ba4)}
+.pc-pal-in{flex:1;height:50px;border:0;background:transparent;color:var(--pc-strong);font-size:15px;outline:none!important}
+.pc-pal-list{flex:1;min-height:0;overflow-y:auto;padding:4px 0 8px}
+.pc-pal-lead{flex:none;display:flex;justify-content:center;width:28px;color:var(--text-muted,#949ba4)}
+.pc-pal-lead .pc-avatar{width:26px!important;height:26px!important}
+.pc-pal-foot{flex:none;padding:8px 16px;border-top:1px solid var(--pc-edge);font-size:12px;color:var(--text-muted,#949ba4)}
+/* appearance settings */
+.dense .pc-frow{min-height:44px;padding:4px 14px}
+.dense .pc-frow .pc-av-btn .pc-avatar,.dense .pc-frow .pc-avatar.pc-guild{width:28px!important;height:28px!important}
+.dense .pc-group .pc-row{padding-top:7px;padding-bottom:7px;min-height:42px}
+.dense .pc-pcard,.dense .pc-chan{padding:8px 12px}
+.dense .pc-kpi{padding:10px 14px}
+.dense .pc-kpi b{font-size:20px}
+.dense .pc-live,.dense .pc-live-side{gap:14px}
+.dense .pc-nav-i{min-height:30px}
+.still *,.still *::after{animation:none!important;transition:none!important}
+@media (max-width:1000px){.pc-side{width:184px}.pc-app .pc-modal-body{padding:8px 16px 20px}.pc-page-head{padding:16px 12px 12px 16px}.pc-app .pc-filters{flex-wrap:wrap}.pc-live-top{grid-template-columns:minmax(0,1fr)}}
 @keyframes pc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 `;
 
@@ -1613,6 +1645,17 @@ const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.34.0", d: "2026-12-22", c: [
+    ["n", "Redesigned window: a navigation on the left puts every page one click away, with no tabs inside tabs", "Fenêtre repensée : une navigation à gauche met chaque page à un clic, sans onglets dans des onglets"],
+    ["n", "One side panel for each person, channel and squad, with everything to read and to set in the same place", "Un seul panneau latéral pour chaque personne, salon et groupe, avec tout ce qui se lit et se règle au même endroit"],
+    ["n", "Search everything with Ctrl+K in the window: people, channels, squads, pages, settings and actions", "Recherche globale avec Ctrl+K dans la fenêtre : personnes, salons, groupes, pages, réglages et actions"],
+    ["n", "Alerts only at certain hours, for a person, a channel or a squad", "Alertes seulement à certaines heures, pour une personne, un salon ou un groupe"],
+    ["n", "Full channel? Ask in Live to be told when there is room", "Salon complet ? Demande dans En direct à être prévenu quand une place se libère"],
+    ["n", "Overview shows your own voice time and records: longest session, busiest day and best streak", "L'Aperçu montre ton propre temps en vocal et les records : plus longue session, journée la plus active et meilleure série"],
+    ["n", "Private notes on people, kept on your PC", "Notes privées sur les personnes, gardées sur ton PC"],
+    ["n", "Appearance settings: accent colour, compact density, animations on or off", "Réglages d'apparence : couleur d'accent, densité compacte, animations activées ou non"],
+    ["i", "Following is a list of one-line rows that say where each person is, or when they were last seen", "Suivi est une liste de lignes simples qui disent où est chaque personne, ou quand elle a été vue"],
+    ["i", "The backup also holds squads, notes, priorities and colours", "La sauvegarde contient aussi les groupes, les notes, les priorités et les couleurs"]]},
   { v: "0.33.0", d: "2026-12-22", c: [
     ["n", "New Live tab with a real radar: people in voice in the centre, people expected within 2 hours and 12 hours further out, and one card per active channel with who is there, for how long and Join", "Nouvel onglet En direct avec un vrai radar : les personnes en vocal au centre, celles attendues dans les 2 heures puis les 12 heures plus loin, et une carte par salon actif avec qui est là, depuis combien de temps et Rejoindre"],
     ["n", "Next 12 hours: a timeline of when the people you follow usually arrive", "12 prochaines heures : une frise de l'heure à laquelle les personnes que tu suis arrivent en général"],
@@ -1730,6 +1773,11 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
 const ICONS = {
   radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/>',
   bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" fill="currentColor"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
   activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   settings: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -1740,6 +1788,7 @@ const ICONS = {
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/>',
+  users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.3a3.5 3.5 0 0 1 0 6.4M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   volume: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
   moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
@@ -1769,6 +1818,7 @@ module.exports = class VoiceRadar {
     this.habits = load("habits") ?? { users: {} };
     this.cfg.squads = { ...(saved.squads ?? {}) };
     this.cfg.watchOnce = { ...(saved.watchOnce ?? {}) };
+    this.cfg.notes = { ...(saved.notes ?? {}) };
     this.stats = load("stats") ?? this.emptyStats();
     // counters added in 0.12.0 / 0.13.0: stats saved by older versions do not have them
     this.stats.byDay ??= Array(7).fill(0);
@@ -1779,6 +1829,8 @@ module.exports = class VoiceRadar {
     this.digest = load("digest") ?? null; // stats snapshot taken at the last activity summary
     this.trends = load("trends") ?? { days: {} }; // one small record per day, kept for a year: { "2026-12-19": { j: joins, ms: time in voice, u: { userId: [joins, ms] } } }
     this.trends.days ??= {};
+    this.stats.mine ??= {}; // "2026-12-22" -> ms I spent in voice
+    this.stats.best ??= null; // longest session seen: { uid, cid, ms, ts }
     this.stats.pairs ??= {}; // "idA|idB" (sorted) -> times one joined a channel where the other was
     this.missed = load("missed") ?? { list: [], recapAt: 0 }; // alerts held back by a pause, quiet hours, focus or Do Not Disturb
 
@@ -1799,7 +1851,7 @@ module.exports = class VoiceRadar {
   }
 
   emptyStats() {
-    return { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: {}, togetherBy: {}, togetherN: {}, pairs: {} };
+    return { since: Date.now(), byUser: {}, byChannel: {}, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: {}, togetherBy: {}, togetherN: {}, pairs: {}, mine: {}, best: null };
   }
 
   newChannelRule(extra = {}) {
@@ -1909,6 +1961,8 @@ module.exports = class VoiceRadar {
     this.activeSounds = [];
     this.liveListeners = new Set(); // settings panels that want to refresh when someone joins or leaves voice
     this.liveRefresh = () => { this.syncButton(); this.refreshHeader?.(); for (const f of [...this.liveListeners]) f(); };
+    this.roomWatch = new Map(); // full channelId -> until when to watch for a free place
+    this.mineSince = this.current.has(this.UserStore?.getCurrentUser()?.id) ? Date.now() : 0; // when my own voice session started
     this.seedSquads();
     this.sessions = new Map(); // userId -> { cid, start } for people we watch, to measure voice sessions
     this.togetherSince = new Map(); // userId -> timestamp since they share my voice channel
@@ -1933,8 +1987,10 @@ module.exports = class VoiceRadar {
           if (hu && prev && !settling) { hu.lastLeft = Date.now(); this.dirty.add("habits"); this.scheduleFlush(); } // "last seen"
         }
 
+        if (uid === me && prev !== next) { if (prev) this.bankMine(); if (next) { this.mineSince = Date.now(); this.roomWatch.delete(next); } }
         if (uid === me || prev === next) continue;
         if (settling) continue;
+        if (prev) this.checkRoom(prev);
         const dur = prev ? this.endSession(uid, prev) : 0;
         if (next) this.startSession(uid, next);
         if (prev) { this.consider(uid, prev, "leave", dur); this.squadLeft(prev); }
@@ -1988,9 +2044,12 @@ module.exports = class VoiceRadar {
     this.recapStart = setTimeout(() => this.checkRecap(), 20000);
   }
 
+  /** Where the user is in the window, kept while it is closed. */
+  state() { return (this.ui ??= { filter: "all", act: "overview", cat: "notif", about: "changelog", q: "", hq: "", hiq: "" }); }
+
   /** Open the window on the release notes of the installed version. */
   openChangelog() {
-    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" });
+    const ui = this.state();
     ui.about = "changelog";
     ui.clv = this.localVersion();
     ui.clf = "all";
@@ -2043,32 +2102,38 @@ module.exports = class VoiceRadar {
   /** The VoiceRadar window: Following, Activity and Settings, without going through Settings → Plugins. */
   // text on the accent colour: black or white, whichever reads better (a light accent such as Eclipse's makes white text hard to read)
   syncAccentInk() {
-    const m = getComputedStyle(document.documentElement).getPropertyValue("--brand-500").trim().match(/^#([0-9a-f]{6})$/i);
-    if (!m) return BdApi.DOM.removeStyle("VoiceRadar-ink");
+    const own = /^#[0-9a-f]{6}$/i.test(this.cfg.accent) ? this.cfg.accent : "";
+    const m = (own || getComputedStyle(document.documentElement).getPropertyValue("--brand-500").trim()).match(/^#([0-9a-f]{6})$/i);
+    if (!m) { this.accentInk = null; return BdApi.DOM.removeStyle("VoiceRadar-ink"); }
     const lin = (i) => { const v = parseInt(m[1].slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
     const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
     const ink = (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0b0b10" : "#fff";
-    if (ink !== this.accentInk) { this.accentInk = ink; BdApi.DOM.removeStyle("VoiceRadar-ink"); BdApi.DOM.addStyle("VoiceRadar-ink", `:root{--pc-on-accent:${ink}}`); } // own sheet: Discord rewrites the style attribute of <html>
+    const css = `html:root{--pc-on-accent:${ink}${own ? `;--pc-accent:${own}` : ""}}`;
+    if (css !== this.accentInk) { this.accentInk = css; BdApi.DOM.removeStyle("VoiceRadar-ink"); BdApi.DOM.addStyle("VoiceRadar-ink", css); } // own sheet: Discord rewrites the style attribute of <html>
   }
 
   openSettingsModal(tab = this.modalTab ?? "live") {
     if (this.modal) return;
     this.syncAccentInk(); // the accent may have changed since start (theme, server colour)
-    const close = () => { document.removeEventListener("keydown", onKey, true); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
+    const close = () => { document.removeEventListener("keydown", onKey, true); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
     this.closeModal = close;
-    const tabs = [["live", "radar"], ["follow", "user"], ["activity", "activity"], ["settings", "settings"], ["about", "info"]];
+    // every page is one click away: no tabs inside tabs
+    const pages = [["live", null, "radar"], ["follow", null, "user"],
+      ["activity", "overview", "chart"], ["activity", "trends", "activity"], ["activity", "habits", "calendar"], ["activity", "history", "clock"],
+      ["settings", null, "settings"], ["about", null, "info"]];
     const onKey = (e) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "");
       if (e.key === "Escape") { // closes the top layer only: menu, then person card, then window
         if (openMenu || this.digestModal) return;
-        e.stopPropagation();
-        if (this.sheet) this.closePerson(); else close();
-      } else if (typing || e.ctrlKey || e.altKey || e.metaKey) return;
+        e.preventDefault(); e.stopPropagation();
+        if (this.palette) this.closePalette(); else if (this.sheet) this.closeSheet(); else close();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !this.digestModal) { e.preventDefault(); e.stopImmediatePropagation(); this.openPalette(); } // before Discord's own quick switcher
+      else if (typing || this.palette || e.ctrlKey || e.altKey || e.metaKey) return;
       else if (e.key === "/") { // "/" jumps to the add box
         e.preventDefault();
         if (this.modalTab !== "follow") show("follow");
         this.modal?.querySelector(".pc-add input")?.focus();
-      } else if (/^[1-5]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(tabs[e.key - 1][0]); }
+      } else if (/^[1-8]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(...pages[e.key - 1]); }
     };
     // small menu under or above a button: one open at a time, closed by a click elsewhere or Escape
     let openMenu = null;
@@ -2090,20 +2155,40 @@ module.exports = class VoiceRadar {
       return h("div", { class: "pc-sup-wrap" }, button, menu);
     };
     const body = h("div", { class: "pc-modal-body" });
-    const bar = h("div", { class: "pc-tabs", role: "tablist" });
-    const show = (id) => {
+    const nav = h("nav", { class: "pc-nav" });
+    const pageTitle = h("h1", { class: "pc-page-title" });
+    const syncNav = () => {
+      const st = this.state();
+      for (const b of nav.querySelectorAll("button[data-tab]")) {
+        const { tab, sub } = b.dataset, on = tab === this.modalTab && (!sub || sub === { activity: st.act, settings: st.cat }[tab]) && !(tab === "settings" && !sub);
+        b.classList.toggle("on", on);
+        if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      }
+      const setOpen = this.modalTab === "settings";
+      nav.querySelector(".pc-nav-subs").hidden = !setOpen;
+      nav.querySelector('[data-tab="settings"]:not([data-sub])').setAttribute("aria-expanded", String(setOpen));
+      pageTitle.textContent = this.modalTab === "activity" ? this.t(`act.${st.act}`) : setOpen ? this.t(`set.cat.${st.cat}`) : this.t(`tab.${this.modalTab}`);
+    };
+    const show = (id, sub) => {
+      const st = this.state();
+      if (sub) st[id === "activity" ? "act" : "cat"] = sub;
       this.modalTab = id;
-      this.closePerson();
-      for (const b of bar.children) { b.classList.toggle("on", b.dataset.tab === id); b.setAttribute("aria-selected", String(b.dataset.tab === id)); }
+      this.closeSheet();
+      this.closePalette();
       body.replaceChildren(this.buildPanel({ only: id }));
       body.scrollTop = 0;
-      supBar.hidden = id === "about"; // About has its own Support view: no second donation button there
+      syncNav();
     };
-    for (const [id, ic] of tabs) {
-      const b = h("button", { class: "pc-tab", role: "tab", onclick: () => show(id) }, icon(ic, 16), h("span"));
-      b.dataset.tab = id;
-      bar.append(b);
-    }
+    const drawNav = () => {
+      const item = (tab, sub, ic, label, cls = "") => { const b = h("button", { class: `pc-nav-i ${cls}`, title: label, onclick: () => show(tab, sub) }, ic ? icon(ic, 18) : null, h("span", { textContent: label })); b.dataset.tab = tab; if (sub) b.dataset.sub = sub; return b; };
+      const live = item(...pages[0], this.t("tab.live"));
+      live.append(h("b", { class: "pc-nav-n" }));
+      nav.replaceChildren(live, item(...pages[1], this.t("tab.follow")),
+        h("div", { class: "pc-nav-h", textContent: this.t("tab.activity") }), ...pages.slice(2, 6).map(([tab, sub, ic]) => item(tab, sub, ic, this.t(`act.${sub}`))),
+        h("div", { class: "pc-nav-h", textContent: "VoiceRadar" }), item(...pages[6], this.t("tab.settings")),
+        h("div", { class: "pc-nav-subs", hidden: true }, ["notif", "sound", "calm", "smart", "look", "general"].map((c) => item("settings", c, null, this.t(`set.cat.${c}`), "sub"))),
+        item(...pages[7], this.t("tab.about")));
+    };
     // one click installs the update: BetterDiscord reloads the plugin once the file is written
     const pill = h("button", { class: "pc-pill", onclick: async () => {
       pill.disabled = true; pill.textContent = this.t("upd.busy");
@@ -2113,12 +2198,15 @@ module.exports = class VoiceRadar {
     const closeBtn = h("button", { class: "pc-iconbtn", onclick: close }, icon("x", 18));
     const status = h("div", { class: "pc-head-status", role: "status" });
     const pauseSlot = h("div");
+    const searchBtn = h("button", { class: "pc-nav-search", onclick: () => this.openPalette() }, icon("search", 16), h("span"), h("kbd", { textContent: "Ctrl K" }));
     let headState = "";
     /** The line under the title (who is around, or why alerts are held back) and the pause menu. */
     this.refreshHeader = () => {
       const why = this.muteReason(), paused = this.snoozed();
       status.textContent = why ? this.t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : this.t("st.live", { n: this.trackedInVoice().length, m: this.upcoming(2).length });
       status.classList.toggle("held", !!why);
+      const n = this.trackedInVoice().length, dot = nav.querySelector(".pc-nav-n");
+      if (dot) { dot.textContent = n ? String(n) : ""; dot.classList.toggle("missed", this.missed.list.length > 0); }
       const state = `${paused}|${this.lang()}`;
       if (state === headState) return; // an open menu is not rebuilt under the pointer
       headState = state;
@@ -2130,33 +2218,34 @@ module.exports = class VoiceRadar {
       const item = (key, at) => h("button", { class: "pc-sup-item", role: "menuitem", textContent: this.t(`pause.${key}`), onclick: () => this.snooze(at()) });
       pauseSlot.replaceChildren(dropdown(button, [...[30, 60, 180].map((m) => item(m, () => Date.now() + m * 60000)), item("morning", until8), h("div", { class: "pc-menu-note", textContent: this.t("pause.note") })], "down"));
     };
-    // donation strip, visible on every tab
-    const supBar = h("div", { class: "pc-supbar" });
+    // support button at the foot of the navigation
+    const supBar = h("div", { class: "pc-nav-foot" });
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
       // the Support button opens a small menu: Patreon or PayPal
       const item = (key, href) => h("a", { class: "pc-sup-item", role: "menuitem", href, target: "_blank", rel: "noreferrer noopener", textContent: this.t(key) });
-      supBar.replaceChildren(h("span", { class: "pc-heart" }, icon("heart", 14)), h("span", { textContent: this.t("sup.bar") }),
-        dropdown(h("button", { class: "pc-btn ghost sm", textContent: this.t("sup.barBtn") }), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL)]));
+      supBar.replaceChildren(dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL)], "left"));
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
       pill.style.display = upd ? "" : "none";
       closeBtn.title = this.t("toast.close");
       closeBtn.setAttribute("aria-label", closeBtn.title);
-      for (const b of bar.children) b.lastChild.textContent = this.t(`tab.${b.dataset.tab}`);
+      searchBtn.children[1].textContent = this.t("nav.search");
+      searchBtn.title = this.t("pal.ph");
+      drawNav();
+      this.syncLook();
       this.refreshHeader();
       show(this.modalTab);
     };
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
-      h("div", { class: "pc-modal", role: "dialog", "aria-label": "VoiceRadar" },
-        h("div", { class: "pc-modal-head" },
-          h("span", { class: "pc-logo" }, icon("radar", 22)),
-          h("div", { class: "pc-head-main" }, h("div", { class: "pc-sub" }, h("span", { class: "pc-modal-title", textContent: "VoiceRadar" }), pill), status),
-          pauseSlot, closeBtn),
-        bar,
-        body,
-        supBar));
+      h("div", { class: "pc-modal pc-app", role: "dialog", "aria-label": "VoiceRadar" },
+        h("div", { class: "pc-side" },
+          h("div", { class: "pc-brand" }, h("span", { class: "pc-logo" }, icon("radar", 20)), h("span", { class: "pc-modal-title", textContent: "VoiceRadar" })),
+          searchBtn, nav, supBar),
+        h("div", { class: "pc-page" },
+          h("header", { class: "pc-page-head" }, h("div", { class: "pc-head-main" }, h("div", { class: "pc-sub" }, pageTitle, pill), status), pauseSlot, closeBtn),
+          body)));
     this.modalTab = tab;
     this.refreshModal();
     const tick = setInterval(() => this.liveRefresh?.(), 60000); // durations and forecasts move on even when nobody joins
@@ -2164,24 +2253,65 @@ module.exports = class VoiceRadar {
     document.body.append(this.modal);
   }
 
-  /** Slide-over card about one person: state, figures, habits, company and latest events. Opens the window first when needed. */
-  openPerson(uid) {
+  /** Accent, density and motion chosen in Settings > Appearance. */
+  syncLook() {
+    this.syncAccentInk();
+    const box = this.modal?.querySelector(".pc-app");
+    box?.classList.toggle("dense", this.cfg.density === "dense");
+    box?.classList.toggle("still", !this.cfg.motion);
+  }
+
+  openPerson(uid) { this.openEntry("user", uid, "profile"); }
+
+  /** Side panel about one person, channel or squad: the only place where they are read and set. Opens the window first when needed. */
+  openEntry(kind, id, tab = "alerts") {
     if (!this.modal) this.openSettingsModal();
-    this.closePerson();
-    const back = document.activeElement;
-    const card = h("aside", { class: "pc-sheet", role: "dialog", tabIndex: -1, "aria-label": this.userName(uid) }, this.personView(uid));
-    this.sheet = h("div", { class: "pc-sheet-back", onmousedown: (e) => { if (e.target === this.sheet) this.closePerson(); } }, card);
-    this.sheet.back = back;
+    this.closePalette();
+    const back = this.sheet?.back?.isConnected ? this.sheet.back : document.activeElement;
+    this.sheet?.remove();
+    const card = h("aside", { class: "pc-sheet", role: "dialog", tabIndex: -1 });
+    this.sheet = h("div", { class: "pc-sheet-back", onmousedown: (e) => { if (e.target === this.sheet) this.closeSheet(); } }, card);
+    Object.assign(this.sheet, { back, entry: { kind, id, tab } });
+    this.drawSheet();
     this.modal.querySelector(".pc-modal").append(this.sheet);
     card.focus();
   }
 
-  closePerson() {
+  /** Redraw the open panel in place: scroll position and keyboard focus stay. */
+  drawSheet() {
+    const card = this.sheet?.firstChild;
+    if (!card) return;
+    const top = card.scrollTop, all = () => [...card.querySelectorAll("button,input,select,textarea")], at = all().indexOf(document.activeElement);
+    const { kind, id, tab } = this.sheet.entry;
+    card.setAttribute("aria-label", kind === "user" ? this.userName(id) : kind === "channel" ? this.channelLabel(id).title : this.cfg.squads[id]?.name ?? "");
+    card.replaceChildren(...this.entryView(kind, id, tab).filter(Boolean));
+    card.scrollTop = top;
+    if (at >= 0) all()[at]?.focus();
+  }
+
+  closeSheet() {
     const s = this.sheet;
     if (!s) return;
     this.sheet = null;
     s.remove();
     if (s.back?.isConnected) s.back.focus();
+  }
+
+  /** Search box over the window: people, channels, squads, pages, settings and actions. */
+  openPalette() {
+    if (!this.modal || this.palette) return;
+    this.palette = h("div", { class: "pc-pal-back", onmousedown: (e) => { if (e.target === this.palette) this.closePalette(); } }, this.paletteView());
+    this.palette.back = document.activeElement;
+    this.modal.querySelector(".pc-modal").append(this.palette);
+    this.palette.querySelector("input").focus();
+  }
+
+  closePalette() {
+    const p = this.palette;
+    if (!p) return;
+    this.palette = null;
+    p.remove();
+    if (p.back?.isConnected) p.back.focus();
   }
 
   stop() {
@@ -2232,14 +2362,19 @@ module.exports = class VoiceRadar {
   consider(uid, channelId, type, dur = 0) {
     const cr = this.cfg.channels[channelId];
     const ur = this.cfg.users[uid];
-    const okChannel = cr && cr[type] && this.passFilter(cr, uid);
+    let okChannel = cr && cr[type] && this.passFilter(cr, uid);
     // a followed person can be restricted to one voice channel
-    const okUser = ur && ur[type] && (!ur.onlyChannel || ur.onlyChannel === channelId);
+    let okUser = ur && ur[type] && (!ur.onlyChannel || ur.onlyChannel === channelId);
     if (!okChannel && !okUser) return;
 
     // the history and the stats record every matching event, even those muted by the rules below
     this.record(uid, channelId, type, dur);
     this.recordStats(uid, channelId, type);
+
+    // "only at certain hours": recorded above, but no alert outside them
+    okUser = okUser && this.hoursOk(ur);
+    okChannel = okChannel && this.hoursOk(cr);
+    if (!okUser && !okChannel) return;
 
     // "only if at least N people are connected" applies to the channel rule, never to a followed person
     if (!okUser && type === "join" && cr.minUsers > 0) {
@@ -2341,10 +2476,65 @@ module.exports = class VoiceRadar {
     const st = this.stats;
     st.time.ms += dur; st.time.n++;
     this.statUser(uid).ms += dur;
+    if (dur > (st.best?.ms ?? 0)) st.best = { uid, cid, ms: dur, ts: Date.now() };
     this.statChannel(cid).ms += dur;
     this.bumpTrend(uid, 1, dur);
     this.saveStats();
     return dur;
+  }
+
+  /** Add my running voice session to the day it ends on. */
+  bankMine() {
+    if (!this.mineSince) return;
+    const ms = Date.now() - this.mineSince, days = this.stats.mine, key = this.dayKey();
+    this.mineSince = 0;
+    if (ms < 2000) return;
+    days[key] = (days[key] ?? 0) + ms;
+    for (const k of Object.keys(days).sort().slice(0, -400)) delete days[k];
+    this.saveStats();
+  }
+
+  /** Voice time of mine on a day, the running session included. */
+  mineOn(key) { return (this.stats.mine[key] ?? 0) + (this.mineSince && key === this.dayKey() ? Date.now() - this.mineSince : 0); }
+
+  /** How many days in a row, up to today or yesterday, a person joined voice. */
+  streak(uid) {
+    const came = (i) => { const d = new Date(); d.setDate(d.getDate() - i); return (this.trends.days[this.dayKey(d.getTime())]?.u?.[uid]?.[0] ?? 0) > 0; };
+    let i = came(0) ? 0 : 1, n = 0;
+    while (came(i)) { n++; i++; }
+    return n;
+  }
+
+  /** Seats of a voice channel: people inside, limit (0 = none) and whether it is full. */
+  seats(cid) {
+    let n = 0;
+    for (const c of this.current.values()) if (c === cid) n++;
+    const max = this.ChannelStore?.getChannel(cid)?.userLimit ?? 0;
+    return { n, max, full: max > 0 && n >= max };
+  }
+
+  /** Ask for (or cancel) one alert when a full channel has a free place, valid for 2 hours. */
+  toggleRoom(cid) {
+    if (this.roomWatch.has(cid)) this.roomWatch.delete(cid); else this.roomWatch.set(cid, Date.now() + 2 * 3600000);
+    this.liveRefresh?.();
+  }
+
+  checkRoom(cid) {
+    const until = this.roomWatch.get(cid);
+    if (!until) return;
+    if (until < Date.now()) return this.roomWatch.delete(cid);
+    const { n, max, full } = this.seats(cid);
+    if (full) return;
+    this.roomWatch.delete(cid);
+    const msg = this.t("room.alert", { where: this.channelWhere(cid), n, max });
+    this.deliver([], cid, "join", "", { msg, title: this.t("room.title"), vip: true }); // asked for by hand: it always gets through
+  }
+
+  /** Does the "only at certain hours" option of a person, channel or squad let an alert through now? */
+  hoursOk(rule) {
+    if (!rule?.from || !rule?.to) return true;
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), a = toMinutes(rule.from), b = toMinutes(rule.to);
+    return a <= b ? m >= a && m <= b : m >= a || m <= b;
   }
 
   /** Add one shared session (`ms` long, in channel `cid`) to the "time with you" figures. */
@@ -2387,6 +2577,7 @@ module.exports = class VoiceRadar {
 
   /** Called on stop: bank every running timer so a reload does not lose them. */
   closeSessions() {
+    this.bankMine();
     for (const [uid, s] of [...this.sessions]) this.endSession(uid, s.cid);
     this.current?.delete(this.UserStore?.getCurrentUser()?.id); // ends every "together" timer
     this.syncTogether();
@@ -2477,7 +2668,8 @@ module.exports = class VoiceRadar {
   }
 
   /** Open the window on a tab, or switch to it when the window is already open. */
-  goTab(tab) {
+  goTab(tab, sub) {
+    if (sub) this.state()[{ activity: "act", settings: "cat", about: "about" }[tab]] = sub;
     this.modalTab = tab;
     if (this.modal) this.refreshModal?.(); else this.openSettingsModal(tab);
   }
@@ -2608,7 +2800,7 @@ module.exports = class VoiceRadar {
       const where = `${names}${guild ? ` (${guild.name})` : ""}`;
       const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
       this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
-      this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip });
+      if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip });
     }
   }
 
@@ -2791,7 +2983,7 @@ module.exports = class VoiceRadar {
         body,
         h("div", { class: "pc-dg-foot" },
           r.peakHour >= 0 ? h("span", { class: "pc-dg-insight", textContent: t("digest.insight", { when: [r.mode === "weekly" && r.peakDay >= 0 ? new Intl.DateTimeFormat(lang, { weekday: "long" }).format(new Date(2024, 0, 7 + r.peakDay)) : "", `${r.peakHour} h`].filter(Boolean).join(" ") }) }) : h("span"),
-          h("button", { class: "pc-btn", textContent: t("digest.open"), onclick: () => { close(); this.modalTab = "activity"; (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).act = "overview"; if (this.modal) this.refreshModal?.(); else this.openSettingsModal("activity"); } }))));
+          h("button", { class: "pc-btn", textContent: t("digest.open"), onclick: () => { close(); this.modalTab = "activity"; this.state().act = "overview"; if (this.modal) this.refreshModal?.(); else this.openSettingsModal("activity"); } }))));
     document.addEventListener("keydown", onKey, true);
     document.body.append(this.digestModal);
   }
@@ -3308,7 +3500,7 @@ module.exports = class VoiceRadar {
 
   createSquad(members = []) {
     const n = Object.keys(this.cfg.squads).length;
-    const id = `sq${Date.now().toString(36)}`;
+    const id = (() => { let k = Date.now(); while (this.cfg.squads[`sq${k.toString(36)}`]) k++; return `sq${k.toString(36)}`; })(); // several can be created at once by an import
     this.cfg.squads[id] = {
       name: this.t("squads.defaultName", { n: n + 1 }),
       color: SQUAD_COLORS[n % SQUAD_COLORS.length],
@@ -3377,7 +3569,7 @@ module.exports = class VoiceRadar {
       });
       squadItems.push({
         type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"),
-        action: () => { const id = this.createSquad(here); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
+        action: () => { const id = this.createSquad(here); this.openEntry("squad", id, "alerts"); },
       });
       items.push({ type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: squadItems });
     }
@@ -3453,7 +3645,7 @@ module.exports = class VoiceRadar {
     }
     squadItems.push({
       type: "text", id: "pc-sq-new", label: t("menu.newSquad"),
-      action: () => { const id = this.createSquad([user.id]); (this.openRows ??= new Set()).add(`s${id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "squads"; this.openSettingsModal("follow"); },
+      action: () => { const id = this.createSquad([user.id]); this.openEntry("squad", id, "alerts"); },
     });
     items.push({ type: "separator" }, { type: "submenu", id: "pc-u-squads", label: t("menu.squad"), subtext: inSquads ? t("menu.stSquads", { n: inSquads }) : "", items: squadItems });
 
@@ -3463,7 +3655,7 @@ module.exports = class VoiceRadar {
         { type: "separator" },
         label("pc-u-sec-actions", t("menu.secActions")),
         { type: "toggle", id: "pc-u-vip", label: t("vip.label"), checked: !!rule.vip, action: () => { rule.vip = !rule.vip; this.save(); } },
-        { type: "text", id: "pc-u-open", label: t("menu.open"), action: () => { (this.openRows ??= new Set()).add(`u${user.id}`); (this.ui ??= { filter: "all", act: "overview", cat: "notif" }).filter = "all"; this.openSettingsModal("follow"); } },
+        { type: "text", id: "pc-u-open", label: t("menu.open"), action: () => { this.openEntry("user", user.id, "alerts"); } },
         { type: "text", id: "pc-u-unfollow", label: t("menu.unfollow"), danger: true, action: () => { delete this.cfg.users[user.id]; delete this.cfg.watchOnce[user.id]; this.save(); } }
       );
     }
@@ -3547,9 +3739,9 @@ module.exports = class VoiceRadar {
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k) => (v) => { cfg[k] = v; this.save(); };
-    const ui = (this.ui ??= { filter: "all", act: "overview", cat: "notif" }); // where the user was, kept while the window is closed
+    const ui = this.state(); // where the user was, kept while the window is closed
     ui.q ??= ""; ui.hq ??= ""; ui.hiq ??= ""; // list search texts (the context-menu shortcut creates `ui` without them)
-    const openRows = (this.openRows ??= new Set()); // keys of the list rows currently expanded
+
 
     // ── UI helpers ──
     const sw = (checked, onChange) =>
@@ -3620,6 +3812,13 @@ module.exports = class VoiceRadar {
       b.onclick = () => { const now = !b.classList.contains("on"); b.classList.toggle("on", now); b.setAttribute("aria-checked", String(now)); onClick(now); };
       return b;
     };
+    /** Makes a whole row or card act as a button (click, Enter, Space); buttons inside keep their own action. */
+    const opens = (el, run) => {
+      el.tabIndex = 0; el.setAttribute("role", "button");
+      el.onclick = run;
+      el.onkeydown = (e) => { if (e.target === el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); run(); } };
+      return el;
+    };
     const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
     // for what cannot be undone: the first click arms the button (red, 5 s), the second one runs; the state survives a redraw
     const armedBtn = (key, label, run) => {
@@ -3658,7 +3857,7 @@ module.exports = class VoiceRadar {
         for (let hr = 0; hr < 24; hr++) {
           const pr = Math.min(1, (u.slots[`${d}-${hr}`] ?? 0) / days[d]);
           const cell = h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: t("habits.cell", { day: dayName(d), hour: hr, pct: Math.round(pr * 100) }) });
-          if (pr > 0) cell.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${Math.round(20 + pr * 80)}%, transparent)`;
+          if (pr > 0) cell.style.background = `color-mix(in srgb, var(--pc-accent) ${Math.round(20 + pr * 80)}%, transparent)`;
           heat.append(cell);
         }
       }
@@ -3788,7 +3987,7 @@ module.exports = class VoiceRadar {
 
     // ── backup: export / import the followed channels and people ──
     const exportData = async () => {
-      const text = JSON.stringify({ app: "VoiceRadar", v: 1, channels: cfg.channels, users: cfg.users }, null, 2);
+      const text = JSON.stringify({ app: "VoiceRadar", v: 1, channels: cfg.channels, users: cfg.users, squads: Object.values(cfg.squads).map((sq) => this.squadCode(sq)), notes: cfg.notes }, null, 2);
       try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
       catch (e) { console.warn("[VoiceRadar] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
     };
@@ -3797,17 +3996,21 @@ module.exports = class VoiceRadar {
       try { data = JSON.parse(text); } catch { data = null; }
       if (!data || data.app !== "VoiceRadar" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
       let c = 0, u = 0;
+      const hoursOf = (x) => (/^\d\d:\d\d$/.test(x.from) && /^\d\d:\d\d$/.test(x.to) ? { from: x.from, to: x.to } : {});
+      const have = new Set(Object.values(cfg.squads).map((sq) => this.squadCode(sq)));
+      for (const code of Array.isArray(data.squads) ? data.squads.slice(0, 50) : []) if (!have.has(code)) this.importSquad(code);
+      for (const [id, text] of Object.entries(data.notes ?? {})) if (isId(id) && typeof text === "string") cfg.notes[id] = text.slice(0, 160);
       for (const [id, r] of Object.entries(data.channels ?? {})) {
         if (!isId(id) || typeof r !== "object" || !r) continue;
         cfg.channels[id] = this.newChannelRule({
           join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off",
           filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
-          minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "" });
+          minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "", ...hoursOf(r) });
         c++;
       }
       for (const [id, r] of Object.entries(data.users ?? {})) {
         if (!isId(id) || typeof r !== "object" || !r) continue;
-        cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "" };
+        cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "", vip: r.vip === true, color: SQUAD_COLORS.includes(r.color) ? r.color : "", ...hoursOf(r) };
         u++;
       }
       this.save(); renderFollow();
@@ -3855,35 +4058,13 @@ module.exports = class VoiceRadar {
     };
     /** Any avatar of a person can be a door to their card. */
     const personBtn = (uid, content, cls = "") => h("button", { class: `pc-av-btn ${cls}`, title: `${this.userName(uid)}: ${t("person.open")}`, "aria-label": `${this.userName(uid)}: ${t("person.open")}`, onclick: (e) => { e.stopPropagation(); this.openPerson(uid); } }, content);
-    // ── list building blocks shared by following, squads and habits ──
-    // A row shows who it is and the few switches used all the time; everything else opens on click.
-    const li = ({ key, lead, title, meta, extras = [], actions = [], body, accent, off, person }) => {
-      if (person) lead = personBtn(person, lead);
-      const el = h("div", { class: `pc-li${openRows.has(key) ? " open" : ""}${off ? " off" : ""}` });
-      if (accent) el.style.setProperty("--ac", accent);
-      const titleEl = h("div", { class: "pc-li-title" }, title);
-      const metaEl = h("div", { class: "pc-li-meta" }, meta);
-      const extrasEl = h("div", { class: "pc-li-extra", onclick: (e) => e.stopPropagation() }, extras);
-      // top-right corner of the card: the one control that acts on the whole row (switch or Message), left of the chevron
-      const actionsEl = h("div", { class: "pc-li-act", onclick: (e) => e.stopPropagation() }, actions);
-      const toggle = () => { const on = el.classList.toggle("open"); if (on) openRows.add(key); else openRows.delete(key); head.setAttribute("aria-expanded", String(on)); };
-      const head = h("div", { class: "pc-li-head", role: "button", tabIndex: 0, onclick: toggle,
-        onkeydown: (e) => {
-          if (e.target !== head) return;
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-          else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            const heads = [...(el.closest(".pc-follow, .pc-root") ?? document).querySelectorAll(".pc-li-head")];
-            const next = heads[heads.indexOf(head) + (e.key === "ArrowDown" ? 1 : -1)];
-            if (next) { e.preventDefault(); next.focus(); }
-          }
-        } },
-        lead, h("div", { class: "pc-li-main" }, titleEl, metaEl), actionsEl, extrasEl, icon("chev", 18));
-      head.setAttribute("aria-expanded", String(openRows.has(key)));
-      el.append(head, h("div", { class: "pc-li-body" }, body));
-      return Object.assign(el, { titleEl, metaEl, extrasEl });
-    };
-    const field = (label, control, tip, cls = "") => h("div", { class: `pc-field ${cls}`, title: tip }, h("span", { class: "pc-field-l", textContent: label }), control);
-    const secHead = (title, count, ...right) => h("div", { class: "pc-sec-head" }, h("h3", { textContent: title }), count != null ? h("span", { class: "pc-count", textContent: String(count) }) : null, h("span", { class: "pc-grow" }), ...right);
+    /** Colour choice: the first swatch means "none" or "automatic". */
+    const swatches = (value, onPick, noneLabel) => h("div", { class: "pc-sub pc-swatches", role: "radiogroup" }, [...(noneLabel ? [""] : []), ...SQUAD_COLORS].map((c) => {
+      const on = (value ?? "") === c;
+      const d = h("button", { class: `pc-swatch${on ? " on" : ""}${c ? "" : " none"}`, role: "radio", "aria-checked": String(on), title: c || noneLabel, "aria-label": c || noneLabel, onclick: () => onPick(c) });
+      if (c) d.style.background = c;
+      return d;
+    }));
     const sndName = (id) => (id ? t(`snd.${id}`) : "");
 
     // ── settings: five categories, rail on the left, sub-options shown only when their switch is on ──
@@ -4006,11 +4187,28 @@ module.exports = class VoiceRadar {
       ];
     };
 
-    const CATS = { notif: ["bell", catNotif], sound: ["volume", catSound], calm: ["moon", catCalm], smart: ["sparkles", catSmart], general: ["cog", catGeneral] };
-    const settingsView = () => {
-      const rail = h("nav", { class: "pc-rail", role: "tablist" }, Object.entries(CATS).map(([id, [ic]]) =>
-        h("button", { class: `pc-rail-i${ui.cat === id ? " on" : ""}`, role: "tab", onclick: () => { ui.cat = id; resetView(); } }, icon(ic, 16), h("span", { textContent: t(`set.cat.${id}`) }))));
-      return h("div", { class: "pc-split" }, rail, h("div", { class: "pc-rail-body" }, CATS[ui.cat][1]()));
+    const catLook = () => {
+      const look = (key) => (v) => { cfg[key] = v; this.save(); this.syncLook(); resetView(); };
+      return [group(null, [
+        row(t("look.accent"), t("look.accentDesc"), swatches(cfg.accent, look("accent"), t("look.auto"))),
+        row(t("look.density"), null, seg({ cosy: t("look.cosy"), dense: t("look.dense") }, cfg.density, look("density"))),
+        row(t("look.motion"), t("look.motionDesc"), sw(cfg.motion, look("motion"))),
+      ])];
+    };
+
+    const CATS = { notif: ["bell", catNotif], sound: ["volume", catSound], calm: ["moon", catCalm], smart: ["sparkles", catSmart], look: ["cog", catLook], general: ["cog", catGeneral] };
+    const settingsView = () => h("div", { class: "pc-settings" }, CATS[ui.cat][1]());
+
+    /** [{ d: Date, v }] for the last n days, today last. */
+    const lastDays = (n, value) => Array.from({ length: n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - n + 1 + i); return { d, v: value(this.dayKey(d.getTime())) }; });
+    /** Small daily bar chart; today is hatched because it is still running. */
+    const dayBars = (days, tip) => {
+      const fmt = new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" }), max = Math.max(1, ...days.map((x) => x.v));
+      return [h("div", { class: "pc-bars pc-days" }, days.map((x, i) => {
+        const bar = h("div", { class: `pc-bar${x.v ? " peak" : ""}${x.v && i === days.length - 1 ? " partial" : ""}`, title: `${fmt.format(x.d)}: ${tip(x)}` });
+        bar.style.height = x.v ? `${Math.max(6, Math.round((x.v / max) * 100))}%` : "2px";
+        return h("div", { class: "pc-bar-col" }, bar);
+      })), h("div", { class: "pc-axis" }, h("span", { textContent: fmt.format(days[0].d) }), h("span", { style: "text-align:right", textContent: t("habits.today") }))];
     };
 
     // ── statistics ──
@@ -4021,31 +4219,7 @@ module.exports = class VoiceRadar {
       const total = (o) => o.join + o.leave;
       const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
       // a ranking row: full name on top with the figure that decides the order, a bar below; details in the tooltip
-      // details of one person, different for each ranking: what they do (activity) or what you do together
-      const personFacts = (id, kind) => {
-        const o = st.byUser[id], kv = [];
-        const row = (label, value) => kv.push(h("span", { class: "pc-kv-l", textContent: label }), h("span", { class: "pc-kv-v", textContent: value }));
-        const pct = (a, b) => `${Math.min(100, Math.round((a / b) * 100))} %`;
-        if (kind === "a") {
-          // the figure and the bar already give the rank: only facts the row does not show
-          if (o.ms && statSort !== "time") row(t("stats.d.time"), this.fmtDur(o.ms));
-          if (o.ms && o.leave) row(t("stats.d.avg"), this.fmtDur(o.ms / o.leave));
-          const fav = this.favChannel(id);
-          if (fav) row(t("stats.d.fav"), this.channelWhere(fav.cid));
-          if (this.current.has(id)) row(t("stats.d.live"), this.channelWhere(this.current.get(id)));
-          else { const last = this.lastSeen(this.habits.users[id]) ?? this.history.find((e) => e.uid === id && !e.squad && e.type !== "absence")?.ts; if (last) row(t("stats.d.last"), this.agoText(last)); }
-        } else {
-          const ms = st.together[id] ?? 0, n = st.togetherN[id] ?? 0;
-          if (o?.ms && ms <= o.ms) row(t("stats.d.ofTheirs"), pct(ms, o.ms)); // the two clocks start at different times: skip an impossible share
-          if (n > 1) row(t("stats.d.sessions"), t("stats.d.sessionsVal", { n, t: this.fmtDur(ms / n) })); // one session would repeat the figure
-          const meet = Object.entries(st.togetherBy[id] ?? {}).sort(([, a], [, b]) => b - a)[0];
-          if (meet) row(t("stats.d.meet"), this.channelWhere(meet[0]));
-        }
-        const go = btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id, o?.name); openRows.add(`h${id}`); ui.hFew = true; this.refreshModal?.(); });
-        return [kv.length ? h("div", { class: "pc-kv" }, kv) : null, h("div", { class: "pc-sub" }, this.isTracked(id) ? go : null, btn(t("msg.open"), "ghost sm", () => this.openDM(id)))].filter(Boolean);
-      };
       const list = (obj, icon_, timeOnly = false, people = false) => {
-        const kind = timeOnly ? "t" : "a"; // which ranking a row belongs to: each one opens its own details
         const by = timeOnly ? (o) => o.ms : metric;
         const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
         const m = Math.max(1, ...entries.map(([, o]) => by(o)));
@@ -4054,23 +4228,12 @@ module.exports = class VoiceRadar {
           fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
           const figure = timeOnly || statSort === "time" ? this.fmtDur(o.ms ?? 0) : String(total(o));
           const detail = `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-          const rowEl = h("div", { class: `pc-stat-row${people ? " clickable" : ""}`, title: detail },
+          const rowEl = h("div", { class: "pc-stat-row clickable", title: detail },
             icon_(id),
             h("div", { class: "pc-stat-main" },
               h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: people ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
               h("div", { class: "pc-stat-track" }, fill)));
-          if (!people) return rowEl;
-          // a person: a click opens facts that this ranking does not show (habits live in their own tab)
-          const key = `a${kind}${id}`;
-          const extra = h("div", { class: "pc-stat-extra" });
-          const wrap = h("div", { class: `pc-stat-item${openRows.has(key) ? " open" : ""}` }, rowEl, extra);
-          const fillExtra = () => { if (!extra.childElementCount) extra.append(...personFacts(id, kind)); };
-          if (wrap.classList.contains("open")) fillExtra();
-          const toggle = () => { const on = wrap.classList.toggle("open"); if (on) { openRows.add(key); fillExtra(); } else openRows.delete(key); rowEl.setAttribute("aria-expanded", String(on)); };
-          rowEl.tabIndex = 0; rowEl.setAttribute("role", "button"); rowEl.setAttribute("aria-expanded", String(wrap.classList.contains("open")));
-          rowEl.onclick = toggle;
-          rowEl.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
-          return wrap;
+          return people ? opens(rowEl, () => this.openPerson(id)) : opens(rowEl, () => this.openEntry("channel", id, "profile"));
         }));
       };
       // weekly rhythm: one weekday x hour map of every followed person, joins by hour on top and by day on the right
@@ -4089,7 +4252,7 @@ module.exports = class VoiceRadar {
       let pk = st.byHour.some(Boolean) ? { d: peakDay, hr: peakHour } : null;
       if (gmax > 0) { let best = 0; for (let d = 0; d < 7; d++) for (let hr = 0; hr < 24; hr++) if (grid[d][hr] > best) { best = grid[d][hr]; pk = { d, hr }; } }
       const level = (n) => (n > 0 ? Math.max(1, Math.ceil((n / gmax) * 4)) : 0); // four steps, so the legend can show them
-      const tint = (el, lv) => { if (lv) el.style.background = `color-mix(in srgb, var(--brand-500,#5865f2) ${[0, 30, 50, 75, 100][lv]}%, transparent)`; return el; };
+      const tint = (el, lv) => { if (lv) el.style.background = `color-mix(in srgb, var(--pc-accent) ${[0, 30, 50, 75, 100][lv]}%, transparent)`; return el; };
       const now = new Date();
       const rhythm = h("div", { class: "pc-rhythm" }, h("span"), ...st.byHour.map((n, hr) => {
         const i = h("i"); i.style.height = n ? `${Math.max(8, Math.round((n / hMax) * 100))}%` : "1px";
@@ -4104,6 +4267,22 @@ module.exports = class VoiceRadar {
       rhythm.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 3 === 0 ? String(hr) : "" })), h("span"));
       const legend = gmax > 0 ? h("div", { class: "pc-legend" }, h("span", { textContent: t("stats.less") }), ...[0, 1, 2, 3, 4].map((lv) => tint(h("span", { class: "pc-cell" }), lv)), h("span", { textContent: t("stats.more") })) : null;
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
+      const mineBlock = () => {
+        const days = lastDays(14, (key) => this.mineOn(key));
+        if (!days.some((x) => x.v)) return [h("div", { class: "pc-empty", textContent: t("mine.empty") })];
+        return [h("div", { class: "pc-chart" }, dayBars(days, (x) => this.fmtDur(x.v))), h("div", { class: "pc-desc", textContent: t("mine.week", { t: this.fmtDur(days.slice(7).reduce((n, x) => n + x.v, 0)) }) })];
+      };
+      const recordsBlock = () => {
+        const day = Object.entries(this.trends.days).sort(([, a], [, b]) => b.j - a.j)[0], best = st.best;
+        const streaks = Object.keys(this.habits.users).filter((id) => this.isTracked(id)).map((id) => [id, this.streak(id)]).sort((a, b) => b[1] - a[1])[0];
+        const date = (ts) => new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" }).format(ts);
+        const rec = (label, value, who, uid) => { const el = h("div", { class: "pc-rec" }, h("span", { class: "pc-desc", textContent: label }), h("b", { textContent: value }), h("span", { class: "pc-mv-ab", textContent: who })); if (uid) { el.classList.add("clickable"); opens(el, () => this.openPerson(uid)); } return el; };
+        const rows = [
+          best ? rec(t("rec.session"), this.fmtDur(best.ms), `${this.userName(best.uid, st.byUser[best.uid]?.name)} · ${date(best.ts)}`, best.uid) : null,
+          day?.[1].j ? rec(t("rec.day"), t("rec.dayN", { n: day[1].j }), date(new Date(`${day[0]}T12:00:00`))) : null,
+          streaks?.[1] >= 2 ? rec(t("rec.streak"), t("rec.streakN", { n: streaks[1] }), this.userName(streaks[0], this.habits.users[streaks[0]]?.name), streaks[0]) : null].filter(Boolean);
+        return rows.length ? h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, rows)) : h("div", { class: "pc-empty", textContent: t("tr.none") });
+      };
       const hasData = Object.keys(st.byUser).length > 0;
       this.resolveUsers([...Object.keys(st.byUser), ...Object.keys(st.together)], () => renderStats());
       const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id, this.stats.byUser[id]?.name), join: 0, leave: 0, ms }]));
@@ -4124,6 +4303,7 @@ module.exports = class VoiceRadar {
                kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
              h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34), false, true)), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
              ...(together.childElementCount ? [section(t("stats.together"), together)] : []),
+             h("div", { class: "pc-cols" }, section(t("mine.title"), ...mineBlock()), section(t("rec.title"), recordsBlock())),
              section(`${t("stats.rhythm")}${pk ? ` · ${t("stats.peakSlot", { day: dayName(pk.d), hour: pk.hr })}` : ""}`, h("div", { class: "pc-chart" }, rhythm, legend))]
           : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
     };
@@ -4199,17 +4379,13 @@ module.exports = class VoiceRadar {
       // who changed most between the two compared stretches
       const ids = new Set([...Object.keys(cur.u), ...Object.keys(prev.u)]);
       const moves = [...ids].map((id) => ({ id, a: cur.u[id]?.[0] ?? 0, b: prev.u[id]?.[0] ?? 0 })).map((m) => ({ ...m, d: m.a - m.b }));
-      // a click on a followed person opens their habits, the place that explains the change
       const mover = (m) => {
         const el = h("div", { class: "pc-stat-row" }, avatarEl(m.id, "pc-avatar", 28),
           h("span", { class: "pc-stat-name pc-grow", textContent: this.userName(m.id) }),
           h("span", { class: "pc-mv-ab", textContent: `${m.b} → ${m.a}` }),
           chip_(m.a, m.b, `${m.d > 0 ? "+" : ""}${m.d}`));
-        if (!this.isTracked(m.id)) return el;
-        const go = () => { ui.act = "habits"; ui.hq = this.userName(m.id); ui.hFew = true; openRows.add(`h${m.id}`); this.refreshModal?.(); };
-        Object.assign(el, { tabIndex: 0, title: t("stats.d.habits"), onclick: go, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } });
-        el.classList.add("clickable"); el.setAttribute("role", "button");
-        return el;
+        el.classList.add("clickable");
+        return opens(el, () => this.openPerson(m.id));
       };
       const ups = moves.filter((m) => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 3), downs = moves.filter((m) => m.d < 0).sort((a, b) => a.d - b.d).slice(0, 3);
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
@@ -4353,140 +4529,67 @@ module.exports = class VoiceRadar {
     const followHost = h("div", { class: "pc-follow" });
     const voiceCount = (cid) => Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}).length;
 
+    /** One line per person, channel or squad: who, where, what is on. A click opens the side panel with every option. */
+    const frow = ({ kind, id, lead, title, tags = [], meta, live, toggles, action, off, color }) => {
+      const el = h("div", { class: `pc-frow${off ? " off" : ""}` }, lead,
+        h("div", { class: "pc-li-main" },
+          h("div", { class: "pc-frow-title" }, color ? (() => { const d = h("i", { class: "pc-frow-dot" }); d.style.background = color; return d; })() : null, h("span", { textContent: title, title }), tags),
+          h("div", { class: `pc-frow-meta${live ? " live" : ""}`, textContent: meta, title: meta })),
+        h("div", { class: "pc-frow-tog", onclick: (e) => e.stopPropagation() }, toggles),
+        h("div", { class: "pc-frow-act", onclick: (e) => e.stopPropagation() }, action ?? null), icon("chev", 16));
+      return opens(el, () => this.openEntry(kind, id, "alerts"));
+    };
+    const tag = (ic, tip) => { const e = icon(ic, 13); e.title = tip; e.classList.add("pc-frow-tag"); return e; };
+    const hoursTag = (rule) => (rule.from ? tag("clock", `${rule.from} → ${rule.to}`) : null);
+    const joinBtn = (cid) => btn(t("toast.join"), "sm", () => this.joinChannel(cid, true));
+
     const userRow = (id, rule) => {
-      const upd = () => { this.save(); renderFollow(); };
-      const only_ = rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "";
-      const summary = [rule.vip ? t("vip.chip") : "", this.watchActive(id) ? t("watch.chip") : "", sndName(rule.sound), only_].filter(Boolean).join(" · ");
-      const onlyInput = h("div", { style: "display:flex;flex-direction:column;gap:6px;min-width:0" },
-        addRow(t("ph.channelId"), (cid) => { rule.onlyChannel = cid; upd(); }, searchVoiceChannels),
-        rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, only_.slice(1),
-          h("b", { textContent: "✕", onclick: () => { rule.onlyChannel = ""; upd(); } }))) : null);
-      const swatches = h("div", { class: "pc-sub", style: "gap:6px" }, ["", ...SQUAD_COLORS].map((c) => {
-        const d = h("button", { class: `pc-swatch${(rule.color ?? "") === c ? " on" : ""}${c ? "" : " none"}`, onclick: () => { rule.color = c; upd(); } });
-        if (c) d.style.background = c;
-        return d;
-      }));
-      return li({
-        key: `u${id}`, person: id, lead: avatarEl(id, "pc-avatar", 38), title: this.userName(id), meta: summary,
-        extras: [h("span", { class: "pc-extra-l", textContent: t("chip.alertOn") }), chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-        actions: [msgBtn(id)],
-        accent: rule.color || null,
-        body: [
-          h("div", { class: "pc-fields" },
-            field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); })),
-            field(t("rule.onlyShort"), onlyInput, t("rule.only"), "wide"),
-            field(t("vip.label"), sw(!!rule.vip, (v) => { rule.vip = v; upd(); }), t("vip.desc"), "inline"),
-            field(t("watch.row"), sw(this.watchActive(id), () => { this.toggleWatch(id); upd(); }), t("watch.rowDesc"), "inline"),
-            field(t("vip.color"), swatches, null, "wide")),
-          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, btn(t("stats.d.habits"), "ghost sm", () => { ui.act = "habits"; ui.hq = this.userName(id); ui.hFew = true; openRows.add(`h${id}`); this.modalTab = "activity"; this.refreshModal?.(); }), btn(t("remove"), "danger sm", () => { delete cfg.users[id]; upd(); })))],
-      });
+      const cid = this.current.get(id), since = this.voiceSince.get(id), seen = this.lastSeen(this.habits.users[id]);
+      const extra = [sndName(rule.sound), rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : ""].filter(Boolean);
+      const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
+      return frow({ kind: "user", id, live: !!cid, color: rule.color, title: this.userName(id), meta: [state, ...extra].join(" · "),
+        lead: personBtn(id, avatarEl(id, "pc-avatar", 42), cid ? "on" : ""),
+        tags: [rule.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
+        toggles: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        action: cid ? joinBtn(cid) : msgBtn(id) });
     };
 
     const channelRow = (id, rule) => {
-      const lbl = this.channelLabel(id);
-      const upd = () => { this.save(); renderFollow(); };
-      const summary = [rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", sndName(rule.sound)].filter(Boolean).join(" · ");
-      const tags = h("div", { class: "pc-sub" });
-      if (rule.filterMode !== "off") {
-        if (!rule.filterUsers.length) tags.append(h("span", { class: "pc-empty", textContent: t("filter.empty") }));
-        for (const uid of rule.filterUsers) {
-          tags.append(h("span", { class: "pc-tag" }, this.userName(uid),
-            h("b", { textContent: "✕", onclick: () => { rule.filterUsers = rule.filterUsers.filter((x) => x !== uid); upd(); } })));
-        }
-      }
-      return li({
-        key: `c${id}`, lead: channelEl(id, 36), title: lbl.title, meta: [lbl.sub.split(" · ")[0], summary].filter(Boolean).join(" · "),
-        extras: [chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-        body: [
-          h("div", { class: "pc-fields" },
-            field(t("rule.filter"), select(labelled(FILTER_IDS, "filter"), rule.filterMode, (v) => { rule.filterMode = v; upd(); })),
-            field(t("rule.minShort"), plain(rule.minUsers ?? 0, 0, 99, (v) => { rule.minUsers = v; upd(); }), `${t("rule.minUsers")}: ${t("rule.minUsersDesc")}`),
-            field(t("rule.sound"), soundPick(rule.sound, (v) => { rule.sound = v; upd(); }))),
-          ...(rule.filterMode !== "off" ? [tags, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); upd(); }, searchUsers)] : []),
-          h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), btn(t("remove"), "danger sm", () => { delete cfg.channels[id]; upd(); }))],
-      });
+      const lbl = this.channelLabel(id), n = voiceCount(id);
+      const extra = [lbl.sub.split(" · ")[0], rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", sndName(rule.sound)].filter(Boolean);
+      return frow({ kind: "channel", id, title: lbl.title, live: n > 0, meta: [n ? (n === 1 ? t("live.countOne") : t("live.count", { n })) : "", ...extra].filter(Boolean).join(" · "),
+        lead: channelEl(id, 42), tags: [hoursTag(rule)],
+        toggles: [chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); })],
+        action: n ? joinBtn(id) : null });
     };
 
+    /** "2/3 in Wardogs", or "2 in Wardogs · 1 in General" when the members are spread out. */
+    const squadState = (sq, st = this.squadStatus(sq)) => {
+      const name = (cid) => this.ChannelStore.getChannel(cid)?.name ?? cid;
+      return !st.best ? t("squads.liveNone") : st.groups.length === 1 ? t("squads.liveAt", { n: st.best.members.length, total: sq.members.length, where: name(st.best.cid) })
+        : st.groups.map((g) => t("squads.part", { n: g.members.length, where: name(g.cid) })).join(" · ");
+    };
+    const squadStack = (sq) => h("div", { class: "pc-mini-stack" }, sq.members.slice(0, 3).map((m) => { const a = avatarEl(m, "pc-avatar sm", 32); a.classList.toggle("live", this.current.has(m)); return a; }));
     const squadRow = (sid, sq) => {
-      const touch = () => { this.save(); this.seedSquads(); };
-      const rings = []; // [member, avatar]: every avatar of the row gets a green ring while the person is in voice
-      const ringed = (m, size) => { const av = avatarEl(m, "pc-avatar sm", size); rings.push([m, av]); return av; };
-      const joinSlot = h("span", { class: "pc-sub", style: "gap:6px;flex-wrap:nowrap" });
-      const updateLive = () => {
-        const st = this.squadStatus(sq);
-        for (const [m, el] of rings) { const c = this.current.get(m); el.classList.toggle("live", !!c); el.title = c ? `${this.userName(m)} · ${this.ChannelStore.getChannel(c)?.name ?? ""}` : this.userName(m); }
-        if (!st.best) { row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), t("squads.liveNone")); row_.metaEl.className = "pc-li-meta"; joinSlot.replaceChildren(); return; }
-        const name = (cid) => this.ChannelStore.getChannel(cid)?.name ?? cid;
-        // one place: "2/3 in Wardogs"; spread out: "2 in Wardogs · 1 in General"
-        const text = st.groups.length === 1
-          ? t("squads.liveAt", { n: st.best.members.length, total: sq.members.length, where: name(st.best.cid) })
-          : st.groups.map((g) => t("squads.part", { n: g.members.length, where: name(g.cid) })).join(" · ");
-        row_.metaEl.className = `pc-li-meta live${st.hot ? " hot" : ""}`;
-        row_.metaEl.replaceChildren(h("span", { class: "pc-dot" }), text);
-        joinSlot.replaceChildren(btn(t("toast.join"), "sm", () => this.joinChannel(st.best.cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(st.best.cid, true, true)));
-      };
-      const palette = h("div", { class: "pc-sub", style: "gap:6px" }, SQUAD_COLORS.map((c) => {
-        const d = h("button", { class: `pc-swatch${c === sq.color ? " on" : ""}`, onclick: () => { sq.color = c; this.save(); renderFollow(); } });
-        d.style.background = c;
-        return d;
-      }));
-      const maxN = Math.max(2, sq.members.length);
-      sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
-      const val = h("span", { class: "pc-step-val", textContent: String(sq.minPresent) });
-      const step = (d) => { sq.minPresent = Math.min(maxN, Math.max(2, sq.minPresent + d)); val.textContent = String(sq.minPresent); touch(); updateLive(); };
-      const members = h("div", { class: "pc-members" });
-      if (!sq.members.length) members.append(h("div", { class: "pc-empty", textContent: t("squads.noMembers") }));
-      for (const m of sq.members) {
-        members.append(h("div", { class: "pc-member" }, ringed(m, 32), h("span", { textContent: this.userName(m) }),
-          h("b", { textContent: "✕", title: t("remove"), onclick: () => { sq.members = sq.members.filter((x) => x !== m); sq.minPresent = Math.min(sq.minPresent, Math.max(2, sq.members.length)); touch(); renderFollow(); } })));
-      }
-      const followed = Object.keys(cfg.users).filter((u) => !sq.members.includes(u));
-      let armed = false;
-      const del = btn(t("squads.delete"), "danger sm", () => {
-        if (!armed) { armed = true; del.textContent = t("squads.confirm"); setTimeout(() => { armed = false; del.textContent = t("squads.delete"); }, 3000); return; }
-        delete cfg.squads[sid]; touch(); renderFollow();
-      });
-      const row_ = li({
-        key: `s${sid}`, accent: sq.color, off: sq.enabled === false,
-        lead: h("div", { class: "pc-mini-stack" }, sq.members.slice(0, 3).map((m) => ringed(m, 32))),
-        title: sq.name, meta: "",
-        extras: [joinSlot],
-        actions: [h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; row_.classList.toggle("off", !v); touch(); }))],
-        body: [
-          h("div", { class: "pc-fields" },
-            field(t("squads.name"), h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32,
-              onchange: (e) => { sq.name = e.target.value.trim() || sq.name; e.target.value = sq.name; row_.titleEl.textContent = sq.name; this.save(); } })),
-            field(t("squads.color"), palette),
-            field(t("squads.threshold"), h("div", { class: "pc-stepper" }, h("button", { textContent: "−", onclick: () => step(-1) }), val, h("button", { textContent: "+", onclick: () => step(1) })), t("squads.thresholdUnit")),
-            field(t("squads.scope"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", (v) => { sq.scope = v; touch(); updateLive(); }), t("squads.scopeDesc")),
-            field(t("vip.label"), sw(!!sq.vip, (v) => { sq.vip = v; this.save(); }), t("vip.desc"), "inline"),
-            field(t("rule.sound"), soundPick(sq.sound, (v) => { sq.sound = v; this.save(); }))),
-          h("div", { class: "pc-sect-title", textContent: t("squads.members", { n: sq.members.length }) }),
-          members,
-          addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); renderFollow(); }, (q) => searchUsers(q).filter((i) => !sq.members.includes(i.id))),
-          ...(followed.length ? [h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); renderFollow(); }))] : []),
-          h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
-            try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
-            catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
-          }), del)],
-      });
-      liveFns.push(updateLive);
-      updateLive();
-      return row_;
+      const st = this.squadStatus(sq);
+      return frow({ kind: "squad", id: sid, title: sq.name, color: sq.color, off: sq.enabled === false, live: !!st.best, meta: squadState(sq, st), lead: squadStack(sq),
+        tags: [sq.vip ? tag("star", t("vip.label")) : null, hoursTag(sq)],
+        toggles: [h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; this.save(); this.seedSquads(); renderList(); }))],
+        action: st.best ? joinBtn(st.best.cid) : null });
     };
 
     // one search box for everything: people and voice channels, told apart by their icon
     const searchAll = (q) => [...searchUsers(q).slice(0, 5).map((i) => ({ ...i, kind: "user" })), ...searchVoiceChannels(q).slice(0, 4).map((i) => ({ ...i, kind: "channel" }))];
     const addEntry = (id, item) => {
       const kind = item?.kind ?? (this.ChannelStore?.getChannel(id) ? "channel" : "user");
-      if (kind === "channel") { cfg.channels[id] ??= this.newChannelRule({ join: true }); openRows.add(`c${id}`); }
-      else { cfg.users[id] ??= { join: true, leave: false }; openRows.add(`u${id}`); }
+      if (kind === "channel") { cfg.channels[id] ??= this.newChannelRule({ join: true }); }
+      else { cfg.users[id] ??= { join: true, leave: false }; }
       ui.filter = kind === "channel" ? "channels" : "users";
       this.save(); renderFollow();
+      this.openEntry(kind, id, "alerts");
     };
 
     const renderFollow = () => {
-      liveFns.length = 0;
       const counts = { users: Object.keys(cfg.users).length, channels: Object.keys(cfg.channels).length, squads: Object.keys(cfg.squads).length };
       const total = counts.users + counts.channels + counts.squads;
       const filters = h("div", { class: "pc-filters" },
@@ -4495,7 +4598,7 @@ module.exports = class VoiceRadar {
         h("span", { class: "pc-grow" }),
         total > 6 || ui.q ? followSearch : null,
         btn(t("squads.importShort"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderFollow(); if (ui.impOpen) followHost.querySelector(".pc-import input")?.focus(); }),
-        btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); openRows.add(`s${id}`); ui.filter = "squads"; renderFollow(); }));
+        btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); ui.filter = "squads"; renderFollow(); this.openEntry("squad", id, "alerts"); }));
       followHost.replaceChildren(
         h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)));
       if (!total) {
@@ -4511,7 +4614,7 @@ module.exports = class VoiceRadar {
           const id = this.importSquad(input.value);
           if (!id) return BdApi.UI.showToast(t("squads.importBad"), { type: "error" });
           BdApi.UI.showToast(t("squads.importOk", { name: this.cfg.squads[id].name }), { type: "success" });
-          ui.impOpen = false; ui.filter = "squads"; openRows.add(`s${id}`); renderFollow();
+          ui.impOpen = false; ui.filter = "squads"; renderFollow(); this.openEntry("squad", id, "alerts");
         };
         input.onkeydown = (e) => { if (e.key === "Enter") go(); };
         followHost.append(h("div", { class: "pc-import pc-sub" }, h("div", { class: "pc-grow" }, input), btn(t("squads.importGo"), "", go)));
@@ -4533,19 +4636,19 @@ module.exports = class VoiceRadar {
       // with the "All" filter each kind gets a heading, and a group shows its first 6 cards until "Show all" is pressed
       const kinds = new Set(entries.map((e) => e.kind));
       const headKey = ["flt.squads", "flt.users", "flt.channels"];
-      const CAP = 6;
+      const CAP = 8;
       const capped = ui.filter === "all" && !fq;
       const more = (ui.more ??= {});
-      const cells = [];
+      const blocks = [];
       for (const k of [0, 1, 2]) {
         const group = entries.filter((e) => e.kind === k);
         if (!group.length) continue;
-        if (ui.filter === "all" && kinds.size > 1) cells.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[k]) }), h("span", { class: "pc-count", textContent: String(group.length) })));
+        if (ui.filter === "all" && kinds.size > 1) blocks.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[k]) }), h("span", { class: "pc-count", textContent: String(group.length) })));
         const fold = capped && group.length > CAP && !more[k];
-        for (const e of fold ? group.slice(0, CAP) : group) cells.push(e.make());
-        if (capped && group.length > CAP) cells.push(h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: group.length }) : t("list.showLess"), "ghost sm", () => { more[k] = !more[k]; renderList(); })));
+        blocks.push(h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, (fold ? group.slice(0, CAP) : group).map((e) => e.make()))));
+        if (capped && group.length > CAP) blocks.push(h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: group.length }) : t("list.showLess"), "ghost sm", () => { more[k] = !more[k]; renderList(); })));
       }
-      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list grid" }, cells) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
+      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list" }, blocks) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
     };
 
     // ── habits ──
@@ -4591,14 +4694,8 @@ module.exports = class VoiceRadar {
         if (nx) lines.push(h("div", { textContent: t("habits.next", { when: whenText(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) }));
         else if (ready(uid)) lines.push(h("div", { textContent: habitMeta(u) }));
         if (late != null) lines.push(h("div", { textContent: t("habits.lateDesc", { hour: hourLabel(late) }) }));
-        const meta = h("div", { style: "min-width:0" }, lines);
-        const body = [h("div", { class: "pc-desc", textContent: habitMeta(u) }), ...habitBody(u)];
-        // why the forecast says so, and what changed lately
-        if (nx) body.splice(1, 0, h("div", { class: "pc-desc", textContent: t("habits.why", { day: dayName(nx.at.getDay()), hour: hourLabel(nx.at.getHours()), n: nx.n, weeks: nx.weeks }) }));
-        if (shift) body.splice(1, 0, h("div", { class: "pc-desc", textContent: t(shift.dir === "up" ? "habits.shiftUp" : "habits.shiftDown", { cur: shift.cur, prev: shift.prev }) }));
-        // a followed person can be edited in one click from here, the way Following leads to Habits
-        if (cfg.users[uid]) body.push(h("div", { class: "pc-li-foot" }, h("span"), btn(t("goto.follow"), "ghost sm", () => { ui.filter = "users"; ui.q = ""; openRows.add(`u${uid}`); this.modalTab = "follow"; this.refreshModal?.(); })));
-        return li({ key: `h${uid}`, person: uid, lead: avatarEl(uid, "pc-avatar", 38), title: [this.userName(uid, u?.name), badge, shiftBadge], meta, body });
+        const meta = h("div", { class: "pc-pcard-meta" }, lines);
+        return opens(h("div", { class: "pc-pcard" }, avatarEl(uid, "pc-avatar", 42), h("div", { class: "pc-li-main" }, h("div", { class: "pc-frow-title" }, h("span", { textContent: this.userName(uid, u?.name) }), badge, shiftBadge), meta), icon("chev", 16)), () => this.openPerson(uid));
       };
       const list = h("div", { class: "pc-list grid" }, shown.filter(ready).map(card));
       const fewIds = shown.filter((uid) => !ready(uid));
@@ -4622,8 +4719,7 @@ module.exports = class VoiceRadar {
           }) : null),
         ui.hFormer ? h("div", { class: "pc-desc", textContent: t("habits.formerDesc") }) : null,
         ui.hFormer ? h("div", { class: "pc-list grid" }, formerShown.map((uid) => { const u = this.habits.users[uid];
-          return li({ key: `f${uid}`, lead: avatarEl(uid, "pc-avatar", 38), title: nameOf(uid, u), meta: habitMeta(u),
-            actions: [btn(t("remove"), "danger sm", () => forget([uid]))], body: habitBody(u) }); })) : null) : null;
+          return h("div", { class: "pc-pcard" }, avatarEl(uid, "pc-avatar", 42), h("div", { class: "pc-li-main" }, h("div", { class: "pc-frow-title" }, h("span", { textContent: nameOf(uid, u) })), h("div", { class: "pc-pcard-meta", textContent: habitMeta(u) })), btn(t("remove"), "danger sm", () => forget([uid]))); })) : null) : null;
       const historyHostAlive = () => habitsHost.isConnected;
 
       habitsHost.replaceChildren(
@@ -4639,6 +4735,12 @@ module.exports = class VoiceRadar {
     };
     const habitsSearch = filterBox("hq", () => renderHabits());
 
+    /** Redraw a block without stealing the keyboard position. */
+    const keepFocus = (host, draw) => {
+      const all = () => [...host.querySelectorAll("button,input,[role=button]")], at = host.contains(document.activeElement) ? all().indexOf(document.activeElement) : -1;
+      draw();
+      if (at >= 0) all()[at]?.focus();
+    };
     // ── live: the radar, who is in voice, who is expected, what was missed ──
     const liveHost = h("div", { class: "pc-live" });
     const sect = (title, count, ...kids) => h("section", { class: "pc-sect" }, h("div", { class: "pc-sect-title" }, title, count ? h("span", { class: "pc-count", textContent: String(count) }) : null), ...kids);
@@ -4678,13 +4780,14 @@ module.exports = class VoiceRadar {
       const mine = this.current.get(this.UserStore?.getCurrentUser()?.id) === cid;
       const n = Math.max(voiceCount(cid), uids.length), since = Math.min(...uids.map((u) => this.voiceSince.get(u)).filter(Boolean));
       const ch = this.ChannelStore?.getChannel(cid), g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
-      const others = n - uids.length;
+      const others = n - uids.length, seats = this.seats(cid), waiting = this.roomWatch.has(cid);
       return h("div", { class: "pc-chan" },
         h("div", { class: "pc-chan-top" }, channelEl(cid, 42),
           h("div", { class: "pc-li-main" },
-            h("div", { class: "pc-livepill-title", textContent: ch?.name ?? cid, title: ch?.name ?? cid }),
-            h("div", { class: "pc-chan-meta", textContent: [g?.name, n === 1 ? t("live.countOne") : t("live.count", { n }), Number.isFinite(since) ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : ""].filter(Boolean).join(" · ") })),
+            h("button", { class: "pc-link", textContent: ch?.name ?? cid, title: ch?.name ?? cid, onclick: () => this.openEntry("channel", cid, "profile") }),
+            h("div", { class: "pc-chan-meta", textContent: [g?.name, seats.max ? `${n}/${seats.max}` : n === 1 ? t("live.countOne") : t("live.count", { n }), Number.isFinite(since) ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : ""].filter(Boolean).join(" · ") })),
           mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") }) : h("div", { class: "pc-li-act" }, btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)))),
+        seats.full && !mine ? h("div", { class: "pc-sub" }, h("span", { class: "pc-badge warn", textContent: t("room.full") }), chip(waiting ? t("room.on") : t("room.notify"), waiting, () => { this.toggleRoom(cid); renderLive(); })) : null,
         h("div", { class: "pc-chan-who" }, uids.slice(0, 6).map((u) => personBtn(u, [avatarEl(u, "pc-avatar", 26), h("span", { textContent: this.userName(u) })], "pc-who")),
           uids.length > 6 ? h("span", { class: "pc-desc", textContent: `+${uids.length - 6}` }) : null,
           others > 0 ? h("span", { class: "pc-desc", textContent: others === 1 ? t("live.otherOne") : t("live.others", { n: others }) }) : null));
@@ -4723,7 +4826,6 @@ module.exports = class VoiceRadar {
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
           h("div", { class: "pc-hrow-acts" }, still ? btn(t("toast.join"), "ghost sm", () => this.joinChannel(m.cid, true)) : null, m.ids.length === 1 ? msgBtn(m.uid) : h("span", { class: "pc-iconph" })));
       };
-      const focused = liveHost.contains(document.activeElement) ? [...liveHost.querySelectorAll("button")].indexOf(document.activeElement) : -1;
       liveHost.replaceChildren(
         h("div", { class: "pc-live-top" }, radar(tracked, coming),
           h("div", { class: "pc-live-side" },
@@ -4736,56 +4838,188 @@ module.exports = class VoiceRadar {
           h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, missShown.map(missRow))),
           missed.length > 4 ? h("div", { class: "pc-more" }, btn(ui.msAll ? t("list.showLess") : t("list.showAll", { n: missed.length }), "ghost sm", () => { ui.msAll = !ui.msAll; renderLive(); })) : null)] : []),
         sect(t("live.next"), 0, h("div", { class: "pc-desc", textContent: coming.length ? t("live.nextDesc") : [...this.trackedIds].some((u) => (this.habits.users[u]?.total ?? 0) >= HABIT_MIN_JOINS) ? t("live.nextEmpty") : t("live.nextNone", { n: HABIT_MIN_JOINS }) }), coming.length ? h("div", { class: "pc-chart" }, timeline(coming)) : null));
-      if (focused >= 0) liveHost.querySelectorAll("button")[focused]?.focus(); // a redraw must not steal the keyboard position
       this.resolveUsers([...this.trackedIds, ...missed.map((m) => m.uid)], () => { if (liveHost.isConnected) renderLive(); });
     };
 
-    // ── person card: everything about one person, opened from any avatar ──
-    this.personView = (uid) => {
-      const u = this.habits.users[uid], o = this.stats.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid);
+    // ── side panel: one view per person, channel or squad, the same two tabs everywhere ──
+    const sheetHead = (lead, name, handle, state, on) => h("div", { class: "pc-sheet-head" }, lead,
+      h("div", { class: "pc-li-main" }, h("div", { class: "pc-sheet-name", textContent: name, title: name }), handle ? h("div", { class: "pc-li-meta", textContent: handle }) : null, h("div", { class: `pc-sheet-state${on ? " on" : ""}`, textContent: state })),
+      h("button", { class: "pc-iconbtn", title: t("toast.close"), "aria-label": t("toast.close"), onclick: () => this.closeSheet() }, icon("x", 18)));
+    const sheetTabs = (tab, first = "profile") => {
+      const s_ = seg({ profile: t(`sheet.${first}`), alerts: t("sheet.alerts") }, tab, (v) => { this.sheet.entry.tab = v; this.drawSheet(); this.sheet.firstChild.scrollTop = 0; });
+      s_.classList.add("wide");
+      return s_;
+    };
+    const kpiOf = (value, label) => h("div", { class: "pc-kpi" }, h("b", { textContent: value }), h("span", { textContent: label }));
+    const facts = (rows) => { const kv = rows.filter(([, v]) => v); return kv.length ? h("div", { class: "pc-group pc-pad" }, h("div", { class: "pc-kv" }, kv.flatMap(([k, v]) => [h("span", { class: "pc-kv-l", textContent: k }), h("span", { class: "pc-kv-v", textContent: v })]))) : null; };
+    const stack = (title, desc, control) => h("div", { class: "pc-row pc-stackrow" }, h("div", { class: "pc-row-label" }, h("div", { class: "pc-row-title", textContent: title }), desc && h("div", { class: "pc-desc", textContent: desc })), control);
+    const sheetUpd = () => { this.save(); this.onFollowChange?.(); this.drawSheet(); };
+    const joinPair = (cid) => [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))];
+    const hoursRows = (rule) => [
+      row(t("hours.on"), t("hours.desc"), sw(!!rule.from, (v) => { rule.from = v ? "18:00" : ""; rule.to = v ? "23:59" : ""; sheetUpd(); })),
+      rule.from ? sub(row(t("quiet.range"), null, h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(rule.from, (v) => { rule.from = v; sheetUpd(); }), h("span", { class: "pc-desc", textContent: "→" }), time(rule.to, (v) => { rule.to = v; sheetUpd(); })))) : null];
+    const foot = (id, ...actions) => h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, actions));
+    const people = (ids, onRemove) => h("div", { class: "pc-members" }, ids.map((m) => h("div", { class: "pc-member" }, personBtn(m, [(() => { const a = avatarEl(m, "pc-avatar sm", 28); a.classList.toggle("live", this.current.has(m)); return a; })(), h("span", { textContent: this.userName(m) })], "plain"),
+      onRemove ? h("button", { class: "pc-x", title: t("remove"), "aria-label": `${t("remove")} ${this.userName(m)}`, onclick: () => onRemove(m) }, icon("x", 12)) : null)));
+
+    const userSheet = (uid, tab) => {
+      const u = this.habits.users[uid], st = this.stats, o = st.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid), seen = this.lastSeen(u);
       const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username;
-      const redraw = () => { this.onFollowChange?.(); this.openPerson(uid); };
-      const seen = this.lastSeen(u);
       const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
-      const kpi = (value, label) => h("div", { class: "pc-kpi" }, h("b", { textContent: value }), h("span", { textContent: label }));
-      const nx = u && !cid && u.total >= HABIT_MIN_JOINS ? this.nextLikely(u) : null;
-      const dayFmt = new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" });
-      const nextText = nx ? t("habits.next", { when: nx.at.toDateString() === new Date().toDateString() ? t("habits.whenToday") : new Intl.DateTimeFormat(this.lang(), { weekday: "long" }).format(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) : "";
-      // the last 14 days: time in voice, or joins when no session was timed yet
-      const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); const [j, ms] = this.trends.days[this.dayKey(d.getTime())]?.u?.[uid] ?? [0, 0]; return { d, j, ms }; });
-      const byTime = days.some((x) => x.ms), val = (x) => (byTime ? x.ms : x.j), max = Math.max(1, ...days.map(val));
+      const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
+      const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid),
+        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid))),
+        sheetTabs(tab)];
+      if (tab === "alerts") {
+        if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.unfollowed") })];
+        const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
+        return [...head,
+          group(null, [row(t("chip.connects"), null, sw(rule.join, set_("join"))), row(t("chip.disconnects"), null, sw(rule.leave, set_("leave"))),
+            row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))]),
+          group(null, [...hoursRows(rule),
+            stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels)))].filter(Boolean)),
+          group(null, [stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound"))), row(t("vip.color"), null, swatches(rule.color, set_("color"), t("digest.off")))]),
+          foot(uid, armedBtn(`u${uid}`, t("menu.unfollow"), () => { delete cfg.users[uid]; delete cfg.watchOnce[uid]; this.save(); this.onFollowChange?.(); this.closeSheet(); }))];
+      }
+      const ready = u && u.total >= HABIT_MIN_JOINS, nx = ready && !cid ? this.nextLikely(u) : null, shift = ready ? this.activityShift(uid) : null, late = ready ? this.lateHour(uid, u) : null;
+      const long = new Intl.DateTimeFormat(this.lang(), { weekday: "long" });
+      const when = [nx ? t("habits.next", { when: nx.at.toDateString() === new Date().toDateString() ? t("habits.whenToday") : long.format(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) : "", habitMeta(u)].filter(Boolean).join(" · ");
+      const rec = (key) => this.trends.days[key]?.u?.[uid] ?? [0, 0];
+      const byTime = lastDays(14, (k) => rec(k)[1]).some((x) => x.v), days = lastDays(14, (k) => rec(k)[byTime ? 1 : 0]);
       const often = this.oftenWith(uid), events = this.history.filter((e) => e.uid === uid && !e.squad && (e.type === "join" || e.type === "leave")).slice(0, 5);
-      this.resolveUsers([uid, ...often.map(([id]) => id)], () => { if (this.sheet) this.openPerson(uid); });
-      return [
-        h("div", { class: "pc-sheet-head" }, h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)),
-          h("div", { class: "pc-li-main" }, h("div", { class: "pc-sheet-name", textContent: name, title: name }), handle ? h("div", { class: "pc-li-meta", textContent: `@${handle}` }) : null, h("div", { class: `pc-sheet-state${cid ? " on" : ""}`, textContent: state })),
-          h("button", { class: "pc-iconbtn", title: t("toast.close"), "aria-label": t("toast.close"), onclick: () => this.closePerson() }, icon("x", 18))),
-        h("div", { class: "pc-sub" },
-          cid ? [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))] : null,
-          rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", () => { cfg.users[uid] = { join: true, leave: false }; this.save(); redraw(); }),
-          btn(t("msg.open"), "ghost sm", () => this.openDM(uid)),
-          rule ? btn(t("person.settings"), "ghost sm", () => { ui.filter = "users"; ui.q = this.userName(uid); openRows.add(`u${uid}`); this.goTab("follow"); }) : null),
-        rule ? h("div", { class: "pc-sub" }, h("span", { class: "pc-extra-l", textContent: t("chip.alertOn") }),
-          chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); this.onFollowChange?.(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); this.onFollowChange?.(); })) : null,
-        h("div", { class: "pc-kpis two" }, kpi(String(Math.max(o?.join ?? 0, u?.total ?? 0)), t("stats.joins")) /* statistics only count people whose alerts are on, habits count everyone */, kpi(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time")),
-          kpi(o?.ms && o.leave ? this.fmtDur(o.ms / o.leave) : "-", t("stats.avg")), kpi(this.stats.together[uid] ? this.fmtDur(this.stats.together[uid]) : "-", t("person.withYou"))),
-        sect(t("person.when"), 0, h("div", { class: "pc-desc", textContent: [nextText, habitMeta(u)].filter(Boolean).join(" · ") }), h("div", { class: "pc-chart pc-sheet-heat" }, habitBody(u))),
-        days.some(val) ? sect(t("person.last14"), 0, h("div", { class: "pc-chart" }, h("div", { class: "pc-bars pc-days" }, days.map((x, i) => {
-          const bar = h("div", { class: `pc-bar${i === 13 ? " peak partial" : val(x) ? " peak" : ""}`, title: `${dayFmt.format(x.d)}: ${t("tr.tip", { j: x.j, time: this.fmtDur(x.ms) })}` });
-          bar.style.height = val(x) ? `${Math.max(6, Math.round((val(x) / max) * 100))}%` : "2px";
-          return h("div", { class: "pc-bar-col" }, bar);
-        })), h("div", { class: "pc-axis" }, h("span", { textContent: dayFmt.format(days[0].d) }), h("span", { style: "text-align:right", textContent: t("habits.today") })))) : null,
-        often.length ? sect(t("person.often"), 0, h("div", { class: "pc-chan-who" }, often.map(([id, n]) => { const b = personBtn(id, [avatarEl(id, "pc-avatar", 26), h("span", { textContent: this.userName(id) }), h("b", { textContent: String(n) })], "pc-who"); b.title = t("person.oftenTip", { n }); return b; }))) : null,
-        events.length ? sect(t("person.sessions"), 0, h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, events.map((e) => h("div", { class: `pc-hrow ${e.type}` }, h("span", { class: "pc-hdot", title: t(`history.k.${e.type}`) }), h("span", { class: "pc-hrow-msg", textContent: e.channel ?? "?" }), h("span", { class: "pc-mv-ab", textContent: [e.dur ? this.fmtDur(e.dur) : "", this.formatTime(e.ts)].filter(Boolean).join(" · ") })))))) : null,
-      ].filter(Boolean);
+      const ms = st.together[uid] ?? 0, n = st.togetherN[uid] ?? 0, meet = Object.entries(st.togetherBy[uid] ?? {}).sort(([, a], [, b]) => b - a)[0], fav = this.favChannel(uid), streak = this.streak(uid);
+      this.resolveUsers([uid, ...often.map(([id]) => id)], () => this.drawSheet());
+      return [...head,
+        h("div", { class: "pc-kpis two" }, kpiOf(String(Math.max(o?.join ?? 0, u?.total ?? 0)), t("stats.joins")) /* statistics only count people whose alerts are on, habits count everyone */, kpiOf(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time")),
+          kpiOf(o?.ms && o.leave ? this.fmtDur(o.ms / o.leave) : "-", t("stats.avg")), kpiOf(ms ? this.fmtDur(ms) : "-", t("person.withYou"))),
+        h("input", { class: "pc-input pc-note", value: cfg.notes[uid] ?? "", placeholder: t("note.ph"), "aria-label": t("note.label"), title: t("note.label"), maxLength: 160, onchange: (e) => { const v = e.target.value.trim(); if (v) cfg.notes[uid] = v; else delete cfg.notes[uid]; this.save(); } }),
+        sect(t("person.when"), 0, h("div", { class: "pc-desc", textContent: when }), h("div", { class: "pc-chart pc-sheet-heat" }, habitBody(u))),
+        days.some((x) => x.v) ? sect(t("person.last14"), 0, h("div", { class: "pc-chart" }, dayBars(days, (x) => (byTime ? this.fmtDur(x.v) : t("rec.dayN", { n: x.v }))))) : null,
+        (() => { const f = facts([
+          [t("stats.d.fav"), fav ? this.channelWhere(fav.cid) : ""], [t("rec.streak"), streak >= 2 ? t("rec.streakN", { n: streak }) : ""],
+          [t("habits.late"), late != null ? t("habits.lateDesc", { hour: hourLabel(late) }) : ""],
+          [t("habits.expected"), nx ? t("habits.why", { day: long.format(nx.at), hour: hourLabel(nx.at.getHours()), n: nx.n, weeks: nx.weeks }) : ""],
+          [shift ? t(shift.dir === "up" ? "habits.moreActive" : "habits.lessActive") : "", shift ? t(shift.dir === "up" ? "habits.shiftUp" : "habits.shiftDown", { cur: shift.cur, prev: shift.prev }) : ""],
+          [t("stats.d.sessions"), n > 1 ? t("stats.d.sessionsVal", { n, t: this.fmtDur(ms / n) }) : ""], [t("stats.d.ofTheirs"), ms && o?.ms >= ms ? `${Math.round((ms / o.ms) * 100)} %` : ""], [t("stats.d.meet"), meet ? this.channelWhere(meet[0]) : ""]]);
+          return f ? sect(t("sheet.about"), 0, f) : null; })(),
+        often.length ? sect(t("person.often"), 0, h("div", { class: "pc-chan-who" }, often.map(([id, k]) => { const b = personBtn(id, [avatarEl(id, "pc-avatar", 26), h("span", { textContent: this.userName(id) }), h("b", { textContent: String(k) })], "pc-who"); b.title = t("person.oftenTip", { n: k }); return b; }))) : null,
+        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => e.channel ?? "?")) : null];
+    };
+    const eventList = (events, label) => h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, events.map((e) => h("div", { class: `pc-hrow ${e.type}` }, h("span", { class: "pc-hdot", title: t(`history.k.${e.type}`) }), h("span", { class: "pc-hrow-msg", textContent: label(e) }), h("span", { class: "pc-mv-ab", textContent: [e.dur ? this.fmtDur(e.dur) : "", this.formatTime(e.ts)].filter(Boolean).join(" · ") })))));
+
+    const channelSheet = (cid, tab) => {
+      const lbl = this.channelLabel(cid), rule = cfg.channels[cid], o = this.stats.byChannel[cid], seats = this.seats(cid);
+      const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
+      const head = [sheetHead(h("div", { class: "pc-sheet-av" }, channelEl(cid, 62)), lbl.title, lbl.sub.split(" · ")[0], inside.length ? (seats.max ? `${inside.length}/${seats.max}` : inside.length === 1 ? t("live.countOne") : t("live.count", { n: inside.length })) : t("sheet.nobody"), inside.length > 0),
+        h("div", { class: "pc-sub" }, joinPair(cid), rule ? null : btn(t("person.follow"), "ghost sm", () => { cfg.channels[cid] = this.newChannelRule({ join: true }); sheetUpd(); })),
+        sheetTabs(tab)];
+      if (tab === "alerts") {
+        if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.channelOff") })];
+        const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
+        return [...head,
+          group(null, [row(t("chip.join"), null, sw(rule.join, set_("join"))), row(t("chip.leave"), null, sw(rule.leave, set_("leave")))]),
+          group(null, [row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers"))), ...hoursRows(rule),
+            stack(t("rule.filter"), null, h("div", { class: "pc-stackbox" }, select(labelled(FILTER_IDS, "filter"), rule.filterMode, set_("filterMode")),
+              rule.filterMode !== "off" ? [rule.filterUsers.length ? people(rule.filterUsers, (m) => { rule.filterUsers = rule.filterUsers.filter((x) => x !== m); sheetUpd(); }) : null, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); sheetUpd(); }, searchUsers)] : null)),
+            stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound")))].filter(Boolean)),
+          foot(cid, armedBtn(`c${cid}`, t("menu.unfollow"), () => { delete cfg.channels[cid]; this.save(); this.onFollowChange?.(); this.closeSheet(); }))];
+      }
+      const events = this.history.filter((e) => e.cid === cid && !e.squad && (e.type === "join" || e.type === "leave")).slice(0, 8);
+      return [...head,
+        inside.length ? sect(t("live.title"), inside.length, people(inside.slice(0, 20))) : null,
+        h("div", { class: "pc-kpis two" }, kpiOf(String(o?.join ?? 0), t("stats.joins")), kpiOf(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time"))),
+        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => this.userName(e.uid, e.name))) : null];
+    };
+
+    const squadSheet = (sid, tab) => {
+      const sq = cfg.squads[sid];
+      if (!sq) return [];
+      const touch = () => { this.save(); this.seedSquads(); sheetUpd(); }, set_ = (k) => (v) => { sq[k] = v; touch(); };
+      const st = this.squadStatus(sq), maxN = Math.max(2, sq.members.length), followed = Object.keys(cfg.users).filter((x) => !sq.members.includes(x));
+      sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
+      const step = (d) => set_("minPresent")(Math.min(maxN, Math.max(2, sq.minPresent + d)));
+      const lead = h("span", { class: "pc-logo big" }, icon("users", 28)); lead.style.setProperty("--pc-accent", sq.color);
+      const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, joinPair(st.best.cid)) : null, sheetTabs(tab, "now")];
+      if (tab === "profile") return [...head, sq.members.length ? people(sq.members) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") })];
+      return [...head,
+        sect(t("squads.members", { n: sq.members.length }), 0,
+          sq.members.length ? people(sq.members, (m) => { sq.members = sq.members.filter((x) => x !== m); touch(); }) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") }),
+          addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); }, (q) => searchUsers(q).filter((x) => !sq.members.includes(x.id))),
+          followed.length ? h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); })) : null),
+        group(null, [row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
+          row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { "aria-label": "-1", textContent: "−", onclick: () => step(-1) }), h("span", { class: "pc-step-val", textContent: String(sq.minPresent) }), h("button", { "aria-label": "+1", textContent: "+", onclick: () => step(1) }))),
+          stack(t("squads.scope"), t("squads.scopeDesc"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", set_("scope"))),
+          row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip"))), ...hoursRows(sq)].filter(Boolean)),
+        group(null, [stack(t("squads.name"), null, h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32, onchange: (e) => set_("name")(e.target.value.trim() || sq.name) })),
+          row(t("squads.color"), null, swatches(sq.color, set_("color"))), stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound")))]),
+        h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
+          try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
+          catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
+        }), armedBtn(`s${sid}`, t("squads.delete"), () => { delete cfg.squads[sid]; this.save(); this.seedSquads(); this.onFollowChange?.(); this.closeSheet(); }))];
+    };
+    this.entryView = (kind, id, tab) => ({ user: userSheet, channel: channelSheet, squad: squadSheet })[kind](id, tab);
+
+    // ── search over everything: pages, people, channels, squads, settings, actions ──
+    this.paletteView = () => {
+      const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.skipOwn", "beh.skipDnd", "beh.cooldown", "beh.batch", "beh.toastSecs"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "recap.on"],
+        smart: ["absence.on", "digest.label", "hotkey.on"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data"] };
+      const pages = [["live"], ["follow"], ["activity", "overview"], ["activity", "trends"], ["activity", "habits"], ["activity", "history"], ["settings", "notif"], ["about"]];
+      const item = (label, sub_, lead, run) => ({ label, sub: sub_, lead, run });
+      const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
+      const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id));
+      const find = (q) => {
+        const has = (...x) => x.some((y) => norm(y).includes(q));
+        const actions = [
+          ...this.trackedInVoice().map((id) => this.current.get(id)).filter((c, i, a) => a.indexOf(c) === i).map((c) => item(t("pal.join", { name: this.channelWhere(c) }), "", icon("volume", 16), () => this.joinChannel(c, true))),
+          this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
+          item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
+          item(t("squads.new"), "", icon("plus", 16), () => this.openEntry("squad", this.createSquad(), "alerts"))];
+        const out = [];
+        const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };
+        if (!q) { add("pal.people", known().map(person), 5); add("pal.actions", actions, 5); return out; }
+        const mine = known().filter((id) => userHit(q, id)), more = q.length > 1 ? searchUsers(q).map((x) => x.id).filter((id) => !mine.includes(id)) : [];
+        add("pal.people", [...mine, ...more].slice(0, 6).map(person), 6);
+        add("pal.squads", Object.entries(cfg.squads).filter(([, sq]) => has(sq.name)).map(([id, sq]) => item(sq.name, squadState(sq), icon("users", 16), () => this.openEntry("squad", id, "profile"))), 4);
+        add("pal.channels", searchVoiceChannels(q).slice(0, 4).map((c) => item(c.label, c.sub, icon("volume", 16), () => this.openEntry("channel", c.id, "profile"))), 4);
+        add("pal.actions", actions.filter((a) => has(a.label)), 4);
+        add("pal.pages", pages.map(([tab, sub_]) => item(tab === "activity" ? t(`act.${sub_}`) : t(`tab.${tab}`), "", icon("chev", 16), () => this.goTab(tab, sub_))).filter((p) => has(p.label)), 4);
+        add("pal.settings", Object.entries(SETTINGS).flatMap(([cat, keys]) => keys.filter((k) => has(t(k), t(`set.cat.${cat}`))).map((k) => item(t(k), t(`set.cat.${cat}`), icon("settings", 16), () => { this.goTab("settings", cat); const r_ = [...document.querySelectorAll(".pc-settings .pc-row, .pc-settings .pc-group-h")].find((e) => e.textContent.startsWith(t(k))); r_?.scrollIntoView({ block: "center" }); r_?.classList.add("flash"); }))), 5);
+        return out;
+      };
+      const box = h("div", { class: "pc-pal", role: "dialog", "aria-label": t("nav.search") }), list = h("div", { class: "pc-pal-list", role: "listbox" });
+      const input = h("input", { class: "pc-pal-in", placeholder: t("pal.ph"), autocomplete: "off", spellcheck: false, role: "combobox", "aria-expanded": "true", "aria-label": t("pal.ph") });
+      let rows = [], at = 0;
+      const mark = (n) => { if (!rows.length) return; at = (n + rows.length) % rows.length; rows.forEach(([el], i) => { el.classList.toggle("on", i === at); el.setAttribute("aria-selected", String(i === at)); }); rows[at][0].scrollIntoView({ block: "nearest" }); };
+      const run = (it) => { this.closePalette(); it.run(); };
+      const draw = () => {
+        rows = [];
+        const q = norm(input.value.trim());
+        list.replaceChildren(...find(q).flatMap(([title, items]) => [h("div", { class: "pc-opt-head", textContent: t(title) }), ...items.map((it) => {
+          const el = h("div", { class: "pc-opt", role: "option", onclick: () => run(it), onmousemove: () => { const k = rows.findIndex(([x]) => x === el); if (k !== at) mark(k); } }, h("span", { class: "pc-pal-lead" }, it.lead), h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: it.label }), it.sub ? h("div", { class: "pc-opt-sub", textContent: it.sub }) : null));
+          rows.push([el, it]);
+          return el;
+        })]));
+        if (!rows.length) list.append(h("div", { class: "pc-empty pc-pad", textContent: t("filter.none", { q: input.value.trim() }) }));
+        list.scrollTop = 0;
+        mark(0);
+      };
+      input.oninput = draw;
+      input.onkeydown = (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark(at + (e.key === "ArrowDown" ? 1 : -1)); }
+        else if (e.key === "Enter") { e.preventDefault(); if (rows[at]) run(rows[at][1]); }
+        else if (e.key === "Tab") e.preventDefault(); // the list is driven from the field
+      };
+      this.isTracked("");
+      draw();
+      box.append(h("div", { class: "pc-pal-top" }, icon("search", 18), input), list, h("div", { class: "pc-pal-foot", textContent: t("pal.hint") }));
+      return box;
     };
 
     // ── activity: overview, habits and history behind one switcher ──
     const activityView = () => {
-      const subs = { overview: statsHost, trends: trendsHost, habits: habitsHost, history: historyHost };
-      const holder = h("div", { class: "pc-act-body" }, subs[ui.act]);
-      const nav = seg({ overview: t("act.overview"), trends: t("act.trends"), habits: t("act.habits"), history: t("act.history") }, ui.act, (v) => { ui.act = v; holder.replaceChildren(subs[v]); if (v === "trends") renderTrends(); if (v === "history") { this.renderHistory = renderHistory; renderHistory(); } });
-      return h("div", { class: "pc-act-view" }, nav, holder);
+      const draw = { overview: renderStats, trends: renderTrends, habits: renderHabits, history: renderHistory }[ui.act];
+      draw();
+      return { overview: statsHost, trends: trendsHost, habits: habitsHost, history: historyHost }[ui.act];
     };
 
     // keep live bits (presence rings, "in voice" badges, forecast) fresh while the panel is on screen
@@ -4794,15 +5028,15 @@ module.exports = class VoiceRadar {
       if (root.isConnected) root.dataset.seen = "1";
       else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
       clearTimeout(liveTimer);
-      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) renderHabits(); if (statsHost.isConnected) renderStats(); }, 400);
+      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) keepFocus(habitsHost, renderHabits); if (statsHost.isConnected) keepFocus(statsHost, renderStats); }, 400);
     };
     this.liveListeners?.add(refresh);
 
     this.onFollowChange = () => { if (followHost.isConnected) renderFollow(); };
     // only the tab on screen is computed
-    if (only === "live") { liveFns.push(renderLive); renderLive(); root.replaceChildren(liveHost); }
-    else if (only === "follow") { renderFollow(); root.replaceChildren(followHost); }
-    else if (only === "activity") { renderStats(); renderTrends(); renderHistory(); renderHabits(); root.replaceChildren(activityView()); }
+    if (only === "live") { liveFns.push(() => keepFocus(liveHost, renderLive)); renderLive(); root.replaceChildren(liveHost); }
+    else if (only === "follow") { liveFns.push(() => keepFocus(listHost, renderList)); renderFollow(); root.replaceChildren(followHost); }
+    else if (only === "activity") root.replaceChildren(activityView());
     else if (only === "about") root.replaceChildren(aboutView());
     else root.replaceChildren(settingsView());
     return root;
