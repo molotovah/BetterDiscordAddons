@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.3.0
+ * @version 2.3.1
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -387,6 +387,8 @@ const PAYPAL_URL = "https://paypal.me/molotovah";
 
 // Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed)
 const CHANGELOG = [
+  { v: "2.3.1", d: "2026-12-22", c: [
+    ["f", "After a restart, Discord could stay in Dark instead of the chosen night theme (Midnight or Darker)", "Après un redémarrage, Discord pouvait rester en Sombre au lieu du thème de nuit choisi (Minuit ou Plus sombre)"]] },
   { v: "2.3.0", d: "2026-12-22", c: [
     ["n", "Statistics: how long the fixed areas of Discord rested, day by day, compared with Discord alone", "Statistiques : combien de temps les zones fixes de Discord se sont reposées, jour par jour, comparé à Discord seul"],
     ["n", "Support and About pages, with these release notes", "Pages Soutenir et À propos, avec ces notes de version"]] },
@@ -874,6 +876,15 @@ module.exports = class EclipseSwitch {
     return document.documentElement.classList.contains("theme-light");
   }
 
+  /** The exact theme on screen. Midnight and Darker may come with the theme-dark class, so they are tested first. */
+  shownTheme() {
+    return ["light", "midnight", "darker", "dark"].find((name) => document.documentElement.classList.contains(`theme-${name}`)) ?? null;
+  }
+
+  themeFor(target) {
+    return target === "day" ? "light" : this.cfg.nightTheme;
+  }
+
   // ── changing Discord's theme ──
 
   /** Look up the helper lazily: it only exists once Discord has loaded it. */
@@ -884,7 +895,7 @@ module.exports = class EclipseSwitch {
 
   async applyTheme(target) {
     this.findSetters();
-    const name = target === "day" ? "light" : this.cfg.nightTheme;
+    const name = this.themeFor(target);
     try {
       if (this.settingsUtils) {
         // cross-fade through a GPU snapshot (cheap); a global `* { transition }` rule made the switch crawl
@@ -904,7 +915,8 @@ module.exports = class EclipseSwitch {
     const target = this.target();
     // while Discord is still loading (this.booting) we re-check every time: its own saved theme may land after ours
     if (!force && !this.booting && target === this.lastTarget) return;
-    const alreadyRight = target === "day" ? this.isLightNow() : !this.isLightNow();
+    // the exact theme, not just light or dark: Discord often restarts in Dark when the night theme is Midnight
+    const alreadyRight = this.shownTheme() === this.themeFor(target);
     if (alreadyRight && !force) { this.lastTarget = target; return; }
     const ok = await this.applyTheme(target);
     if (ok) this.lastTarget = target; // a failed attempt (helper not loaded yet) must be retried, not remembered
