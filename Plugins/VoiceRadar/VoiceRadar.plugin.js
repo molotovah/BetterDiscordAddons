@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.36.0
+ * @version 0.37.0
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -167,8 +167,7 @@ const I18N = {
     "squads.alert": "{names} in {where} ({n}/{total})",
     "menu.squad": "Squads",
     "menu.newSquad": "New squad with this person",
-    "menu.addAll": "Add the {n} people here to a squad",
-    "menu.addAllNone": "Nobody in voice to add to a squad",
+    "menu.addAll": "Add the {n} here to a squad",
     "menu.allIn": "all in",
     "menu.toAdd": "{n} to add",
     "menu.addedTo": "{n} added to {name}",
@@ -497,19 +496,16 @@ const I18N = {
 
     "menu.joins": "Notify on joins",
     "menu.leaves": "Notify on leaves",
-    "menu.inVoice": "In voice: {channel}",
-    "menu.secAlerts": "Alerts",
-    "menu.conn": "Connections",
-    "menu.disc": "Disconnections",
-    "menu.once": "Next connection (12 h)",
-    "menu.secActions": "Actions",
-    "menu.open": "Open in VoiceRadar",
+    "menu.joinCh": "Join {channel}",
+    "menu.conn": "Notify on join",
+    "menu.disc": "Notify on leave",
+    "menu.once": "Notify once (12 h)",
+    "menu.channelCard": "See its card",
     "menu.unfollow": "Stop following",
     "menu.stNone": "Not followed",
-    "menu.stFollowing": "Following",
-    "menu.stSquads": "{n} squad(s)",
-    "menu.allow": "Allow in “{channel}”",
-    "menu.ignore": "Ignore in “{channel}”",
+    "menu.stFollowing": "Followed",
+    "menu.stOff": "Alerts off",
+    "menu.roomOff": "Stop waiting for room",
     "about.nav.report": "Report a problem",
     "rep.desc": "Opens an issue on GitHub, already filled in. Nothing is sent until you press Create there. You need a free GitHub account, and issues are public.",
     "rep.kind": "What is it about?",
@@ -691,7 +687,6 @@ const I18N = {
     "menu.squad": "Groupes",
     "menu.newSquad": "Nouveau groupe avec cette personne",
     "menu.addAll": "Ajouter les {n} présents à un groupe",
-    "menu.addAllNone": "Personne en vocal à ajouter à un groupe",
     "menu.allIn": "déjà tous",
     "menu.toAdd": "{n} à ajouter",
     "menu.addedTo": "{n} ajouté(s) à {name}",
@@ -1018,21 +1013,18 @@ const I18N = {
     "list.showMore": "Afficher {n} de plus",
     "history.clear": "Vider",
 
-    "menu.joins": "Notifier les arrivées",
-    "menu.leaves": "Notifier les départs",
-    "menu.inVoice": "En vocal : {channel}",
-    "menu.secAlerts": "Alertes",
-    "menu.conn": "Connexions",
-    "menu.disc": "Déconnexions",
-    "menu.once": "Prochaine connexion (12 h)",
-    "menu.secActions": "Actions",
-    "menu.open": "Ouvrir dans VoiceRadar",
+    "menu.joins": "Prévenir aux arrivées",
+    "menu.leaves": "Prévenir aux départs",
+    "menu.joinCh": "Rejoindre {channel}",
+    "menu.conn": "Prévenir à l'arrivée",
+    "menu.disc": "Prévenir au départ",
+    "menu.once": "Prévenir une fois (12 h)",
+    "menu.channelCard": "Voir sa fiche",
     "menu.unfollow": "Arrêter de suivre",
     "menu.stNone": "Non suivi",
     "menu.stFollowing": "Suivi",
-    "menu.stSquads": "{n} groupe(s)",
-    "menu.allow": "Autoriser dans « {channel} »",
-    "menu.ignore": "Ignorer dans « {channel} »",
+    "menu.stOff": "Alertes coupées",
+    "menu.roomOff": "Ne plus attendre une place",
     "about.nav.report": "Signaler un problème",
     "rep.desc": "Ouvre un ticket sur GitHub, déjà rempli. Rien n'est envoyé tant que tu n'as pas cliqué sur Create là-bas. Il faut un compte GitHub gratuit, et les tickets sont publics.",
     "rep.kind": "De quoi s'agit-il ?",
@@ -1773,6 +1765,12 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.37.0", d: "2026-12-22", c: [
+    ["n", "Redesigned right-click menus: joining, alerts, squads and the card always come in the same order, and the VoiceRadar line says where the person is and whether you follow them", "Menus du clic droit repensés : rejoindre, alertes, groupes et fiche sont toujours dans le même ordre, et la ligne VoiceRadar dit où est la personne et si tu la suis"],
+    ["n", "Right-click a voice channel to join it muted, or to be told when there is room if it is full", "Clic droit sur un salon vocal pour le rejoindre muet, ou pour être prévenu quand une place se libère s'il est complet"],
+    ["i", "The exceptions of a filtered channel are no longer repeated in every person's menu: set them in the channel's panel, under Alerts", "Les exceptions d'un salon filtré ne sont plus répétées dans le menu de chaque personne : elles se règlent dans le panneau du salon, sous Alertes"],
+    ["f", "Ticking an alert for someone you did not follow yet no longer risks breaking the open menu", "Cocher une alerte pour quelqu'un que tu ne suivais pas encore ne risque plus de casser le menu ouvert"],
+    ["f", "Turning both alerts off from the right-click menu no longer erases the sound, colour, hours or priority you had set", "Couper les deux alertes depuis le menu du clic droit n'efface plus le son, la couleur, les horaires ou la priorité que tu avais réglés"]]},
   { v: "0.36.0", d: "2026-12-22", c: [
     ["n", "Live: click \"+3 others\" on a channel to see everyone inside, in a compact list with the people you follow first and a search for crowded channels", "En direct : clique sur \"+3 autres\" dans un salon pour voir toutes les personnes présentes, dans une liste compacte avec tes suivis en premier et une recherche pour les salons bondés"],
     ["n", "Redesigned notifications: every alert has the same layout, with what happened, who, and where with the number of people inside", "Notifications repensées : toutes les alertes ont la même présentation, avec ce qui s'est passé, qui, et où avec le nombre de présents"],
@@ -3747,14 +3745,14 @@ module.exports = class VoiceRadar {
     const rule = (this.cfg.channels[id] ??= this.newChannelRule());
     rule[flag] = !rule[flag];
     const r = this.cfg.channels[id];
-    if (!r.join && !r.leave && r.filterMode === "off" && !r.filterUsers.length) delete this.cfg.channels[id];
+    if (!r.join && !r.leave && r.filterMode === "off" && !r.filterUsers.length && !r.sound && !r.from && !r.minUsers) delete this.cfg.channels[id];
     this.save();
   }
 
   setUserFlag(id, flag) {
     const rule = (this.cfg.users[id] ??= { join: false, leave: false });
     rule[flag] = !rule[flag];
-    if (!rule.join && !rule.leave) delete this.cfg.users[id];
+    if (!rule.join && !rule.leave && !rule.vip && !rule.sound && !rule.color && !rule.from && !rule.onlyChannel) delete this.cfg.users[id];
     this.save();
   }
 
@@ -3797,135 +3795,75 @@ module.exports = class VoiceRadar {
     } catch { return null; }
   }
 
+  /**
+   * The one VoiceRadar entry of a Discord menu. Discord caps a submenu at 360px, then hides the rest behind a scroll: about 8 lines.
+   * A "toggle" is a React hook in BetterDiscord: their number must not change while a menu is open, so grey one out, never remove it. `sections` always come in the same order (join, alerts, squads, card);
+   * empty ones are left out and a line separates the others. `state` shows under the name, so it reads without opening the submenu.
+   */
+  addMenu(tree, id, state, sections) {
+    const children = tree?.props?.children;
+    if (!Array.isArray(children)) return;
+    const items = sections.map((s) => s.filter(Boolean)).filter((s) => s.length).flatMap((s, i) => (i ? [{ type: "separator" }, ...s] : s));
+    children.push(BdApi.ContextMenu.buildItem({ type: "separator" }), BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", subtext: state.filter(Boolean).join(" · "), id, items }));
+  }
+
+  /** Followed, alerts off (a rule that keeps its settings) or not followed. */
+  ruleState(rule) { return this.t(rule?.join || rule?.leave ? "menu.stFollowing" : rule ? "menu.stOff" : "menu.stNone"); }
+
   patchChannelMenu(tree, props) {
     const channel = props?.channel;
     if (!channel || ![2, 13].includes(channel.type)) return; // voice and stage channels only
-    const children = tree?.props?.children;
-    if (!Array.isArray(children)) return;
-    const rule = this.cfg.channels[channel.id];
-    const t = (k, v) => this.t(k, v);
+    const t = this.t.bind(this), cid = channel.id, rule = this.cfg.channels[cid];
     // people in voice right now (not me, not bots), to put them all in a squad at once
     const me = this.UserStore?.getCurrentUser()?.id;
-    const here = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(channel.id) ?? {}).filter((id) => id !== me && !this.UserStore?.getUser(id)?.bot);
-    const items = [
-      { type: "toggle", id: "pc-join", label: t("menu.joins"), checked: !!rule?.join, action: () => this.setChannelFlag(channel.id, "join") },
-      { type: "toggle", id: "pc-leave", label: t("menu.leaves"), checked: !!rule?.leave, action: () => this.setChannelFlag(channel.id, "leave") },
-      { type: "separator" },
-    ];
-    // one submenu line for all squads, so the menu stays short however many squads exist
-    if (!here.length) items.push({ type: "text", id: "pc-ch-sec-squads", label: t("menu.addAllNone"), disabled: true });
-    else {
-      const squadItems = Object.entries(this.cfg.squads).map(([sid, sq]) => {
-        const missing = here.filter((id) => !sq.members.includes(id)).length;
-        return {
-          type: "text", id: `pc-ch-sq-${sid}`, label: `${sq.name} · ${missing ? t("menu.toAdd", { n: missing }) : t("menu.allIn")}`, disabled: !missing,
-          action: () => {
-            sq.members.push(...here.filter((id) => !sq.members.includes(id)));
-            this.save();
-            this.seedSquads();
-            BdApi.UI.showToast(t("menu.addedTo", { n: missing, name: sq.name }), { type: "success" });
-          },
-        };
-      });
-      squadItems.push({
-        type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"),
-        action: () => { const id = this.createSquad(here); this.openEntry("squad", id, "alerts"); },
-      });
-      items.push({ type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: squadItems });
-    }
-    children.push(
-      BdApi.ContextMenu.buildItem({ type: "separator" }),
-      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", id: "presence-checker-channel", items })
-    );
+    const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
+    const here = inside.filter((id) => id !== me && !this.UserStore?.getUser(id)?.bot);
+    const flag = (k, label) => ({ type: "toggle", id: `pc-${k}`, label: t(label), checked: !!rule?.[k], action: () => this.setChannelFlag(cid, k) });
+    const newSquad = { type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"), action: () => this.openEntry("squad", this.createSquad(here), "alerts") };
+    const squads = Object.entries(this.cfg.squads).map(([sid, sq]) => {
+      const missing = here.filter((id) => !sq.members.includes(id));
+      return {
+        type: "text", id: `pc-ch-sq-${sid}`, label: sq.name, subtext: missing.length ? t("menu.toAdd", { n: missing.length }) : t("menu.allIn"), disabled: !missing.length,
+        action: () => {
+          sq.members.push(...missing.filter((id) => !sq.members.includes(id)));
+          this.save();
+          this.seedSquads();
+          BdApi.UI.showToast(t("menu.addedTo", { n: missing.length, name: sq.name }), { type: "success" });
+        },
+      };
+    });
+    this.addMenu(tree, "presence-checker-channel", [inside.length === 1 ? t("live.countOne") : inside.length ? t("live.count", { n: inside.length }) : "", this.ruleState(rule)], [
+      // a click on the channel already joins it: only what Discord does not offer
+      inside.includes(me) ? [] : this.seats(cid).full
+        ? [{ type: "text", id: "pc-ch-room", label: t(this.roomWatch.has(cid) ? "menu.roomOff" : "room.notify"), action: () => this.toggleRoom(cid) }]
+        : [{ type: "text", id: "pc-ch-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) }],
+      [flag("join", "menu.joins"), flag("leave", "menu.leaves")],
+      !here.length ? [] : [squads.length ? { type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: [...squads, { type: "separator" }, newSquad] } : newSquad],
+      [{ type: "text", id: "pc-ch-card", label: t("menu.channelCard"), action: () => this.openEntry("channel", cid, "profile") }],
+    ]);
   }
 
   patchUserMenu(tree, props) {
     const user = props?.user;
     if (!user) return;
-    const children = tree?.props?.children;
-    if (!Array.isArray(children)) return;
-    const t = (k, v) => this.t(k, v);
-    const rule = this.cfg.users[user.id];
-    const followed = !!(rule && (rule.join || rule.leave));
+    const t = this.t.bind(this), uid = user.id, rule = this.cfg.users[uid], me = this.UserStore?.getCurrentUser()?.id;
+    const cid = this.current.get(uid), where = cid ? this.ChannelStore?.getChannel(cid)?.name ?? "" : "";
+    const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
+    const flip = (list) => { const i = list.indexOf(uid); if (i >= 0) list.splice(i, 1); else list.push(uid); this.save(); };
+    const flag = (k, label) => ({ type: "toggle", id: `pc-u-${k}`, label: t(label), checked: !!rule?.[k], action: () => this.setUserFlag(uid, k) });
     const squads = Object.entries(this.cfg.squads);
-    const inSquads = squads.filter(([, sq]) => sq.members.includes(user.id)).length;
-    const label = (id, text) => ({ type: "text", id, label: text, disabled: true });
-    const items = [];
-
-    // live: where this person is right now, with one-click join
-    const cid = this.current.get(user.id);
-    if (cid) {
-      const ch = this.ChannelStore.getChannel(cid);
-      items.push(
-        label("pc-u-live", t("menu.inVoice", { channel: ch?.name ?? cid })),
-        { type: "text", id: "pc-u-join-now", label: t("toast.join"), action: () => this.joinChannel(cid, true) },
-        { type: "text", id: "pc-u-join-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) },
-        { type: "separator" }
-      );
-    }
-
-    if (this.isTracked(user.id)) items.push({ type: "text", id: "pc-u-card", label: t("person.open"), action: () => this.openPerson(user.id) }, { type: "separator" });
-    items.push(
-      label("pc-u-sec-alerts", t("menu.secAlerts")),
-      { type: "toggle", id: "pc-u-join", label: t("menu.conn"), checked: !!rule?.join, action: () => this.setUserFlag(user.id, "join") },
-      { type: "toggle", id: "pc-u-leave", label: t("menu.disc"), checked: !!rule?.leave, action: () => this.setUserFlag(user.id, "leave") },
-      { type: "toggle", id: "pc-u-watch", label: t("menu.once"), checked: this.watchActive(user.id), action: () => this.toggleWatch(user.id) }
-    );
-
-    // per-channel allow / ignore lists
-    for (const [chId, cr] of Object.entries(this.cfg.channels)) {
-      if (cr.filterMode === "off") continue;
-      const ch = this.ChannelStore.getChannel(chId);
-      items.push({
-        type: "toggle",
-        id: `pc-f-${chId}`,
-        label: t(cr.filterMode === "allow" ? "menu.allow" : "menu.ignore", { channel: ch?.name ?? chId }),
-        checked: cr.filterUsers.includes(user.id),
-        action: () => {
-          const i = cr.filterUsers.indexOf(user.id);
-          if (i >= 0) cr.filterUsers.splice(i, 1);
-          else cr.filterUsers.push(user.id);
-          this.save();
-        },
-      });
-    }
-
-    // squads: add or remove this person, or start a new squad with them
-    const squadItems = [];
-    for (const [sid, sq] of squads) {
-      squadItems.push({
-        type: "toggle", id: `pc-sq-${sid}`, label: `${sq.name} (${sq.members.length})`, checked: sq.members.includes(user.id),
-        action: () => {
-          const i = sq.members.indexOf(user.id);
-          if (i >= 0) sq.members.splice(i, 1); else sq.members.push(user.id);
-          this.save();
-          this.seedSquads();
-        },
-      });
-    }
-    squadItems.push({
-      type: "text", id: "pc-sq-new", label: t("menu.newSquad"),
-      action: () => { const id = this.createSquad([user.id]); this.openEntry("squad", id, "alerts"); },
-    });
-    items.push({ type: "separator" }, { type: "submenu", id: "pc-u-squads", label: t("menu.squad"), subtext: inSquads ? t("menu.stSquads", { n: inSquads }) : "", items: squadItems });
-
-    // actions that only make sense once the person is followed
-    if (rule) {
-      items.push(
-        { type: "separator" },
-        label("pc-u-sec-actions", t("menu.secActions")),
-        { type: "toggle", id: "pc-u-vip", label: t("vip.label"), checked: !!rule.vip, action: () => { rule.vip = !rule.vip; this.save(); } },
-        { type: "text", id: "pc-u-open", label: t("menu.open"), action: () => { this.openEntry("user", user.id, "alerts"); } },
-        { type: "text", id: "pc-u-unfollow", label: t("menu.unfollow"), danger: true, action: () => { delete this.cfg.users[user.id]; delete this.cfg.watchOnce[user.id]; this.save(); } }
-      );
-    }
-
-    // the state shows on the main line, so there is no need to open the submenu to know it
-    const state = [followed ? t("menu.stFollowing") : t("menu.stNone"), inSquads ? t("menu.stSquads", { n: inSquads }) : ""].filter(Boolean).join(" · ");
-    children.push(
-      BdApi.ContextMenu.buildItem({ type: "separator" }),
-      BdApi.ContextMenu.buildItem({ type: "submenu", label: "VoiceRadar", subtext: state, id: "presence-checker-user", items })
-    );
+    const newSquad = { type: "text", id: "pc-sq-new", label: t("menu.newSquad"), action: () => this.openEntry("squad", this.createSquad([uid]), "alerts") };
+    this.addMenu(tree, "presence-checker-user", [short(where, 24), this.ruleState(rule)], [
+      cid && cid !== this.current.get(me) ? [
+        { type: "text", id: "pc-u-join-now", label: where ? t("menu.joinCh", { channel: short(where, 24) }) : t("toast.join"), action: () => this.joinChannel(cid, true) },
+        { type: "text", id: "pc-u-join-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) }] : [],
+      [flag("join", "menu.conn"), flag("leave", "menu.disc"),
+        { type: "toggle", id: "pc-u-watch", label: t("menu.once"), checked: this.watchActive(uid), action: () => this.toggleWatch(uid) },
+        { type: "toggle", id: "pc-u-vip", label: t("vip.label"), disabled: !rule, checked: !!rule?.vip, action: () => { const now = this.cfg.users[uid]; if (now) { now.vip = !now.vip; this.save(); } } }],
+      [squads.length ? { type: "submenu", id: "pc-u-squads", label: t("menu.squad"), items: [
+        ...squads.map(([sid, sq]) => ({ type: "toggle", id: `pc-sq-${sid}`, label: sq.name, checked: sq.members.includes(uid), action: () => { flip(sq.members); this.seedSquads(); } })), { type: "separator" }, newSquad] } : newSquad],
+      [{ type: "text", id: "pc-u-card", label: t("person.open"), action: () => this.openPerson(uid) }],
+    ]);
   }
 
   // ───────────────────────── settings panel ─────────────────────────
@@ -5216,7 +5154,7 @@ module.exports = class VoiceRadar {
         if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.unfollowed") })];
         const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
         return [...head,
-          group(null, [row(t("chip.connects"), null, sw(rule.join, set_("join"))), row(t("chip.disconnects"), null, sw(rule.leave, set_("leave"))),
+          group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
             row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))]),
           group(null, [...hoursRows(rule),
             stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels)))].filter(Boolean)),
@@ -5259,7 +5197,7 @@ module.exports = class VoiceRadar {
         if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.channelOff") })];
         const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
         return [...head,
-          group(null, [row(t("chip.join"), null, sw(rule.join, set_("join"))), row(t("chip.leave"), null, sw(rule.leave, set_("leave")))]),
+          group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave")))]),
           group(null, [row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers"))), ...hoursRows(rule),
             stack(t("rule.filter"), null, h("div", { class: "pc-stackbox" }, select(labelled(FILTER_IDS, "filter"), rule.filterMode, set_("filterMode")),
               rule.filterMode !== "off" ? [rule.filterUsers.length ? people(rule.filterUsers, (m) => { rule.filterUsers = rule.filterUsers.filter((x) => x !== m); sheetUpd(); }) : null, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); sheetUpd(); }, searchUsers)] : null)),

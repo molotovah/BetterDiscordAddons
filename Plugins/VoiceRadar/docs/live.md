@@ -38,7 +38,7 @@ A timeline with one column per hour. Each person stands once, at the hour they u
 
 ![A person's panel](../screenshots/voiceradar-card.png)
 
-Click an avatar anywhere, or right-click a person you follow in Discord and choose **See their card**. Channels and squads have the same panel. It has two tabs.
+Click an avatar anywhere, or right-click a person in Discord and choose **VoiceRadar** → **See their card**. Channels and squads have the same panel. It has two tabs.
 
 **Profile** gathers what the plugin knows about a person:
 

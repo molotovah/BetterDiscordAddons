@@ -41,9 +41,17 @@ Alerts (toast / Windows notification)
   View summary ................. opens the activity report
 
 Discord right-click menus
-  Member ....................... one VoiceRadar entry: follow, priority, squads, open their panel
-  Voice channel ................ one VoiceRadar entry: follow, add everyone in it to a squad
+  Member ....................... Join, Join muted | alerts, priority | squads | See their card
+  Voice channel ................ Join muted, or tell me when there is room | alerts | squads | See its card
 ```
+
+## Right-click menus
+
+Right-click a person or a voice channel in Discord: everything is under one **VoiceRadar** line. The small text on that line already says where the person is (or how many people are in the channel) and whether you follow them.
+
+The entries always come in the same order: **join**, **alerts**, **squads**, then the **card** with every other option. What does not apply is left out: no Join for someone who is not in voice, for example. *Priority* is greyed out until you follow the person.
+
+Unticking both alerts stops following. If you had set a sound, a colour, hours or priority, these are kept and the line says *Alerts off*; use **Stop following** in the panel to remove them.
 
 ## Search
 

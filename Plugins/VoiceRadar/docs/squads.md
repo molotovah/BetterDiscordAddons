@@ -5,8 +5,8 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 ## Create a squad
 
 - Click **+ New squad** on the Following page, or
-- right-click a user → **VoiceRadar** → **New squad with this person**. The same menu lists your squads as tick boxes, to add or remove that person in one click.
-- right-click a voice channel → **VoiceRadar** → pick a squad (or **New squad with these people**) to add everyone currently in that channel, except you and bots. Each squad shows how many people would be added.
+- right-click a user → **VoiceRadar** → **New squad with this person**. Once you have squads, the **Squads** submenu lists them as tick boxes, to add or remove that person in one click.
+- right-click a voice channel → **VoiceRadar** → **Add the N here to a squad** → pick a squad (or **New squad with these people**) to add everyone currently in that channel, except you and bots. Each squad shows how many people would be added.
 
 ## A squad row
 
