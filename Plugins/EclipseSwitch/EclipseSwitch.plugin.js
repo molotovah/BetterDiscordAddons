@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.0.0
+ * @version 2.0.1
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -773,16 +773,20 @@ module.exports = class EclipseSwitch {
     else change();
   }
 
+  /** Our theme variables live in their own style sheet: Discord rewrites the style attribute of <html> when its theme changes. */
+  setVars(vars) {
+    Object.assign((this.vars ??= {}), vars);
+    const css = Object.entries(this.vars).filter(([, v]) => v).map(([k, v]) => `${k}:${v};`).join("");
+    if (css === this.varsCss) return;
+    this.varsCss = css;
+    BdApi.DOM.removeStyle("EclipseSwitch-vars");
+    if (css) BdApi.DOM.addStyle("EclipseSwitch-vars", `:root:root:root{${css}}`);
+  }
+
   applyLook() {
     const root = document.documentElement, c = this.cfg;
     const accent = this.accentColor();
-    if (accent) {
-      root.style.setProperty("--eclipse-night-accent", accent);
-      root.style.setProperty("--eclipse-day-accent", `color-mix(in srgb, ${accent} 72%, #000)`);
-    } else {
-      root.style.removeProperty("--eclipse-night-accent");
-      root.style.removeProperty("--eclipse-day-accent");
-    }
+    this.setVars({ "--eclipse-night-accent": accent, "--eclipse-day-accent": accent && `color-mix(in srgb, ${accent} 72%, #000)` });
     const attr = (name, value) => (value ? root.setAttribute(name, value) : root.removeAttribute(name));
     attr("data-eclipse-density", c.density === "normal" ? "" : c.density);
     attr("data-eclipse-hide", [c.hideRail && "rail", c.hideMembers && "members"].filter(Boolean).join(" "));
@@ -798,7 +802,8 @@ module.exports = class EclipseSwitch {
 
   clearLook() {
     const root = document.documentElement;
-    for (const p of ["--eclipse-night-accent", "--eclipse-day-accent", "--eclipse-dx", "--eclipse-dy"]) root.style.removeProperty(p);
+    BdApi.DOM.removeStyle("EclipseSwitch-vars");
+    this.vars = this.varsCss = undefined;
     this.shiftStep = -1; // BetterDiscord keeps the instance on disable/enable: forget the step so start() sets the drift again
     for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle", "data-eclipse-layout", "data-eclipse-text", "data-eclipse-warm", "data-eclipse-media"]) root.removeAttribute(a);
   }
@@ -1036,13 +1041,11 @@ module.exports = class EclipseSwitch {
 
   /** Burn-in pixel shift: one of four offsets (0-2px), changed every 4 minutes. Costs one style update per step. */
   updateShift() {
-    const root = document.documentElement;
-    if (!this.cfg.burnin) { root.style.removeProperty("--eclipse-dx"); root.style.removeProperty("--eclipse-dy"); this.shiftStep = -1; return; }
+    if (!this.cfg.burnin) { this.setVars({ "--eclipse-dx": null, "--eclipse-dy": null }); this.shiftStep = -1; return; }
     const step = Math.floor(Date.now() / SHIFT_MS) % SHIFT_STEPS.length;
     if (step === this.shiftStep) return;
     this.shiftStep = step;
-    root.style.setProperty("--eclipse-dx", `${SHIFT_STEPS[step][0]}px`);
-    root.style.setProperty("--eclipse-dy", `${SHIFT_STEPS[step][1]}px`);
+    this.setVars({ "--eclipse-dx": `${SHIFT_STEPS[step][0]}px`, "--eclipse-dy": `${SHIFT_STEPS[step][1]}px` });
   }
 
   stop() {
