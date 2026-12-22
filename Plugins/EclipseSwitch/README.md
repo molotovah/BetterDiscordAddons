@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-2.1.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.2.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -19,7 +19,7 @@
 - 🌅 **Dark mode on autopilot**: by schedule, by the real sunrise and sunset of your city, or by your OS.
 - 🎨 **Server colour**: the accent takes the colour of the open server's icon, orange on one server, blue on the next.
 - 🕑 **Always know what comes next**: *"Night · day at 07:00"*, or the rule holding the night (voice channel, game).
-- ⚡ **One click**: mode menu in the title bar, a hotkey, and only the theme action that applies (Install, Update or Enable).
+- ⚡ **One click**: mode menu in the title bar, a hotkey, and only the theme action that applies (Download and install, Update or Enable).
 
 **EclipseSwitch** is the companion of the [Eclipse](../../Themes/Eclipse/README.md) OLED theme, and works on its own too.
 It changes Discord's own **Appearance** setting for you, so any theme with a light and a dark variant follows along: automatic dark mode at night,
@@ -67,7 +67,7 @@ It lowers the risk, it does not remove it: also set a short *screen off* delay i
 ## 📦 Install
 
 1. Download [`EclipseSwitch.plugin.js`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) into your BetterDiscord plugins folder and enable it.
-2. Optional: open the plugin settings and press **Install** in *General → Eclipse theme*, then set the night theme to **Midnight** (pure black).
+2. On a first install, a bar at the top of Discord offers the Eclipse theme: press **Download and install** and it is downloaded, installed and enabled. The same button stays in *OLED care*, *Look* and *General* until the theme is there.
 3. Click the sun/moon button in the title bar and pick a mode.
 
 ## ✨ Features
@@ -104,7 +104,7 @@ English and French, following Discord's language or your choice.
 
 **Does it need Eclipse?** No. It works with any theme; the theme download is optional.
 
-**What does Install do?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks it really is Eclipse, and saves it in your themes folder. Besides the city search, it is the only network request the plugin makes, and only when you press the button.
+**What does Download and install do?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks it really is Eclipse, and saves it in your themes folder. Besides the city search, it is the only network request the plugin makes, and only when you press the button.
 
 **The black screen does not start.** A delay of 0 means never, and it waits while a stream or a video is playing.
 

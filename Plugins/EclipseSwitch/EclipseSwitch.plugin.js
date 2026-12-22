@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.1.0
+ * @version 2.2.0
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -64,7 +64,9 @@ const I18N = {
     "theme.missing": "Not installed",
     "theme.off": "Installed (v{version}), disabled",
     "theme.on": "Enabled (v{version})",
-    "theme.install": "Install",
+    "theme.install": "Download and install",
+    "theme.offer": "Burn-in drift, dimming and night comfort need the Eclipse theme, made for OLED screens. Free, from the official repository.",
+    "theme.later": "Not now",
     "theme.update": "Update",
     "theme.busy": "Downloading…",
     "toast.themeOk": "Eclipse theme installed and enabled",
@@ -110,7 +112,7 @@ const I18N = {
     "black.title": "{pct}% of Discord is pure black",
     "black.desc": "Estimate for what is behind this window. A pure black pixel is switched off.",
     "black.day": "The day theme is on: no pixel is switched off.",
-    "black.low": "Midnight with the Eclipse theme switches off most of the screen.",
+    "black.low": "The Midnight night theme switches off most of the screen.",
     "black.use": "Use pure black",
     "care.title": "Protection",
     "care.preset": "Level",
@@ -192,7 +194,9 @@ const I18N = {
     "theme.missing": "Non installé",
     "theme.off": "Installé (v{version}), désactivé",
     "theme.on": "Activé (v{version})",
-    "theme.install": "Installer",
+    "theme.install": "Télécharger et installer",
+    "theme.offer": "Le décalage anti-burn-in, l'atténuation et le confort de nuit demandent le thème Eclipse, conçu pour écrans OLED. Gratuit, depuis le dépôt officiel.",
+    "theme.later": "Plus tard",
     "theme.update": "Mettre à jour",
     "theme.busy": "Téléchargement…",
     "toast.themeOk": "Thème Eclipse installé et activé",
@@ -238,7 +242,7 @@ const I18N = {
     "black.title": "{pct} % de Discord est en noir pur",
     "black.desc": "Estimation de ce qui est derrière cette fenêtre. Un pixel noir pur est éteint.",
     "black.day": "Le thème jour est actif : aucun pixel n'est éteint.",
-    "black.low": "Minuit avec le thème Eclipse éteint presque tout l'écran.",
+    "black.low": "Le thème de nuit Minuit éteint presque tout l'écran.",
     "black.use": "Passer au noir pur",
     "care.title": "Protection",
     "care.preset": "Niveau",
@@ -516,7 +520,8 @@ const CSS = `
 .es-seg button{border:0;background:transparent;color:var(--es-muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
 .es-seg button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--es-accent) 60%,transparent)}
 .es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
-.es-act{border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--es-accent);color:var(--es-ink)}
+.es-page > *{flex:none}
+.es-act{white-space:nowrap;border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--es-accent);color:var(--es-ink)}
 .es-act.ghost{background:var(--es-hover);color:var(--es-text)}
 .es-act:hover{filter:brightness(1.1)}
 .es-act:disabled{opacity:.6;cursor:default}
@@ -586,6 +591,7 @@ module.exports = class EclipseSwitch {
     // no saved options but already enabled: an update for someone who never changed anything, not a first install
     const known = saved || BdApi.Plugins.isEnabled("EclipseSwitch");
     this.cfg = { ...DEFAULTS, ...(known ? LEGACY : {}), ...saved };
+    this.fresh = !known;
     this.unsaved = Object.keys(this.cfg).some((k) => !(k in (saved ?? {})));
     this.lastTarget = null; // last "day"/"night" we applied: we only act when it changes
     this.lastActivity = Date.now();
@@ -746,6 +752,21 @@ module.exports = class EclipseSwitch {
     if (!BdApi.Themes.get(THEME_ID)) throw new Error("BetterDiscord did not load the file");
     if (!BdApi.Themes.isEnabled(THEME_ID)) BdApi.Themes.enable(THEME_ID);
     this.remoteVersion = null;
+  }
+
+  /** First install only, once: offer the companion theme. Nothing is downloaded without a click. */
+  offerTheme() {
+    if (this.themeInfo().installed || !BdApi.UI.showNotice) return;
+    const install = async (close) => {
+      close();
+      BdApi.UI.showToast(this.t("theme.busy"));
+      try { await this.installTheme(); this.applyLook(); BdApi.UI.showToast(this.t("toast.themeOk"), { type: "success" }); }
+      catch (err) { BdApi.UI.showToast(this.t("toast.themeFail", { error: err.message }), { type: "error", timeout: 6000 }); }
+    };
+    this.closeOffer = BdApi.UI.showNotice(this.t("theme.offer"), { type: "info", buttons: [
+      { label: this.t("theme.install"), onClick: install },
+      { label: this.t("theme.later"), onClick: (close) => close() },
+    ] });
   }
 
   /** Read the published version without installing anything. */
@@ -994,6 +1015,7 @@ module.exports = class EclipseSwitch {
 
   start() {
     if (this.unsaved) { this.save(); this.unsaved = false; } // write every option down, so later defaults cannot change them
+    if (this.fresh) { this.fresh = false; this.offerTimer = setTimeout(() => this.offerTheme(), 4000); } // once Discord has settled
     BdApi.DOM.addStyle("EclipseSwitch", CSS);
     this.renderButton();
     this.applyLook();
@@ -1067,6 +1089,8 @@ module.exports = class EclipseSwitch {
   }
 
   stop() {
+    clearTimeout(this.offerTimer);
+    this.closeOffer?.();
     clearInterval(this.timer);
     clearInterval(this.bootTimer);
     this.booting = false;
@@ -1250,7 +1274,7 @@ module.exports = class EclipseSwitch {
 
     const unit = (input, u) => h("div", { class: "es-num" }, input, h("span", { class: "es-desc", textContent: u }));
 
-    const need = () => !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), themeAction());
+    const need = () => !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", {}, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), !info.installed && h("div", { class: "es-desc", textContent: t("theme.desc") })), themeAction());
     const look = (key, after) => (v) => { cfg[key] = v; this.save(); this.applyLook(); after?.(); };
     // the dial: how much of Discord is switched off right now
     const hero = () => {
@@ -1259,8 +1283,8 @@ module.exports = class EclipseSwitch {
       dial.innerHTML = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" stroke="var(--es-border)" stroke-width="4"/><circle cx="42" cy="42" r="38" stroke="var(--es-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(len * pct) / 100} ${len}" opacity="${pct ? 1 : 0}"/></svg><b>${pct}%</b>`;
       return h("div", { class: "es-hero" }, dial, h("div", {},
         h("div", { class: "es-hero-t", textContent: t("black.title", { pct }) }),
-        h("div", { class: "es-desc", textContent: t(day ? "black.day" : themeOn && midnight ? "black.desc" : "black.low") }),
-        !day && themeOn && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null));
+        h("div", { class: "es-desc", textContent: t(day ? "black.day" : midnight ? "black.desc" : "black.low") }),
+        !day && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null));
     };
     const preset = Object.keys(PRESETS).find((p) => Object.entries(PRESETS[p]).every(([k, v]) => cfg[k] === v)) ?? "";
 

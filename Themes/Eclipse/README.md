@@ -110,7 +110,7 @@ EclipseSwitch's options set attributes on `<html>`, which you can also set yours
 
 ## 📦 Install
 
-**Easiest:** install [EclipseSwitch](../../Plugins/EclipseSwitch/README.md) and press **Install** in its settings. Or by hand:
+**Easiest:** install [EclipseSwitch](../../Plugins/EclipseSwitch/README.md) and press **Download and install**. Or by hand:
 
 1. Download [`Eclipse.theme.css`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) (keep the file name) into your BetterDiscord `themes` folder.
 2. Enable it in **Settings → Themes**.
