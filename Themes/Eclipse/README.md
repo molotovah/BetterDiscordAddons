@@ -33,7 +33,7 @@ Static interface is what burns in OLED panels: the server list, the channel list
 Eclipse is built to protect them, with the **EclipseSwitch** plugin switching the guard on (it is **on by default** there and one switch turns it off):
 
 - **Pixel drift:** the server list, channel list, member list and user panel move by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
-- **Idle dimming:** after a few minutes without keyboard or mouse input (5 by default, you choose), the static areas (lists, headers, title bar, message box) fade to 35 % and come back the moment you move.
+- **Idle dimming:** after a few minutes without keyboard or mouse input (3 by default, you choose), the static areas (lists, headers, title bar, message box) fade to 35 % and come back the moment you move.
 - **Black screen:** EclipseSwitch can also turn Discord fully black while you are away.
 - **Nearly free:** no running animation. The page restyles once per drift step, and the input listeners disarm themselves after each event.
 - **Black first:** on a true `#000000` night theme, black pixels are already off, so the guard only has to care about the few that are lit.

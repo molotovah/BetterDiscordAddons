@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-2.0.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -32,19 +32,21 @@ Static interface is what wears an OLED panel, and Discord keeps the same sidebar
 | Level | What it sets |
 | --- | --- |
 | **Off** | Nothing moves, nothing dims |
-| **Balanced** (default) | Static areas drift, and dim after 5 minutes without input |
-| **Maximum** | Dim after 2 minutes or when you use another window, black screen after 10 minutes, dimmed images |
+| **Balanced** (default) | Static areas drift, dim after 3 minutes without input or when you use another window, black screen after 10 minutes |
+| **Maximum** | The same with dimming after 1 minute, black screen after 5 minutes, and dimmed images |
 
 Each option can also be set by hand:
 
 - **Pixel drift:** the server list, channel list, member list and user panel shift by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
-- **Dimming:** without input, the static areas (lists, headers, title bar, message box) fade to 35 % and return as soon as you move. Optionally also 10 seconds after you switch to another window, for Discord left open on a second screen.
+- **Dimming:** without input, the static areas (lists, headers, title bar, message box) fade to 35 % and return as soon as you move. Also 10 seconds after you switch to another window, for Discord left open on a second screen.
 - **Black screen:** after the delay you choose, Discord turns fully black, with only a dim clock that jumps to a new place every 30 seconds. Any key or mouse move wakes it, and that key is not typed in Discord. It waits while a stream or a video is playing. Start it yourself with `Ctrl+Alt+B` or from the title bar menu.
 - **Almost no cost:** one 30-second timer does the work and the input listeners disarm themselves after each event.
 
 Drift, dimming and night comfort use rules carried by the [Eclipse](../../Themes/Eclipse/README.md) theme. The black screen and the dial work with any theme.
 
 It lowers the risk, it does not remove it: also set a short *screen off* delay in your OS power settings. The dial is an estimate read from the page, not a measure of your panel.
+
+**A first install starts with settings tuned for an OLED monitor**: Night mode in Midnight all the time, Balanced protection, softly warm text, accent from the server's icon. Change anything you like, or pick *Schedule* or *Sun* in *Day and night* to get a light theme by day. **An update never changes your options**, and values you edited at the top of `Eclipse.theme.css` are kept when you press *Update*.
 
 ## 🖼️ Screenshots
 

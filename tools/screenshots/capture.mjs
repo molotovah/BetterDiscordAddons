@@ -142,7 +142,7 @@ const es = await context.newPage();
 await es.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
 await es.setContent(`<!doctype html><html class="theme-dark theme-midnight" lang="en"><head><style>${theme}</style><style>html,body{margin:0;background:#000;font-family:"gg sans",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e9ee}</style></head><body></body></html>`);
 await es.addScriptTag({ content: read("tools", "screenshots", "bd-mock.js") });
-await es.addScriptTag({ content: `const module = { exports: {} }; ${esPlugin}\nwindow.__es = new module.exports(); window.__es.cfg.language = "en"; window.__es.blackShare = () => 94; window.__es.start();` });
+await es.addScriptTag({ content: `const module = { exports: {} }; ${esPlugin}\nwindow.__es = new module.exports(); window.__es.cfg.language = "en"; window.__es.cfg.mode = "auto"; window.__es.blackShare = () => 94; window.__es.start();` });
 await es.evaluate(() => window.__es.togglePopup());
 await es.waitForTimeout(300);
 await es.locator(".es-modes button").nth(0).hover();

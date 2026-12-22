@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.0.1
+ * @version 2.1.0
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -278,8 +278,8 @@ const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel"];
 // one-click protection levels: each one is only a set of the options below it
 const PRESETS = {
   off: { burnin: false, restBlur: false, blackout: 0, mediaDim: false },
-  balanced: { burnin: true, idleMinutes: 5, restBlur: false, blackout: 0, mediaDim: false },
-  max: { burnin: true, idleMinutes: 2, restBlur: true, blackout: 10, mediaDim: true },
+  balanced: { burnin: true, idleMinutes: 3, restBlur: true, blackout: 10, mediaDim: false },
+  max: { burnin: true, idleMinutes: 1, restBlur: true, blackout: 5, mediaDim: true },
 };
 const MODES = ["auto", "sun", "day", "night", "system"];
 
@@ -302,9 +302,11 @@ const CITIES = {
 
 const ACCENTS = { violet: "#8b7bff", rose: "#ff5c8a", amber: "#ffb340", green: "#3ddc97", blue: "#4aa3ff", red: "#ff5a52" };
 
+// First install: tuned for an OLED monitor (QD-OLED, matte). Fixed bright elements are what marks the panel, so: black all day,
+// quick dimming, black screen when away. Changing a value here never touches people who already use the plugin (see LEGACY).
 const DEFAULTS = {
   language: "auto", // "auto" | "en" | "fr"
-  mode: "auto", // "auto" | "sun" | "day" | "night" | "system"
+  mode: "night", // "auto" | "sun" | "day" | "night" | "system"
   dayStart: "07:00",
   nightStart: "19:00",
   city: "paris", // key of CITIES or "custom"
@@ -319,19 +321,29 @@ const DEFAULTS = {
   fade: true,
   ruleVoice: false, // force night while in a voice channel
   ruleGame: false, // force night while a game is running
-  accent: "default", // "default" | "server" | key of ACCENTS | "#rrggbb"
+  accent: "server", // "default" | "server" | key of ACCENTS | "#rrggbb"
   density: "normal", // "compact" | "normal" | "airy"
   hideRail: false,
   hideMembers: false,
   burnin: true,
-  idleMinutes: 5,
-  restBlur: false, // dim while another window has the focus
-  blackout: 0, // minutes without input before the black screen, 0 = never
+  idleMinutes: 3,
+  restBlur: true, // dim while another window has the focus
+  blackout: 10, // minutes without input before the black screen, 0 = never
   blackoutKey: "Ctrl+Alt+B", // "" = none
   textLight: "normal", // "bright" | "normal" | "dim"
-  warm: "off", // "off" | "soft" | "strong"
+  warm: "soft", // "off" | "soft" | "strong"
   mediaDim: false,
   layout: "islands", // "islands" | "flat"
+};
+
+// What these options were before 2.1. Frozen: an update must look the same to someone who never touched an option.
+const LEGACY = { mode: "auto", accent: "default", idleMinutes: 5, restBlur: false, blackout: 0, warm: "off" };
+
+/** New theme file, with the values changed by hand in the old one's settings block (each line states its own default). */
+const keepTweaks = (oldCss, newCss) => {
+  const line = /^(\s*)(--eclipse-[\w-]+):\s*([^;]+);(\s*\/\*.*\| DEFAULT: (.+?) \*\/)/gm;
+  const mine = new Map([...oldCss.matchAll(line)].filter((m) => m[3].trim() !== m[5].trim()).map((m) => [m[2], m[3].trim()]));
+  return newCss.replace(line, (all, pad, name, value, note) => (mine.has(name) ? `${pad}${name}: ${mine.get(name)};${note}` : all));
 };
 
 /** Sunrise and sunset in minutes since local midnight (NOAA approximation), or { polar } near the poles. */
@@ -570,7 +582,11 @@ const releaseToolbar = () => {
 
 module.exports = class EclipseSwitch {
   constructor() {
-    this.cfg = { ...DEFAULTS, ...(BdApi.Data.load("EclipseSwitch", "cfg") ?? {}) };
+    const saved = BdApi.Data.load("EclipseSwitch", "cfg");
+    // no saved options but already enabled: an update for someone who never changed anything, not a first install
+    const known = saved || BdApi.Plugins.isEnabled("EclipseSwitch");
+    this.cfg = { ...DEFAULTS, ...(known ? LEGACY : {}), ...saved };
+    this.unsaved = Object.keys(this.cfg).some((k) => !(k in (saved ?? {})));
     this.lastTarget = null; // last "day"/"night" we applied: we only act when it changes
     this.lastActivity = Date.now();
     this.remoteVersion = null; // filled by "Check for updates"
@@ -723,7 +739,8 @@ module.exports = class EclipseSwitch {
   async installTheme() {
     const css = await this.fetchTheme();
     const fs = require("fs"), path = require("path");
-    fs.writeFileSync(path.join(BdApi.Themes.folder, "Eclipse.theme.css"), css);
+    const file = path.join(BdApi.Themes.folder, "Eclipse.theme.css");
+    fs.writeFileSync(file, fs.existsSync(file) ? keepTweaks(fs.readFileSync(file, "utf8"), css) : css);
     // BetterDiscord picks the file up on its own: wait for it before enabling
     for (let i = 0; i < 50 && !BdApi.Themes.get(THEME_ID); i++) await new Promise((r) => setTimeout(r, 100));
     if (!BdApi.Themes.get(THEME_ID)) throw new Error("BetterDiscord did not load the file");
@@ -976,6 +993,7 @@ module.exports = class EclipseSwitch {
   // ── lifecycle ──
 
   start() {
+    if (this.unsaved) { this.save(); this.unsaved = false; } // write every option down, so later defaults cannot change them
     BdApi.DOM.addStyle("EclipseSwitch", CSS);
     this.renderButton();
     this.applyLook();
