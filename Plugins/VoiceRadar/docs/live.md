@@ -12,11 +12,17 @@ You are in the centre. The distance from you is time:
 - **Second ring**: people who usually arrive within 2 hours.
 - **Outer ring**, dimmed: people who usually arrive within 12 hours.
 
+When a ring is full, a **+N** disc stands for the others: point at it to read their names.
+
 Point at an avatar to read where the person is, or at what time they are expected and how likely it is. Click it to open their panel. Forecasts come from [Habits](activity.md#habits) and need 5 observed joins per person.
 
 ## In voice now
 
 One card per active channel: the server, how many people are inside, since when, the people you follow and how many others are there. **Join** and **Join muted** connect you; if you are already there, the card says so. Followed channels show up even when nobody you follow is inside.
+
+Click **+3 others** to see who they are. The list opens inside the card, followed people first, then everyone else in alphabetical order. It scrolls in place, and channels with more than 12 people get a search by name. Click a person to open their panel, where you can follow them.
+
+![Everyone in a crowded channel](../screenshots/voiceradar-live-people.png)
 
 When a channel has a user limit and is **full**, *Tell me when there is room* sends one alert as soon as a place opens, within the next two hours.
 

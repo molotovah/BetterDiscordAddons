@@ -20,7 +20,18 @@ Toasts sit in the corner you choose (*Toast position*), four at most. A thin bar
 - **Join** connects you to the channel.
 - **Join muted** connects you with your microphone already muted.
 
-Squad toasts show a small stack of the members' avatars. Leave alerts have no Join button.
+Leave alerts have no Join button, and neither do alerts about the channel you are already in.
+
+## What a toast shows
+
+Every toast has the same layout:
+
+- the avatar of the person, a group of avatars for several people, or an icon for a notice;
+- **what happened**, with a green dot for an arrival, a red one for a departure and the accent colour for a notice. A squad shows its name and how many members are there, a star marks a priority alert;
+- **who**: point at the names to read the full list;
+- **where**: the channel, the server and how many people are inside.
+
+`Escape` closes the toast that has the keyboard focus.
 
 ## Join shortcut
 

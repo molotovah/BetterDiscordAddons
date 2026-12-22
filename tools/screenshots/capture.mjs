@@ -94,6 +94,29 @@ await page.waitForTimeout(400);
 await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-card.png"), animations: "disabled" });
 console.log("wrote voiceradar-card.png");
 
+// a crowded channel with its list of people open; the crowd is taken out again afterwards
+await page.evaluate(([raid]) => {
+  const i = window.__inst, f = window.__fake;
+  i.modal?.remove(); i.modal = null; i.sheet = null;
+  window.__quiet = [...f.live[raid]];
+  ["Aspen", "Bruno", "Cleo", "Dax", "Elio", "Fern", "Gus", "Hazel", "Iris", "Jonas", "Kit", "Luna", "Nico", "Opal", "Quinn", "Rio", "Sol", "Theo", "Uma", "Vera", "Yuki", "Zane"].forEach((name, n) => {
+    const id = String(400000000000000000n + BigInt(n));
+    f.users[id] = { id, globalName: name, username: name.toLowerCase(), bot: false, getAvatarURL: () => f.svg(name[0], (n * 47) % 360) };
+    f.live[raid].push(id);
+  });
+  i.state().lvOpen = raid;
+  i.openSettingsModal("live");
+}, [CH.raid]);
+await page.waitForTimeout(400);
+await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-live-people.png"), animations: "disabled" });
+console.log("wrote voiceradar-live-people.png");
+await page.evaluate(([raid]) => {
+  const i = window.__inst, f = window.__fake;
+  for (const id of f.live[raid]) if (id.startsWith("4")) delete f.users[id];
+  f.live[raid] = window.__quiet;
+  i.state().lvOpen = null;
+}, [CH.raid]);
+
 // the search box
 await page.evaluate(() => { const i = window.__inst; i.modal?.remove(); i.modal = null; i.sheet = null; i.openSettingsModal("live"); i.openPalette(); });
 await page.locator(".pc-pal-in").pressSequentially("ra");
@@ -121,9 +144,9 @@ await page.evaluate(([lounge, raid, u]) => {
   document.body.style.background = "#14151a";
   i.cfg.toastSecs = 0;
   i.toastHost.replaceChildren();
-  i.showToast("Mira joined Lounge (Night Owls)", lounge, "join", u[0], { title: "VoiceRadar", single: true });
-  i.showToast("Raid crew: Okami, Pixel, Rook in Raid Room (3/4)", raid, "join", u[1], { title: "★ Raid crew", avatars: [u[1], u[3], u[4]], color: "#5865f2" });
-  i.showToast("Juno left Lounge (Night Owls)", lounge, "leave", u[2], { title: "VoiceRadar", noJoin: true });
+  i.showToast("Mira joined Lounge (Night Owls)", lounge, "join", u[0], { names: "Mira", single: true });
+  i.showToast("Raid crew: Okami, Pixel, Rook in Raid Room (3/4)", raid, "join", u[1], { names: "Okami, Pixel and Rook", title: "Raid crew", figure: "3/4", vip: true, avatars: [u[1], u[3], u[4]], color: "#5865f2" });
+  i.showToast("Juno left Lounge (Night Owls)", lounge, "leave", u[2], { names: "Juno", single: true });
 }, [CH.lounge, CH.raid, [0, 1, 2, 3, 4].map(U)]);
 await page.waitForTimeout(400);
 const box = await page.evaluate(() => {

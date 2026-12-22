@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.35.0
+ * @version 0.36.0
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -74,6 +74,11 @@ const I18N = {
     "live.countOne": "1 person",
     "live.others": "+{n} others",
     "live.otherOne": "+1 other",
+    "live.followed": "Followed",
+    "live.rest": "Others",
+    "live.whoTip": "See who is here",
+    "toast.k.join": "Joined voice",
+    "toast.k.leave": "Left voice",
     "live.for": "for {t}",
     "live.soon": "Expected soon",
     "live.soonNone": "Nobody is expected in the next 2 hours.",
@@ -592,6 +597,11 @@ const I18N = {
     "live.countOne": "1 présent",
     "live.others": "+{n} autres",
     "live.otherOne": "+1 autre",
+    "live.followed": "Suivis",
+    "live.rest": "Autres",
+    "live.whoTip": "Voir qui est là",
+    "toast.k.join": "Arrivée en vocal",
+    "toast.k.leave": "Départ du vocal",
     "live.for": "depuis {t}",
     "live.soon": "Attendus bientôt",
     "live.soonNone": "Personne n'est attendu dans les 2 prochaines heures.",
@@ -1463,20 +1473,34 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-toasts.bl{right:auto;left:16px}
 .pc-toasts.tr{bottom:auto;top:56px}
 .pc-toasts.tl{right:auto;left:16px;bottom:auto;top:56px}
-.pc-toast{--tc:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:flex;gap:12px;align-items:center;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 14px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
-.pc-toast.leave{--tc:var(--status-danger,#da373c)}
-.pc-toast.info{--tc:var(--pc-accent)}
+.pc-toast{--tc:var(--status-positive,#23a55a);--tk:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;column-gap:12px;align-items:start;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 15px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
+.pc-toast.leave{--tc:var(--status-danger,#da373c);--tk:var(--status-danger,#da373c)}
+.pc-toast.info{--tc:var(--pc-accent);--tk:var(--pc-accent)}
 .pc-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);transform-origin:left;animation:pc-left linear forwards}
 .pc-toast.held .pc-toast-bar{animation-play-state:paused}
 @keyframes pc-left{to{transform:scaleX(0)}}
-.pc-toast img{width:36px;height:36px;border-radius:50%;flex:none}
-.pc-toast-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pc-toast-title{font-size:12px;font-weight:500;color:var(--text-muted,#949ba4)}
-.pc-toast-msg{font-size:14px;font-weight:500;word-break:break-word}
-.pc-toast-actions{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
-.pc-toast-actions .pc-btn{white-space:nowrap}
-.pc-toast-x{display:inline-flex;padding:4px;border:0;border-radius:6px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer;align-self:flex-start}
-.pc-toast-x:hover{color:var(--pc-text)}
+.pc-toast-lead{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;width:44px;height:44px;border-radius:50%;color:var(--pc-accent);background:color-mix(in srgb,var(--pc-accent) 16%,transparent)}
+.pc-toast-lead .pc-avatar{box-sizing:border-box;width:44px;height:44px;font-size:16px}
+.pc-toast-lead.many{display:grid;grid-template-columns:21px 21px;gap:2px;border-radius:0;background:none}
+.pc-toast-lead.many .pc-avatar{width:21px;height:21px;font-size:10px}
+.pc-toast-lead.two{display:block}
+.pc-toast-lead.two .pc-avatar{position:absolute;left:0;top:0;width:28px;height:28px;font-size:12px}
+.pc-toast-lead.two .pc-avatar+.pc-avatar{left:auto;top:auto;right:0;bottom:0;box-shadow:0 0 0 2px var(--pc-float)}
+.pc-toast-lead .pc-avatar.rest{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--pc-strong);background:color-mix(in srgb,var(--pc-text) 16%,transparent)}
+.pc-toast-body{min-width:0;display:flex;flex-direction:column;gap:2px;align-self:center}
+.pc-toast-title{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;font-weight:500;color:var(--text-muted,#949ba4)}
+.pc-toast-title>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tk)}
+.pc-toast-title>.pc-ico{color:#f0b232}
+.pc-toast-title>span:not(.pc-ico):not(.pc-badge){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-toast-title>.pc-badge{flex:none;margin-left:0}
+.pc-toast-msg{font-size:14px;font-weight:600;line-height:1.3;color:var(--pc-strong);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pc-toast.info .pc-toast-msg{font-weight:500;-webkit-line-clamp:4}
+.pc-toast-where{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-toast-actions{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.pc-toast-actions .pc-btn{flex:1 1 auto;min-height:30px;white-space:nowrap}
+.pc-toast-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -4px 0 0;justify-self:end;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
+.pc-toast :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
+.pc-toast-x:hover{color:var(--pc-strong);background:var(--pc-hover,color-mix(in srgb,var(--pc-text) 10%,transparent))}
 .pc-modal button,.pc-modal input,.pc-modal select,.pc-modal textarea,.pc-root button,.pc-root input,.pc-root select,.pc-root textarea,.pc-toast button,.pc-bar-btn{font-family:inherit} /* form controls do not inherit the font by themselves */
 .pc-bar-btn.paused svg{opacity:.4}
 .pc-bar-btn.paused::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:2px;border-radius:1px;background:currentColor;transform:rotate(-45deg)}
@@ -1534,6 +1558,22 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-who:hover{background:color-mix(in srgb,var(--pc-text) 15%,transparent)}
 .pc-who .pc-avatar{width:22px!important;height:22px!important}
 .pc-who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-who.more{display:inline-flex;height:28px;color:var(--text-muted,#949ba4);max-width:none;background:transparent;box-shadow:inset 0 0 0 1px var(--pc-edge)}
+.pc-who.more:hover,.pc-who.more[aria-expanded=true]{color:var(--pc-strong)}
+.pc-who.more>.pc-ico{transform:rotate(90deg);transition:transform var(--pc-dur) var(--pc-ease)}
+.pc-who.more[aria-expanded=true]>.pc-ico{transform:rotate(-90deg)}
+.pc-who-stack{display:flex}
+.pc-who-stack .pc-avatar{box-shadow:0 0 0 2px var(--pc-card)}
+.pc-who-stack .pc-avatar+.pc-avatar{margin-left:-8px}
+.pc-roster{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pc-chan .pc-roster{padding-top:10px;border-top:1px solid var(--pc-edge)}
+.pc-roster .pc-find{margin:0}
+.pc-roster-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:2px 6px;max-height:208px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
+.pc-roster-list .pc-who{width:100%;max-width:none;min-width:0;border-radius:8px;padding:4px 6px 4px 4px;background:transparent;text-align:left}
+.pc-roster-list .pc-who:hover{background:color-mix(in srgb,var(--pc-text) 10%,transparent)}
+.pc-roster-h{grid-column:1/-1;padding:4px 4px 2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
+.pc-roster-list>.pc-empty{grid-column:1/-1;padding:4px}
+.pc-blip.rest{display:flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:11px;font-weight:700;color:var(--pc-strong);background:var(--pc-card);box-shadow:inset 0 0 0 1px var(--pc-line)}
 .pc-who b{font-size:12px;color:var(--text-muted,#949ba4)}
 .pc-live .pc-hrow,.pc-sheet .pc-hrow{border:0;border-radius:0;background:transparent;min-height:32px;padding:6px 12px 6px 14px}
 .pc-live .pc-group-b>.pc-hrow+.pc-hrow,.pc-sheet .pc-group-b>.pc-hrow+.pc-hrow{border-top:1px solid var(--pc-edge)}
@@ -1733,6 +1773,12 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.36.0", d: "2026-12-22", c: [
+    ["n", "Live: click \"+3 others\" on a channel to see everyone inside, in a compact list with the people you follow first and a search for crowded channels", "En direct : clique sur \"+3 autres\" dans un salon pour voir toutes les personnes présentes, dans une liste compacte avec tes suivis en premier et une recherche pour les salons bondés"],
+    ["n", "Redesigned notifications: every alert has the same layout, with what happened, who, and where with the number of people inside", "Notifications repensées : toutes les alertes ont la même présentation, avec ce qui s'est passé, qui, et où avec le nombre de présents"],
+    ["i", "A channel's panel lists everyone inside instead of the first 20", "Le panneau d'un salon liste toutes les personnes présentes au lieu des 20 premières"],
+    ["i", "The radar shows how many more people do not fit on a ring", "Le radar indique combien de personnes ne tiennent pas sur un cercle"],
+    ["f", "Leave alerts no longer offer to join the channel, and neither do alerts about the channel you are already in", "Les alertes de départ ne proposent plus de rejoindre le salon, et celles du salon où tu es déjà non plus"]]},
   { v: "0.35.0", d: "2026-12-22", c: [
     ["n", "Report a problem from About: a GitHub issue opens already filled in, with technical details that never hold a name, an ID or a message, and that you can read before sending", "Signale un problème depuis À propos : un ticket GitHub s'ouvre déjà rempli, avec des détails techniques qui ne contiennent jamais de nom, d'ID ni de message, et que tu peux lire avant l'envoi"]]},
   { v: "0.34.0", d: "2026-12-22", c: [
@@ -2733,7 +2779,7 @@ module.exports = class VoiceRadar {
     if (full) return;
     this.roomWatch.delete(cid);
     const msg = this.t("room.alert", { where: this.channelWhere(cid), n, max });
-    this.deliver([], cid, "join", "", { msg, title: this.t("room.title"), vip: true }); // asked for by hand: it always gets through
+    this.deliver([], cid, "join", "", { msg, title: this.t("room.title"), vip: true, names: this.ChannelStore?.getChannel(cid)?.name ?? "?" }); // asked for by hand: it always gets through
   }
 
   /** Does the "only at certain hours" option of a person, channel or squad let an alert through now? */
@@ -3006,7 +3052,7 @@ module.exports = class VoiceRadar {
       const where = `${names}${guild ? ` (${guild.name})` : ""}`;
       const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
       this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
-      if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip });
+      if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip, figure: `${present.length}/${sq.members.length}`, place: perChannel.size > 1 ? where : "" });
     }
   }
 
@@ -3089,7 +3135,7 @@ module.exports = class VoiceRadar {
     this.takeDigestSnapshot({ join: report.joins, ms: report.ms });
     if (!report.joins && !report.ms) return;
     this.pushHistory({ ts: report.to, name: "", type: "digest", msg: report.msg, report });
-    this.notify(report.msg, { title: this.t(`digest.title.${mode}`), action: { label: this.t("digest.view"), run: () => this.openDigest(report) } });
+    this.notify(report.msg, { title: this.t(`digest.title.${mode}`), glyph: "chart", action: { label: this.t("digest.view"), run: () => this.openDigest(report) } });
   }
 
   /** Everything the summary shows, computed from two snapshots (base = start of the period, cur = now). */
@@ -3422,15 +3468,15 @@ module.exports = class VoiceRadar {
     if (held) this.trace("alert", `${type} held back: ${held}`);
     if (held) return this.addMissed(ids, channelId, type, msg, held);
 
-    this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: !extra.vip && this.quietState() === "silent", single: ids.length === 1 && !extra.avatars?.length });
+    this.emit(msg, channelId, type, ids[0], { names: ids.length ? this.formatNames(ids) : "", tip: ids.map((id) => this.userName(id)).join(", "), avatars: ids, ...extra, sound, silent: !extra.vip && this.quietState() === "silent", single: ids.length === 1 && !extra.avatars?.length });
   }
 
   /** A notice that is not about a voice channel (absence, summary): same filters, no Join button. */
-  notify(msg, { uid = null, title, sound = "", action = null } = {}) {
+  notify(msg, { uid = null, title, sound = "", action = null, glyph = "bell" } = {}) {
     if (this.cfg.skipDnd && this.isDnd()) return;
     const quiet = this.quietState();
     if (quiet === "mute") return;
-    this.emit(msg, null, "info", uid, { title, sound, silent: quiet === "silent", noJoin: true, action, single: !!uid });
+    this.emit(msg, null, "info", uid, { title, sound, icon: glyph, silent: quiet === "silent", noJoin: true, action, single: !!uid });
   }
 
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
@@ -3449,52 +3495,50 @@ module.exports = class VoiceRadar {
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     const msg = this.describe("join", me?.globalName || me?.username || "VoiceRadar", channel?.name ?? "test", guild?.name, false);
-    this.emit(msg, channelId, "join", me?.id, { single: true });
+    this.emit(msg, channelId, "join", me?.id, { single: true, names: me?.globalName || me?.username || "VoiceRadar" });
   }
 
   // ───────────────────────── notifications ─────────────────────────
 
   showToast(msg, channelId, type, firstUid, extra = {}) {
     this.syncAccentInk();
-    // one avatar normally, a small overlapping stack for a squad
+    // every alert has the same four parts: a 44px lead, what happened, who, where; then its buttons on one row
+    const t = this.t.bind(this);
     const avatarOf = (uid) => {
-      try {
-        const url = this.UserStore.getUser(uid)?.getAvatarURL?.(undefined, 64, false);
-        return url ? h("img", { src: url }) : null;
-      } catch { return null; }
+      let url = null;
+      try { url = this.UserStore.getUser(uid)?.getAvatarURL?.(undefined, 64, false); } catch {}
+      return url ? h("img", { class: "pc-avatar", src: url, alt: "" }) : h("div", { class: "pc-avatar pc-initial", textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
     };
-    const many = (extra.avatars ?? []).slice(0, 4).map(avatarOf).filter(Boolean);
-    const avatar = many.length > 1 ? h("div", { class: "pc-stack" }, many) : (many[0] ?? avatarOf(firstUid));
+    const people = extra.avatars?.length ? extra.avatars : firstUid ? [firstUid] : [];
+    const lead = !people.length ? h("div", { class: "pc-toast-lead" }, icon(extra.icon ?? "bell", 20))
+      : people.length === 1 ? h("div", { class: "pc-toast-lead" }, avatarOf(people[0]))
+      : h("div", { class: `pc-toast-lead many${people.length === 2 ? " two" : ""}` }, people.slice(0, people.length > 4 ? 3 : 4).map(avatarOf),
+        people.length > 4 ? h("div", { class: "pc-avatar rest", textContent: `+${Math.min(99, people.length - 3)}` }) : null);
 
     let timer = null;
     const dismiss = () => { clearTimeout(timer); toast.remove(); };
-    const close = h("button", { class: "pc-toast-x", title: this.t("toast.close"), "aria-label": this.t("toast.close"), onclick: dismiss }, icon("x", 14));
-    // a message button for alerts about one person (not a squad, not the summary)
-    const msgBtn = firstUid && extra.single
-      ? h("button", { class: "pc-btn ghost sm", textContent: this.t("msg.open"), title: this.t("msg.tip"), onclick: () => { this.openDM(firstUid); dismiss(); } }) : null;
-    const actions = extra.action ? h("div", { class: "pc-toast-actions" },
-      h("button", { class: "pc-btn sm", textContent: extra.action.label, onclick: () => { extra.action.run(); dismiss(); } }))
-      : extra.noJoin ? (msgBtn ? h("div", { class: "pc-toast-actions" }, msgBtn) : null) : h("div", { class: "pc-toast-actions" },
-      // the toast body is deliberately not clickable: joining requires an explicit click on this button
-      h("button", {
-        class: "pc-btn sm",
-        textContent: this.t("toast.join"),
-        onclick: () => { this.joinChannel(channelId, true); dismiss(); },
-      }),
-      h("button", {
-        class: "pc-btn ghost sm",
-        textContent: this.t("toast.joinMuted"),
-        onclick: () => { this.joinChannel(channelId, true, true); dismiss(); },
-      }),
-      msgBtn);
-    const toast = h("div", { class: `pc-toast ${type}`, role: "status" },
-      avatar,
+    const button = (cls, key, run, tip) => h("button", { class: `pc-btn ${cls}sm`, textContent: t(key), title: tip ?? "", onclick: () => { run(); dismiss(); } });
+    const channel = channelId ? this.ChannelStore?.getChannel(channelId) : null, guild = channel?.guild_id ? this.GuildStore?.getGuild(channel.guild_id) : null;
+    // the toast body is deliberately not clickable: joining requires an explicit click on a button
+    const canJoin = channelId && !extra.noJoin && type !== "leave" && this.SelectedChannelStore?.getVoiceChannelId?.() !== channelId;
+    const actions = [
+      extra.action ? h("button", { class: "pc-btn sm", textContent: extra.action.label, onclick: () => { extra.action.run(); dismiss(); } }) : null,
+      canJoin ? button("", "toast.join", () => this.joinChannel(channelId, true)) : null,
+      canJoin ? button("ghost ", "toast.joinMuted", () => this.joinChannel(channelId, true, true)) : null,
+      // a message button for alerts about one person (not a squad, not the summary)
+      firstUid && extra.single ? button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip")) : null].filter(Boolean);
+    const { n, max } = channelId ? this.seats(channelId) : { n: 0, max: 0 };
+    const where = [extra.place || (channel?.name !== extra.names && channel?.name), extra.place ? "" : guild?.name, max ? `${n}/${max}` : n > 1 ? t("live.count", { n }) : ""].filter(Boolean).join(" · ");
+    const toast = h("div", { class: `pc-toast ${type}`, role: "status", onkeydown: (e) => { if (e.key === "Escape") { e.stopPropagation(); dismiss(); } } },
+      lead,
       h("div", { class: "pc-toast-body" },
-        h("div", { class: "pc-toast-title" }, `${extra.vip ? "★ " : ""}${extra.title ?? "VoiceRadar"}`,
-          extra.unusual ? h("span", { class: "pc-badge warn", textContent: this.t("badge.unusual"), title: this.t("badge.unusualTip") }) : null),
-        h("div", { class: "pc-toast-msg", textContent: msg }),
-        actions),
-      close);
+        h("div", { class: "pc-toast-title" }, h("i"), extra.vip ? icon("star", 12) : null, h("span", { textContent: extra.title ?? t(`toast.k.${type}`), title: extra.title ?? "" }),
+          extra.figure ? h("b", { textContent: extra.figure }) : null,
+          extra.unusual ? h("span", { class: "pc-badge warn", textContent: t("badge.unusual"), title: t("badge.unusualTip") }) : null),
+        h("div", { class: "pc-toast-msg", textContent: extra.names || msg, title: extra.tip ?? "" }),
+        channelId && where ? h("div", { class: "pc-toast-where", textContent: where, title: where }) : null),
+      h("button", { class: "pc-toast-x", title: t("toast.close"), "aria-label": t("toast.close"), onclick: dismiss }, icon("x", 16)),
+      actions.length ? h("div", { class: "pc-toast-actions" }, actions) : null);
     if (extra.color) toast.style.setProperty("--tc", extra.color);
     this.toastHost.className = `pc-toasts ${TOAST_POS.includes(this.cfg.toastPos) ? this.cfg.toastPos : "br"}`;
     this.toastHost.append(toast);
@@ -4998,9 +5042,41 @@ module.exports = class VoiceRadar {
 
     /** Redraw a block without stealing the keyboard position. */
     const keepFocus = (host, draw) => {
-      const all = () => [...host.querySelectorAll("button,input,[role=button]")], at = host.contains(document.activeElement) ? all().indexOf(document.activeElement) : -1;
+      const all = () => [...host.querySelectorAll("button,input,[role=button]")], held = document.activeElement, at = host.contains(held) ? all().indexOf(held) : -1;
       draw();
-      if (at >= 0) all()[at]?.focus();
+      if (at >= 0) (held.isConnected ? held : all()[at])?.focus({ preventScroll: true }); // a kept element (the search of a people list) first
+    };
+    /** Everyone in a channel as a compact grid, followed people first. Kept per place, so a live redraw loses neither the search nor the scroll. */
+    const rosters = new Map(), ROSTER_PAGE = 60;
+    const roster = (key, everyone, hidden = everyone) => {
+      let box = rosters.get(key);
+      if (!box) {
+        ui[key] ??= "";
+        const list = h("div", { class: "pc-roster-list" });
+        box = { list, cap: ROSTER_PAGE, state: "", el: h("div", { class: "pc-roster" }, list), find: filterBox(key, () => { box.cap = ROSTER_PAGE; list.scrollTop = 0; box.draw(); }, "list.searchShort") };
+        rosters.set(key, box);
+      }
+      box.draw = () => {
+        const q = ui[key].trim().toLowerCase(), name = (u) => this.userName(u);
+        const wanted = (q ? everyone.filter((u) => u === q || name(u).toLowerCase().includes(q) || this.UserStore?.getUser(u)?.username?.toLowerCase().includes(q)) : hidden)
+          .map((u) => [u, name(u), this.isTracked(u) ? 0 : 1]).sort((a, b) => a[2] - b[2] || a[1].localeCompare(b[1], undefined, { numeric: true }));
+        if (everyone.length > 12 || q) { if (box.find.parentNode !== box.el) box.el.prepend(box.find); } else box.find.remove();
+        const state = JSON.stringify([wanted, box.cap, q, this.lang()]);
+        if (state === box.state) return;
+        box.state = state;
+        const count = [0, 0], nodes = [], top = box.list.scrollTop;
+        for (const w of wanted) count[w[2]]++;
+        wanted.slice(0, box.cap).forEach(([u, label, kind], i, a) => {
+          if (count[0] && count[1] && kind !== a[i - 1]?.[2]) nodes.push(h("div", { class: "pc-roster-h", textContent: t(kind ? "live.rest" : "live.followed") }));
+          nodes.push(personBtn(u, [avatarEl(u, "pc-avatar", 28), h("span", { textContent: label })], "pc-who"));
+        });
+        if (!wanted.length) nodes.push(h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui[key].trim() }) }));
+        if (wanted.length > box.cap) nodes.push(h("div", { class: "pc-more" }, btn(t("list.showMore", { n: Math.min(ROSTER_PAGE, wanted.length - box.cap) }), "ghost sm", () => { box.cap += ROSTER_PAGE; box.draw(); })));
+        box.list.replaceChildren(...nodes);
+        box.list.scrollTop = top;
+      };
+      box.draw();
+      return box.el;
     };
     // ── live: the radar, who is in voice, who is expected, what was missed ──
     const liveHost = h("div", { class: "pc-live" });
@@ -5015,9 +5091,10 @@ module.exports = class VoiceRadar {
       blipKey = key;
       const SIZE = 304, RINGS = [[56, 8], [98, 12], [136, 16]]; // radius in px, places on the ring
       const place = (list, ring, make) => {
-        const [rad, cap] = RINGS[ring], shown = list.slice(0, cap);
+        const [rad, cap] = RINGS[ring], over = list.length > cap, rest = over ? list.slice(cap - 1) : [];
+        const shown = over ? [...list.slice(0, cap - 1), null] : list; // the last place says how many do not fit
         return shown.map((x, i) => {
-          const a = ((i / shown.length) * 360 - 90 + ring * 40) * (Math.PI / 180), el = make(x);
+          const a = ((i / shown.length) * 360 - 90 + ring * 40) * (Math.PI / 180), el = x ? make(x) : h("div", { class: "pc-blip rest", textContent: `+${rest.length}`, title: rest.map((o) => this.userName(o.uid ?? o)).join(", ") });
           el.style.left = `${SIZE / 2 + rad * Math.cos(a)}px`; el.style.top = `${SIZE / 2 + rad * Math.sin(a)}px`;
           return el;
         });
@@ -5041,7 +5118,8 @@ module.exports = class VoiceRadar {
       const mine = this.current.get(this.UserStore?.getCurrentUser()?.id) === cid;
       const n = Math.max(voiceCount(cid), uids.length), since = Math.min(...uids.map((u) => this.voiceSince.get(u)).filter(Boolean));
       const ch = this.ChannelStore?.getChannel(cid), g = ch?.guild_id ? this.GuildStore?.getGuild(ch.guild_id) : null;
-      const others = n - uids.length, seats = this.seats(cid), waiting = this.roomWatch.has(cid);
+      const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}), everyone = [...new Set([...uids, ...inside])], hidden = everyone.filter((u) => !uids.slice(0, 6).includes(u));
+      const open = ui.lvOpen === cid && hidden.length > 0, seats = this.seats(cid), waiting = this.roomWatch.has(cid);
       return h("div", { class: "pc-chan" },
         h("div", { class: "pc-chan-top" }, channelEl(cid, 42),
           h("div", { class: "pc-li-main" },
@@ -5050,8 +5128,9 @@ module.exports = class VoiceRadar {
           mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") }) : h("div", { class: "pc-li-act" }, btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)))),
         seats.full && !mine ? h("div", { class: "pc-sub" }, h("span", { class: "pc-badge warn", textContent: t("room.full") }), chip(waiting ? t("room.on") : t("room.notify"), waiting, () => { this.toggleRoom(cid); renderLive(); })) : null,
         h("div", { class: "pc-chan-who" }, uids.slice(0, 6).map((u) => personBtn(u, [avatarEl(u, "pc-avatar", 26), h("span", { textContent: this.userName(u) })], "pc-who")),
-          uids.length > 6 ? h("span", { class: "pc-desc", textContent: `+${uids.length - 6}` }) : null,
-          others > 0 ? h("span", { class: "pc-desc", textContent: others === 1 ? t("live.otherOne") : t("live.others", { n: others }) }) : null));
+          hidden.length ? h("button", { class: "pc-av-btn pc-who more", title: t("live.whoTip"), "aria-expanded": String(open), onclick: () => { ui.lvOpen = open ? null : cid; keepFocus(liveHost, renderLive); if (!open) this.resolveUsers(hidden, () => { if (liveHost.isConnected) keepFocus(liveHost, renderLive); }); } },
+            h("span", { class: "pc-who-stack" }, hidden.slice(0, 3).map((u) => avatarEl(u, "pc-avatar", 28))), h("span", { textContent: hidden.length === 1 ? t("live.otherOne") : t("live.others", { n: hidden.length }) }), icon("chev", 12)) : null),
+        open ? roster(`lvq|${cid}`, everyone, hidden) : null);
     };
     /** One column per hour: each person stands once, at the hour they usually arrive. */
     const timeline = (coming) => {
@@ -5087,6 +5166,7 @@ module.exports = class VoiceRadar {
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
           h("div", { class: "pc-hrow-acts" }, still ? btn(t("toast.join"), "ghost sm", () => this.joinChannel(m.cid, true)) : null, m.ids.length === 1 ? msgBtn(m.uid) : h("span", { class: "pc-iconph" })));
       };
+      const kept = rosters.get(`lvq|${ui.lvOpen}`), scrolled = kept?.list.scrollTop ?? 0; // taken off the page, a list goes back to its top
       liveHost.replaceChildren(
         h("div", { class: "pc-live-top" }, radar(tracked, coming),
           h("div", { class: "pc-live-side" },
@@ -5099,6 +5179,7 @@ module.exports = class VoiceRadar {
           h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, missShown.map(missRow))),
           missed.length > 4 ? h("div", { class: "pc-more" }, btn(ui.msAll ? t("list.showLess") : t("list.showAll", { n: missed.length }), "ghost sm", () => { ui.msAll = !ui.msAll; renderLive(); })) : null)] : []),
         sect(t("live.next"), 0, h("div", { class: "pc-desc", textContent: coming.length ? t("live.nextDesc") : [...this.trackedIds].some((u) => (this.habits.users[u]?.total ?? 0) >= HABIT_MIN_JOINS) ? t("live.nextEmpty") : t("live.nextNone", { n: HABIT_MIN_JOINS }) }), coming.length ? h("div", { class: "pc-chart" }, timeline(coming)) : null));
+      if (kept?.el.isConnected) kept.list.scrollTop = scrolled;
       this.resolveUsers([...this.trackedIds, ...missed.map((m) => m.uid)], () => { if (liveHost.isConnected) renderLive(); });
     };
 
@@ -5187,7 +5268,7 @@ module.exports = class VoiceRadar {
       }
       const events = this.history.filter((e) => e.cid === cid && !e.squad && (e.type === "join" || e.type === "leave")).slice(0, 8);
       return [...head,
-        inside.length ? sect(t("live.title"), inside.length, people(inside.slice(0, 20))) : null,
+        inside.length ? sect(t("live.title"), inside.length, roster(`shq|${cid}`, inside)) : null,
         h("div", { class: "pc-kpis two" }, kpiOf(String(o?.join ?? 0), t("stats.joins")), kpiOf(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time"))),
         events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => this.userName(e.uid, e.name))) : null];
     };
