@@ -10,7 +10,7 @@ The **Activity** tab has four views: *Overview*, *Trends*, *Habits* and *History
 - **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration* (switch at the top right).
 - Click a person to see what the ranking does not show. Under *Most active people*: share of all joins, time in voice, average session, favourite channel (from the stored history) and last seen. Under *Time with you*: the share of their voice time and of your shared time, the average shared session and the channel where you meet most (these two are counted from version 0.25.0 on). *See habits* opens their card in the Habits view and *Message* opens your conversation with them.
 - **Time with you**: how long each person spent in voice while you were in the same channel, in two columns read top to bottom.
-- **Reset** starts the counting again from today.
+- **Reset** starts the counting again from today (it asks for a second click).
 
 ![A person opened in each ranking](../screenshots/voiceradar-activity-person.png)
 
@@ -38,7 +38,7 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 
 VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
 
-- **Now and soon** shows who is in voice right now (where, and for how long) with a **Join** button, then who is expected in the next two hours with a message icon.
+- Who is in voice now and who is expected soon is in the [Live](live.md) tab.
 - **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
 - Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and, on click, a one-line summary ("Usually 19-22h, mostly Fri, Sat") with the **weekday × hour heatmap**.
 - Each card explains itself: open it to see why a time is expected (*Fri 21:00: present 5 weeks out of 7*).

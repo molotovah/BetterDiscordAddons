@@ -75,5 +75,16 @@
   inst.history = [ev(4, uids[2], chanList[0][0], "join"), ev(11, uids[4], chanList[2][0], "join"), ev(18, uids[3], chanList[2][0], "join"),
     ev(35, uids[6], chanList[1][0], "leave", 52 * 60e3), ev(52, uids[1], chanList[2][0], "join"), ev(74, uids[0], chanList[0][0], "join"),
     ev(130, uids[5], chanList[3][0], "leave", 95 * 60e3), ev(190, uids[6], chanList[1][0], "join"), ev(260, uids[3], chanList[2][0], "leave", 118 * 60e3)];
+  st.pairs = {};
+  [[1, 3, 19], [1, 4, 11], [1, 6, 5], [0, 2, 14], [0, 5, 8], [3, 4, 9]].forEach(([a, b, n]) => { st.pairs[[uids[a], uids[b]].sort().join("|")] = n; });
+  // people who arrive later tonight, for the outer ring and the timeline (the clock reads Thursday 21:30)
+  hab.users[uids[7]] = { name: users[uids[7]].globalName, since: Date.now() - 45 * 864e5, total: 11, slots: { "4-23": 5, "5-1": 6 }, last: {}, lastSeen: Date.now() - 30 * 3600e3, lastLeft: Date.now() - 29 * 3600e3 };
+  hab.users[uids[6]] = { name: users[uids[6]].globalName, since: Date.now() - 45 * 864e5, total: 12, slots: { "4-22": 5, "5-20": 7 }, last: {}, lastSeen: Date.now() - 40 * 60e3, lastLeft: Date.now() - 35 * 60e3 };
+  hab.users[uids[5]].slots = { "4-20": 6, "5-0": 3 };
+  cfg.squads.sqdemo2.members.push(uids[7]);
+  inst.missed = { recapAt: Date.now(), list: [
+    { ts: Date.now() - 11 * 60e3, uid: uids[4], ids: [uids[4]], cid: chanList[2][0], type: "join", msg: "Rook joined Raid Room (Sunday Raid)", reason: "focus" },
+    { ts: Date.now() - 35 * 60e3, uid: uids[6], ids: [uids[6]], cid: chanList[1][0], type: "leave", msg: "Tango left Game Night (Night Owls)", reason: "snooze" }] };
+  inst.trackedIds = null;
   inst.ui = undefined;
 })();

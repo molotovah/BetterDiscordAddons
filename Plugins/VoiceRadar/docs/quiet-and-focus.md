@@ -1,5 +1,11 @@
 # Quiet hours, focus and anti-spam
 
+## Pause and recap
+
+**Pause alerts**, at the top of the window, holds alerts back for 30 minutes, 1 hour, 3 hours or until 8:00. The same button resumes them. A right-click on the radar icon pauses for an hour, or resumes.
+
+While alerts are held back (pause, quiet hours, focus or Do Not Disturb), the line under the window title says why. What you miss is kept in *Live → Missed alerts*, and one **recap** notification sums it up when alerts come back. Turn the recap off in *Settings → Quiet & focus*. [Priority people](#priority-people) always get through.
+
 ## Anti-spam
 
 At the bottom of *Settings → Notifications*:

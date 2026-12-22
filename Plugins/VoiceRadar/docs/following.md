@@ -28,9 +28,9 @@ The lists also have their own **Search by name or ID** box: *Following*, *Habits
 
 ![The Following list filtered by "raid"](../screenshots/voiceradar-search.png)
 
-## The live strip
+## Who is in voice
 
-The green strip shows the followed voice channels where someone is connected right now, and the followed people who are in voice. Each line has **Join** and **Join muted** buttons.
+People in voice right now, with their Join buttons, are in the [Live](live.md) tab. Click an avatar in Following to open that person's card.
 
 ## A person
 

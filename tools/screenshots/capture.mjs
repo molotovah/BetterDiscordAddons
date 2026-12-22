@@ -31,6 +31,7 @@ const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "8
 
 // [file name, tab, ui state, rows to open, optional text typed in the add box, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
 const shots = [
+  ["voiceradar-live", "live", {}],
   ["voiceradar-following", "follow", { act: "overview", q: "", filter: "all" }],
   ["voiceradar-search", "follow", { q: "raid", filter: "all" }],
   ["voiceradar-add", "follow", { q: "", filter: "all" }, [], "mi"],
@@ -81,6 +82,18 @@ for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
   }
   console.log("wrote", `${name}.png`);
 }
+
+// the card of one person, over the Live tab
+await page.evaluate((u) => {
+  const i = window.__inst;
+  i.current = new Map(window.__voiceNow);
+  i.modal?.remove(); i.modal = null;
+  i.openSettingsModal("live");
+  i.openPerson(u);
+}, U(1));
+await page.waitForTimeout(400);
+await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-card.png"), animations: "disabled" });
+console.log("wrote voiceradar-card.png");
 
 // the weekly activity summary report, built from the invented statistics against an empty starting point
 await page.evaluate(() => {

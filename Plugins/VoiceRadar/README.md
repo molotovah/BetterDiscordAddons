@@ -4,14 +4,14 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.32.4-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.33.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
 
 [Overview](#-overview) · [Install](#-install) · [Highlights](#-highlights) · [📚 Guide](docs/README.md) · [FAQ](#-faq)
 
-![Following: live strip, squads, people and channels](screenshots/voiceradar-following.png)
+![Live: radar, active channels and missed alerts](screenshots/voiceradar-live.png)
 
 </div>
 
@@ -23,12 +23,13 @@ Follow a voice or stage channel, a friend, or a whole **squad**, and get an in-a
 as they connect or disconnect, with **Join** one click away. Then let it learn: VoiceRadar knows when your friends usually show up, tells
 you who is expected tonight and draws the rhythm of your week. Everything runs locally; nothing is sent anywhere.
 
+- 📡 **A real radar**: who is in voice in the centre, who is expected further out, and Join on every active channel.
 - 🎯 **Never miss the session**: toast with *Join* and *Join muted*, Windows notification, sound, a global Join shortcut.
 - 👥 **Squads**: one alert when enough friends are together, shareable with a code.
 - 🧠 **Habits and forecasts**: *"Likely today around 21:00"*, *"later than usual"*, best times to find people.
 - 📊 **Insights**: weekly rhythm map, trends by day, week or month with green and red changes, history grouped by day.
 - ⚡ **One click everywhere**: Join and Message buttons wherever a person or a join appears.
-- 🌙 **Calm when you need it**: quiet hours, focus mode while gaming or in voice, priority people, anti-spam.
+- 🌙 **Calm when you need it**: one-click pause with a recap of what you missed, quiet hours, focus mode while gaming or in voice, priority people, anti-spam.
 
 > Formerly *PresenceChecker*. Your settings are migrated automatically; delete the old `PresenceChecker.plugin.js` from your plugins folder.
 
@@ -46,17 +47,20 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 | | |
 | --- | --- |
+| **Live**: a radar of who is in voice and who is expected, active channels with Join, missed alerts, the next 12 hours, and a **card for each person** | [Live](docs/live.md) |
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
-| **Filters and quiet**: per-channel user filters, quiet hours, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
+| **Filters and quiet**: per-channel user filters, a pause button, quiet hours, a recap of missed alerts, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
 | **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
-| **Quick actions**: Join, Join muted and Message in one click from alerts, the live strip, Habits and History | [Navigation](docs/navigation.md) |
+| **Quick actions**: Join, Join muted and Message in one click from alerts, Live, a person's card and History | [Navigation](docs/navigation.md) |
 | **Data**: backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
 
-| Search by name or ID | Activity |
+| **Live** | **A person's card** |
 | :---: | :---: |
+| ![Radar, active channels and missed alerts](screenshots/voiceradar-live.png) | ![State, figures, habits and company of one person](screenshots/voiceradar-card.png) |
+| **Search by name or ID** | **Activity** |
 | ![Following list filtered by "raid"](screenshots/voiceradar-search.png) | ![Statistics](screenshots/voiceradar-activity.png) |
 | **Squads**, shareable with a code | **Alerts** |
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |

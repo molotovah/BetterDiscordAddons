@@ -13,6 +13,8 @@ The toast never connects you by itself: you join only when you press the button.
 
 ![Toasts](../screenshots/voiceradar-toast.png)
 
+Toasts sit in the corner you choose (*Toast position*), four at most. A thin bar shows the time left; it stops while you point at the toast or reach it with the keyboard.
+
 ## Join and Join muted
 
 - **Join** connects you to the channel.
