@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-2.2.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.3.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -14,6 +14,7 @@
 ---
 
 - 🛡️ **OLED care**: static areas drift and dim, and the whole screen can go black when you leave. One level to pick: Off, Balanced or Maximum.
+- 📊 **Proof, not promises**: statistics show how long Discord's fixed areas were at full light, dimmed or black, next to what they would have been without the plugin.
 - ⚫ **See how black Discord is**: a dial estimates the share of pure black pixels in your window, on the page you are looking at.
 - 🌙 **Night comfort**: text brightness, warm text with less blue light, dimmed images and avatars.
 - 🌅 **Dark mode on autopilot**: by schedule, by the real sunrise and sunset of your city, or by your OS.
@@ -48,11 +49,23 @@ It lowers the risk, it does not remove it: also set a short *screen off* delay i
 
 **A first install starts with settings tuned for an OLED monitor**: Night mode in Midnight all the time, Balanced protection, softly warm text, accent from the server's icon. Change anything you like, or pick *Schedule* or *Sun* in *Day and night* to get a light theme by day. **An update never changes your options**, and values you edited at the top of `Eclipse.theme.css` are kept when you press *Update*.
 
+## 📊 Statistics
+
+Discord keeps the same icons, lists and buttons lit in the same place for hours, and your monitor cannot tell when you stop looking at it. The **Statistics** page shows what EclipseSwitch does about it:
+
+- **With and without**: hours the fixed areas spent at full light, compared with Discord alone.
+- **Last 14 days**: full light, dimmed and black screen time for each day.
+- **Black screens, pixel shifts, time in the pure black theme** and days protected.
+
+Only time with Discord on screen is counted: a hidden window or a sleeping PC adds nothing. These are times, not a measure of wear on your panel. Everything is measured and kept on your PC (90 days in detail, then totals), and one button resets it.
+
 ## 🖼️ Screenshots
 
 <div align="center">
 
 ![OLED care: the black dial, the protection level and its options](screenshots/eclipseswitch-oled.png)
+
+![Statistics: light on the fixed areas with and without EclipseSwitch, day by day](screenshots/eclipseswitch-stats.png)
 
 | Title bar menu | Day and night |
 | :---: | :---: |
@@ -61,6 +74,8 @@ It lowers the risk, it does not remove it: also set a short *screen off* delay i
 | Look | General |
 | :---: | :---: |
 | ![Accent, density and panels](screenshots/eclipseswitch-look.png) | ![Language, button, shortcut and theme](screenshots/eclipseswitch-general.png) |
+
+<sub>The figures in these pictures are invented.</sub>
 
 </div>
 

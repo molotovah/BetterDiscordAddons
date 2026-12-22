@@ -48,7 +48,7 @@
 ### 🌗 EclipseSwitch
 **OLED care and day/night on autopilot.** By schedule, real sunset of your city or your OS.
 - **New in 2.0:** black screen when you are away, one protection level to pick
-- A dial shows how much of Discord is pure black
+- **Statistics:** see how long your screen's fixed areas rested
 - The accent takes the colour of the open server's icon
 - *"Night · day at 07:00"*: always know what comes next
 - Night while in voice or in game
@@ -73,7 +73,7 @@
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.2.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.3.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.34.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 

@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.2.0
+ * @version 2.3.0
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -142,6 +142,57 @@ const I18N = {
     "layout.title": "Panels",
     "layout.islands": "Floating",
     "layout.flat": "Edge to edge",
+    "tab.stats": "Statistics",
+    "tab.support": "Support",
+    "tab.about": "About",
+    "stats.title": "Your fixed areas rested {pct}% of the time",
+    "stats.desc": "That is {rest} dimmed or black, out of {total} of Discord on screen since {date}.",
+    "stats.empty": "Your statistics start now",
+    "stats.emptyDesc": "Keep Discord open: the first figures appear here after a few minutes.",
+    "stats.off": "Protection is off",
+    "stats.offDesc": "Icons, lists and title bar stay at full light all the time.",
+    "stats.on": "Turn protection on",
+    "stats.compare": "Light on the fixed areas",
+    "stats.without": "Without EclipseSwitch",
+    "stats.with": "With EclipseSwitch",
+    "stats.full": "Full light",
+    "stats.dim": "Dimmed",
+    "stats.black": "Black screen",
+    "stats.days": "Last 14 days",
+    "stats.day": "{date}: {full} at full light, {dim} dimmed, {black} black",
+    "stats.hint": "Point at a day for its details.",
+    "stats.blackouts": "Black screens",
+    "stats.shifts": "Pixel shifts",
+    "stats.night": "In pure black theme",
+    "stats.protected": "Days protected",
+    "stats.why": "Why an OLED screen needs this",
+    "why.1": "Discord never moves",
+    "why.1d": "The same icons, lists and buttons stay lit in the same place for hours. On OLED each pixel wears with the light it gives, so these areas can leave a mark.",
+    "why.2": "Your monitor cannot tell when you look away",
+    "why.2d": "EclipseSwitch knows: it dims Discord when you use another window, and turns it black when you leave.",
+    "why.3": "It lowers the risk, it does not remove it",
+    "why.3d": "Keep your monitor's own protections on as well.",
+    "stats.local": "Measured and kept on this PC only.",
+    "stats.reset": "Reset",
+    "stats.sure": "Click again to confirm",
+    "stats.today": "Today, fixed areas rested {rest} out of {total}.",
+    "sup.title": "EclipseSwitch is free, made by one person",
+    "sup.impact": "Your screen's fixed areas have already rested {rest} thanks to it.",
+    "sup.desc": "Discord changes often and each change can break the protection. A donation pays for the time spent keeping it working and adding features. Every bit helps and is never expected.",
+    "sup.patreon": "Support on Patreon",
+    "sup.paypal": "Donate with PayPal",
+    "sup.free": "No feature is locked behind a donation.",
+    "about.version": "Version {version} by molotovah",
+    "about.news": "What's new",
+    "about.older": "Older versions",
+    "cred.title": "Credits and license",
+    "cred.author": "Created and maintained by molotovah",
+    "cred.bd": "Built for BetterDiscord, thanks to its developers and community. City search by open-meteo.com.",
+    "cred.source": "Source code and guide",
+    "cred.bug": "Report a problem",
+    "lic.title": "All rights reserved",
+    "lic.desc": "Free for personal, non-commercial use. Copying or reusing the code needs the author's written permission.",
+    "lic.full": "Read the license",
   },
   fr: {
     "lang.label": "Langue",
@@ -272,6 +323,57 @@ const I18N = {
     "layout.title": "Panneaux",
     "layout.islands": "Flottants",
     "layout.flat": "Bord à bord",
+    "tab.stats": "Statistiques",
+    "tab.support": "Soutenir",
+    "tab.about": "À propos",
+    "stats.title": "Tes zones fixes se sont reposées {pct} % du temps",
+    "stats.desc": "Soit {rest} atténuées ou en noir, sur {total} de Discord à l'écran depuis le {date}.",
+    "stats.empty": "Tes statistiques commencent maintenant",
+    "stats.emptyDesc": "Garde Discord ouvert : les premiers chiffres apparaissent ici après quelques minutes.",
+    "stats.off": "La protection est désactivée",
+    "stats.offDesc": "Icônes, listes et barre de titre restent en pleine lumière en permanence.",
+    "stats.on": "Activer la protection",
+    "stats.compare": "Lumière sur les zones fixes",
+    "stats.without": "Sans EclipseSwitch",
+    "stats.with": "Avec EclipseSwitch",
+    "stats.full": "Pleine lumière",
+    "stats.dim": "Atténué",
+    "stats.black": "Écran noir",
+    "stats.days": "14 derniers jours",
+    "stats.day": "{date} : {full} en pleine lumière, {dim} atténué, {black} en noir",
+    "stats.hint": "Pointe un jour pour voir son détail.",
+    "stats.blackouts": "Écrans noirs",
+    "stats.shifts": "Décalages de pixels",
+    "stats.night": "En thème noir pur",
+    "stats.protected": "Jours protégés",
+    "stats.why": "Pourquoi un écran OLED en a besoin",
+    "why.1": "Discord ne bouge jamais",
+    "why.1d": "Les mêmes icônes, listes et boutons restent allumés au même endroit pendant des heures. Sur OLED, chaque pixel s'use avec la lumière qu'il produit : ces zones peuvent laisser une marque.",
+    "why.2": "Ton moniteur ne sait pas quand tu ne regardes plus Discord",
+    "why.2d": "EclipseSwitch le sait : il atténue Discord quand tu utilises une autre fenêtre, et l'éteint quand tu t'absentes.",
+    "why.3": "Il réduit le risque, il ne le supprime pas",
+    "why.3d": "Garde aussi les protections de ton moniteur activées.",
+    "stats.local": "Mesuré et gardé sur ce PC uniquement.",
+    "stats.reset": "Réinitialiser",
+    "stats.sure": "Clique encore pour confirmer",
+    "stats.today": "Aujourd'hui, zones fixes au repos {rest} sur {total}.",
+    "sup.title": "EclipseSwitch est gratuit, fait par une seule personne",
+    "sup.impact": "Grâce à lui, les zones fixes de ton écran se sont déjà reposées {rest}.",
+    "sup.desc": "Discord change souvent et chaque changement peut casser la protection. Un don finance le temps passé à la maintenir et à l'améliorer. Chaque geste aide et n'est jamais attendu.",
+    "sup.patreon": "Soutenir sur Patreon",
+    "sup.paypal": "Donner avec PayPal",
+    "sup.free": "Aucune fonction n'est réservée aux donateurs.",
+    "about.version": "Version {version} par molotovah",
+    "about.news": "Nouveautés",
+    "about.older": "Versions précédentes",
+    "cred.title": "Crédits et licence",
+    "cred.author": "Créé et maintenu par molotovah",
+    "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à sa communauté. Recherche de villes par open-meteo.com.",
+    "cred.source": "Code source et guide",
+    "cred.bug": "Signaler un problème",
+    "lic.title": "Tous droits réservés",
+    "lic.desc": "Gratuit pour un usage personnel et non commercial. Copier ou réutiliser le code demande l'accord écrit de l'auteur.",
+    "lic.full": "Lire la licence",
   },
 };
 
@@ -279,6 +381,46 @@ const SHIFT_MS = 4 * 60 * 1000;
 const SHIFT_STEPS = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]];
 const BLUR_DELAY = 10000; // another window has the focus: wait this long before dimming
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel"];
+const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
+const PATREON_URL = "https://www.patreon.com/molotovah";
+const PAYPAL_URL = "https://paypal.me/molotovah";
+
+// Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed)
+const CHANGELOG = [
+  { v: "2.3.0", d: "2026-12-22", c: [
+    ["n", "Statistics: how long the fixed areas of Discord rested, day by day, compared with Discord alone", "Statistiques : combien de temps les zones fixes de Discord se sont reposées, jour par jour, comparé à Discord seul"],
+    ["n", "Support and About pages, with these release notes", "Pages Soutenir et À propos, avec ces notes de version"]] },
+  { v: "2.2.0", d: "2026-12-22", c: [
+    ["n", "On a first install, offers to download and install the Eclipse theme", "À la première installation, propose de télécharger et d'installer le thème Eclipse"],
+    ["f", "The install banner was cut off", "Le bandeau d'installation était coupé"]] },
+  { v: "2.1.0", d: "2026-12-22", c: [
+    ["n", "A first install starts with settings made for an OLED monitor", "Une première installation démarre avec des réglages pensés pour un moniteur OLED"],
+    ["i", "Updates always keep your options and the values you edited in the theme", "Les mises à jour gardent toujours tes options et les valeurs modifiées dans le thème"]] },
+  { v: "2.0.1", d: "2026-12-22", c: [
+    ["f", "The accent colour and the pixel drift no longer disappear when Discord changes theme", "La couleur d'accent et le décalage des pixels ne disparaissent plus quand Discord change de thème"]] },
+  { v: "2.0.0", d: "2026-12-22", c: [
+    ["n", "OLED care page: protection levels and an estimate of the pure black share", "Page Soin OLED : niveaux de protection et estimation de la part de noir pur"],
+    ["n", "Black screen when you are away, or with Ctrl+Alt+B", "Écran noir en ton absence, ou avec Ctrl+Alt+B"],
+    ["n", "Night comfort: text brightness, warm text, dimmed images", "Confort de nuit : luminosité du texte, texte chaud, images atténuées"],
+    ["i", "Redesigned menu and options window", "Menu et fenêtre d'options repensés"]] },
+  { v: "1.7.0", d: "2026-12-20", c: [
+    ["n", "The accent can follow the colour of the open server's icon", "L'accent peut suivre la couleur de l'icône du serveur ouvert"]] },
+  { v: "1.6.0", d: "2026-12-20", c: [
+    ["n", "The status shows when the next switch happens", "L'état indique quand aura lieu la prochaine bascule"]] },
+  { v: "1.4.0", d: "2026-12-17", c: [
+    ["n", "Mode menu on the title bar button", "Menu des modes sur le bouton de la barre de titre"]] },
+  { v: "1.3.0", d: "2026-12-17", c: [
+    ["n", "Burn-in protection, look options, city search", "Protection anti-burn-in, options d'apparence, recherche de ville"]] },
+];
+const STATS_DAYS = 90; // days kept one by one; older ones only stay in the totals
+const NO_TIME = { full: 0, dim: 0, black: 0, night: 0, shifts: 0, blackouts: 0 };
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Seconds as "45 min", "3 h 05" or "120 h". */
+const span = (sec) => {
+  const m = Math.round(sec / 60);
+  return m < 60 ? `${m} min` : m < 6000 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${Math.round(m / 60)} h`;
+};
+
 // one-click protection levels: each one is only a set of the options below it
 const PRESETS = {
   off: { burnin: false, restBlur: false, blackout: 0, mediaDim: false },
@@ -493,7 +635,7 @@ const CSS = `
 .es-btn:focus-visible,.es-modes button:focus-visible,.es-nav button:focus-visible,.es-seg button:focus-visible,.es-act:focus-visible,.es-dot:focus-visible,.es-modal-x:focus-visible{outline:2px solid var(--es-accent);outline-offset:1px}
 .es-switch input:focus-visible + span{outline:2px solid var(--es-accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.es-modes,.es-black{animation:none}}
-@media (max-width:720px){.es-wrap{grid-template-columns:52px minmax(0,1fr)}.es-nav button{padding:0;justify-content:center}.es-nav span{display:none}.es-row{flex-wrap:wrap}}
+@media (max-width:720px){.es-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.es-wrap{grid-template-columns:52px minmax(0,1fr)}.es-nav button{padding:0;justify-content:center}.es-nav span{display:none}.es-row{flex-wrap:wrap}}
 .es-chip{font-size:12px;font-weight:600;color:var(--es-sub);border:1px solid var(--es-edge);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .es-sect{display:flex;flex-direction:column;gap:10px}
 .es-card-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--es-muted)}
@@ -520,6 +662,47 @@ const CSS = `
 .es-seg button{border:0;background:transparent;color:var(--es-muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
 .es-seg button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--es-accent) 60%,transparent)}
 .es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
+:root{--es-lit:#c98500;--es-dim:#7a6bf0}
+.theme-light{--es-lit:#b87500;--es-dim:#5846e8}
+.es-nav .es-nav-sup{margin-top:auto;color:var(--es-text)}
+.es-nav-sup svg{color:#e0567f}
+.es-pad{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.es-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--es-muted)}
+.es-cmp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;font-size:13px;color:var(--es-text)}
+.es-cmp b{font-variant-numeric:tabular-nums;color:var(--es-strong);text-align:right}
+.es-bar{display:flex;gap:2px;height:14px}
+.es-bar i,.es-day i{display:block;border-radius:3px;min-width:2px;min-height:2px;box-sizing:border-box}
+.es-i-full{background:var(--es-lit)}
+.es-i-dim{background:var(--es-dim)}
+.es-i-black{background:#000;border:1px solid var(--es-muted)}
+.es-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--es-muted)}
+.es-legend span{display:flex;align-items:center;gap:6px}
+.es-legend i{width:10px;height:10px;border-radius:3px;box-sizing:border-box}
+.es-legend b{color:var(--es-text)}
+.es-days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+.es-day{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;border:0;border-radius:6px;background:transparent;color:var(--es-muted);font-size:11px;font-variant-numeric:tabular-nums;cursor:default}
+.es-day:hover,.es-day:focus-visible{background:var(--es-hover);color:var(--es-strong);outline:none}
+.es-day span{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:16px;height:84px}
+.es-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.es-tile{padding:12px 14px;background:var(--es-card2);border:1px solid var(--es-edge);border-radius:12px;font-size:12px;color:var(--es-muted)}
+.es-tile b{display:block;font-size:18px;color:var(--es-strong);white-space:nowrap}
+.es-support{display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 32px;text-align:center}
+.es-support > svg,.es-support > span svg{width:40px;height:40px;color:#e0567f}
+.es-support .es-desc{font-size:13px;max-width:440px;line-height:1.5}
+.es-support .es-sw{margin-top:6px;flex-wrap:wrap;justify-content:center}
+.es-impact{font-size:14px;font-weight:500;color:var(--es-strong)}
+a.es-act{display:inline-block;text-decoration:none}
+.es-act.big{padding:10px 18px;font-size:14px;border-radius:9px}
+.es-act.danger{background:#d83c3e;color:#fff}
+.es-about{display:flex;align-items:center;gap:14px}
+.es-about svg{width:44px;height:44px;color:var(--es-accent)}
+.es-ver{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-top:1px solid var(--es-border);font-size:13px;color:var(--es-text)}
+.es-ver:first-child{border-top:0}
+.es-ver-h{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--es-muted)}
+.es-ver-h b{font-size:14px;color:var(--es-strong)}
+.es-ver ul{margin:0;padding:0 0 0 18px;list-style:disc;display:flex;flex-direction:column;gap:5px;line-height:1.4}
+.es-older summary{padding:11px 16px;cursor:pointer;font-size:13px;color:var(--es-muted);border-top:1px solid var(--es-border)}
+.es-older summary:hover{color:var(--es-text)}
 .es-page > *{flex:none}
 .es-act{white-space:nowrap;border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--es-accent);color:var(--es-ink)}
 .es-act.ghost{background:var(--es-hover);color:var(--es-text)}
@@ -546,6 +729,9 @@ const CSS = `
 `;
 
 const ICONS = {
+  stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.800A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg>',
+  about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>',
   oled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.500V6z"/><path d="M14.5 14.300a4 4 0 0 1-4.9-5.2 4 4 0 1 0 4.9 5.200z" fill="currentColor" stroke="none"/></svg>',
   look: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>',
   blackout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" fill="currentColor"/><path d="M8 20h8M12 16v4"/></svg>',
@@ -595,6 +781,7 @@ module.exports = class EclipseSwitch {
     this.unsaved = Object.keys(this.cfg).some((k) => !(k in (saved ?? {})));
     this.lastTarget = null; // last "day"/"night" we applied: we only act when it changes
     this.lastActivity = Date.now();
+    this.stats = { since: Date.now(), total: {}, days: {}, ...BdApi.Data.load("EclipseSwitch", "stats") };
     this.remoteVersion = null; // filled by "Check for updates"
   }
 
@@ -846,6 +1033,48 @@ module.exports = class EclipseSwitch {
     for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle", "data-eclipse-layout", "data-eclipse-text", "data-eclipse-warm", "data-eclipse-media"]) root.removeAttribute(a);
   }
 
+  // ── statistics: how long the fixed areas were at full light, dimmed or black while Discord was on screen ──
+
+  /** What the fixed areas look like now; null while Discord is not on screen (nothing is counted). */
+  lightNow() {
+    if (document.hidden) return null;
+    if (this.black) return "black";
+    const theme = this.themeInfo(); // the dimming rules are in the theme: without it nothing is dimmed
+    return theme.enabled && document.documentElement.hasAttribute("data-eclipse-idle") ? "dim" : "full";
+  }
+
+  /** Charge the time since the last call to the state we were in, then note the new state. Called at every change and every 30 s. */
+  mark() {
+    const now = Date.now(), sec = (now - (this.markedAt ?? now)) / 1000;
+    if (this.light && sec > 0 && sec < 120) { // a longer gap means the PC was asleep
+      this.count(this.light, sec);
+      if (this.pure) this.count("night", sec);
+    }
+    this.markedAt = now;
+    this.light = this.lightNow();
+    this.pure = document.documentElement.classList.contains("theme-midnight");
+  }
+
+  count(what, n = 1) {
+    const day = (this.stats.days[dayKey()] ??= { ...NO_TIME });
+    day[what] = (day[what] ?? 0) + n;
+    this.stats.total[what] = (this.stats.total[what] ?? 0) + n;
+    if (Date.now() - (this.statsSavedAt ??= Date.now()) > 300000) this.saveStats(); // one write every five minutes at most
+  }
+
+  saveStats() {
+    this.statsSavedAt = Date.now();
+    const keys = Object.keys(this.stats.days).sort();
+    for (const k of keys.slice(0, Math.max(0, keys.length - STATS_DAYS))) delete this.stats.days[k];
+    BdApi.Data.save("EclipseSwitch", "stats", this.stats);
+  }
+
+  /** Rest, total and percentage of a day or of the totals. */
+  restOf(x = {}) {
+    const v = { ...NO_TIME, ...x }, rest = v.dim + v.black, total = v.full + rest;
+    return { ...v, rest, total, pct: total ? Math.round((rest / total) * 100) : 0 };
+  }
+
   updateIdle() {
     const root = document.documentElement;
     const still = Date.now() - this.lastActivity;
@@ -853,6 +1082,7 @@ module.exports = class EclipseSwitch {
       || (this.cfg.restBlur && !document.hasFocus() && still >= BLUR_DELAY));
     if (idle) root.setAttribute("data-eclipse-idle", "");
     else root.removeAttribute("data-eclipse-idle");
+    this.mark();
   }
 
   // ── black screen: every pixel off while you are away, except a dim clock that never stays in one place ──
@@ -875,6 +1105,8 @@ module.exports = class EclipseSwitch {
     document.body.append(this.black);
     this.moveClock();
     // the hand that pressed the button is still moving: listen for the wake-up a moment later
+    this.mark();
+    this.count("blackouts");
     this.blackAC = new AbortController();
     const wake = (e) => { e.preventDefault(); e.stopImmediatePropagation(); this.wake(); }; // the key that wakes is not typed in Discord
     this.blackArm = setTimeout(() => {
@@ -892,6 +1124,7 @@ module.exports = class EclipseSwitch {
     this.black = null;
     this.lastActivity = Date.now();
     document.documentElement.removeAttribute("data-eclipse-idle");
+    this.mark();
   }
 
   /** Another random place for the clock, twice a minute. */
@@ -1029,10 +1262,15 @@ module.exports = class EclipseSwitch {
     this.sync(false, false);
     // one light timer: day/night boundaries, smart rules and the idle dimming
     // every 30 s is plenty for a schedule, idle dimming and a 4-minute pixel shift; a hidden window needs none of it
-    this.timer = setInterval(() => { this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); this.updateBlackout(); } }, 30000);
+    this.timer = setInterval(() => { this.mark(); this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); this.updateBlackout(); } }, 30000);
     this.onBlur = () => { if (!this.cfg.restBlur) return; clearTimeout(this.blurTimer); this.blurTimer = setTimeout(() => this.updateIdle(), BLUR_DELAY + 100); };
     this.onFocus = () => { clearTimeout(this.blurTimer); this.lastActivity = Date.now(); this.updateIdle(); };
     window.addEventListener("blur", this.onBlur);
+    this.onShow = () => this.mark();
+    this.onQuit = () => { this.mark(); this.saveStats(); };
+    document.addEventListener("visibilitychange", this.onShow);
+    window.addEventListener("beforeunload", this.onQuit);
+    this.mark();
     window.addEventListener("focus", this.onFocus);
     // in System mode, react immediately to the OS changing its colour scheme
     this.mql = window.matchMedia("(prefers-color-scheme: light)");
@@ -1059,6 +1297,7 @@ module.exports = class EclipseSwitch {
       this.activityAC?.abort();
       this.lastActivity = Date.now();
       document.documentElement.removeAttribute("data-eclipse-idle");
+      if (this.light !== "full") this.mark();
       this.rearm = setTimeout(() => this.armActivity(), 1000);
     };
     document.addEventListener("keydown", this.onKey, true);
@@ -1084,6 +1323,7 @@ module.exports = class EclipseSwitch {
     if (!this.cfg.burnin) { this.setVars({ "--eclipse-dx": null, "--eclipse-dy": null }); this.shiftStep = -1; return; }
     const step = Math.floor(Date.now() / SHIFT_MS) % SHIFT_STEPS.length;
     if (step === this.shiftStep) return;
+    if (this.shiftStep >= 0 && this.themeInfo().enabled) this.count("shifts");
     this.shiftStep = step;
     this.setVars({ "--eclipse-dx": `${SHIFT_STEPS[step][0]}px`, "--eclipse-dy": `${SHIFT_STEPS[step][1]}px` });
   }
@@ -1101,6 +1341,10 @@ module.exports = class EclipseSwitch {
     window.removeEventListener("focus", this.onFocus);
     clearTimeout(this.blurTimer);
     this.wake();
+    document.removeEventListener("visibilitychange", this.onShow);
+    window.removeEventListener("beforeunload", this.onQuit);
+    this.onQuit?.();
+    this.light = null;
     this.trackActivity(false);
     this.clearLook();
     if (this.modal) this.closeOptions();
@@ -1266,8 +1510,8 @@ module.exports = class EclipseSwitch {
     const guildName = this.store("GuildStore")?.getGuild?.(this.store("SelectedGuildStore")?.getGuildId?.())?.name;
     const accentDesc = !serverOn ? null : this.serverColor && guildName ? t("accent.serverOn", { name: guildName }) : t("accent.serverDesc");
 
-    const tabs = { oled: t("tab.oled"), daynight: t("tab.daynight"), look: t("tab.look"), general: t("tab.general") };
-    const tabIcons = { oled: "oled", daynight: "night", look: "look", general: "options" };
+    const tabs = { oled: t("tab.oled"), stats: t("tab.stats"), daynight: t("tab.daynight"), look: t("tab.look"), general: t("tab.general"), about: t("tab.about"), support: t("tab.support") };
+    const tabIcons = { oled: "oled", stats: "stats", daynight: "night", look: "look", general: "options", about: "about", support: "heart" };
     const tab = (this.tab in tabs) ? this.tab : "oled";
     const smart = ["auto", "sun", "system"].includes(cfg.mode);
     const themeOn = info.installed && info.enabled;
@@ -1278,18 +1522,104 @@ module.exports = class EclipseSwitch {
     const look = (key, after) => (v) => { cfg[key] = v; this.save(); this.applyLook(); after?.(); };
     // the dial: how much of Discord is switched off right now
     const hero = () => {
-      const day = this.isLightNow(), pct = day ? 0 : this.blackShare(), midnight = cfg.nightTheme === "midnight", len = 2 * Math.PI * 38;
-      const dial = h("div", { class: "es-dial" });
-      dial.innerHTML = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" stroke="var(--es-border)" stroke-width="4"/><circle cx="42" cy="42" r="38" stroke="var(--es-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(len * pct) / 100} ${len}" opacity="${pct ? 1 : 0}"/></svg><b>${pct}%</b>`;
-      return h("div", { class: "es-hero" }, dial, h("div", {},
+      const day = this.isLightNow(), pct = day ? 0 : this.blackShare(), midnight = cfg.nightTheme === "midnight";
+      return h("div", { class: "es-hero" }, dial(pct), h("div", {},
         h("div", { class: "es-hero-t", textContent: t("black.title", { pct }) }),
         h("div", { class: "es-desc", textContent: t(day ? "black.day" : midnight ? "black.desc" : "black.low") }),
-        !day && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null));
+        !day && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null,
+        today.rest >= 60 && h("div", { class: "es-desc", textContent: t("stats.today", { rest: span(today.rest), total: span(today.total) }) })));
     };
     const preset = Object.keys(PRESETS).find((p) => Object.entries(PRESETS[p]).every(([k, v]) => cfg[k] === v)) ?? "";
 
+    const goTo = (id) => { this.tab = id; root.lastChild.scrollTop = 0; rerender(); };
+    const link = (label, href, cls = "") => h("a", { class: `es-act ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
+    const dial = (pct) => {
+      const len = 2 * Math.PI * 38, box = h("div", { class: "es-dial" });
+      box.innerHTML = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" stroke="var(--es-border)" stroke-width="4"/><circle cx="42" cy="42" r="38" stroke="var(--es-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(len * pct) / 100} ${len}" opacity="${pct ? 1 : 0}"/></svg><b>${pct}%</b>`;
+      return box;
+    };
+    const lang = this.lang(), date = (d) => new Date(d).toLocaleDateString(lang, { day: "numeric", month: "short" });
+    this.mark();
+    const all = this.restOf(this.stats.total), today = this.restOf(this.stats.days[dayKey()]);
+    const kinds = ["full", "dim", "black"];
+
+    const statsPage = () => {
+      const off = !cfg.burnin && !(cfg.blackout > 0);
+      const turnOn = off && h("button", { class: "es-act", textContent: t("stats.on"), onclick: () => { Object.assign(cfg, PRESETS.balanced); this.save(); this.applyLook(); rerender(); } });
+      const started = all.total >= 120;
+      const head = h("div", { class: "es-hero" }, dial(all.pct), h("div", {},
+        h("div", { class: "es-hero-t", textContent: off ? t("stats.off") : started ? t("stats.title", { pct: all.pct }) : t("stats.empty") }),
+        h("div", { class: "es-desc", textContent: off ? t("stats.offDesc") : started ? t("stats.desc", { rest: span(all.rest), total: span(all.total), date: date(this.stats.since).replace(/\.$/, "") }) : t("stats.emptyDesc") }),
+        turnOn));
+      const bar = (parts) => h("div", { class: "es-bar", ariaHidden: "true" }, parts.filter(([, v]) => v > 0).map(([k, v]) => h("i", { class: `es-i-${k}`, style: `flex:${v} 0 0` })));
+      const why = card(t("stats.why"), ...["1", "2", "3"].map((n) => row(t(`why.${n}`), t(`why.${n}d`), null)));
+      if (!started) return [head, why];
+
+      const compare = card(t("stats.compare"), h("div", { class: "es-pad" },
+        h("div", { class: "es-cmp" },
+          h("span", { textContent: t("stats.without") }), bar([["full", all.total]]), h("b", { textContent: span(all.total) }),
+          h("span", { textContent: t("stats.with") }), bar(kinds.map((k) => [k, all[k]])), h("b", { textContent: span(all.full) })),
+        h("div", { class: "es-legend" }, kinds.map((k) => h("span", {}, h("i", { class: `es-i-${k}` }), t(`stats.${k}`), h("b", { textContent: span(all[k]) }))))));
+
+      const list = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return { d, ...this.restOf(this.stats.days[dayKey(d)]) }; });
+      const top = Math.max(...list.map((x) => x.total), 1);
+      const read = h("div", { class: "es-desc", ariaLive: "polite", textContent: t("stats.hint") });
+      const days = card(t("stats.days"), h("div", { class: "es-pad" },
+        h("div", { class: "es-days" }, list.map((x) => {
+          const text = t("stats.day", { date: date(x.d), full: span(x.full), dim: span(x.dim), black: span(x.black) });
+          const show = () => { read.textContent = text; };
+          return h("button", { class: "es-day", ariaLabel: text, onmouseenter: show, onfocus: show },
+            h("span", {}, ["black", "dim", "full"].filter((k) => x[k] > 0).map((k) => h("i", { class: `es-i-${k}`, style: `height:${(x[k] / top) * 80}px` }))), String(x.d.getDate()));
+        })), read));
+
+      const tile = (value, label) => h("div", { class: "es-tile" }, h("b", { textContent: value }), label);
+      const figures = h("div", { class: "es-tiles" },
+        tile(String(Object.values(this.stats.days).filter((x) => (x.dim ?? 0) + (x.black ?? 0) > 0).length), t("stats.protected")),
+        tile(String(all.blackouts), t("stats.blackouts")), tile(String(all.shifts), t("stats.shifts")), tile(span(all.night), t("stats.night")));
+
+      const reset = h("button", { class: "es-act ghost", textContent: t("stats.reset"), onclick: () => {
+        if (!reset.classList.contains("danger")) {
+          reset.className = "es-act danger"; reset.textContent = t("stats.sure");
+          setTimeout(() => { reset.className = "es-act ghost"; reset.textContent = t("stats.reset"); }, 5000);
+          return;
+        }
+        this.stats = { since: Date.now(), total: {}, days: {} };
+        this.saveStats();
+        rerender();
+      } });
+      return [head, compare, days, figures, why, h("div", { class: "es-head" }, t("stats.local"), reset)];
+    };
+
+    const supportPage = () => [h("div", { class: "es-card es-support" },
+      h("span", { innerHTML: ICONS.heart }),
+      h("div", { class: "es-hero-t", textContent: t("sup.title") }),
+      all.rest >= 3600 && h("div", { class: "es-impact", textContent: t("sup.impact", { rest: span(all.rest) }) }),
+      h("div", { class: "es-desc", textContent: t("sup.desc") }),
+      h("div", { class: "es-sw" }, link(`♥ ${t("sup.patreon")}`, PATREON_URL, "big"), link(t("sup.paypal"), PAYPAL_URL, "big ghost")),
+      h("div", { class: "es-desc", textContent: t("sup.free") }))];
+
+    const aboutPage = () => {
+      const version = (c) => h("div", { class: "es-ver" },
+        h("div", { class: "es-ver-h" }, h("b", { textContent: c.v }), new Date(`${c.d}T12:00`).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" })),
+        h("ul", {}, c.c.map((x) => h("li", { textContent: x[lang === "fr" ? 2 : 1] }))));
+      const older = h("details", { class: "es-older" }, h("summary", { textContent: `${t("about.older")} (${CHANGELOG.length - 1})` }), CHANGELOG.slice(1).map(version));
+      return [
+        h("div", { class: "es-about" }, h("span", { style: "display:flex", innerHTML: ICONS.ring }), h("div", {},
+          h("div", { class: "es-hero-t", textContent: "EclipseSwitch" }),
+          h("div", { class: "es-desc", textContent: t("about.version", { version: BdApi.Plugins.get("EclipseSwitch")?.version ?? CHANGELOG[0].v }) }))),
+        card(t("about.news"), version(CHANGELOG[0]), older),
+        card(t("cred.title"),
+          row(t("cred.author"), t("cred.bd"), h("div", { class: "es-sw" }, link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/EclipseSwitch`, "ghost"))),
+          row(t("cred.bug"), null, link("GitHub", `${REPO_URL}/issues`, "ghost")),
+          row(t("lic.title"), t("lic.desc"), link(t("lic.full"), `${REPO_URL}/blob/main/LICENSE`, "ghost"))),
+      ];
+    };
+
     const pages = {
-      oled: [
+      stats: tab === "stats" ? statsPage() : [],
+      support: tab === "support" ? supportPage() : [],
+      about: tab === "about" ? aboutPage() : [],
+      oled: tab !== "oled" ? [] : [
         hero(),
         need(),
         card(t("care.title"),
@@ -1338,7 +1668,7 @@ module.exports = class EclipseSwitch {
     };
 
     const root = h("div", { class: "es-wrap" },
-      h("nav", { class: "es-nav" }, Object.entries(tabs).map(([id, label]) => h("button", { class: id === tab ? "on" : "", ariaCurrent: id === tab ? "page" : null, title: label, onclick: () => { this.tab = id; root.lastChild.scrollTop = 0; rerender(); } },
+      h("nav", { class: "es-nav" }, Object.entries(tabs).map(([id, label]) => h("button", { class: `${id === tab ? "on" : ""}${id === "support" ? " es-nav-sup" : ""}`, ariaCurrent: id === tab ? "page" : null, title: label, onclick: () => goTo(id) },
         h("span", { style: "display:flex!important", innerHTML: ICONS[tabIcons[id]] }), h("span", { textContent: label })))),
       h("div", { class: "es-page" }, pages[tab].filter(Boolean)));
     return root;

@@ -143,6 +143,16 @@ await es.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
 await es.setContent(`<!doctype html><html class="theme-dark theme-midnight" lang="en"><head><style>${theme}</style><style>html,body{margin:0;background:#000;font-family:"gg sans",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e9ee}</style></head><body></body></html>`);
 await es.addScriptTag({ content: read("tools", "screenshots", "bd-mock.js") });
 await es.addScriptTag({ content: `const module = { exports: {} }; ${esPlugin}\nwindow.__es = new module.exports(); window.__es.cfg.language = "en"; window.__es.cfg.mode = "auto"; window.__es.blackShare = () => 94; window.__es.start();` });
+await es.evaluate(() => { // invented statistics: two weeks of use
+  const i = window.__es, days = {}, total = {};
+  for (let k = 0; k < 14; k++) {
+    const d = new Date(); d.setDate(d.getDate() - k);
+    const x = { full: 3000 + ((k * 37) % 11) * 420, dim: 7000 + ((k * 53) % 13) * 600, black: 2400 + ((k * 29) % 7) * 900, night: 13000, shifts: 40 + ((k * 17) % 9) * 5, blackouts: 1 + (k % 4) };
+    days[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`] = x;
+    for (const q in x) total[q] = (total[q] ?? 0) + x[q];
+  }
+  i.stats = { since: Date.now() - 13 * 864e5, days, total };
+});
 await es.evaluate(() => window.__es.togglePopup());
 await es.waitForTimeout(300);
 await es.locator(".es-modes button").nth(0).hover();
@@ -151,7 +161,7 @@ const pb = await es.evaluate(() => { const r = document.querySelector(".es-modes
 await es.screenshot({ path: path.join(esOut, "eclipseswitch-menu.png"), clip: { x: Math.max(0, pb.x - 340), y: pb.y - 52, width: pb.w + 350, height: pb.h + 52 + 110 }, animations: "disabled" });
 console.log("wrote eclipseswitch-menu.png");
 await es.evaluate(() => window.__es.closePopup());
-for (const [name, tab] of [["eclipseswitch-oled", "oled"], ["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "general"], ["eclipseswitch-look", "look"]]) {
+for (const [name, tab] of [["eclipseswitch-oled", "oled"], ["eclipseswitch-stats", "stats"], ["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "general"], ["eclipseswitch-look", "look"]]) {
   await es.evaluate((tab) => { const i = window.__es; if (i.modal) i.closeOptions(); i.tab = tab; i.openOptions(); }, tab);
   await es.waitForTimeout(300);
   await es.locator(".es-modal").screenshot({ path: path.join(esOut, `${name}.png`), animations: "disabled" });
