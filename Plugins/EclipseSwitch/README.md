@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🌗 EclipseSwitch: Discord day/night theme switch
+# 🌗 EclipseSwitch: OLED care and day/night switch for Discord
 
-**A BetterDiscord plugin that switches Discord between light and dark with one click, or automatically by schedule or by your OS setting, and protects OLED screens from burn-in.**
+**A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-1.7.1-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -13,10 +13,12 @@
 
 ---
 
+- 🛡️ **OLED care**: static areas drift and dim, and the whole screen can go black when you leave. One level to pick: Off, Balanced or Maximum.
+- ⚫ **See how black Discord is**: a dial estimates the share of pure black pixels in your window, on the page you are looking at.
+- 🌙 **Night comfort**: text brightness, warm text with less blue light, dimmed images and avatars.
 - 🌅 **Dark mode on autopilot**: by schedule, by the real sunrise and sunset of your city, or by your OS.
-- 🎨 **Server colour (new)**: the accent takes the colour of the open server's icon, orange on one server, blue on the next.
+- 🎨 **Server colour**: the accent takes the colour of the open server's icon, orange on one server, blue on the next.
 - 🕑 **Always know what comes next**: *"Night · day at 07:00"*, or the rule holding the night (voice channel, game).
-- 🛡️ **OLED burn-in guard**: the sidebars drift and dim, on by default.
 - ⚡ **One click**: mode menu in the title bar, a hotkey, and only the theme action that applies (Install, Update or Enable).
 
 **EclipseSwitch** is the companion of the [Eclipse](../../Themes/Eclipse/README.md) OLED theme, and works on its own too.
@@ -25,24 +27,38 @@ light theme by day, or a quick manual toggle.
 
 ## 🛡️ OLED burn-in guard
 
-**The feature OLED owners install this for.** Static interface burns into OLED panels, and Discord keeps the same sidebars on screen for hours. EclipseSwitch moves and dims them for you, **on by default**:
+Static interface is what wears an OLED panel, and Discord keeps the same sidebars on screen for hours. Open the options (right-click the title bar button) on **OLED care**:
 
-- **Pixel drift:** the server list, channel list and member list shift by 0 to 2 px every 4 minutes, so no edge stays on the same pixels. It is not noticeable.
-- **Idle dimming:** after a few minutes without keyboard or mouse input (**5 by default**, set it in *Dim after*), the static chrome fades to 35 % and returns as soon as you move.
-- **Almost no cost:** no animation runs. One 30-second timer does the work and the input listeners disarm themselves after each event.
-- **One switch:** *Eclipse look → Interface → OLED burn-in guard* turns it on or off. It works with the [Eclipse](../../Themes/Eclipse/README.md) theme, which carries the drift and dimming rules.
+| Level | What it sets |
+| --- | --- |
+| **Off** | Nothing moves, nothing dims |
+| **Balanced** (default) | Static areas drift, and dim after 5 minutes without input |
+| **Maximum** | Dim after 2 minutes or when you use another window, black screen after 10 minutes, dimmed images |
 
-It reduces the risk, it does not remove it: also set a short *screen off* delay in your OS power settings.
+Each option can also be set by hand:
+
+- **Pixel drift:** the server list, channel list, member list and user panel shift by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
+- **Dimming:** without input, the static areas (lists, headers, title bar, message box) fade to 35 % and return as soon as you move. Optionally also 10 seconds after you switch to another window, for Discord left open on a second screen.
+- **Black screen:** after the delay you choose, Discord turns fully black, with only a dim clock that jumps to a new place every 30 seconds. Any key or mouse move wakes it, and that key is not typed in Discord. It waits while a stream or a video is playing. Start it yourself with `Ctrl+Alt+B` or from the title bar menu.
+- **Almost no cost:** one 30-second timer does the work and the input listeners disarm themselves after each event.
+
+Drift, dimming and night comfort use rules carried by the [Eclipse](../../Themes/Eclipse/README.md) theme. The black screen and the dial work with any theme.
+
+It lowers the risk, it does not remove it: also set a short *screen off* delay in your OS power settings. The dial is an estimate read from the page, not a measure of your panel.
 
 ## 🖼️ Screenshots
 
 <div align="center">
 
-![The title bar menu: one icon per mode, a tooltip explains each](screenshots/eclipseswitch-menu.png)
+![OLED care: the black dial, the protection level and its options](screenshots/eclipseswitch-oled.png)
 
-| Day and night | General | Eclipse look |
-| :---: | :---: | :---: |
-| ![Mode, times and smart rules](screenshots/eclipseswitch-settings.png) | ![Language, button, shortcut and theme](screenshots/eclipseswitch-general.png) | ![Accent, density and burn-in options](screenshots/eclipseswitch-look.png) |
+| Title bar menu | Day and night |
+| :---: | :---: |
+| ![Current state, five modes, black screen and options](screenshots/eclipseswitch-menu.png) | ![Mode, times and smart rules](screenshots/eclipseswitch-settings.png) |
+
+| Look | General |
+| :---: | :---: |
+| ![Accent, density and panels](screenshots/eclipseswitch-look.png) | ![Language, button, shortcut and theme](screenshots/eclipseswitch-general.png) |
 
 </div>
 
@@ -63,7 +79,7 @@ It reduces the risk, it does not remove it: also set a short *screen off* delay 
 
 **Controls**
 
-- **Title bar menu**: one click opens a compact menu with an icon per mode and a tooltip for each. A right-click on the button opens the plugin options.
+- **Title bar menu**: one click shows the current state, the five modes, *Black out now* and the options. A right-click on the button opens the options directly.
 - **Shortcut**: `Ctrl+Alt+D` (changeable) toggles day/night while Discord is focused.
 - **Smooth fade** between themes instead of a flash.
 - **Your manual choice sticks**: in Schedule mode the plugin only acts when the time of day changes.
@@ -72,10 +88,11 @@ It reduces the risk, it does not remove it: also set a short *screen off* delay 
 
 **Eclipse theme**
 
-- **Install, update or enable** the theme from this repository in one click: the settings show only the action that applies, and the Eclipse look tab offers it right where it is needed. Nothing is downloaded until you click.
+- **Install, update or enable** the theme from this repository in one click: the settings show only the action that applies, and the OLED care and Look pages offer it right where it is needed. Nothing is downloaded until you click.
 - **Server colour**: the accent takes the dominant colour of the open server's icon (orange on one server, blue on the next), cross-fading as you switch. Grey icons and private messages keep the default accent. Computed on your PC from the icon Discord already shows.
-- **Look options**: accent presets or any custom colour, compact/normal/airy density, immersive mode (hide the server rail and/or member list).
-- **OLED burn-in guard**: pixel drift and idle dimming, on by default. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
+- **Look options**: accent presets or any custom colour, compact/normal/airy density, floating or edge to edge panels, immersive mode (hide the server rail and/or member list).
+- **Night comfort**: text Dim, Normal or Bright, warm text (soft or strong), images and avatars dimmed until you point at them.
+- **OLED burn-in guard**: drift, dimming and black screen. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
 
 English and French, following Discord's language or your choice.
 
@@ -86,6 +103,8 @@ English and French, following Discord's language or your choice.
 **Does it need Eclipse?** No. It works with any theme; the theme download is optional.
 
 **What does Install do?** It fetches `Eclipse.theme.css` from this repository's `main` branch, checks it really is Eclipse, and saves it in your themes folder. Besides the city search, it is the only network request the plugin makes, and only when you press the button.
+
+**The black screen does not start.** A delay of 0 means never, and it waits while a stream or a video is playing.
 
 **Does the shortcut work when Discord is in the background?** No, it is a window-level shortcut.
 

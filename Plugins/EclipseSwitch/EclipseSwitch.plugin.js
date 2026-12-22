@@ -2,8 +2,8 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.7.1
- * @description Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. / Bascule jour/nuit pour Discord (horaire, vrai lever et coucher du soleil, raccourci, règles) plus un accent aux couleurs du serveur, densité, mode immersif et anti-burn-in OLED pour le thème Eclipse.
+ * @version 2.0.0
+ * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
  * @website https://github.com/molotovah/BetterDiscordAddons/tree/main/Plugins/EclipseSwitch
@@ -20,7 +20,7 @@ const I18N = {
     "mode.system": "System",
     "mode.day": "Day",
     "mode.night": "Night",
-    "tip": "Eclipse: {mode} (click for the menu, right-click for options)",
+    "tip": "EclipseSwitch: {mode} (right-click for options)",
     "pop.auto": "Schedule: day from {day}, night from {night}",
     "pop.sun": "Sun: day and night follow the real sunrise and sunset",
     "pop.day": "Day: always the light theme",
@@ -29,12 +29,12 @@ const I18N = {
     "pop.options": "Options",
     "tab.daynight": "Day and night",
     "tab.general": "General",
-    "tab.look": "Eclipse look",
+    "tab.look": "Look",
     "rules.title": "Smart rules",
     "look.style": "Style",
     "look.interface": "Interface",
     "look.needTheme": "These options need the Eclipse theme.",
-    "modal.title": "EclipseSwitch options",
+    "modal.title": "EclipseSwitch",
     "modal.close": "Close",
     "toast.day": "Day theme enabled",
     "toast.night": "Night theme enabled",
@@ -43,11 +43,10 @@ const I18N = {
     "button.title": "Title bar button",
     "button.desc": "Right-click the button for these options.",
     "night.title": "Night theme",
-    "night.desc": "The Discord dark theme used at night. Midnight is pure black.",
+    "night.desc": "Midnight switches the pixels off. Darker and Dark suit LCD screens.",
     "night.dark": "Dark",
     "night.darker": "Darker",
     "night.midnight": "Midnight",
-    "now": "Right now",
     "now.day": "Day",
     "now.night": "Night",
     "schedule.day": "Day starts at",
@@ -100,13 +99,47 @@ const I18N = {
     "density.airy": "Airy",
     "hide.rail": "Hide the server list",
     "hide.members": "Hide the member list",
-    "burnin.title": "OLED burn-in guard",
-    "burnin.desc": "Drifts static areas by 1 px every few minutes and dims them after a while without input.",
+    "burnin.title": "Move and dim static areas",
+    "burnin.desc": "The lists drift by up to 2 px, then dim when you are inactive.",
     "burnin.idle": "Dim after",
     "theme.check": "Check for updates",
     "theme.latest": "Up to date (v{version})",
     "theme.available": "Update available: v{remote} (installed v{local})",
     "toast.checkFail": "Could not check for updates: {error}",
+    "tab.oled": "OLED care",
+    "black.title": "{pct}% of Discord is pure black",
+    "black.desc": "Estimate for what is behind this window. A pure black pixel is switched off.",
+    "black.day": "The day theme is on: no pixel is switched off.",
+    "black.low": "Midnight with the Eclipse theme switches off most of the screen.",
+    "black.use": "Use pure black",
+    "care.title": "Protection",
+    "care.preset": "Level",
+    "care.presetDesc": "Sets the options below in one click.",
+    "care.off": "Off",
+    "care.balanced": "Balanced",
+    "care.max": "Maximum",
+    "blur.title": "Dim when you use another window",
+    "blur.desc": "For Discord left open on a second screen.",
+    "blackout.title": "Black screen after",
+    "blackout.desc": "0 = never. Waits while a stream or a video is playing.",
+    "blackout.now": "Black out now",
+    "blackout.key": "Black screen shortcut",
+    "blackout.keyDesc": "Any key or mouse move wakes Discord up.",
+    "comfort.title": "Night comfort",
+    "text.title": "Text brightness",
+    "text.bright": "Bright",
+    "text.normal": "Normal",
+    "text.dim": "Dim",
+    "warm.title": "Warm text",
+    "warm.desc": "Less blue light at night.",
+    "warm.off": "Off",
+    "warm.soft": "Soft",
+    "warm.strong": "Strong",
+    "media.title": "Dim images and avatars",
+    "media.desc": "Full brightness under the pointer. HDR pictures stay at normal brightness.",
+    "layout.title": "Panels",
+    "layout.islands": "Floating",
+    "layout.flat": "Edge to edge",
   },
   fr: {
     "lang.label": "Langue",
@@ -115,7 +148,7 @@ const I18N = {
     "mode.system": "Système",
     "mode.day": "Jour",
     "mode.night": "Nuit",
-    "tip": "Eclipse : {mode} (clic pour le menu, clic droit pour les options)",
+    "tip": "EclipseSwitch : {mode} (clic droit pour les options)",
     "pop.auto": "Horaire : jour dès {day}, nuit dès {night}",
     "pop.sun": "Soleil : le jour et la nuit suivent le vrai lever et coucher du soleil",
     "pop.day": "Jour : toujours le thème clair",
@@ -124,12 +157,12 @@ const I18N = {
     "pop.options": "Options",
     "tab.daynight": "Jour et nuit",
     "tab.general": "Général",
-    "tab.look": "Apparence Eclipse",
+    "tab.look": "Apparence",
     "rules.title": "Règles intelligentes",
     "look.style": "Style",
     "look.interface": "Interface",
     "look.needTheme": "Ces options demandent le thème Eclipse.",
-    "modal.title": "Options d'EclipseSwitch",
+    "modal.title": "EclipseSwitch",
     "modal.close": "Fermer",
     "toast.day": "Thème jour activé",
     "toast.night": "Thème nuit activé",
@@ -138,11 +171,10 @@ const I18N = {
     "button.title": "Bouton de la barre de titre",
     "button.desc": "Clic droit sur le bouton pour ces options.",
     "night.title": "Thème de nuit",
-    "night.desc": "Le thème sombre de Discord utilisé la nuit. Minuit est le noir pur.",
+    "night.desc": "Minuit éteint les pixels. Plus sombre et Sombre conviennent aux écrans LCD.",
     "night.dark": "Sombre",
     "night.darker": "Plus sombre",
     "night.midnight": "Minuit",
-    "now": "En ce moment",
     "now.day": "Jour",
     "now.night": "Nuit",
     "schedule.day": "Le jour commence à",
@@ -195,19 +227,60 @@ const I18N = {
     "density.airy": "Aéré",
     "hide.rail": "Masquer la liste des serveurs",
     "hide.members": "Masquer la liste des membres",
-    "burnin.title": "Protection anti-burn-in OLED",
-    "burnin.desc": "Décale les zones fixes de 1 px toutes les quelques minutes et les atténue après un moment sans activité.",
+    "burnin.title": "Déplacer et atténuer les zones fixes",
+    "burnin.desc": "Les listes glissent de 2 px au plus, puis s'atténuent sans activité.",
     "burnin.idle": "Atténuer après",
     "theme.check": "Vérifier les mises à jour",
     "theme.latest": "À jour (v{version})",
     "theme.available": "Mise à jour disponible : v{remote} (installée v{local})",
     "toast.checkFail": "Impossible de vérifier les mises à jour : {error}",
+    "tab.oled": "Soin OLED",
+    "black.title": "{pct} % de Discord est en noir pur",
+    "black.desc": "Estimation de ce qui est derrière cette fenêtre. Un pixel noir pur est éteint.",
+    "black.day": "Le thème jour est actif : aucun pixel n'est éteint.",
+    "black.low": "Minuit avec le thème Eclipse éteint presque tout l'écran.",
+    "black.use": "Passer au noir pur",
+    "care.title": "Protection",
+    "care.preset": "Niveau",
+    "care.presetDesc": "Règle les options ci-dessous en un clic.",
+    "care.off": "Aucune",
+    "care.balanced": "Équilibrée",
+    "care.max": "Maximale",
+    "blur.title": "Atténuer quand tu utilises une autre fenêtre",
+    "blur.desc": "Pour Discord laissé ouvert sur un second écran.",
+    "blackout.title": "Écran noir après",
+    "blackout.desc": "0 = jamais. Attend la fin d'un stream ou d'une vidéo.",
+    "blackout.now": "Écran noir maintenant",
+    "blackout.key": "Raccourci de l'écran noir",
+    "blackout.keyDesc": "Une touche ou un mouvement de souris réveille Discord.",
+    "comfort.title": "Confort de nuit",
+    "text.title": "Luminosité du texte",
+    "text.bright": "Vive",
+    "text.normal": "Normale",
+    "text.dim": "Douce",
+    "warm.title": "Texte chaud",
+    "warm.desc": "Moins de lumière bleue la nuit.",
+    "warm.off": "Non",
+    "warm.soft": "Léger",
+    "warm.strong": "Fort",
+    "media.title": "Atténuer les images et avatars",
+    "media.desc": "Pleine luminosité sous le pointeur. Les images HDR restent à luminosité normale.",
+    "layout.title": "Panneaux",
+    "layout.islands": "Flottants",
+    "layout.flat": "Bord à bord",
   },
 };
 
 const SHIFT_MS = 4 * 60 * 1000;
-const SHIFT_STEPS = [[0, 0], [2, 0], [2, 2], [0, 2]];
+const SHIFT_STEPS = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]];
+const BLUR_DELAY = 10000; // another window has the focus: wait this long before dimming
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "wheel"];
+// one-click protection levels: each one is only a set of the options below it
+const PRESETS = {
+  off: { burnin: false, restBlur: false, blackout: 0, mediaDim: false },
+  balanced: { burnin: true, idleMinutes: 5, restBlur: false, blackout: 0, mediaDim: false },
+  max: { burnin: true, idleMinutes: 2, restBlur: true, blackout: 10, mediaDim: true },
+};
 const MODES = ["auto", "sun", "day", "night", "system"];
 
 // The companion theme, fetched from the official repository only when the user asks for it
@@ -252,6 +325,13 @@ const DEFAULTS = {
   hideMembers: false,
   burnin: true,
   idleMinutes: 5,
+  restBlur: false, // dim while another window has the focus
+  blackout: 0, // minutes without input before the black screen, 0 = never
+  blackoutKey: "Ctrl+Alt+B", // "" = none
+  textLight: "normal", // "bright" | "normal" | "dim"
+  warm: "off", // "off" | "soft" | "strong"
+  mediaDim: false,
+  layout: "islands", // "islands" | "flat"
 };
 
 /** Sunrise and sunset in minutes since local midnight (NOAA approximation), or { polar } near the poles. */
@@ -332,6 +412,8 @@ const comboOf = (e) => {
 
 const CSS = `
 :root{
+--es-accent:var(--brand-500,#5865f2);
+--es-ink:var(--eclipse-ink,#fff);
 --es-text:var(--text-default,var(--text-normal,#dbdee1));
 --es-strong:var(--text-strong,var(--header-primary,#fff));
 --es-sub:var(--text-subtle,var(--header-secondary,#b5bac1));
@@ -352,26 +434,50 @@ const CSS = `
   border:0;background:transparent;color:var(--es-icon);cursor:pointer;border-radius:6px}
 .es-btn:hover{color:var(--es-icon-hover);background:var(--es-hover)}
 .es-btn svg{width:20px;height:20px}
-.es-modes{position:fixed;z-index:10000;display:flex;gap:2px;padding:4px;background:var(--es-float);border:1px solid var(--es-border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.es-modes button{position:relative;width:32px;height:30px;display:flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:var(--es-icon);cursor:pointer}
+.es-modes{position:fixed;z-index:10000;width:316px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--es-float);border:1px solid var(--es-edge);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:es-in .14s ease}
+.es-modes-now{display:block;padding:2px 4px;font-size:12px;color:var(--es-muted)}
+.es-modes-now b{color:var(--es-strong);font-size:13px}
+.es-modes-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.es-modes button{border:0;border-radius:9px;background:transparent;color:var(--es-icon);cursor:pointer}
+.es-modes-row button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0 7px;font-size:11px;font-weight:500}
 .es-modes button:hover{background:var(--es-hover);color:var(--es-icon-hover)}
-.es-modes button.on{background:var(--brand-500,#5865f2);color:#fff}
-.es-modes svg{width:18px;height:18px}
-.es-modes i{width:1px;margin:4px 2px;background:var(--es-border)}
-.es-modes button::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;width:max-content;max-width:230px;padding:6px 9px;border-radius:7px;background:var(--es-float);border:1px solid var(--es-border);color:var(--es-text);font-size:12px;font-weight:500;line-height:1.35;text-align:left;white-space:normal;pointer-events:none;opacity:0;transform:translateY(-2px);transition:opacity .12s,transform .12s;z-index:1}
-.es-modes button:hover::after{opacity:1;transform:none;transition-delay:.15s}
+.es-modes-row button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 10%,transparent);box-shadow:inset 0 0 0 1.5px var(--es-accent)}
+.es-modes-row button.on svg{color:var(--es-accent)}
+.es-modes svg{width:18px;height:18px;flex:none}
+.es-modes-foot{display:flex;gap:4px;padding-top:8px;border-top:1px solid var(--es-border)}
+.es-modes-foot button{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;font-size:13px;font-weight:500;white-space:nowrap}
+.es-modes-foot button:first-child{flex:1}
+@keyframes es-in{from{opacity:0;transform:translateY(-4px)}}
 .es-modal-back{position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
-.es-modal{width:min(640px,92vw);max-height:86vh;display:flex;flex-direction:column;background:var(--es-bg);border:1px solid var(--es-edge);border-radius:16px;overflow:hidden}
-.es-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:16px;color:var(--es-strong);border-bottom:1px solid var(--es-border)}
-.es-modal-x{border:0;background:transparent;color:var(--es-muted);font-size:16px;cursor:pointer}
-.es-modal-x:hover{color:var(--es-text)}
-.es-modal-body{overflow:auto;padding:16px 18px;min-height:min(430px,70vh)}
-.es-wrap{display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
-.es-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.es-tabs{display:flex;gap:2px;background:var(--es-card);border-radius:8px;padding:3px}
-.es-tabs button{border:0;background:transparent;color:var(--es-muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
-.es-tabs button:hover{color:var(--es-text)}
-.es-tabs button.on{background:var(--brand-500,#5865f2);color:#fff}
+.es-modal{width:min(820px,94vw);height:min(620px,88vh);display:flex;flex-direction:column;background:var(--es-bg);border:1px solid var(--es-edge);border-radius:16px;overflow:hidden}
+.es-modal-head{flex:none;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;font-weight:700;font-size:16px;color:var(--es-strong);border-bottom:1px solid var(--es-border)}
+.es-modal-x{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--es-muted);font-size:16px;cursor:pointer}
+.es-modal-x:hover{color:var(--es-text);background:var(--es-hover)}
+.es-modal-body{flex:1;min-height:0}
+.es-modal-body .es-wrap{height:100%}
+.es-modal-head .es-chip{margin-left:auto}
+.es-wrap{display:grid;grid-template-columns:172px minmax(0,1fr);min-height:0}
+.es-nav{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-right:1px solid var(--es-border)}
+.es-nav button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--es-muted);font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.es-nav button:hover{background:var(--es-hover);color:var(--es-text)}
+.es-nav button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--es-accent) 55%,transparent)}
+.es-nav svg{width:18px;height:18px;flex:none}
+.es-nav button.on svg{color:var(--es-accent)}
+.es-page{min-width:0;display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--es-line) transparent}
+.es-hero{display:flex;align-items:center;gap:18px;padding:2px 2px 0}
+.es-dial{position:relative;flex:none;width:84px;height:84px}
+.es-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.es-dial b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--es-strong)}
+.es-hero-t{font-size:18px;font-weight:700;line-height:1.3;color:var(--es-strong)}
+.es-hero .es-act{margin-top:8px}
+.es-black{position:fixed;inset:0;z-index:2147483000;background:#000;cursor:none;animation:es-black .5s ease}
+.es-black div{position:absolute;display:flex;flex-direction:column;align-items:center;gap:14px;color:#6a6a6a;font-size:30px;font-weight:300;letter-spacing:.06em;font-variant-numeric:tabular-nums;transition:opacity .6s ease}
+.es-black svg{width:44px;height:44px;color:color-mix(in srgb,var(--es-accent) 60%,#000)}
+@keyframes es-black{from{opacity:0}}
+.es-btn:focus-visible,.es-modes button:focus-visible,.es-nav button:focus-visible,.es-seg button:focus-visible,.es-act:focus-visible,.es-dot:focus-visible,.es-modal-x:focus-visible{outline:2px solid var(--es-accent);outline-offset:1px}
+.es-switch input:focus-visible + span{outline:2px solid var(--es-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.es-modes,.es-black{animation:none}}
+@media (max-width:720px){.es-wrap{grid-template-columns:52px minmax(0,1fr)}.es-nav button{padding:0;justify-content:center}.es-nav span{display:none}.es-row{flex-wrap:wrap}}
 .es-chip{font-size:12px;font-weight:600;color:var(--es-sub);border:1px solid var(--es-edge);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .es-sect{display:flex;flex-direction:column;gap:10px}
 .es-card-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--es-muted)}
@@ -394,11 +500,11 @@ const CSS = `
 .es-dot.es-pick.on{border:2px solid var(--es-text)}
 .es-dot.es-pick:hover{color:var(--es-text);border-color:var(--es-text)}
 .es-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
-.es-seg{display:flex;background:var(--es-card);border-radius:8px;padding:3px;gap:2px;flex:none}
+.es-seg{display:flex;background:var(--es-card);box-shadow:inset 0 0 0 1px var(--es-border);border-radius:8px;padding:3px;gap:2px;flex:none}
 .es-seg button{border:0;background:transparent;color:var(--es-muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}
-.es-seg button.on{background:var(--brand-500,#5865f2);color:#fff}
-.es-select,.es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
-.es-act{border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--brand-500,#5865f2);color:#fff}
+.es-seg button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--es-accent) 60%,transparent)}
+.es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
+.es-act{border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--es-accent);color:var(--es-ink)}
 .es-act.ghost{background:var(--es-hover);color:var(--es-text)}
 .es-act:hover{filter:brightness(1.1)}
 .es-act:disabled{opacity:.6;cursor:default}
@@ -407,9 +513,6 @@ const CSS = `
 .es-sw{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:none}
 .es-dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .es-dot.on{border-color:var(--es-text);box-shadow:0 0 0 2px var(--es-card2) inset}
-.es-color{-webkit-appearance:none;appearance:none;width:24px;height:24px;padding:0;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
-.es-color::-webkit-color-swatch-wrapper{padding:0}
-.es-color::-webkit-color-swatch{border:0;border-radius:50%}
 .es-city{position:relative;width:240px;flex:none}
 .es-city .es-in{width:100%;box-sizing:border-box}
 .es-pop{position:absolute;right:0;top:100%;margin-top:4px;width:100%;max-height:220px;overflow:auto;z-index:5;background:var(--es-float);border:1px solid var(--es-border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -426,6 +529,11 @@ const CSS = `
 `;
 
 const ICONS = {
+  oled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.500V6z"/><path d="M14.5 14.300a4 4 0 0 1-4.9-5.2 4 4 0 1 0 4.9 5.200z" fill="currentColor" stroke="none"/></svg>',
+  look: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>',
+  blackout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" fill="currentColor"/><path d="M8 20h8M12 16v4"/></svg>',
+  ring: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="17" stroke-width="1.5" opacity=".45"/><path d="M39 22a17 17 0 0 0-17-17" stroke-width="3" stroke-linecap="round"/></svg>',
+  close: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>',
   auto: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20V2z"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
   system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.5 10.5l2 2M19.5 10.5l-2 2M2 14h2M20 14h2"/></svg>',
@@ -508,13 +616,13 @@ module.exports = class EclipseSwitch {
     return (d <= n ? m >= d && m < n : m >= d || m < n) ? "day" : "night"; // also handles a night running past midnight
   }
 
-  /** The smart rules can only push towards night, and never override a manual Day/Night. */
   /** A Discord store, looked up once (not on every tick). */
   store(name) {
     this.stores ??= {};
     return (this.stores[name] ??= BdApi.Webpack.getStore(name));
   }
 
+  /** The smart rules can only push towards night, and never override a manual Day/Night. */
   forcedNight() {
     if (!["auto", "sun", "system"].includes(this.cfg.mode)) return false;
     try {
@@ -679,7 +787,11 @@ module.exports = class EclipseSwitch {
     attr("data-eclipse-density", c.density === "normal" ? "" : c.density);
     attr("data-eclipse-hide", [c.hideRail && "rail", c.hideMembers && "members"].filter(Boolean).join(" "));
     attr("data-eclipse-burnin", c.burnin ? "on" : "");
-    this.trackActivity(c.burnin);
+    attr("data-eclipse-layout", c.layout === "flat" ? "flat" : "");
+    attr("data-eclipse-text", c.textLight === "normal" ? "" : c.textLight);
+    attr("data-eclipse-warm", c.warm === "off" ? "" : c.warm);
+    attr("data-eclipse-media", c.mediaDim ? "dim" : "");
+    this.trackActivity(c.burnin || c.blackout > 0);
     this.updateIdle();
     this.updateShift();
   }
@@ -688,14 +800,88 @@ module.exports = class EclipseSwitch {
     const root = document.documentElement;
     for (const p of ["--eclipse-night-accent", "--eclipse-day-accent", "--eclipse-dx", "--eclipse-dy"]) root.style.removeProperty(p);
     this.shiftStep = -1; // BetterDiscord keeps the instance on disable/enable: forget the step so start() sets the drift again
-    for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle"]) root.removeAttribute(a);
+    for (const a of ["data-eclipse-density", "data-eclipse-hide", "data-eclipse-burnin", "data-eclipse-idle", "data-eclipse-layout", "data-eclipse-text", "data-eclipse-warm", "data-eclipse-media"]) root.removeAttribute(a);
   }
 
   updateIdle() {
     const root = document.documentElement;
-    const idle = this.cfg.burnin && Date.now() - this.lastActivity > Math.max(1, Number(this.cfg.idleMinutes) || 5) * 60000;
+    const still = Date.now() - this.lastActivity;
+    const idle = this.cfg.burnin && (still > Math.max(1, Number(this.cfg.idleMinutes) || 5) * 60000
+      || (this.cfg.restBlur && !document.hasFocus() && still >= BLUR_DELAY));
     if (idle) root.setAttribute("data-eclipse-idle", "");
     else root.removeAttribute("data-eclipse-idle");
+  }
+
+  // ── black screen: every pixel off while you are away, except a dim clock that never stays in one place ──
+
+  /** A stream, a call video or a clip is on screen (looping GIFs do not count). */
+  watching() {
+    return [...document.querySelectorAll("video")].some((v) => !v.paused && !v.loop && v.readyState > 2 && v.clientWidth > 160);
+  }
+
+  updateBlackout() {
+    if (this.black) return this.moveClock();
+    const after = Number(this.cfg.blackout) || 0;
+    if (after > 0 && Date.now() - this.lastActivity > after * 60000 && !this.watching()) this.blackout();
+  }
+
+  blackout() {
+    if (this.black) return;
+    this.closePopup();
+    this.black = h("div", { class: "es-black" }, h("div", {}, h("span", { innerHTML: ICONS.ring }), h("span")));
+    document.body.append(this.black);
+    this.moveClock();
+    // the hand that pressed the button is still moving: listen for the wake-up a moment later
+    this.blackAC = new AbortController();
+    const wake = (e) => { e.preventDefault(); e.stopImmediatePropagation(); this.wake(); }; // the key that wakes is not typed in Discord
+    this.blackArm = setTimeout(() => {
+      for (const ev of ACTIVITY_EVENTS) window.addEventListener(ev, wake, { capture: true, passive: false, signal: this.blackAC.signal });
+    }, 900);
+    this.clockTimer = setInterval(() => this.moveClock(), 30000);
+  }
+
+  wake() {
+    if (!this.black) return;
+    clearTimeout(this.blackArm);
+    clearInterval(this.clockTimer);
+    this.blackAC.abort();
+    this.black.remove();
+    this.black = null;
+    this.lastActivity = Date.now();
+    document.documentElement.removeAttribute("data-eclipse-idle");
+  }
+
+  /** Another random place for the clock, twice a minute. */
+  moveClock() {
+    const box = this.black.firstChild;
+    box.lastChild.textContent = new Date().toLocaleTimeString(this.lang(), { hour: "2-digit", minute: "2-digit" });
+    box.style.left = `${5 + Math.random() * 75}%`;
+    box.style.top = `${5 + Math.random() * 75}%`;
+  }
+
+  /**
+   * Share of the window whose background is pure black, from a grid of points (our own window is skipped).
+   * An estimate: pictures and icons count as lit, and a point on a line of text counts for the third its letters fill.
+   */
+  blackShare() {
+    const cols = 48, rows = 30, seen = new Map();
+    const lit = (el) => { // true = lit, false = black, null = see-through
+      if (!seen.has(el)) {
+        const c = getComputedStyle(el), m = c.backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0], a = m[3] ?? 1;
+        const glow = Math.max(m[0], m[1], m[2]) * a * (c.backgroundColor.startsWith("color(") ? 255 : 1);
+        seen.set(el, /^(IMG|VIDEO|CANVAS)$/.test(el.tagName) || c.backgroundImage.includes("url(") || (a > 0 && glow >= 1) ? true : a > 0.95 ? false : null);
+      }
+      return seen.get(el);
+    };
+    let black = 0;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const stack = document.elementsFromPoint(((x + 0.5) / cols) * innerWidth, ((y + 0.5) / rows) * innerHeight).filter((e) => !e.closest(".es-modal-back,.es-modes"));
+      if (stack.map(lit).find((v) => v !== null) ?? false) continue;
+      const top = stack[0], svg = top?.closest?.("svg");
+      const text = !svg && [...(top?.childNodes ?? [])].some((n) => n.nodeType === 3 && n.data.trim());
+      black += svg ? 0 : text ? 0.67 : 1;
+    }
+    return Math.round((black / (cols * rows)) * 100);
   }
 
   // ── title bar button ──
@@ -723,12 +909,12 @@ module.exports = class EclipseSwitch {
     const { dayStart, nightStart } = this.cfg;
     const tip = (m) => this.t(`pop.${m}`, { day: dayStart, night: nightStart });
     const pick = (mode) => { this.closePopup(); this.setMode(mode); };
+    const action = (icon, label, run) => h("button", { title: label, onclick: () => { this.closePopup(); run(); } }, h("span", { style: "display:flex", innerHTML: ICONS[icon] }), h("span", { textContent: label }));
     const pop = h("div", { class: "es-modes", role: "menu" },
-      MODES.map((m) => h("button", { class: m === this.cfg.mode ? "on" : "", role: "menuitemradio", "aria-checked": String(m === this.cfg.mode),
-        "aria-label": this.t(`mode.${m}`), innerHTML: ICONS[m], onclick: () => pick(m) }, null)),
-      h("i"),
-      h("button", { "aria-label": this.t("pop.options"), innerHTML: ICONS.options, onclick: () => { this.closePopup(); this.openOptions(); } }));
-    [...pop.querySelectorAll("button")].forEach((b, i) => { b.dataset.tip = i < MODES.length ? tip(MODES[i]) : this.t("pop.options"); });
+      this.statusLine("es-modes-now"),
+      h("div", { class: "es-modes-row" }, MODES.map((m) => h("button", { class: m === this.cfg.mode ? "on" : "", role: "menuitemradio", ariaChecked: String(m === this.cfg.mode), title: tip(m), onclick: () => pick(m) },
+        h("span", { style: "display:flex", innerHTML: ICONS[m] }), h("span", { textContent: this.t(`mode.${m}`) })))),
+      h("div", { class: "es-modes-foot" }, action("blackout", this.t("blackout.now"), () => this.blackout()), action("options", this.t("pop.options"), () => this.openOptions())));
     document.body.append(pop);
     const r = this.button.getBoundingClientRect();
     pop.style.top = `${r.bottom + 6}px`;
@@ -738,6 +924,13 @@ module.exports = class EclipseSwitch {
     this.popKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); this.closePopup(); } };
     document.addEventListener("mousedown", this.popAway, true);
     document.addEventListener("keydown", this.popKey, true);
+  }
+
+  /** Right now, and what comes next: "Night · day at 07:00", or the rule holding the night. */
+  statusLine(cls = "es-chip") {
+    const state = this.target(), why = this.nightReason(), at = this.nextSwitch();
+    const extra = why ? this.t(`now.${why}`) : at ? this.t(state === "day" ? "now.nextNight" : "now.nextDay", { at }) : "";
+    return h("span", { class: cls }, h("b", { textContent: this.t(`now.${state}`) }), extra ? ` · ${extra}` : "");
   }
 
   closePopup() {
@@ -765,10 +958,11 @@ module.exports = class EclipseSwitch {
     if (this.modal) return;
     const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
     const onKey = (e) => { if (e.key === "Escape" && !this.capturing) { e.stopPropagation(); close(); } };
+    this.closeOptions = close;
     this.modal = h("div", { class: "es-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
-      h("div", { class: "es-modal" },
-        h("div", { class: "es-modal-head" }, h("span", { textContent: this.t("modal.title") }),
-          h("button", { class: "es-modal-x", textContent: "✕", title: this.t("modal.close"), onclick: close })),
+      h("div", { class: "es-modal", role: "dialog", ariaLabel: "EclipseSwitch" },
+        h("div", { class: "es-modal-head" }, h("span", { textContent: this.t("modal.title") }), this.statusLine(),
+          h("button", { class: "es-modal-x", innerHTML: ICONS.close, title: this.t("modal.close"), ariaLabel: this.t("modal.close"), onclick: close })),
         h("div", { class: "es-modal-body" }, this.getSettingsPanel())));
     document.addEventListener("keydown", onKey, true);
     document.body.append(this.modal);
@@ -790,7 +984,11 @@ module.exports = class EclipseSwitch {
     this.sync(false, false);
     // one light timer: day/night boundaries, smart rules and the idle dimming
     // every 30 s is plenty for a schedule, idle dimming and a 4-minute pixel shift; a hidden window needs none of it
-    this.timer = setInterval(() => { this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); } }, 30000);
+    this.timer = setInterval(() => { this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); this.updateBlackout(); } }, 30000);
+    this.onBlur = () => { if (!this.cfg.restBlur) return; clearTimeout(this.blurTimer); this.blurTimer = setTimeout(() => this.updateIdle(), BLUR_DELAY + 100); };
+    this.onFocus = () => { clearTimeout(this.blurTimer); this.lastActivity = Date.now(); this.updateIdle(); };
+    window.addEventListener("blur", this.onBlur);
+    window.addEventListener("focus", this.onFocus);
     // in System mode, react immediately to the OS changing its colour scheme
     this.mql = window.matchMedia("(prefers-color-scheme: light)");
     this.onScheme = () => { if (this.cfg.mode === "system") this.sync(true, true); };
@@ -801,9 +999,13 @@ module.exports = class EclipseSwitch {
     this.updateServerAccent();
     // hotkey + activity tracking
     this.onKey = (e) => {
-      if (this.capturing || !this.cfg.hotkey || comboOf(e) !== this.cfg.hotkey) return;
+      if (this.capturing) return;
+      const combo = comboOf(e);
+      if (!combo || this.black) return;
+      const run = combo === this.cfg.hotkey ? () => this.toggleDayNight() : combo === this.cfg.blackoutKey ? () => this.blackout() : null;
+      if (!run) return;
       e.preventDefault();
-      this.toggleDayNight();
+      run();
     };
     // Activity tracking only matters for the burn-in guard. The listeners disarm themselves after the first
     // event and re-arm one second later, so between two arms the browser dispatches nothing to us at all
@@ -815,7 +1017,7 @@ module.exports = class EclipseSwitch {
       this.rearm = setTimeout(() => this.armActivity(), 1000);
     };
     document.addEventListener("keydown", this.onKey, true);
-    this.trackActivity(this.cfg.burnin);
+    this.trackActivity(this.cfg.burnin || this.cfg.blackout > 0);
   }
 
   armActivity() {
@@ -850,10 +1052,13 @@ module.exports = class EclipseSwitch {
     this.mql?.removeEventListener("change", this.onScheme);
     this.store("SelectedGuildStore")?.removeChangeListener?.(this.onGuild);
     document.removeEventListener("keydown", this.onKey, true);
+    window.removeEventListener("blur", this.onBlur);
+    window.removeEventListener("focus", this.onFocus);
+    clearTimeout(this.blurTimer);
+    this.wake();
     this.trackActivity(false);
     this.clearLook();
-    this.modal?.remove();
-    this.modal = null;
+    if (this.modal) this.closeOptions();
     this.closePopup();
     this.button?.remove();
     this.button = null;
@@ -868,7 +1073,7 @@ module.exports = class EclipseSwitch {
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k, after) => (v) => { cfg[k] = v; this.save(); after?.(); };
-    const rerender = () => { const p = root.parentElement; if (p) p.replaceChildren(this.getSettingsPanel()); };
+    const rerender = () => { const p = root.parentElement; if (!p) return; const top = root.lastChild.scrollTop; p.replaceChildren(this.getSettingsPanel()); p.querySelector(".es-page").scrollTop = top; const chip = this.modal?.querySelector(".es-modal-head .es-chip"); chip?.replaceWith(this.statusLine()); };
 
     const sw = (checked, onChange) =>
       h("label", { class: "es-switch" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), h("span"));
@@ -919,16 +1124,22 @@ module.exports = class EclipseSwitch {
       themeAction());
 
     // hotkey capture field
-    const keyField = h("input", { class: "es-in es-key", readOnly: true, value: cfg.hotkey || "", placeholder: t("hotkey.none") });
-    keyField.onfocus = () => { this.capturing = true; keyField.value = ""; keyField.placeholder = t("hotkey.placeholder"); };
-    keyField.onblur = () => { this.capturing = false; keyField.value = cfg.hotkey || ""; keyField.placeholder = t("hotkey.none"); };
-    keyField.onkeydown = (e) => {
-      e.preventDefault(); e.stopPropagation();
-      if (e.key === "Backspace" || e.key === "Delete") { cfg.hotkey = ""; this.save(); keyField.blur(); return; }
-      if (e.key === "Escape") return keyField.blur();
-      const combo = comboOf(e);
-      if (!combo || !/^(Ctrl|Alt|Meta)/.test(combo) && !/^F\d+$/.test(combo.split("+").pop())) return; // need a modifier (or an F key)
-      cfg.hotkey = combo; this.save(); keyField.blur();
+    const keyField = (key) => {
+      const field = h("input", { class: "es-in es-key", readOnly: true, value: cfg[key] || "", placeholder: t("hotkey.none") });
+      field.onfocus = () => { this.capturing = true; field.value = ""; field.placeholder = t("hotkey.placeholder"); };
+      field.onblur = () => { this.capturing = false; field.value = cfg[key] || ""; field.placeholder = t("hotkey.none"); };
+      field.onkeydown = (e) => {
+        if (e.key === "Tab") return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.key === "Backspace" || e.key === "Delete") { cfg[key] = ""; this.save(); field.blur(); return; }
+        if (e.key === "Escape") return field.blur();
+        const combo = comboOf(e);
+        if (!combo || !/^(Ctrl|Alt|Meta)/.test(combo) && !/^F\d+$/.test(combo.split("+").pop())) return; // need a modifier (or an F key)
+        const other = key === "hotkey" ? "blackoutKey" : "hotkey";
+        if (cfg[other] === combo) cfg[other] = ""; // one shortcut, one action
+        cfg[key] = combo; this.save(); field.blur(); rerender();
+      };
+      return field;
     };
 
     // sun times for the chosen place
@@ -990,19 +1201,19 @@ module.exports = class EclipseSwitch {
     // accent swatches
     const swatch = (id, color) => {
       const on = cfg.accent === id;
-      const b = h("button", { class: `es-dot${on ? " on" : ""}`, title: id === "default" ? t("accent.default") : id, onclick: () => { cfg.accent = id; this.save(); this.applyLook(); rerender(); } });
+      const b = h("button", { class: `es-dot${on ? " on" : ""}`, title: id === "default" ? t("accent.default") : id, ariaLabel: id === "default" ? t("accent.default") : id, onclick: () => { cfg.accent = id; this.save(); this.applyLook(); rerender(); } });
       b.style.background = color ?? "conic-gradient(#8b7bff,#ff5c8a,#ffb340,#3ddc97,#4aa3ff,#8b7bff)";
       return b;
     };
     const customOn = /^#/.test(cfg.accent);
     const picker = h("label", { class: `es-dot es-pick${customOn ? " on" : ""}`, title: t("accent.custom") },
-      h("input", { type: "color", value: customOn ? cfg.accent : "#8b7bff", "aria-label": t("accent.custom"),
+      h("input", { type: "color", value: customOn ? cfg.accent : "#8b7bff", ariaLabel: t("accent.custom"),
         onchange: (e) => { cfg.accent = e.target.value; this.save(); this.applyLook(); rerender(); } }),
       customOn ? null : h("span", { textContent: "+" }));
     if (customOn) picker.style.background = cfg.accent;
     // server colour: a dot painted with the open server's colour, a small server glyph on it
     const serverOn = cfg.accent === "server";
-    const serverDot = h("button", { class: `es-dot es-srv${serverOn ? " on" : ""}`, title: t("accent.server"), "aria-label": t("accent.server"),
+    const serverDot = h("button", { class: `es-dot es-srv${serverOn ? " on" : ""}`, title: t("accent.server"), ariaLabel: t("accent.server"),
       innerHTML: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>',
       onclick: () => { cfg.accent = "server"; this.save(); this.serverColor = undefined; this.updateServerAccent(); this.applyLook(); setTimeout(rerender, 150); } });
     if (this.serverColor) serverDot.style.background = this.serverColor;
@@ -1010,20 +1221,44 @@ module.exports = class EclipseSwitch {
     const guildName = this.store("GuildStore")?.getGuild?.(this.store("SelectedGuildStore")?.getGuildId?.())?.name;
     const accentDesc = !serverOn ? null : this.serverColor && guildName ? t("accent.serverOn", { name: guildName }) : t("accent.serverDesc");
 
-    const tabs = { daynight: t("tab.daynight"), general: t("tab.general"), look: t("tab.look") };
-    const tab = (this.tab in tabs) ? this.tab : "daynight";
+    const tabs = { oled: t("tab.oled"), daynight: t("tab.daynight"), look: t("tab.look"), general: t("tab.general") };
+    const tabIcons = { oled: "oled", daynight: "night", look: "look", general: "options" };
+    const tab = (this.tab in tabs) ? this.tab : "oled";
     const smart = ["auto", "sun", "system"].includes(cfg.mode);
     const themeOn = info.installed && info.enabled;
 
-    // right now, and what comes next: "Night · day at 07:00", or the rule holding the night
-    const statusChip = () => {
-      const state = this.target(), why = this.nightReason(), at = this.nextSwitch();
-      const extra = why ? t(`now.${why}`) : at ? t(state === "day" ? "now.nextNight" : "now.nextDay", { at }) : "";
-      return h("span", { class: "es-chip" }, `${t("now")}: `, h("b", { textContent: t(`now.${state}`) }), extra ? ` · ${extra}` : "");
-    };
     const unit = (input, u) => h("div", { class: "es-num" }, input, h("span", { class: "es-desc", textContent: u }));
 
+    const need = () => !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), themeAction());
+    const look = (key, after) => (v) => { cfg[key] = v; this.save(); this.applyLook(); after?.(); };
+    // the dial: how much of Discord is switched off right now
+    const hero = () => {
+      const day = this.isLightNow(), pct = day ? 0 : this.blackShare(), midnight = cfg.nightTheme === "midnight", len = 2 * Math.PI * 38;
+      const dial = h("div", { class: "es-dial" });
+      dial.innerHTML = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" stroke="var(--es-border)" stroke-width="4"/><circle cx="42" cy="42" r="38" stroke="var(--es-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(len * pct) / 100} ${len}" opacity="${pct ? 1 : 0}"/></svg><b>${pct}%</b>`;
+      return h("div", { class: "es-hero" }, dial, h("div", {},
+        h("div", { class: "es-hero-t", textContent: t("black.title", { pct }) }),
+        h("div", { class: "es-desc", textContent: t(day ? "black.day" : themeOn && midnight ? "black.desc" : "black.low") }),
+        !day && themeOn && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null));
+    };
+    const preset = Object.keys(PRESETS).find((p) => Object.entries(PRESETS[p]).every(([k, v]) => cfg[k] === v)) ?? "";
+
     const pages = {
+      oled: [
+        hero(),
+        need(),
+        card(t("care.title"),
+          row(t("care.preset"), t("care.presetDesc"), seg({ off: t("care.off"), balanced: t("care.balanced"), max: t("care.max") }, preset, (p) => { Object.assign(cfg, PRESETS[p]); this.save(); this.applyLook(); rerender(); })),
+          row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, look("burnin", rerender))),
+          cfg.burnin && row(t("burnin.idle"), null, unit(num(cfg.idleMinutes, look("idleMinutes", rerender)), "min"), "sub"),
+          cfg.burnin && row(t("blur.title"), t("blur.desc"), sw(cfg.restBlur, look("restBlur", rerender)), "sub"),
+          row(t("blackout.title"), t("blackout.desc"), unit(num(cfg.blackout, (v) => look("blackout", rerender)(Math.max(0, v || 0))), "min")),
+          row(t("blackout.key"), t("blackout.keyDesc"), h("div", { class: "es-sw" }, h("button", { class: "es-act ghost", textContent: t("blackout.now"), onclick: () => this.blackout() }), keyField("blackoutKey")))),
+        card(t("comfort.title"),
+          row(t("text.title"), null, seg({ dim: t("text.dim"), normal: t("text.normal"), bright: t("text.bright") }, cfg.textLight, look("textLight"))),
+          row(t("warm.title"), t("warm.desc"), seg({ off: t("warm.off"), soft: t("warm.soft"), strong: t("warm.strong") }, cfg.warm, look("warm"))),
+          row(t("media.title"), t("media.desc"), sw(cfg.mediaDim, look("mediaDim", rerender)))),
+      ],
       daynight: [
         card(null,
           row(t("mode.title"), null, seg(Object.fromEntries(MODES.map((m) => [m, t(`mode.${m}`)])), cfg.mode, (v) => { this.setMode(v); rerender(); })),
@@ -1041,30 +1276,26 @@ module.exports = class EclipseSwitch {
         card(null,
           row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
           row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
-          row(t("hotkey.title"), t("hotkey.desc"), keyField),
+          row(t("hotkey.title"), t("hotkey.desc"), keyField("hotkey")),
           row(t("fade.title"), t("fade.desc"), sw(cfg.fade, set("fade")))),
         card(t("theme.title"), row(themeStatus(), t("theme.desc"), themeControls)),
       ],
       look: [
-        !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), themeAction()),
+        need(),
         card(t("look.style"),
           row(t("accent.title"), accentDesc, accents),
-          row(t("density.title"), null, seg({ compact: t("density.compact"), normal: t("density.normal"), airy: t("density.airy") }, cfg.density, (v) => { cfg.density = v; this.save(); this.applyLook(); }))),
+          row(t("density.title"), null, seg({ compact: t("density.compact"), normal: t("density.normal"), airy: t("density.airy") }, cfg.density, look("density"))),
+          row(t("layout.title"), null, seg({ islands: t("layout.islands"), flat: t("layout.flat") }, cfg.layout, look("layout")))),
         card(t("look.interface"),
           row(t("hide.rail"), null, sw(cfg.hideRail, set("hideRail", () => this.applyLook()))),
-          row(t("hide.members"), null, sw(cfg.hideMembers, set("hideMembers", () => this.applyLook()))),
-          row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, set("burnin", () => { this.applyLook(); rerender(); }))),
-          cfg.burnin && row(t("burnin.idle"), null, unit(num(cfg.idleMinutes, set("idleMinutes", () => this.applyLook())), "min"), "sub")),
+          row(t("hide.members"), null, sw(cfg.hideMembers, set("hideMembers", () => this.applyLook())))),
       ],
     };
 
     const root = h("div", { class: "es-wrap" },
-      h("div", { class: "es-top" },
-        h("div", { class: "es-tabs", role: "tablist" },
-          Object.entries(tabs).map(([id, label]) => h("button", { class: id === tab ? "on" : "", role: "tab", "aria-selected": String(id === tab), textContent: label,
-            onclick: () => { this.tab = id; rerender(); } }))),
-        statusChip()),
-      pages[tab].filter(Boolean));
+      h("nav", { class: "es-nav" }, Object.entries(tabs).map(([id, label]) => h("button", { class: id === tab ? "on" : "", ariaCurrent: id === tab ? "page" : null, title: label, onclick: () => { this.tab = id; root.lastChild.scrollTop = 0; rerender(); } },
+        h("span", { style: "display:flex!important", innerHTML: ICONS[tabIcons[id]] }), h("span", { textContent: label })))),
+      h("div", { class: "es-page" }, pages[tab].filter(Boolean)));
     return root;
   }
 };

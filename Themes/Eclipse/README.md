@@ -2,9 +2,9 @@
 
 # 🌑 Eclipse: OLED / AMOLED Discord theme
 
-**True-black nights, warm glare-free days, automatic day/night switch, and an OLED burn-in guard. A free BetterDiscord theme for OLED and AMOLED screens.**
+**Every panel in real `#000000`, shapes drawn with thin outlines instead of lit fills, a calm paper day mode and a burn-in guard. A free BetterDiscord theme for OLED and AMOLED screens.**
 
-![Version](https://img.shields.io/badge/version-1.3.2-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0-5865F2?style=flat-square)
 ![OLED](https://img.shields.io/badge/OLED-true%20black%20%23000-000000?style=flat-square)
 ![Burn-in guard](https://img.shields.io/badge/OLED-burn--in%20guard-f0b232?style=flat-square)
 ![Scripts](https://img.shields.io/badge/scripts-none-23a55a?style=flat-square)
@@ -16,9 +16,12 @@
 ---
 
 **Eclipse** is a **BetterDiscord theme** for **OLED and AMOLED screens**. At night Discord is real `#000000` black, so the pixels are off
-(deeper contrast, lower power draw, less glare); by day it switches to a warm ivory instead of harsh blue-white.
+(deeper contrast, lower power draw, less glare); by day it switches to a calm paper tone instead of harsh blue-white.
 It follows Discord's own **Dark / Light / Sync with computer** setting. Pure CSS: no script, no dependency.
 
+- ⚫ **Pixels off, for real**: on the Friends page, 94 % of the window is pure black, against 6 % in Eclipse 1.3 where panels were a near-black `#060608` that kept every pixel lit.
+- ✏️ **Outlines, not blocks**: the selected channel, folders, Home and the message box are thin rings, so what stays on screen for hours emits little light.
+- 🌙 **Night comfort**: warm text with less blue light, three text brightness levels, images dimmed until you point at them.
 - 🖤 **Three nights**: pure black *Midnight*, lifted *Darker*, soft grey *Dark*.
 - 🎨 **Your colour, or the server's**: pick an accent, or let [EclipseSwitch](../../Plugins/EclipseSwitch) take the colour of each server's icon as you browse.
 - 🧊 **Floating rounded panels** aligned to the pixel, a compact, normal or airy density, and an immersive mode that hides the server or member list.
@@ -29,8 +32,9 @@ It follows Discord's own **Dark / Light / Sync with computer** setting. Pure CSS
 Static interface is what burns in OLED panels: the server list, the channel list, the member list and the title bar sit in the same place for hours.
 Eclipse is built to protect them, with the **EclipseSwitch** plugin switching the guard on (it is **on by default** there and one switch turns it off):
 
-- **Pixel drift:** the server list, channel list and member list move by 0 to 2 px every 4 minutes, so no edge stays on the same pixels. You will not notice it.
-- **Idle dimming:** after a few minutes without keyboard or mouse input (5 by default, you choose), the static chrome fades to 35 % brightness over a second and comes back the moment you move.
+- **Pixel drift:** the server list, channel list, member list and user panel move by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
+- **Idle dimming:** after a few minutes without keyboard or mouse input (5 by default, you choose), the static areas (lists, headers, title bar, message box) fade to 35 % and come back the moment you move.
+- **Black screen:** EclipseSwitch can also turn Discord fully black while you are away.
 - **Nearly free:** no running animation. The page restyles once per drift step, and the input listeners disarm themselves after each event.
 - **Black first:** on a true `#000000` night theme, black pixels are already off, so the guard only has to care about the few that are lit.
 
@@ -55,15 +59,16 @@ It lowers the risk, it is not a guarantee: pair it with a short *screen off* del
 
 | | 🌙 Night | ☀️ Day |
 | --- | --- | --- |
-| **Base** | `#000000`, OLED pixels are *off* | `#fbfaf6` warm ivory |
-| **Cards & menus** | `#0a0a0d` with a hairline border | pure white, warm separators |
-| **Text** | `#e9e9ee` (no halation) | `#1b1b22` |
+| **Base** | `#000000`, OLED pixels are *off* | `#efebe1` paper |
+| **Cards & menus** | `#0d0d0f` with a hairline border | `#f6f3eb`, warm separators |
+| **Text** | soft white at 90 %, adjustable | `#1b1b22` |
 | **Accent** | violet `#8b7bff` | deeper violet `#5846e8` |
 
-- **Floating panels**: the server/channel list and the chat are rounded panels separated by a pure-black gutter.
+- **Floating panels**: the server/channel list and the chat are rounded panels drawn by a hairline. An edge to edge layout is available.
 - **One accent** drives buttons, switches, links, mentions, focus rings and the selected channel.
-- **Pill details**: rounded channel rows, a floating user dock, date separators as pills, an accent glow on the message box.
-- **Readable role colours** on both modes: pale names are darkened on the ivory day theme and dark ones lightened at night.
+- **Ring details**: selected rows, folders and the message box are outlined, with a floating user dock and date separators as pills.
+- **Text that stays readable on any accent**: black or white is picked from the brightness of the accent.
+- **Readable role colours** on both modes: pale names are darkened on the paper day theme and dark ones lightened at night.
 - **Burn-in guard** (with EclipseSwitch): pixel drift and idle dimming for OLED panels, see above.
 - **Hairlines instead of shadows**, which are invisible on black, so menus and cards stay readable.
 
@@ -71,7 +76,7 @@ It lowers the risk, it is not a guarantee: pair it with a short *screen off* del
 
 A stylesheet cannot read the clock or show a switch, so the companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitch/README.md)
 adds a title bar menu (Schedule, Sun, Day, Night, System) and can **install this theme for you**. It also provides the look options
-(accent presets, density, immersive mode, burn-in guard).
+(accent presets, density, panels, immersive mode, night comfort, OLED care).
 
 Without the plugin, pick the mode in **Settings → Appearance → Theme**:
 
@@ -94,11 +99,14 @@ Add any of these in **Settings → BetterDiscord → Custom CSS**:
   --eclipse-radius:       14px;    /* menus and message box corners */
   --eclipse-gap:          8px;     /* space between panels (0 = flat layout) */
   --eclipse-island-radius: 16px;   /* panel corners */
+  --eclipse-white:        #fff;    /* tint of the text at night, warmer = less blue light */
+  --eclipse-light:        90%;     /* brightness of the text at night */
 }
 ```
 
-EclipseSwitch's *Eclipse look* options set attributes on `<html>`, which you can also set yourself:
-`data-eclipse-burnin="on"`, `data-eclipse-density="compact"` or `"airy"`, `data-eclipse-hide="rail members"`.
+EclipseSwitch's options set attributes on `<html>`, which you can also set yourself:
+`data-eclipse-burnin="on"`, `data-eclipse-density="compact"` or `"airy"`, `data-eclipse-hide="rail members"`,
+`data-eclipse-layout="flat"`, `data-eclipse-text="bright"` or `"dim"`, `data-eclipse-warm="soft"` or `"strong"`, `data-eclipse-media="dim"`.
 
 ## 📦 Install
 

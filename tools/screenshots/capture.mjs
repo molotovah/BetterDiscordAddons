@@ -133,15 +133,16 @@ const box = await page.evaluate(() => {
 await page.screenshot({ path: path.join(out, "voiceradar-toast.png"), clip: box, animations: "disabled" });
 console.log("wrote voiceradar-toast.png");
 
-// EclipseSwitch: the title bar menu and the three option tabs, in a fresh page (its own plugin instance and storage)
+// The page behind the window is empty here, so the black dial shows the value measured on the real Friends page.
+// EclipseSwitch: the title bar menu and the four option pages, in a fresh page (its own plugin instance and storage)
 const esOut = path.join(root, "Plugins", "EclipseSwitch", "screenshots");
 mkdirSync(esOut, { recursive: true });
 const esPlugin = read("Plugins", "EclipseSwitch", "EclipseSwitch.plugin.js");
 const es = await context.newPage();
 await es.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
-await es.setContent(`<!doctype html><html class="theme-dark" lang="en"><head><style>${theme}</style><style>html,body{margin:0;background:#000;font-family:"gg sans",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e9ee}</style></head><body></body></html>`);
+await es.setContent(`<!doctype html><html class="theme-dark theme-midnight" lang="en"><head><style>${theme}</style><style>html,body{margin:0;background:#000;font-family:"gg sans",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e9ee}</style></head><body></body></html>`);
 await es.addScriptTag({ content: read("tools", "screenshots", "bd-mock.js") });
-await es.addScriptTag({ content: `const module = { exports: {} }; ${esPlugin}\nwindow.__es = new module.exports(); window.__es.cfg.language = "en"; window.__es.start();` });
+await es.addScriptTag({ content: `const module = { exports: {} }; ${esPlugin}\nwindow.__es = new module.exports(); window.__es.cfg.language = "en"; window.__es.blackShare = () => 94; window.__es.start();` });
 await es.evaluate(() => window.__es.togglePopup());
 await es.waitForTimeout(300);
 await es.locator(".es-modes button").nth(0).hover();
@@ -150,8 +151,8 @@ const pb = await es.evaluate(() => { const r = document.querySelector(".es-modes
 await es.screenshot({ path: path.join(esOut, "eclipseswitch-menu.png"), clip: { x: Math.max(0, pb.x - 340), y: pb.y - 52, width: pb.w + 350, height: pb.h + 52 + 110 }, animations: "disabled" });
 console.log("wrote eclipseswitch-menu.png");
 await es.evaluate(() => window.__es.closePopup());
-for (const [name, tab] of [["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "general"], ["eclipseswitch-look", "look"]]) {
-  await es.evaluate((tab) => { const i = window.__es; i.modal?.remove(); i.modal = null; i.tab = tab; i.openOptions(); }, tab);
+for (const [name, tab] of [["eclipseswitch-oled", "oled"], ["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "general"], ["eclipseswitch-look", "look"]]) {
+  await es.evaluate((tab) => { const i = window.__es; if (i.modal) i.closeOptions(); i.tab = tab; i.openOptions(); }, tab);
   await es.waitForTimeout(300);
   await es.locator(".es-modal").screenshot({ path: path.join(esOut, `${name}.png`), animations: "disabled" });
   console.log("wrote", `${name}.png`);

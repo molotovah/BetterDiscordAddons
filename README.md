@@ -35,19 +35,21 @@
 <td width="33%" valign="top">
 
 ### 🌑 Eclipse
-**True black, floating panels.** An OLED theme that looks expensive and saves your screen.
-- Pure black Midnight, softer Darker and Dark
-- Warm light mode for the day
-- Rounded floating panels, aligned to the pixel
-- Burn-in guard with EclipseSwitch
+**Pixels off, for real.** Made for OLED and AMOLED screens.
+- **New in 2.0:** every panel is `#000000`, 94 % of the Friends page is pure black
+- Thin outlines instead of lit blocks
+- Warm text, three brightness levels, dimmed images
+- Calm paper mode for the day
 
 [See Eclipse →](Themes/Eclipse)
 </td>
 <td width="33%" valign="top">
 
 ### 🌗 EclipseSwitch
-**Dark mode on autopilot.** Day and night follow your schedule, the real sunset of your city or your OS.
-- **New:** the accent takes the colour of the open server's icon
+**OLED care and day/night on autopilot.** By schedule, real sunset of your city or your OS.
+- **New in 2.0:** black screen when you are away, one protection level to pick
+- A dial shows how much of Discord is pure black
+- The accent takes the colour of the open server's icon
 - *"Night · day at 07:00"*: always know what comes next
 - Night while in voice or in game
 - One-click theme install and update
@@ -70,15 +72,15 @@
 <!-- ADDONS:START -->
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | Theme | OLED / AMOLED true-black Discord theme with floating rounded panels, a warm light mode, automatic day/night switching and an OLED burn-in guard (with EclipseSwitch). Pick Dark or Light in Discord's Appearance settings for a manual switch, or "Sync with computer" for automatic. | `1.3.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | Day/night switch for Discord (schedule, real sunrise and sunset, hotkey, smart rules) plus a server-colour accent, density, immersive mode and an OLED burn-in guard for the Eclipse theme. | `1.7.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.0.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.34.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
 Eclipse and EclipseSwitch work together: the plugin adds the day/night button and can install the theme for you.
 
-> **🛡️ OLED burn-in guard.** On an OLED or AMOLED screen, Discord's fixed sidebars are what burns in. EclipseSwitch drifts them by 0 to 2 px every 4 minutes and dims them after a few idle minutes, on by default. [Details](Plugins/EclipseSwitch/README.md#%EF%B8%8F-oled-burn-in-guard)
+> **🛡️ OLED burn-in guard.** On an OLED or AMOLED screen, Discord's fixed sidebars are what wears the panel. EclipseSwitch drifts them by 0 to 2 px, dims them after a few idle minutes (on by default), and can turn the whole window black while you are away. [Details](Plugins/EclipseSwitch/README.md#%EF%B8%8F-oled-burn-in-guard)
 
 ## 📦 Install
 
