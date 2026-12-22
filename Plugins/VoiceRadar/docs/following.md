@@ -42,7 +42,7 @@ Click a person's row to open the **Alerts** tab of their panel:
 - **Sound**: a custom sound for this person (with a Test button).
 - **Only at certain hours**: alerts pop up between the two times only (a range running past midnight works). The history still records everything.
 - **Only in this voice channel**: alert only when this person is in one chosen voice channel. Search it by name or ID; remove it with the cross.
-- **Priority**: this person's alerts get through [quiet hours, focus mode and Do Not Disturb](quiet-and-focus.md#priority-people). 
+- **Priority**: this person's alerts get through [quiet hours, focus mode and Do Not Disturb](quiet-and-focus.md#priority-people).
 - **Colour**: shown on their row and their toasts.
 - **Notify once**: one alert on their next connection within 12 hours, whatever your other rules. Also in the user context menu.
 - **Message**: opens your private conversation with this person. Nothing is sent: you write the message yourself.
