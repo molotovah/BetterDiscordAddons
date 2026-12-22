@@ -1,0 +1,32 @@
+name: VoiceRadar problem
+description: Best opened from the plugin (About > Report a problem), which fills it in for you
+title: "[VoiceRadar] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out names, server names, IDs and private messages.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, then what went wrong. Add a screenshot if it is a visual problem, with names hidden.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      placeholder: "e.g. VoiceRadar 0.35.0, BetterDiscord 1.14, Discord stable, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Technical details
+      description: Written by the plugin. No name, no ID, no message.
+      render: text

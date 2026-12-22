@@ -30,13 +30,30 @@ One click installs the update.
 
 ## About: release notes, support and license
 
-The **About** page has three views:
+The **About** page has four views:
 
 ![Release notes](../screenshots/voiceradar-about.png)
 
 - **Changelog**: the new features of each version. Two buttons that never move, **Older** and **Newer**, step through the versions, and the picker between them jumps to any version. Fixes and improvements are left out, and a version with no new feature is folded into the entry before it (for example *v0.25.0 to v0.28.0*), so no version number is missing. The notes **open by themselves after an update** so you see what changed.
+- **Report a problem**: see below.
 - **Support**: VoiceRadar is free and made by one person. Buttons for Patreon and PayPal, if you want to help. A **Support** button also stays at the bottom of the navigation, with a menu to choose Patreon or PayPal.
 - **Credits and license**: who made it, and the terms of use (personal, non-commercial use; reuse of the code needs written permission).
+
+## Report a problem
+
+<a id="report"></a>
+
+![Report a problem](../screenshots/voiceradar-report.png)
+
+*About → Report a problem* (or type "report" in the search, `Ctrl+K`) prepares a GitHub issue for you:
+
+1. Pick what it is about: alert, sound, display, Join or message button, statistics, or an idea.
+2. Say what happened in a few words.
+3. Press **Open the issue on GitHub**. Your browser opens with every field filled in. **Nothing is sent until you press *Create* there.** You need a free GitHub account, and issues are public.
+
+The technical details depend on the kind of problem: versions, which parts of Discord the plugin found, the related settings, numbers (how many people or channels you follow), the last errors, and recent events such as *join skipped: cooldown*. They **never hold a name, an ID, a server, a message or a note**, and quoted text, links, file paths and long numbers are masked in error messages. *See exactly what is attached* shows the text before you send it, and a switch leaves it out.
+
+What you type yourself is sent as you wrote it, so leave names out. The last 20 masked errors are kept on your PC so that a report can still mention them after a restart; recent events are kept in memory only.
 
 ## Backup and export
 
@@ -48,6 +65,6 @@ In *General → Backup*:
 ## Privacy
 
 - Habits, statistics and history are computed and stored locally in BetterDiscord's data for the plugin.
-- The only network request is the optional update check (the version number), plus the file download when you press *Update*.
+- The only network request is the optional update check (the version number), plus the file download when you press *Update*. A [problem report](#report) only opens a page in your browser: you send it yourself.
 
 [← Back to the guide](README.md)

@@ -50,6 +50,7 @@ const shots = [
   ["voiceradar-settings-smart", "settings", { cat: "smart" }],
   ["voiceradar-settings-look", "settings", { cat: "look" }],
   ["voiceradar-settings-general", "settings", { cat: "general" }],
+  ["voiceradar-report", "about", { about: "report", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }],
   ["voiceradar-about", "about", { about: "changelog", clv: "0.23.0", clf: "all" }],
 ];
 for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {

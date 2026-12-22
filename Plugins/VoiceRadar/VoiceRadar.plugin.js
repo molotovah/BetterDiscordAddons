@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.34.0
+ * @version 0.35.0
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -505,6 +505,31 @@ const I18N = {
     "menu.stSquads": "{n} squad(s)",
     "menu.allow": "Allow in “{channel}”",
     "menu.ignore": "Ignore in “{channel}”",
+    "about.nav.report": "Report a problem",
+    "rep.desc": "Opens an issue on GitHub, already filled in. Nothing is sent until you press Create there. You need a free GitHub account, and issues are public.",
+    "rep.kind": "What is it about?",
+    "rep.k.alert": "Missing or wrong alert",
+    "rep.k.sound": "Sound",
+    "rep.k.look": "Window or display",
+    "rep.k.action": "Join or message button",
+    "rep.k.stats": "Statistics or habits",
+    "rep.k.other": "Something else",
+    "rep.k.idea": "An idea",
+    "rep.what": "What happened?",
+    "rep.whatPh": "What you did, then what went wrong",
+    "rep.idea": "What would you like to see?",
+    "rep.names": "In English or French. Leave out names and servers: this text is public.",
+    "rep.exp": "What did you expect?",
+    "rep.optional": "Optional",
+    "rep.log": "Add technical details",
+    "rep.logDesc": "Versions, settings and recent events. Never a name, an ID, a server, a message or a note.",
+    "rep.preview": "See exactly what is attached",
+    "rep.open": "Open the issue on GitHub",
+    "rep.copy": "Copy the report",
+    "rep.copied": "Report copied to the clipboard",
+    "rep.opened": "Check the issue in your browser, then press Create",
+    "rep.cut": "Your text was too long for the link: the full report is copied, paste it in the issue",
+    "rep.empty": "Describe the problem in a few words first",
   },
   fr: {
     "quiet.mute": "Aucune notification",
@@ -998,6 +1023,31 @@ const I18N = {
     "menu.stSquads": "{n} groupe(s)",
     "menu.allow": "Autoriser dans « {channel} »",
     "menu.ignore": "Ignorer dans « {channel} »",
+    "about.nav.report": "Signaler un problème",
+    "rep.desc": "Ouvre un ticket sur GitHub, déjà rempli. Rien n'est envoyé tant que tu n'as pas cliqué sur Create là-bas. Il faut un compte GitHub gratuit, et les tickets sont publics.",
+    "rep.kind": "De quoi s'agit-il ?",
+    "rep.k.alert": "Alerte absente ou fausse",
+    "rep.k.sound": "Son",
+    "rep.k.look": "Fenêtre ou affichage",
+    "rep.k.action": "Bouton Rejoindre ou message",
+    "rep.k.stats": "Statistiques ou habitudes",
+    "rep.k.other": "Autre chose",
+    "rep.k.idea": "Une idée",
+    "rep.what": "Que s'est-il passé ?",
+    "rep.whatPh": "Ce que tu as fait, puis ce qui n'a pas marché",
+    "rep.idea": "Qu'aimerais-tu voir ?",
+    "rep.names": "En français ou en anglais. Ne cite ni personne ni serveur : ce texte est public.",
+    "rep.exp": "À quoi t'attendais-tu ?",
+    "rep.optional": "Facultatif",
+    "rep.log": "Joindre les détails techniques",
+    "rep.logDesc": "Versions, réglages et événements récents. Jamais de nom, d'ID, de serveur, de message ni de note.",
+    "rep.preview": "Voir exactement ce qui est joint",
+    "rep.open": "Ouvrir le ticket sur GitHub",
+    "rep.copy": "Copier le rapport",
+    "rep.copied": "Rapport copié dans le presse-papiers",
+    "rep.opened": "Vérifie le ticket dans ton navigateur, puis clique sur Create",
+    "rep.cut": "Texte trop long pour le lien : le rapport complet est copié, colle-le dans le ticket",
+    "rep.empty": "Décris d'abord le problème en quelques mots",
   },
 };
 
@@ -1348,6 +1398,14 @@ const CSS = `
 .pc-sup-card h2{margin:0;font-size:22px;color:var(--pc-strong)}
 .pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
 .pc-sup-btns{justify-content:center;margin-top:6px}
+.pc-rep{display:flex;flex-direction:column;gap:14px}
+.pc-rep .pc-group{margin:0}
+.pc-rep-area{width:100%;box-sizing:border-box;resize:vertical;min-height:38px;line-height:1.4;font-size:13px}
+.pc-rep-area.bad{border-color:#f23f43}
+.pc-rep-more summary{padding:11px 16px;cursor:pointer;font-size:13px;color:var(--pc-muted)}
+.pc-rep-more summary:hover{color:var(--pc-text)}
+.pc-rep-log{margin:0;padding:0 16px 12px;max-height:200px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--pc-muted);user-select:text}
+.pc-rep-foot{display:flex;justify-content:flex-end;gap:8px}
 .pc-credits{display:flex;flex-direction:column;gap:4px;font-size:13px}
 a.pc-btn{display:inline-block;text-decoration:none;color:var(--pc-on-accent,#fff)}
 a.pc-btn.ghost{color:var(--pc-text)}
@@ -1644,7 +1702,39 @@ const RADAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
+// ── problem reports: plain facts for the author, never a name, an ID, a server or a message ──
+const LOG_MAX = 120, ERRORS_MAX = 20;
+const ISSUE_URL_MAX = 6500; // GitHub refuses addresses over about 8000 characters
+// the only settings a report may hold; followed people, channels, squads and notes are counted, never listed
+const REPORT_KEYS = {
+  alert: ["mode", "skipOwnChannel", "skipDnd", "cooldown", "batchSecs", "toastSecs", "toastPos", "quietOn", "quietWeekend", "quietAction", "focusGame", "focusVoice", "focusAction", "recap", "absenceOn", "digest"],
+  sound: ["mode", "sound", "soundSource", "volume", "quietAction", "focusAction"],
+  look: ["toastPos", "density", "motion", "showButton", "showCount"],
+  action: ["mode", "hotkeyOn", "toastSecs"],
+  stats: ["habitLearn", "habitUnusual", "absenceOn", "absenceDays", "digest", "digestHour"],
+};
+const REPORT_KINDS = { alert: "Alerts", sound: "Sound", look: "Display", action: "Join or message", stats: "Statistics", other: "Other", idea: "Idea" };
+// events worth reading for each kind of problem; errors are always kept
+const REPORT_AREAS = { alert: ["app", "alert", "sound"], sound: ["app", "sound"], look: ["app"], action: ["app", "action"], stats: ["app"], other: ["app", "alert", "sound", "action"] };
+
+/** Error text without anything personal: quoted values, links, addresses, file paths, long numbers and known names are masked. */
+const scrub = (text, names = []) => {
+  let s = String(text ?? "").replace(/(reading|setting) '([A-Za-z_$][\w$]{0,30})'/g, "$1 $2"); // a property name helps and is code, not data
+  s = s.replace(/["'`\u201c\u00ab].*["'`\u201d\u00bb]/gs, "<text>")
+    .replace(/\b[a-z][\w+.-]*:\/\/\S+/gi, "<url>")
+    .replace(/\S+@\S+/g, "<address>")
+    .replace(/\b[a-z]:\\.*/gi, "<path>")
+    .replace(/(?:\/[^\s/]+){2,}/g, "<path>")
+    .replace(/\d{5,}/g, "<id>");
+  for (const n of names) s = s.replaceAll(n, "<name>");
+  return s.replace(/\s+/g, " ").slice(0, 160);
+};
+/** Where an error happened in this file, as "function:line". Other files are left out: their paths can hold the Windows user name. */
+const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
+
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.35.0", d: "2026-12-22", c: [
+    ["n", "Report a problem from About: a GitHub issue opens already filled in, with technical details that never hold a name, an ID or a message, and that you can read before sending", "Signale un problème depuis À propos : un ticket GitHub s'ouvre déjà rempli, avec des détails techniques qui ne contiennent jamais de nom, d'ID ni de message, et que tu peux lire avant l'envoi"]]},
   { v: "0.34.0", d: "2026-12-22", c: [
     ["n", "Redesigned window: a navigation on the left puts every page one click away, with no tabs inside tabs", "Fenêtre repensée : une navigation à gauche met chaque page à un clic, sans onglets dans des onglets"],
     ["n", "One side panel for each person, channel and squad, with everything to read and to set in the same place", "Un seul panneau latéral pour chaque personne, salon et groupe, avec tout ce qui se lit et se règle au même endroit"],
@@ -1815,6 +1905,9 @@ module.exports = class VoiceRadar {
     this.cfg.users = { ...(saved.users ?? {}) };
     this.history = Array.isArray(load("history")) ? load("history") : [];
     this.dirty = new Set();
+    this.log = []; // recent events for a problem report, in memory only
+    this.seenErrors = new WeakSet();
+    this.errors = Array.isArray(load("errors")) ? load("errors") : []; // last errors, kept across restarts
     this.habits = load("habits") ?? { users: {} };
     this.cfg.squads = { ...(saved.squads ?? {}) };
     this.cfg.watchOnce = { ...(saved.watchOnce ?? {}) };
@@ -1881,8 +1974,108 @@ module.exports = class VoiceRadar {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
-    for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest, trends: this.trends, missed: this.missed }[key]);
+    for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest, trends: this.trends, missed: this.missed, errors: this.errors }[key]);
     this.dirty.clear();
+  }
+
+  // ───────────────────────── problem reports ─────────────────────────
+
+  /** Note a technical event. Only fixed words and numbers go in: never pass a name, an ID or a message. */
+  trace(area, what) {
+    const last = this.log[this.log.length - 1];
+    if (last && last.a === area && last.m === what) { last.n++; last.ts = Date.now(); return; }
+    this.log.push({ ts: Date.now(), a: area, m: what, n: 1 });
+    if (this.log.length > LOG_MAX) this.log.shift();
+  }
+
+  /** Log an error in the console and keep a masked copy for a problem report. */
+  warn(what, e) {
+    console.warn(`[VoiceRadar] ${what}`, e);
+    this.noteError(what, e);
+  }
+
+  noteError(what, e) {
+    if (e && typeof e === "object") { if (this.seenErrors.has(e)) return; this.seenErrors.add(e); }
+    const status = Number.isInteger(e?.status) ? ` (status ${e.status})` : "";
+    const m = `${what}: ${scrub(e?.name ?? typeof e, this.knownNames())}: ${scrub(e?.message ?? (typeof e === "string" ? e : ""), this.knownNames())}${status}${frames(e) ? ` @ ${frames(e)}` : ""}`;
+    const same = this.errors.find((x) => x.m === m && x.v === this.localVersion());
+    if (same) { same.n++; same.ts = Date.now(); } else this.errors.push({ ts: Date.now(), v: this.localVersion(), m, n: 1 });
+    this.errors = this.errors.sort((a, b) => a.ts - b.ts).slice(-ERRORS_MAX);
+    this.dirty.add("errors");
+    this.scheduleFlush();
+  }
+
+  /** Names to mask in error texts: me, the people, channels and servers the plugin knows. */
+  knownNames() {
+    const out = new Set(), add = (...x) => { for (const n of x) if (typeof n === "string" && n.trim().length > 2) out.add(n); };
+    try {
+      const me = this.UserStore?.getCurrentUser?.();
+      for (const u of [me, ...Object.keys(this.cfg.users).map((id) => this.UserStore?.getUser?.(id))]) add(u?.username, u?.globalName);
+      for (const e of this.history) add(e.name, e.channel, e.guild);
+      for (const q of Object.values(this.cfg.squads)) add(q.name);
+    } catch {}
+    return [...out].sort((a, b) => b.length - a.length);
+  }
+
+  /** Run a callback that Discord calls, so that an error in it is noted before Discord handles it. */
+  guard(what, fn) {
+    return (...args) => { try { return fn(...args); } catch (e) { this.noteError(what, e); throw e; } };
+  }
+
+  /** Versions, on one line. */
+  reportVersions() {
+    const g = globalThis.GLOBAL_ENV ?? {}, n = globalThis.DiscordNative;
+    const os = { win32: "Windows", darwin: "macOS", linux: "Linux" }[n?.process?.platform] ?? "unknown system";
+    return `VoiceRadar ${this.localVersion()}, BetterDiscord ${BdApi.version ?? "?"}, Discord ${g.RELEASE_CHANNEL ?? "?"} ${g.BUILD_NUMBER ?? ""} (app ${n?.app?.getVersion?.() ?? "?"}), ${os} ${n?.os?.release ?? ""}`.replace(/\s+/g, " ").trim();
+  }
+
+  /** Technical details for one kind of problem, as separate parts so that the oldest events can be cut to fit. */
+  reportParts(kind) {
+    const ago = (ts) => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? "now" : m < 60 ? `-${m} min` : m < 2880 ? `-${Math.round(m / 60)} h` : `-${Math.round(m / 1440)} d`; };
+    const size = (o) => Object.keys(o ?? {}).length, times = (x) => (x.n > 1 ? ` (x${x.n})` : "");
+    const val = (v) => (typeof v === "boolean" ? (v ? "on" : "off") : typeof v === "number" ? String(Math.round(v * 100) / 100) : /^[a-z_]{1,16}$/i.test(v) ? v : "custom");
+    const parts = { voiceEvents: this.Dispatcher, users: this.UserStore, channels: this.ChannelStore, servers: this.GuildStore, currentChannel: this.SelectedChannelStore, voiceStates: this.VoiceStateStore, presence: this.PresenceStore,
+      language: this.LocaleStore, messages: this.PrivateChannels, joinVoice: this.ChannelActions, navigation: this.Transition, sounds: this.getSoundModule() };
+    const missing = Object.keys(parts).filter((k) => !parts[k]);
+    const keys = REPORT_KEYS[kind] ?? [...new Set(Object.values(REPORT_KEYS).flat())];
+    const c = this.cfg, cls = document.documentElement.classList;
+    const head = [
+      this.reportVersions(),
+      `Discord parts not found: ${missing.join(", ") || "none"}`,
+      `Running for ${Math.round((Date.now() - this.startedAt) / 60000)} min, ${this.voiceEvents ?? 0} voice updates received${this.voiceEventAt ? `, last ${ago(this.voiceEventAt)}` : ""}`,
+      `Follows ${size(c.users)} people, ${size(c.channels)} channels, ${size(c.squads)} squads. Alerts now: ${this.muteReason() ?? "active"}`,
+      `Settings: ${keys.map((k) => `${k}=${val(c[k])}`).join(", ")}`,
+    ];
+    if (kind === "look" || kind === "other") head.push(`Display: ${cls.contains("theme-light") ? "light" : "dark"}, language ${this.lang()}, window ${innerWidth}x${innerHeight} at ${Math.round(devicePixelRatio * 100)}%, accent ${c.accent ? "custom" : "theme"}, title bar button ${this.button?.isConnected ? "shown" : "absent"}`);
+    if (kind === "alert") {
+      const rules = [...Object.values(c.users), ...Object.values(c.channels)];
+      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
+      head.push(`Windows notifications: ${globalThis.Notification?.permission ?? "unavailable"}`);
+    }
+    if (kind === "stats") head.push(`Data: ${this.history.length} history lines, ${size(this.trends.days)} days, habits of ${size(this.habits.users)} people`);
+    const areas = REPORT_AREAS[kind] ?? [];
+    return {
+      head,
+      errors: this.errors.map((x) => `${ago(x.ts)} v${x.v} ${x.m}${times(x)}`),
+      events: this.log.filter((x) => areas.includes(x.a)).map((x) => `${ago(x.ts)} ${x.a}: ${x.m}${times(x)}`),
+    };
+  }
+
+  /** The issue for GitHub: address with every field filled in, and the exact technical text it holds. */
+  buildIssue({ kind = "alert", what = "", exp = "", log = true } = {}) {
+    const clean = (x) => x.trim().replace(/\d{16,}/g, "<id>"); // an ID pasted in the description
+    what = clean(what); exp = clean(exp);
+    const idea = kind === "idea", first = what.split("\n")[0];
+    const title = `[VoiceRadar] ${REPORT_KINDS[kind]}: ${first.length > 70 ? `${first.slice(0, 69)}…` : first}`;
+    const p = !idea && log ? this.reportParts(kind) : null;
+    const text = () => (p ? [...p.head, "", `Errors:${p.errors.length ? "" : " none"}`, ...p.errors, "", `Events:${p.events.length ? "" : " none"}`, ...p.events].join("\n") : "");
+    const url = () => `${REPO_URL}/issues/new?${new URLSearchParams(idea
+      ? { template: "feature_request.yml", title, addon: "VoiceRadar (plugin)", idea: what }
+      : { template: "voiceradar.yml", title, what: `${REPORT_KINDS[kind]}. ${what}`, expected: exp, version: this.reportVersions(), diag: text() })}`;
+    while (p && url().length > ISSUE_URL_MAX && (p.events.length || p.errors.length)) (p.events.length ? p.events : p.errors).shift(); // oldest first
+    const full = what; // accents and other alphabets take six characters or more each in an address
+    while (url().length > ISSUE_URL_MAX && what.length > 60) what = `${what.slice(0, -40)}…`;
+    return { url: url(), cut: what !== full, title, diag: text(), body: [`**${title}**`, full, exp && `**Expected**\n${exp}`, this.reportVersions(), p && `\`\`\`text\n${text()}\n\`\`\``].filter(Boolean).join("\n\n") };
   }
 
   // ───────────────────────── i18n ─────────────────────────
@@ -1914,6 +2107,8 @@ module.exports = class VoiceRadar {
       Webpack.getByKeys("subscribe", "dispatch", { searchExports: true }) ??
       Webpack.getStore("UserStore")?._dispatcher;
     if (!this.Dispatcher) {
+      this.noteError("start", new Error("FluxDispatcher not found"));
+      this.flush();
       BdApi.UI.showToast("VoiceRadar: FluxDispatcher not found", { type: "error" });
       throw new Error("[VoiceRadar] FluxDispatcher not found");
     }
@@ -1934,6 +2129,13 @@ module.exports = class VoiceRadar {
       return fn ? { transitionTo: fn } : undefined;
     })();
     this.soundMod = undefined;
+    this.voiceEvents = 0;
+    this.voiceEventAt = 0;
+    this.trace("app", "started");
+    // errors from this plugin that nothing caught (buttons, timers)
+    this.onError = (ev) => { const e = ev.error ?? ev.reason; if (String(e?.stack ?? "").includes("VoiceRadar.plugin.js")) this.noteError("uncaught", e); };
+    window.addEventListener("error", this.onError);
+    window.addEventListener("unhandledrejection", this.onError);
 
     BdApi.DOM.addStyle("VoiceRadar", CSS);
     this.syncAccentInk();
@@ -1955,7 +2157,7 @@ module.exports = class VoiceRadar {
         }
       }
     } catch (e) {
-      console.warn("[VoiceRadar] could not seed voice states", e);
+      this.warn("could not seed voice states", e);
     }
 
     this.activeSounds = [];
@@ -1968,8 +2170,10 @@ module.exports = class VoiceRadar {
     this.togetherSince = new Map(); // userId -> timestamp since they share my voice channel
     this.togetherIn = new Map(); // userId -> the channel we share
     this.syncTogether();
-    this.handler = ({ voiceStates }) => {
+    this.handler = this.guard("voice update", ({ voiceStates }) => {
       if (!voiceStates?.length) return;
+      this.voiceEvents += voiceStates.length;
+      this.voiceEventAt = Date.now();
       const me = this.UserStore.getCurrentUser()?.id;
       const settling = Date.now() - this.startedAt < 5000; // ignore the initial burst of events
       const changed = new Set();
@@ -2004,11 +2208,11 @@ module.exports = class VoiceRadar {
       }
       this.syncTogether(changed);
       this.liveRefresh?.();
-    };
+    });
     this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handler);
 
-    this.channelPatch = (tree, props) => this.patchChannelMenu(tree, props);
-    this.userPatch = (tree, props) => this.patchUserMenu(tree, props);
+    this.channelPatch = this.guard("channel menu", (tree, props) => this.patchChannelMenu(tree, props));
+    this.userPatch = this.guard("person menu", (tree, props) => this.patchUserMenu(tree, props));
     BdApi.ContextMenu.patch("channel-context", this.channelPatch);
     BdApi.ContextMenu.patch("user-context", this.userPatch);
     this.renderButton();
@@ -2023,7 +2227,7 @@ module.exports = class VoiceRadar {
     document.addEventListener("keydown", this.keyHandler, true);
 
     // look for a newer published version: once shortly after start, then every 6 hours (silent when offline)
-    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => console.warn("[VoiceRadar] update check failed", e)); };
+    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => this.warn("update check failed", e)); };
     this.updStart = setTimeout(checkUpdate, 15000);
     this.updTimer = setInterval(checkUpdate, 6 * 3600000);
 
@@ -2326,6 +2530,8 @@ module.exports = class VoiceRadar {
     clearInterval(this.minuteTimer);
     clearTimeout(this.recapStart);
     document.removeEventListener("keydown", this.keyHandler, true);
+    window.removeEventListener("error", this.onError);
+    window.removeEventListener("unhandledrejection", this.onError);
     this.closeSessions?.();
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
     this.liveRefresh = null;
@@ -2374,20 +2580,20 @@ module.exports = class VoiceRadar {
     // "only at certain hours": recorded above, but no alert outside them
     okUser = okUser && this.hoursOk(ur);
     okChannel = okChannel && this.hoursOk(cr);
-    if (!okUser && !okChannel) return;
+    if (!okUser && !okChannel) return this.trace("alert", `${type} skipped: outside its hours`);
 
     // "only if at least N people are connected" applies to the channel rule, never to a followed person
     if (!okUser && type === "join" && cr.minUsers > 0) {
       const here = new Set(Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(channelId) ?? {}));
       here.add(uid);
-      if (here.size < cr.minUsers) return;
+      if (here.size < cr.minUsers) return this.trace("alert", `${type} skipped: below the minimum number of people`);
     }
     const sound = (okUser && ur.sound) || (okChannel && cr.sound) || "";
 
     // anti-spam: minimum delay per person / channel / event type
     const key = `${uid}|${channelId}|${type}`;
     const now = Date.now();
-    if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) return;
+    if (now - (this.lastNotif.get(key) ?? 0) < this.cfg.cooldown * 1000) return this.trace("alert", `${type} skipped: cooldown`);
     this.lastNotif.set(key, now);
 
     const unusual = type === "join" && this.isUnusual(uid);
@@ -3206,13 +3412,14 @@ module.exports = class VoiceRadar {
   }
 
   deliver(ids, channelId, type, sound = "", extra = {}) {
-    if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return;
+    if (this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === channelId) return this.trace("alert", `${type} skipped: my own channel`);
     const channel = this.ChannelStore.getChannel(channelId);
     const guild = channel?.guild_id ? this.GuildStore.getGuild(channel.guild_id) : null;
     const msg = extra.msg ?? this.describe(type, this.formatNames(ids), channel?.name ?? channelId, guild?.name, ids.length > 1);
 
     // a priority person gets through a pause, quiet hours, focus mode and Do Not Disturb
     const held = extra.vip ? null : this.muteReason();
+    if (held) this.trace("alert", `${type} held back: ${held}`);
     if (held) return this.addMissed(ids, channelId, type, msg, held);
 
     this.emit(msg, channelId, type, ids[0], { ...extra, sound, silent: !extra.vip && this.quietState() === "silent", single: ids.length === 1 && !extra.avatars?.length });
@@ -3229,6 +3436,7 @@ module.exports = class VoiceRadar {
   /** Output a notification according to the user's settings (toast, Windows notification, sound). */
   emit(msg, channelId, type, firstUid, { sound = "", silent = false, ...extra } = {}) {
     if (channelId) this.lastAlert = { cid: channelId, ts: Date.now() };
+    this.trace("alert", `${type} shown: ${this.cfg.mode}${silent ? ", silent" : ""}`);
     if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid, extra);
     if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title, extra.action?.run);
     if (this.cfg.sound && !silent) this.playSound(type, sound);
@@ -3317,7 +3525,7 @@ module.exports = class VoiceRadar {
         n.close();
       };
     } catch (e) {
-      console.warn("[VoiceRadar] Windows notification failed", e);
+      this.warn("Windows notification failed", e);
     }
   }
 
@@ -3327,7 +3535,7 @@ module.exports = class VoiceRadar {
       const w = globalThis.DiscordNative?.window;
       w?.restore?.();
       w?.focus?.();
-    } catch (e) { console.warn("[VoiceRadar] could not focus the window", e); }
+    } catch (e) { this.warn("could not focus the window", e); }
     window.focus();
   }
 
@@ -3336,7 +3544,7 @@ module.exports = class VoiceRadar {
     const ch = this.ChannelStore?.getChannel(channelId);
     try {
       this.Transition?.transitionTo(`/channels/${ch?.guild_id ?? "@me"}/${channelId}`);
-    } catch (e) { console.warn("[VoiceRadar] navigation failed", e); }
+    } catch (e) { this.warn("navigation failed", e); }
   }
 
   /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
@@ -3346,11 +3554,12 @@ module.exports = class VoiceRadar {
     try {
       const cid = await this.PrivateChannels?.ensurePrivateChannel(uid);
       if (!cid) throw new Error("no conversation");
+      this.trace("action", `conversation: ${this.Transition ? "opened" : "navigation not found"}`);
       this.closeModal?.();
       this.Transition?.transitionTo(`/channels/@me/${cid}`);
       this.focusApp();
     } catch (e) {
-      console.warn("[VoiceRadar] could not open the conversation", e);
+      this.warn("could not open the conversation", e);
       BdApi.UI.showToast(this.t("msg.fail"), { type: "error" });
     }
   }
@@ -3366,10 +3575,11 @@ module.exports = class VoiceRadar {
         const store = BdApi.Webpack.getStore("MediaEngineStore");
         if (media && !store?.isSelfMute?.()) media.toggleSelfMute();
       }
+      this.trace("action", `join${muted ? " muted" : ""}: ${this.ChannelActions ? "asked Discord" : "Discord function not found"}`);
       this.ChannelActions?.selectVoiceChannel(channelId);
       // connecting can make Discord restore the previous view: open the voice channel again once it settled
       setTimeout(() => { this.focusApp(); this.openChannel(channelId); }, 400);
-    } catch (e) { console.warn("[VoiceRadar] voice connection failed", e); }
+    } catch (e) { this.warn("voice connection failed", e); }
   }
 
   // ───────────────────────── sounds ─────────────────────────
@@ -3401,7 +3611,7 @@ module.exports = class VoiceRadar {
       proto.play = hook;
       setTimeout(() => { if (proto.play === hook) proto.play = orig; }, 500);
     }
-    try { fn(); } catch (e) { console.warn("[VoiceRadar] Discord sound failed", e); }
+    try { fn(); } catch (e) { this.warn("Discord sound failed", e); }
     this.activeSounds.push(() => { for (const a of caught) { try { a.loop = false; a.pause(); a.currentTime = 0; } catch {} } });
   }
 
@@ -3417,7 +3627,7 @@ module.exports = class VoiceRadar {
       if (typeof m.playSound === "function") { this.captureAudio(() => keep(m.playSound(name, this.cfg.volume))); return true; }
       if (typeof m.createSound === "function") { this.captureAudio(() => { const snd = m.createSound(name, this.cfg.volume); snd?.play?.(); keep(snd); }); return true; }
     } catch (e) {
-      console.warn("[VoiceRadar] Discord sound failed", e);
+      this.warn("Discord sound failed", e);
     }
     return false;
   }
@@ -3433,7 +3643,7 @@ module.exports = class VoiceRadar {
           if (typeof h.loop === "boolean") h.loop = false;
           for (const k of ["stop", "pause", "destroy", "dispose"]) if (typeof h[k] === "function") { h[k](); break; }
         }
-      } catch (e) { console.warn("[VoiceRadar] stop sound failed", e); }
+      } catch (e) { this.warn("stop sound failed", e); }
     }
     // some builds expose a module-level stop instead of a handle
     const m = this.soundMod;
@@ -3465,13 +3675,19 @@ module.exports = class VoiceRadar {
       });
       return true;
     } catch (e) {
-      console.warn("[VoiceRadar] built-in beep failed", e);
+      this.warn("built-in beep failed", e);
       return false;
     }
   }
 
   /** Returns "discord" | "builtin" | "fallback" (Discord requested but beep used) | "none". */
   playSound(type, override = "") {
+    const played = this.startSound(type, override);
+    this.trace("sound", `${type}: ${{ discord: "Discord sound", builtin: "built-in sound", fallback: "Discord sound failed, built-in sound used", none: "nothing could play" }[played]}`);
+    return played;
+  }
+
+  startSound(type, override) {
     this.activeSounds = this.activeSounds.filter(Boolean).slice(-8);
     const name = override || (type === "leave" ? this.cfg.soundLeave : this.cfg.soundJoin);
     if (this.cfg.soundSource === "discord") {
@@ -3977,7 +4193,7 @@ module.exports = class VoiceRadar {
             if (norm(c.name).includes(q) || idHit) out.push({ id: c.id, label: c.name, sub: g.name, rank: norm(c.name).startsWith(q) || c.id.startsWith(q) ? 0 : 1 });
           }
         }
-      } catch (e) { console.warn("[VoiceRadar] channel search failed", e); }
+      } catch (e) { this.warn("channel search failed", e); }
       return out.sort((a, b) => a.rank - b.rank);
     };
     const labelled = (ids, prefix) => Object.fromEntries(ids.map((id) => [id, t(`${prefix}.${id}`)]));
@@ -3989,7 +4205,7 @@ module.exports = class VoiceRadar {
     const exportData = async () => {
       const text = JSON.stringify({ app: "VoiceRadar", v: 1, channels: cfg.channels, users: cfg.users, squads: Object.values(cfg.squads).map((sq) => this.squadCode(sq)), notes: cfg.notes }, null, 2);
       try { await navigator.clipboard.writeText(text); BdApi.UI.showToast(t("data.exported"), { type: "success" }); }
-      catch (e) { console.warn("[VoiceRadar] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      catch (e) { this.warn("clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
     };
     const importData = (text) => {
       let data;
@@ -4019,7 +4235,7 @@ module.exports = class VoiceRadar {
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const copyCsv = async (rows) => {
       try { await navigator.clipboard.writeText(rows.map((r) => r.map(csvCell).join(",")).join("\n")); BdApi.UI.showToast(t("data.csvCopied"), { type: "success" }); }
-      catch (e) { console.warn("[VoiceRadar] clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+      catch (e) { this.warn("clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
     };
     const statsCsv = () => copyCsv([
       ["kind", "id", "name", "joins", "leaves", "seconds_in_voice", "seconds_with_me"],
@@ -4463,8 +4679,53 @@ module.exports = class VoiceRadar {
         group(t("lic.title"), [h("div", { class: "pc-pad" }, h("div", { class: "pc-desc", textContent: t("lic.desc") }),
           h("div", { class: "pc-sub", style: "margin-top:10px" }, link(t("lic.full"), `${REPO_URL}/blob/main/LICENSE`, "ghost sm")))]));
 
-      const views = { changelog: changelogView, support: supportView, credits: creditsView };
-      const nav = seg({ changelog: t("about.nav.changelog"), support: t("about.nav.support"), credits: t("about.nav.credits") }, ui.about, (v) => { ui.about = v; holder.replaceChildren(views[v]()); });
+      // a problem report: GitHub opens with every field filled in, the person reads it and sends it there
+      const reportView = () => {
+        const rep = (ui.rep ??= { kind: "alert", what: "", exp: "", log: true });
+        const wrap = h("div", { class: "pc-rep" });
+        const draw = () => {
+          const idea = rep.kind === "idea";
+          let issue;
+          const pre = h("pre", { class: "pc-rep-log", tabIndex: 0 });
+          const update = () => { issue = this.buildIssue(rep); pre.textContent = issue.diag; };
+          const area = (key, ph, label, rows, max) => h("textarea", { class: "pc-input pc-rep-area", rows, maxLength: max, placeholder: ph, value: rep[key], "aria-label": label, oninput: (e) => { rep[key] = e.target.value; e.target.classList.remove("bad"); update(); } });
+          const what = area("what", t("rep.whatPh"), t(idea ? "rep.idea" : "rep.what"), 3, 1000);
+          const ready = () => {
+            if (rep.what.trim().length > 4) { update(); return true; }
+            what.classList.add("bad"); what.focus();
+            BdApi.UI.showToast(t("rep.empty"), { type: "warning" });
+            return false;
+          };
+          const kinds = Object.fromEntries(Object.keys(REPORT_KINDS).map((k) => [k, t(`rep.k.${k}`)]));
+          update();
+          wrap.replaceChildren(
+            h("div", { class: "pc-desc", textContent: t("rep.desc") }),
+            group(null, [
+              row(t("rep.kind"), null, select(kinds, rep.kind, (v) => { rep.kind = v; draw(); })),
+              stack(t(idea ? "rep.idea" : "rep.what"), t("rep.names"), what),
+              !idea && stack(t("rep.exp"), null, area("exp", t("rep.optional"), t("rep.exp"), 1, 400)),
+              !idea && row(t("rep.log"), t("rep.logDesc"), sw(rep.log, (v) => { rep.log = v; draw(); })),
+              !idea && rep.log && h("details", { class: "pc-rep-more", open: !!ui.repOpen, ontoggle: (e) => { ui.repOpen = e.target.open; } }, h("summary", { textContent: t("rep.preview") }), pre),
+            ].filter(Boolean)),
+            h("div", { class: "pc-rep-foot" },
+              btn(t("rep.copy"), "ghost", async () => {
+                if (!ready()) return;
+                try { await navigator.clipboard.writeText(issue.body); BdApi.UI.showToast(t("rep.copied"), { type: "success" }); }
+                catch (e) { this.warn("clipboard failed", e); BdApi.UI.showToast(String(e), { type: "error" }); }
+              }),
+              btn(t("rep.open"), "", () => {
+                if (!ready()) return;
+                link("", issue.url).click();
+                if (issue.cut) navigator.clipboard.writeText(issue.body).catch((e) => this.warn("clipboard failed", e)); // the address could not hold the whole text
+                BdApi.UI.showToast(t(issue.cut ? "rep.cut" : "rep.opened"), { type: "info", timeout: 8000 });
+              })));
+        };
+        draw();
+        return wrap;
+      };
+
+      const views = { changelog: changelogView, report: reportView, support: supportView, credits: creditsView };
+      const nav = seg({ changelog: t("about.nav.changelog"), report: t("about.nav.report"), support: t("about.nav.support"), credits: t("about.nav.credits") }, ui.about, (v) => { ui.about = v; holder.replaceChildren(views[v]()); });
       holder.append(views[ui.about]());
       return h("div", { class: "pc-about" },
         h("div", { class: "pc-about-hero" }, icon("radar", 34),
@@ -4973,7 +5234,8 @@ module.exports = class VoiceRadar {
           ...this.trackedInVoice().map((id) => this.current.get(id)).filter((c, i, a) => a.indexOf(c) === i).map((c) => item(t("pal.join", { name: this.channelWhere(c) }), "", icon("volume", 16), () => this.joinChannel(c, true))),
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
-          item(t("squads.new"), "", icon("plus", 16), () => this.openEntry("squad", this.createSquad(), "alerts"))];
+          item(t("squads.new"), "", icon("plus", 16), () => this.openEntry("squad", this.createSquad(), "alerts")),
+          item(t("about.nav.report"), "", icon("info", 16), () => this.goTab("about", "report"))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };
         if (!q) { add("pal.people", known().map(person), 5); add("pal.actions", actions, 5); return out; }
