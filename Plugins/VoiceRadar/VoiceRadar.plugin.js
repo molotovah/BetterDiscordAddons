@@ -841,7 +841,7 @@ const I18N = {
     "cl.installed": "Installée",
     "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
     "sup.title": "VoiceRadar est gratuit, fait par une seule personne",
-    "sup.desc": "S'il vous évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
+    "sup.desc": "S'il t'évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
     "sup.patreon": "Soutenir sur Patreon",
     "sup.paypal": "Donner avec PayPal",
     "sup.bar": "Gratuit et fait par une seule personne.",
@@ -851,7 +851,7 @@ const I18N = {
     "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à la communauté des plugins.",
     "cred.source": "Code source et guide",
     "lic.title": "Licence",
-    "lic.desc": "Tous droits réservés. Vous pouvez installer et utiliser VoiceRadar à titre personnel et non commercial, et lire son code source. Copier, modifier, redistribuer ou réutiliser le code nécessite l'accord écrit de l'auteur.",
+    "lic.desc": "Tous droits réservés. Tu peux installer et utiliser VoiceRadar à titre personnel et non commercial, et lire son code source. Copier, modifier, redistribuer ou réutiliser le code nécessite l'accord écrit de l'auteur.",
     "lic.full": "Lire la licence complète",
     "flt.all": "Tout",
     "flt.users": "Personnes",
@@ -1834,7 +1834,7 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.20.0", d: "2026-12-19", c: [
     ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]]},
   { v: "0.19.1", d: "2026-12-19", c: [
-    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcourez les suggestions avec les flèches du clavier et ajoutez avec Entrée"]]},
+    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcours les suggestions avec les flèches du clavier et ajoute avec Entrée"]]},
   { v: "0.19.0", d: "2026-12-19", c: [
     ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe"],
     ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
@@ -1848,7 +1848,7 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
     ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal"],
     ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"]]},
   { v: "0.17.0", d: "2026-12-17", c: [
-    ["i", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, vos réglages sont repris"],
+    ["i", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, tes réglages sont repris"],
     ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]]},
   { v: "0.16.0", d: "2026-12-17", c: [
     ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur"],
