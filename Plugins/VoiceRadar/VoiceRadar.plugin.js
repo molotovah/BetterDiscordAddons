@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.37.0
+ * @version 0.38.0
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
  * @patreon https://www.patreon.com/molotovah
@@ -75,6 +75,11 @@ const I18N = {
     "live.others": "+{n} others",
     "live.otherOne": "+1 other",
     "live.followed": "Followed",
+    "stats.withYou": "With you",
+    "stats.meet": "Where you meet",
+    "stats.meetTip": "Time shared in this channel, added up over the people",
+    "habits.off": "Learning is off: nothing new is recorded.",
+    "habits.openSet": "Open the setting",
     "live.rest": "Others",
     "live.whoTip": "See who is here",
     "toast.k.join": "Joined voice",
@@ -594,6 +599,11 @@ const I18N = {
     "live.others": "+{n} autres",
     "live.otherOne": "+1 autre",
     "live.followed": "Suivis",
+    "stats.withYou": "Avec toi",
+    "stats.meet": "Où vous vous retrouvez",
+    "stats.meetTip": "Temps partagé dans ce salon, additionné par personne",
+    "habits.off": "L'apprentissage est coupé : rien de nouveau n'est enregistré.",
+    "habits.openSet": "Ouvrir le réglage",
     "live.rest": "Autres",
     "live.whoTip": "Voir qui est là",
     "toast.k.join": "Arrivée en vocal",
@@ -1290,7 +1300,10 @@ const CSS = `
 .pc-li-meta:empty{display:none}
 .pc-li-meta.live{color:var(--pc-text)}
 .pc-stat-row.clickable{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
-.pc-stat-row.clickable:hover{background:var(--pc-hover)}
+.pc-stat-row.clickable:hover,.pc-hrow.clickable:hover{background:var(--pc-hover)}
+.pc-hrow.clickable{cursor:pointer}
+.clickable>.pc-ico:last-child{color:var(--text-muted,#949ba4);opacity:.7}
+.clickable:hover>.pc-ico:last-child,.clickable:focus-visible>.pc-ico:last-child{opacity:1;color:var(--pc-strong)}
 .pc-fold-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pc-fold{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--text-muted,#949ba4);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .pc-fold .pc-ico{transition:transform var(--pc-dur) var(--pc-ease)}
@@ -1304,8 +1317,6 @@ const CSS = `
 .pc-mini-stack .pc-avatar{box-sizing:border-box;margin-left:-10px;outline:2px solid var(--pc-card)}
 .pc-mini-stack .pc-avatar:first-child{margin-left:0}
 .pc-mini-stack .pc-initial{margin-left:-10px}
-.pc-toolbar{display:flex;flex-wrap:wrap;gap:8px 22px}
-.pc-inline-sw{display:flex;align-items:center;gap:10px;font-size:13px}
 .pc-members{display:flex;flex-wrap:wrap;gap:8px}
 .pc-member{display:flex;align-items:center;gap:8px;background:var(--pc-card2);border-radius:999px;padding:3px 10px 3px 3px;font-size:13px}
 .pc-member b{cursor:pointer;color:var(--text-muted,#949ba4);font-weight:400;padding:0 2px}
@@ -1657,7 +1668,9 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:10px 14px}
 .pc-rec b{font-size:14px;color:var(--pc-strong)}
 .pc-rec .pc-mv-ab{grid-column:1/-1}
-.pc-rec.clickable{cursor:pointer}
+.pc-rec.clickable{cursor:pointer;grid-template-columns:minmax(0,1fr) auto 14px}
+.pc-rec.clickable>.pc-ico{grid-area:1/3/3/4;align-self:center}
+.pc-rec.clickable .pc-mv-ab{grid-column:1/3}
 .pc-link{display:block;max-width:100%;padding:0;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--pc-strong);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .pc-link:hover{text-decoration:underline}
 /* side panel */
@@ -1765,6 +1778,13 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.38.0", d: "2026-12-22", c: [
+    ["n", "Activity: one click per row. A row opens the person, channel, squad or summary it is about, with an arrow at its end, on every page", "Activité : un seul clic par ligne. Une ligne ouvre la personne, le salon, le groupe ou le résumé dont elle parle, avec une flèche au bout, sur toutes les pages"],
+    ["n", "Overview: a With you view ranks who you spend time with and where you meet", "Aperçu : une vue Avec toi classe les personnes avec qui tu passes du temps et les salons où vous vous retrouvez"],
+    ["i", "History offers Join only while the person is still in the channel", "L'historique ne propose Rejoindre que si la personne est encore dans le salon"],
+    ["i", "Learn habits and Flag unusual times are now in Settings, Smart alerts", "Apprendre les habitudes et Signaler les horaires inhabituels sont maintenant dans Réglages, Alertes intelligentes"],
+    ["f", "Rankings by joins no longer count leaves, and the more or less active lists of Trends follow the Joins or Duration choice", "Les classements par connexions ne comptent plus les déconnexions, et les listes plus ou moins actives des Tendances suivent le choix Connexions ou Durée"],
+    ["f", "Forgetting the habits of one person asks for a second click", "Oublier les habitudes d'une personne demande un deuxième clic"]]},
   { v: "0.37.0", d: "2026-12-22", c: [
     ["n", "Redesigned right-click menus: joining, alerts, squads and the card always come in the same order, and the VoiceRadar line says where the person is and whether you follow them", "Menus du clic droit repensés : rejoindre, alertes, groupes et fiche sont toujours dans le même ordre, et la ligne VoiceRadar dit où est la personne et si tu la suis"],
     ["n", "Right-click a voice channel to join it muted, or to be told when there is room if it is full", "Clic droit sur un salon vocal pour le rejoindre muet, ou pour être prévenu quand une place se libère s'il est complet"],
@@ -3049,7 +3069,7 @@ module.exports = class VoiceRadar {
       const names = [...perChannel.keys()].map((c) => this.ChannelStore.getChannel(c)?.name ?? c).join(" + ");
       const where = `${names}${guild ? ` (${guild.name})` : ""}`;
       const msg = this.t("squads.alert", { names: this.formatNames(present), where, n: present.length, total: sq.members.length });
-      this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, msg });
+      this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, sid: id, msg });
       if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip, figure: `${present.length}/${sq.members.length}`, place: perChannel.size > 1 ? where : "" });
     }
   }
@@ -4017,6 +4037,8 @@ module.exports = class VoiceRadar {
       el.onkeydown = (e) => { if (e.target === el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); run(); } };
       return el;
     };
+    /** Same, for a list row: an arrow at its end says that the whole row opens something. Nothing else in the row may lead to the same place. */
+    const opensRow = (el, run) => { el.classList.add("clickable"); el.append(icon("chev", 14)); return opens(el, run); };
     const btn = (label, cls, onClick) => h("button", { class: `pc-btn ${cls ?? ""}`, textContent: label, onclick: onClick });
     // for what cannot be undone: the first click arms the button (red, 5 s), the second one runs; the state survives a redraw
     const armedBtn = (key, label, run) => {
@@ -4341,6 +4363,9 @@ module.exports = class VoiceRadar {
           if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
         } });
       return [group(null, [
+        row(t("habits.learn"), t("habits.desc"), sw(cfg.habitLearn, toggleKey("habitLearn"))),
+        ...(cfg.habitLearn ? [sub(row(t("habits.unusual"), t("habits.unusualDesc"), sw(cfg.habitUnusual, set("habitUnusual"))))] : [])]),
+      group(null, [
         row(t("absence.on"), t("absence.desc"), sw(cfg.absenceOn, toggleKey("absenceOn"))),
         ...(cfg.absenceOn ? [sub(row(t("absence.days"), null, unitInput(cfg.absenceDays, 1, 90, t("unit.d"), set("absenceDays"))))] : []),
         row(t("digest.label"), t("digest.desc"), seg({ off: t("digest.off"), daily: t("digest.daily"), weekly: t("digest.weekly") }, cfg.digest, (v) => {
@@ -4411,27 +4436,25 @@ module.exports = class VoiceRadar {
 
     // ── statistics ──
     const statsHost = h("div", { class: "pc-stats" });
-    let statSort = "count"; // rankings by number of joins or by time in voice
     const renderStats = () => {
       const st = this.stats;
-      const total = (o) => o.join + o.leave;
-      const metric = (o) => (statSort === "time" ? (o.ms ?? 0) : total(o));
+      ui.stm ??= "count";
+      const mode = ui.stm, timed = mode !== "count"; // joins, time in voice, or time shared with me
+      const val = (o) => (timed ? (o.ms ?? 0) : o.join);
       // a ranking row: full name on top with the figure that decides the order, a bar below; details in the tooltip
-      const list = (obj, icon_, timeOnly = false, people = false) => {
-        const by = timeOnly ? (o) => o.ms : metric;
-        const entries = Object.entries(obj).filter(([, o]) => by(o) > 0).sort(([, x], [, y]) => by(y) - by(x)).slice(0, 5);
-        const m = Math.max(1, ...entries.map(([, o]) => by(o)));
+      const list = (obj, kind) => {
+        const entries = Object.entries(obj).filter(([, o]) => val(o) > 0).sort(([, x], [, y]) => val(y) - val(x)).slice(0, 5);
+        const m = Math.max(1, ...entries.map(([, o]) => val(o)));
+        if (!entries.length) return h("div", { class: "pc-empty", textContent: t("tr.none") });
         return h("div", { class: "pc-stat-list" }, entries.map(([id, o]) => {
           const fill = h("i");
-          fill.style.width = `${Math.max(4, Math.round((by(o) / m) * 100))}%`;
-          const figure = timeOnly || statSort === "time" ? this.fmtDur(o.ms ?? 0) : String(total(o));
-          const detail = `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-          const rowEl = h("div", { class: "pc-stat-row clickable", title: detail },
-            icon_(id),
+          fill.style.width = `${Math.max(4, Math.round((val(o) / m) * 100))}%`;
+          const detail = mode === "you" ? (kind === "channel" ? t("stats.meetTip") : "") : `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
+          return opensRow(h("div", { class: "pc-stat-row", title: detail },
+            kind === "user" ? avatarEl(id, "pc-avatar", 34) : channelEl(id),
             h("div", { class: "pc-stat-main" },
-              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: people ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: figure })),
-              h("div", { class: "pc-stat-track" }, fill)));
-          return people ? opens(rowEl, () => this.openPerson(id)) : opens(rowEl, () => this.openEntry("channel", id, "profile"));
+              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: kind === "user" ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: timed ? this.fmtDur(o.ms ?? 0) : String(o.join) })),
+              h("div", { class: "pc-stat-track" }, fill))), () => this.openEntry(kind, id, "profile"));
         }));
       };
       // weekly rhythm: one weekday x hour map of every followed person, joins by hour on top and by day on the right
@@ -4474,7 +4497,7 @@ module.exports = class VoiceRadar {
         const day = Object.entries(this.trends.days).sort(([, a], [, b]) => b.j - a.j)[0], best = st.best;
         const streaks = Object.keys(this.habits.users).filter((id) => this.isTracked(id)).map((id) => [id, this.streak(id)]).sort((a, b) => b[1] - a[1])[0];
         const date = (ts) => new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short" }).format(ts);
-        const rec = (label, value, who, uid) => { const el = h("div", { class: "pc-rec" }, h("span", { class: "pc-desc", textContent: label }), h("b", { textContent: value }), h("span", { class: "pc-mv-ab", textContent: who })); if (uid) { el.classList.add("clickable"); opens(el, () => this.openPerson(uid)); } return el; };
+        const rec = (label, value, who, uid) => { const el = h("div", { class: "pc-rec" }, h("span", { class: "pc-desc", textContent: label }), h("b", { textContent: value }), h("span", { class: "pc-mv-ab", textContent: who })); return uid ? opensRow(el, () => this.openPerson(uid)) : el; };
         const rows = [
           best ? rec(t("rec.session"), this.fmtDur(best.ms), `${this.userName(best.uid, st.byUser[best.uid]?.name)} · ${date(best.ts)}`, best.uid) : null,
           day?.[1].j ? rec(t("rec.day"), t("rec.dayN", { n: day[1].j }), date(new Date(`${day[0]}T12:00:00`))) : null,
@@ -4483,15 +4506,17 @@ module.exports = class VoiceRadar {
       };
       const hasData = Object.keys(st.byUser).length > 0;
       this.resolveUsers([...Object.keys(st.byUser), ...Object.keys(st.together)], () => renderStats());
-      const togetherObj = Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: this.userName(id, this.stats.byUser[id]?.name), join: 0, leave: 0, ms }]));
-      const together = list(togetherObj, (id) => avatarEl(id, "pc-avatar", 34), true, true);
-      // two columns read top to bottom, so the ranking order stays obvious
-      if (together.childElementCount > 2) { together.classList.add("pc-grid2"); together.style.gridTemplateRows = `repeat(${Math.ceil(together.childElementCount / 2)}, auto)`; }
+      const people = mode === "you" ? Object.fromEntries(Object.entries(st.together).map(([id, ms]) => [id, { name: st.byUser[id]?.name, ms }])) : st.byUser;
+      let places = st.byChannel;
+      if (mode === "you") {
+        places = {};
+        for (const by of Object.values(st.togetherBy ?? {})) for (const [cid, ms] of Object.entries(by)) (places[cid] ??= { name: this.ChannelStore?.getChannel(cid)?.name ?? st.byChannel[cid]?.name ?? cid, ms: 0 }).ms += ms;
+      }
       const avgMs = st.time.n ? st.time.ms / st.time.n : 0;
       statsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
           h("div", { class: "pc-desc pc-grow", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
-          hasData ? seg({ count: t("stats.joins"), time: t("stats.byTime") }, statSort, (v) => { statSort = v; renderStats(); }) : null,
+          hasData ? seg({ count: t("stats.joins"), time: t("stats.byTime"), you: t("stats.withYou") }, mode, (v) => { ui.stm = v; renderStats(); }) : null,
           armedBtn("stats", t("stats.reset"), () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
         ...(hasData
           ? [h("div", { class: "pc-kpis" },
@@ -4499,8 +4524,7 @@ module.exports = class VoiceRadar {
                kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")),
                kpi(avgMs ? this.fmtDur(avgMs) : "-", t("stats.avg")),
                kpi(Object.keys(st.byUser).length, t("stats.peopleN"))),
-             h("div", { class: "pc-cols" }, section(t("stats.people"), list(st.byUser, (id) => avatarEl(id, "pc-avatar", 34), false, true)), section(t("stats.channels"), list(st.byChannel, (id) => channelEl(id)))),
-             ...(together.childElementCount ? [section(t("stats.together"), together)] : []),
+             h("div", { class: "pc-cols" }, section(t(mode === "you" ? "stats.together" : "stats.people"), list(people, "user")), section(t(mode === "you" ? "stats.meet" : "stats.channels"), list(places, "channel"))),
              h("div", { class: "pc-cols" }, section(t("mine.title"), ...mineBlock()), section(t("rec.title"), recordsBlock())),
              section(`${t("stats.rhythm")}${pk ? ` · ${t("stats.peakSlot", { day: dayName(pk.d), hour: pk.hr })}` : ""}`, h("div", { class: "pc-chart" }, rhythm, legend))]
           : [h("div", { class: "pc-empty", textContent: t("stats.empty") })]));
@@ -4576,31 +4600,30 @@ module.exports = class VoiceRadar {
       const axis = h("div", { class: "pc-axis" }, buckets.map((b, i) => h("span", { textContent: (N - 1 - i) % every === 0 ? label(b) : "" })));
       // who changed most between the two compared stretches
       const ids = new Set([...Object.keys(cur.u), ...Object.keys(prev.u)]);
-      const moves = [...ids].map((id) => ({ id, a: cur.u[id]?.[0] ?? 0, b: prev.u[id]?.[0] ?? 0 })).map((m) => ({ ...m, d: m.a - m.b }));
+      const moves = [...ids].map((id) => { const k = ui.trm === "time" ? 1 : 0; return { id, a: cur.u[id]?.[k] ?? 0, b: prev.u[id]?.[k] ?? 0 }; }).map((m) => ({ ...m, d: m.a - m.b }));
       const mover = (m) => {
         const el = h("div", { class: "pc-stat-row" }, avatarEl(m.id, "pc-avatar", 28),
           h("span", { class: "pc-stat-name pc-grow", textContent: this.userName(m.id) }),
-          h("span", { class: "pc-mv-ab", textContent: `${m.b} → ${m.a}` }),
-          chip_(m.a, m.b, `${m.d > 0 ? "+" : ""}${m.d}`));
-        el.classList.add("clickable");
-        return opens(el, () => this.openPerson(m.id));
+          h("span", { class: "pc-mv-ab", textContent: `${m.b ? fig(m.b) : 0} → ${m.a ? fig(m.a) : 0}` }),
+          chip_(m.a, m.b, `${m.d > 0 ? "+" : "-"}${fig(Math.abs(m.d))}`));
+        return opensRow(el, () => this.openPerson(m.id));
       };
       const ups = moves.filter((m) => m.d > 0).sort((a, b) => b.d - a.d).slice(0, 3), downs = moves.filter((m) => m.d < 0).sort((a, b) => a.d - b.d).slice(0, 3);
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
-      const moverList = (list) => (list.length ? h("div", { class: "pc-stat-list" }, list.map(mover)) : h("div", { class: "pc-desc", textContent: t("tr.none") }));
+      const moverList = (list) => (list.length ? h("div", { class: "pc-stat-list" }, list.map(mover)) : h("div", { class: "pc-empty", textContent: t("tr.none") }));
       this.resolveUsers([...ids], () => renderTrends());
       trendsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
           h("div", { class: "pc-desc pc-grow", textContent: first ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(first), n: keys.length }) : t("tr.collecting") }),
-          seg({ days: t("tr.days"), weeks: t("tr.weeks"), months: t("tr.months") }, mode, (v) => { ui.trp = v; renderTrends(); })),
+          seg({ days: t("tr.days"), weeks: t("tr.weeks"), months: t("tr.months") }, mode, (v) => { ui.trp = v; renderTrends(); }),
+          keys.length ? seg({ count: t("stats.joins"), time: t("stats.byTime") }, ui.trm, (v) => { ui.trm = v; renderTrends(); }) : null),
         !keys.length ? h("div", { class: "pc-empty", textContent: t("tr.empty") }) : h("div", { class: "pc-sect-stack" },
           h("div", { class: "pc-kpis" },
             kpi(cur.j, t(`tr.joins.${mode}`), cur.j, prev.j),
             kpi(this.fmtDur(cur.ms), t("stats.time"), cur.ms, prev.ms),
             kpi(people, t("tr.people"), people, peopleBefore)),
           h("div", { class: "pc-sect" },
-            h("div", { class: "pc-sec-head" }, h("div", { class: "pc-sect-title pc-grow", textContent: t(`tr.chart.${mode}`) }),
-              seg({ count: t("stats.joins"), time: t("stats.byTime") }, ui.trm, (v) => { ui.trm = v; renderTrends(); })),
+            h("div", { class: "pc-sect-title", textContent: t(`tr.chart.${mode}`) }),
             h("div", { class: "pc-chart" }, bars, axis)),
           h("div", { class: "pc-cols" }, section(t("tr.up"), moverList(ups)), section(t("tr.down"), moverList(downs)))));
     };
@@ -4730,18 +4753,21 @@ module.exports = class VoiceRadar {
       const today = dayKey(Date.now()), yest = dayKey(Date.now() - 864e5);
       const dayTitle = (ts) => { const k = dayKey(ts); return k === today ? t("habits.today") : k === yest ? t("history.yesterday") : new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long" }).format(ts); };
       const timeFmt = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit" });
-      // each row carries only the actions that make sense for it: join where they went, open their messages, read a summary
+      // one click per row: it opens what the event is about. Join only while someone of the event is still there, on the latest event of that channel
+      const offered = new Set([this.current.get(this.UserStore?.getCurrentUser()?.id)]);
       const rowOf = (e) => {
         const msg = e.msg ?? this.describe(e.type, this.userName(e.uid) || e.name, e.channel ?? e.cid, e.guild, false);
-        return h("div", { class: `pc-hrow ${e.type}` },
+        const sid = e.squad ? (cfg.squads[e.sid] ? e.sid : Object.keys(cfg.squads).find((k) => cfg.squads[k].name === e.squad)) : null;
+        const there = e.type === "join" && e.cid && !offered.has(e.cid) && (e.squad ? cfg.squads[sid]?.members ?? [] : [e.uid]).some((u) => this.current.get(u) === e.cid);
+        if (there) offered.add(e.cid);
+        const run = e.report ? () => this.openDigest(e.report) : sid ? () => this.openEntry("squad", sid, "profile") : e.uid && !e.squad ? () => this.openPerson(e.uid) : null;
+        const el = h("div", { class: `pc-hrow ${e.type}`, title: e.report ? t("digest.view") : "" },
           h("span", { class: "pc-hdot" }),
-          e.uid && !e.squad ? personBtn(e.uid, avatarEl(e.uid, "pc-avatar", 24)) : e.uid ? avatarEl(e.uid, "pc-avatar", 24) : h("span", { class: "pc-ph" }),
+          e.uid ? avatarEl(e.uid, "pc-avatar", 24) : h("span", { class: "pc-ph" }),
           h("span", { class: "pc-hrow-time", textContent: timeFmt.format(e.ts) }),
           h("span", { class: "pc-hrow-msg", textContent: e.dur ? `${msg} · ${this.fmtDur(e.dur)}` : msg }),
-          h("div", { class: "pc-hrow-acts" },
-            e.type === "join" && e.cid ? btn(t("toast.join"), "ghost sm", () => this.joinChannel(e.cid, true)) : null,
-            e.type === "digest" && e.report ? btn(t("digest.view"), "ghost sm", () => this.openDigest(e.report)) : null,
-            e.uid && !e.squad ? msgBtn(e.uid) : h("span", { class: "pc-iconph" }))); // keeps the Join buttons on one column
+          there ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(e.cid, true); }) : null);
+        return run ? opensRow(el, run) : el;
       };
       const perDay = new Map();
       for (const e of shown) perDay.set(dayKey(e.ts), (perDay.get(dayKey(e.ts)) ?? 0) + 1);
@@ -4902,7 +4928,6 @@ module.exports = class VoiceRadar {
       const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d));
       const now = new Date();
       const soon = this.forecast();
-      const inlineSw = (label, value, key, tip) => h("label", { class: "pc-inline-sw", title: tip }, h("span", { textContent: label }), sw(value, set(key)));
 
       const ago = (ts) => this.agoText(ts);
       const whereOf = (cid) => this.channelWhere(cid);
@@ -4962,14 +4987,14 @@ module.exports = class VoiceRadar {
           }) : null),
         ui.hFormer ? h("div", { class: "pc-desc", textContent: t("habits.formerDesc") }) : null,
         ui.hFormer ? h("div", { class: "pc-list grid" }, formerShown.map((uid) => { const u = this.habits.users[uid];
-          return h("div", { class: "pc-pcard" }, avatarEl(uid, "pc-avatar", 42), h("div", { class: "pc-li-main" }, h("div", { class: "pc-frow-title" }, h("span", { textContent: nameOf(uid, u) })), h("div", { class: "pc-pcard-meta", textContent: habitMeta(u) })), btn(t("remove"), "danger sm", () => forget([uid]))); })) : null) : null;
+          return h("div", { class: "pc-pcard" }, avatarEl(uid, "pc-avatar", 42), h("div", { class: "pc-li-main" }, h("div", { class: "pc-frow-title" }, h("span", { textContent: nameOf(uid, u) })), h("div", { class: "pc-pcard-meta", textContent: habitMeta(u) })), armedBtn(`hab${uid}`, t("remove"), () => forget([uid]))); })) : null) : null;
       const historyHostAlive = () => habitsHost.isConnected;
 
       habitsHost.replaceChildren(
-        habitsSearch,
-        h("div", { class: "pc-sec-head" }, h("div", { class: "pc-desc", textContent: t("habits.desc") }), h("span", { class: "pc-grow" }),
+        h("div", { class: "pc-sec-head" }, h("div", { class: "pc-grow" }, habitsSearch),
           armedBtn("habits", t("habits.reset"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
-        h("div", { class: "pc-toolbar" }, inlineSw(t("habits.learn"), cfg.habitLearn, "habitLearn"), inlineSw(t("habits.unusual"), cfg.habitUnusual, "habitUnusual", t("habits.unusualDesc"))),
+        cfg.habitLearn ? h("div", { class: "pc-desc", textContent: t("habits.desc") })
+          : h("div", { class: "pc-sub" }, h("span", { class: "pc-desc", textContent: t("habits.off") }), btn(t("habits.openSet"), "ghost sm", () => this.goTab("settings", "smart"))),
         ...(slotChips.length ? [h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon slots" }, slotChips))] : []),
         ...(tracked.length ? [shown.length ? list : h("div", { class: "pc-empty", textContent: t("filter.none", { q: ui.hq.trim() }) })] : [h("div", { class: "pc-empty", textContent: t("habits.empty") })]),
         ...(fewBlock ? [fewBlock] : []),
@@ -5100,9 +5125,9 @@ module.exports = class VoiceRadar {
       const missed = this.missed.list, missShown = missed.slice(0, ui.msAll ? MISSED_MAX : 4);
       const missRow = (m) => {
         const still = m.type === "join" && m.ids.some((u) => this.current.get(u) === m.cid);
-        return h("div", { class: `pc-hrow ${m.type}` }, h("span", { class: "pc-hdot" }), personBtn(m.uid, avatarEl(m.uid, "pc-avatar", 24)),
+        return opensRow(h("div", { class: `pc-hrow ${m.type}` }, h("span", { class: "pc-hdot" }), avatarEl(m.uid, "pc-avatar", 24),
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
-          h("div", { class: "pc-hrow-acts" }, still ? btn(t("toast.join"), "ghost sm", () => this.joinChannel(m.cid, true)) : null, m.ids.length === 1 ? msgBtn(m.uid) : h("span", { class: "pc-iconph" })));
+          still ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(m.cid, true); }) : null), () => (m.ids.length > 1 && m.cid ? this.openEntry("channel", m.cid, "profile") : this.openPerson(m.uid)));
       };
       const kept = rosters.get(`lvq|${ui.lvOpen}`), scrolled = kept?.list.scrollTop ?? 0; // taken off the page, a list goes back to its top
       liveHost.replaceChildren(
@@ -5242,7 +5267,7 @@ module.exports = class VoiceRadar {
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.skipOwn", "beh.skipDnd", "beh.cooldown", "beh.batch", "beh.toastSecs"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "recap.on"],
-        smart: ["absence.on", "digest.label", "hotkey.on"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data"] };
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label", "hotkey.on"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data"] };
       const pages = [["live"], ["follow"], ["activity", "overview"], ["activity", "trends"], ["activity", "habits"], ["activity", "history"], ["settings", "notif"], ["about"]];
       const item = (label, sub_, lead, run) => ({ label, sub: sub_, lead, run });
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
@@ -5309,7 +5334,7 @@ module.exports = class VoiceRadar {
       if (root.isConnected) root.dataset.seen = "1";
       else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
       clearTimeout(liveTimer);
-      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) keepFocus(habitsHost, renderHabits); if (statsHost.isConnected) keepFocus(statsHost, renderStats); }, 400);
+      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) keepFocus(habitsHost, renderHabits); if (statsHost.isConnected) keepFocus(statsHost, renderStats); if (historyHost.isConnected) keepFocus(historyHost, renderHistory); }, 400);
     };
     this.liveListeners?.add(refresh);
 

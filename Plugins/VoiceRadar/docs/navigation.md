@@ -26,7 +26,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 +- Overview ................... rankings and records open the panel
 +- Trends ..................... Days / Weeks / Months, people open the panel
 +- Habits ..................... a card opens the panel
-+- History .................... Join, See summary, message
++- History .................... a row opens the person, squad or summary; Join while they are there
 |
 +- Settings ................... Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General
 +- About ...................... Changelog, Support, Credits and license
