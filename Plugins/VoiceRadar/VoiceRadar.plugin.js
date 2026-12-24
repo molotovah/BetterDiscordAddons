@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.44.0
+ * @version 0.44.1
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -55,7 +55,7 @@ const I18N = {
     "rec.dayN": "{n} joins",
     "rec.streakN": "{n} days in a row",
     "look.accent": "Accent colour",
-    "look.accentDesc": "The first choice follows your Discord theme.",
+    "look.accentDesc": "The first follows your Discord theme.",
     "look.auto": "Theme colour",
     "look.density": "Density",
     "look.dense": "Compact",
@@ -205,7 +205,7 @@ const I18N = {
     "sec.quiet": "Quiet hours",
     "quiet.desc": "Events are still saved in the history, but nothing pops up.",
     "quiet.weekend": "Different hours on weekends",
-    "quiet.action": "During quiet hours",
+    "quiet.action": "Action",
     "stats.desc": "Counted from every matching event since {date}.",
     "stats.people": "Most active people",
     "stats.channels": "Busiest channels",
@@ -248,7 +248,7 @@ const I18N = {
 
     "notif.test": "Test notification",
     "notif.testDesc": "Shows an alert with these settings.",
-    "notif.type": "Notification type",
+    "notif.type": "Type",
     "notif.typeDesc": "In Discord: with a Join button.",
     "sound.enable": "Play a sound",
     "sound.source": "Sound source",
@@ -368,7 +368,7 @@ const I18N = {
     "bd.open": "Open VoiceRadar",
     "bd.openSettings": "Open the settings",
     "quiet.range": "Hours",
-    "quiet.weRange": "Weekend hours",
+    "quiet.weRange": "Weekend",
     "unit.d": "days",
     "btn.tipUpdate": "Followed channels and people · update available (v{version})",
     "upd.pill": "Update to v{version}",
@@ -402,7 +402,7 @@ const I18N = {
     "focus.game": "Focus while I am playing",
     "focus.voice": "Focus while I am in a voice channel",
     "focus.desc": "Followed people with the Priority option still get through.",
-    "focus.action": "Focus action",
+    "focus.action": "Action",
     "hotkey.on": "Join shortcut",
     "hotkey.desc": "Joins the latest alert from anywhere in Discord.",
     "hotkey.key": "Keys",
@@ -461,7 +461,7 @@ const I18N = {
     "beh.cooldown": "Repeat delay",
     "beh.cooldownDesc": "Same person, same channel, same event.",
     "beh.batch": "Grouping",
-    "beh.batchDesc": "One alert for events close together (0 = off).",
+    "beh.batchDesc": "Events close together (0 = off).",
     "beh.toastSecs": "Discord toast duration",
     "beh.toastSecsDesc": "0 = stays until closed.",
 
@@ -573,7 +573,7 @@ const I18N = {
     "rec.dayN": "{n} connexions",
     "rec.streakN": "{n} jours d'affilée",
     "look.accent": "Couleur d'accent",
-    "look.accentDesc": "Le premier choix suit ton thème Discord.",
+    "look.accentDesc": "La première suit ton thème Discord.",
     "look.auto": "Couleur du thème",
     "look.density": "Densité",
     "look.dense": "Compacte",
@@ -723,7 +723,7 @@ const I18N = {
     "sec.quiet": "Heures calmes",
     "quiet.desc": "Les événements restent dans l'historique, mais rien ne s'affiche.",
     "quiet.weekend": "Horaires différents le week-end",
-    "quiet.action": "Pendant les heures calmes",
+    "quiet.action": "Action",
     "stats.desc": "Comptées sur chaque événement suivi depuis le {date}.",
     "stats.people": "Personnes les plus actives",
     "stats.channels": "Salons les plus fréquentés",
@@ -766,8 +766,8 @@ const I18N = {
 
     "notif.test": "Notification de test",
     "notif.testDesc": "Montre une alerte avec ces réglages.",
-    "notif.type": "Type de notification",
-    "notif.typeDesc": "Discord : avec bouton Rejoindre.",
+    "notif.type": "Type",
+    "notif.typeDesc": "Discord : bouton Rejoindre.",
     "sound.enable": "Jouer un son",
     "sound.source": "Source du son",
     "sound.sourceDesc": "Muet ? Prends le bip intégré.",
@@ -886,7 +886,7 @@ const I18N = {
     "bd.open": "Ouvrir VoiceRadar",
     "bd.openSettings": "Ouvrir les réglages",
     "quiet.range": "Plage horaire",
-    "quiet.weRange": "Plage du week-end",
+    "quiet.weRange": "Week-end",
     "unit.d": "jours",
     "btn.tipUpdate": "Salons et personnes suivis · mise à jour disponible (v{version})",
     "upd.pill": "Mettre à jour vers v{version}",
@@ -920,7 +920,7 @@ const I18N = {
     "focus.game": "Concentration quand je joue",
     "focus.voice": "Concentration quand je suis en vocal",
     "focus.desc": "Les personnes suivies avec l'option Prioritaire passent quand même.",
-    "focus.action": "Action en concentration",
+    "focus.action": "Action",
     "hotkey.on": "Raccourci pour rejoindre",
     "hotkey.desc": "Rejoint la dernière alerte depuis n'importe où dans Discord.",
     "hotkey.key": "Touches",
@@ -930,7 +930,7 @@ const I18N = {
     "digest.desc": "Connexions, temps et pic.",
     "digest.off": "Désactivé",
     "digest.daily": "Quotidien",
-    "digest.weekly": "Hebdomadaire",
+    "digest.weekly": "Hebdo",
     "digest.hour": "Envoyer après",
     "digest.title.daily": "Résumé du jour",
     "digest.title.weekly": "Résumé de la semaine",
@@ -979,7 +979,7 @@ const I18N = {
     "beh.cooldown": "Délai anti-répétition",
     "beh.cooldownDesc": "Même personne, même salon, même évènement.",
     "beh.batch": "Regroupement",
-    "beh.batchDesc": "Une alerte pour les évènements rapprochés (0 = désactivé).",
+    "beh.batchDesc": "Évènements rapprochés (0 = désactivé).",
     "beh.toastSecs": "Durée du toast Discord",
     "beh.toastSecsDesc": "0 = reste affiché jusqu'à la fermeture.",
 
@@ -1617,7 +1617,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-settings .pc-row :is(.pc-input,.pc-select,.pc-num){height:32px;box-sizing:border-box}
 .pc-settings .pc-row :is(.pc-select,.pc-input[readonly]){width:168px}
 .pc-settings .pc-num .pc-input{height:100%}
-.pc-settings .pc-row{min-height:56px}
+.pc-settings .pc-row{min-height:58px}
 .pc-settings .pc-group-note{font-size:12px}
 .pc-settings .pc-row.clickable>.pc-ico:last-child{margin-right:-5px} /* the drawing of the arrow, not its box, ends on the edge of the controls */
 .pc-settings .pc-group-b>:empty{display:none}
@@ -1713,7 +1713,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .dense .pc-chan-top .pc-avatar{width:28px!important;height:28px!important}
 .dense .pc-frow>.pc-avatar,.dense .pc-frow .pc-avatar.pc-guild{width:28px!important;height:28px!important}
 .dense .pc-group .pc-row{padding-top:7px;padding-bottom:7px;min-height:42px}
-.dense .pc-settings .pc-row{min-height:48px}
+.dense .pc-settings .pc-row{min-height:50px}
 .dense .pc-chan{padding:8px 12px}
 .dense .pc-kpi{padding:10px 14px}
 .dense .pc-kpi b{font-size:20px}
@@ -1789,6 +1789,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.44.1", d: "2026-12-25", c: [
+    ["f", "Settings: with a wide font, an hour such as 08:00 AM could be cut", "Réglages : avec une police large, une heure comme 08:00 AM pouvait être coupée"]] },
   { v: "0.44.0", d: "2026-12-25", c: [
     ["i", "Settings: how you are told on the left, the plugin on the right, General split into Appearance and Title bar, and every control lined up", "Réglages : ce qui te prévient à gauche, le plugin à droite, Général séparé en Apparence et Barre de titre, et tous les contrôles alignés"]] },
   { v: "0.43.0", d: "2026-12-24", c: [
@@ -4143,7 +4145,7 @@ module.exports = class VoiceRadar {
     const plain = (value, min, max, onChange) =>
       h("input", { class: "pc-input", type: "number", min, max, value, style: "width:80px",
         onchange: (e) => { const v = Math.min(max, Math.max(min, Number(e.target.value) || 0)); e.target.value = v; onChange(v); } });
-    const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:112px", onchange: (e) => e.target.value && onChange(e.target.value) });
+    const time = (value, onChange) => h("input", { class: "pc-input", type: "time", value, style: "width:122px", onchange: (e) => e.target.value && onChange(e.target.value) });
     // one test button per sound: Test starts it, the same button then reads Stop (call rings are long and loop)
     const testBtn = (type, getSound = () => "") => {
       const b = h("button", { class: "pc-btn ghost sm pc-test" });

@@ -83,6 +83,10 @@ test("Settings: controls, titles and blocks are lined up, everything on or off",
       same("lists", kind(".pc-select")); same("numbers", kind(".pc-num")); same("hours", kind("input[type=time]"));
       same("height of a control", rows.flatMap((r) => [...r.querySelectorAll(".pc-select, .pc-num, input[type=time], input[readonly]")].map((e) => [name(r), box(e).height])));
       same("height of a row", rows.filter((r) => (r.querySelector(".pc-desc")?.offsetHeight ?? 0) < 20).map((r) => [name(r), box(r).height]));
+      for (const r of rows) {
+        if (box(r.querySelector(".pc-row-title")).height > 26) out.push(`${where}: title on two lines: ${name(r)}`);
+        if (width === 1500 && (r.querySelector(".pc-desc")?.offsetHeight ?? 0) > 20) out.push(`${where}: help on two lines: ${name(r)}`);
+      }
       same("height of a block title", all(".pc-settings .pc-group-h").map((e) => [e.textContent, box(e).height]));
       same("top of the columns", all(".pc-setcol").map((c) => ["first row", box(c.querySelector(".pc-row")).top]).slice(0, width >= 1200 ? 2 : 0));
       const heights = all(".pc-setcol").map((c) => box(c).height);
