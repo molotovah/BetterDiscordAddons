@@ -23,11 +23,11 @@ Radar button (top bar) ......... opens the window on the last page you used
 |
 +- Activity
 |   +- 7 days / 30 days / All .. applies to the figures, the chart and the ranking
-|   +- Joins / Duration ........ same, plus With you when the period is All
+|   +- Joins / Duration / With you .. same
 |   +- Ranking, records ........ a row shows the panel in the right column
 |   +- History ................. right column: search, filters, Join while they are there
 |
-+- Settings ................... one page: Notifications, Sounds, Quiet & focus, Smart alerts, General, Backup, Erase data
++- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Backup, Erase data
 |   +- About .................. updates; Release notes, Report a problem and Credits open in the side panel
 +- Support .................... Patreon or PayPal
 

@@ -61,6 +61,39 @@ for (const [name, fill] of [["usual", () => {}], ["fullest", crowd], ["empty", n
   });
 }
 
+test("Settings: controls, titles and blocks are lined up, everything on or off", async () => {
+  const page = await voiceRadar();
+  const found = [];
+  for (const width of [1500, 1200, 1100]) for (const full of [true, false]) for (const lang of ["en", "fr"]) for (const density of ["cosy", "dense"]) {
+    await page.setViewportSize({ width, height: 900 });
+    found.push(...await page.evaluate(([width, full, lang, density]) => {
+      i.closeModal?.();
+      for (const k of ["sound", "quietOn", "quietWeekend", "focusGame", "focusVoice", "habitLearn", "absenceOn", "showButton", "hotkeyOn"]) i.cfg[k] = full;
+      Object.assign(i.cfg, { mode: "both", digest: full ? "weekly" : "off", language: lang, density });
+      i.goTab("settings");
+      const where = `${width} ${lang} ${density} ${full ? "on" : "off"}`, out = [], box = (e) => e.getBoundingClientRect(), name = (r) => r.querySelector(".pc-row-title").textContent;
+      const same = (what, list) => { const values = [...new Set(list.map(([, v]) => Math.round(v * 2) / 2))]; if (values.length > 1) out.push(`${where} ${what}: ${list.map(([n, v]) => `${n} ${Math.round(v)}`).join(", ")}`); };
+      for (const col of all(".pc-setcol")) {
+        const rows = [...col.querySelectorAll(".pc-row")], arrow = (r) => r.lastElementChild.classList.contains("pc-ico");
+        same("right edge", rows.filter((r) => !arrow(r)).map((r) => [name(r), box(r.lastElementChild).right]));
+        same("title", rows.filter((r) => !r.classList.contains("sub")).map((r) => [name(r), box(r.querySelector(".pc-row-title")).left]));
+        same("title of an option", rows.filter((r) => r.classList.contains("sub")).map((r) => [name(r), box(r.querySelector(".pc-row-title")).left]));
+      }
+      const rows = all(".pc-settings .pc-row"), kind = (q) => rows.flatMap((r) => [...r.querySelectorAll(q)].map((e) => [name(r), box(e).width]));
+      same("lists", kind(".pc-select")); same("numbers", kind(".pc-num")); same("hours", kind("input[type=time]"));
+      same("height of a control", rows.flatMap((r) => [...r.querySelectorAll(".pc-select, .pc-num, input[type=time], input[readonly]")].map((e) => [name(r), box(e).height])));
+      same("height of a row", rows.filter((r) => (r.querySelector(".pc-desc")?.offsetHeight ?? 0) < 20).map((r) => [name(r), box(r).height]));
+      same("height of a block title", all(".pc-settings .pc-group-h").map((e) => [e.textContent, box(e).height]));
+      same("top of the columns", all(".pc-setcol").map((c) => ["first row", box(c.querySelector(".pc-row")).top]).slice(0, width >= 1200 ? 2 : 0));
+      const heights = all(".pc-setcol").map((c) => box(c).height);
+      if (heights.length > 1 && Math.abs(heights[0] - heights[1]) > 320) out.push(`${where}: columns of ${heights.map(Math.round).join(" and ")}px`);
+      return out;
+    }, [width, full, lang, density]));
+  }
+  assert.deepEqual(found, []);
+  await done(page);
+});
+
 test("the panel of a person, a channel, a squad and each About page opens and fits", async () => {
   const page = await voiceRadar();
   const found = await page.evaluate(() => {

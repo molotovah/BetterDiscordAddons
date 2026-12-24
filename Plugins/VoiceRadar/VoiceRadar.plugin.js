@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.43.0
+ * @version 0.44.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -117,7 +117,7 @@ const I18N = {
     "missed.recapOne": "1 missed alert: {names}",
     "missed.view": "View",
     "recap.on": "Recap of missed alerts",
-    "recap.desc": "One notification when alerts come back, instead of losing what happened during quiet hours, focus, a pause or Do Not Disturb.",
+    "recap.desc": "One notification with what you missed, once alerts are back.",
     "toast.pos": "Toast position",
     "btn.count": "Live counter on the button",
     "btn.countDesc": "Shows how many people you follow are in voice.",
@@ -171,10 +171,10 @@ const I18N = {
     "menu.toAdd": "{n} to add",
     "menu.addedTo": "{n} added to {name}",
     "menu.newSquadHere": "New squad with these people",
-    "habits.desc": "Learned locally from the moments your followed people and squad members join voice, only while Discord is open. Nothing leaves your PC.",
+    "habits.desc": "When the people you follow come by. Nothing leaves your PC.",
     "habits.learn": "Learn habits",
     "habits.unusual": "Flag unusual times",
-    "habits.unusualDesc": "Adds an “Unusual” badge when someone joins at a time they rarely do.",
+    "habits.unusualDesc": "An “Unusual” badge when someone joins at a rare time.",
     "habits.seen": "Last seen {ago}",
     "habits.neverSeen": "Not seen yet",
     "habits.next": "Likely: {when} around {hour} · {pct}%",
@@ -218,13 +218,14 @@ const I18N = {
     "stats.d.meet": "Where you meet",
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
-    "erase.desc": "What is erased cannot be recovered. The people, channels and squads you follow are kept.",
+    "erase.desc": "Cannot be undone. Everything you follow is kept.",
     "erase.stats": "Statistics",
-    "erase.statsDesc": "The All period starts counting again from today. The daily record is kept.",
+    "erase.statsDesc": "The All period starts again. The daily record is kept.",
     "erase.habitsDesc": "Forecasts start again from nothing, for everyone.",
     "erase.historyDesc": "Every event of the list.",
     "erase.go": "Erase",
-    "data.desc": "Copy your followed channels and people to another PC, or restore them.",
+    "data.follows": "What you follow",
+    "data.desc": "To move to another PC, or restore.",
     "data.export": "Export (copy)",
     "data.import": "Import…",
     "data.exported": "Followed channels and people copied to the clipboard",
@@ -233,8 +234,8 @@ const I18N = {
     "data.imported": "Imported {c} channels and {u} people",
     "data.invalid": "This is not a valid VoiceRadar export",
     "btn.tip": "Followed channels and people",
-    "btn.title": "Title bar button",
-    "btn.desc": "A quick access button for your followed channels and people, next to the other molotovah plugins.",
+    "btn.title": "Radar button",
+    "btn.desc": "Opens VoiceRadar from the title bar of Discord.",
     "msg.join.one": "{names} joined {where}",
     "msg.join.many": "{names} joined {where}",
     "msg.leave.one": "{names} left {where}",
@@ -246,11 +247,12 @@ const I18N = {
     "unit.s": "s",
 
     "notif.test": "Test notification",
+    "notif.testDesc": "Shows an alert with these settings.",
     "notif.type": "Notification type",
-    "notif.typeDesc": "The in-app toast has a Join button. Clicking a Windows notification opens the channel without joining it.",
+    "notif.typeDesc": "In Discord: with a Join button.",
     "sound.enable": "Play a sound",
     "sound.source": "Sound source",
-    "sound.sourceDesc": "If the Discord sound stays silent, use the built-in beep.",
+    "sound.sourceDesc": "Silent? Use the built-in beep.",
     "source.discord": "Discord sound",
     "source.builtin": "Built-in beep",
     "sound.join": "Join sound",
@@ -357,7 +359,8 @@ const I18N = {
     "set.cat.sound": "Sounds",
     "set.cat.calm": "Quiet & focus",
     "set.cat.smart": "Smart alerts",
-    "set.cat.general": "General",
+    "set.cat.look": "Appearance",
+    "set.cat.bar": "Title bar",
     "set.cat.backup": "Backup",
     "set.cat.erase": "Erase data",
     "set.cat.about": "About",
@@ -371,7 +374,7 @@ const I18N = {
     "upd.pill": "Update to v{version}",
     "upd.pillTip": "Download and install the new version now",
     "upd.auto": "Check for updates automatically",
-    "upd.autoDesc": "Once at startup, then every 6 hours. Only the published version number is read.",
+    "upd.autoDesc": "At startup, then every 6 hours. Only the version number is read.",
     "stats.time": "Time in voice",
     "stats.avg": "Avg. session",
     "stats.byTime": "Duration",
@@ -392,7 +395,7 @@ const I18N = {
     "squads.scopeDesc": "On the same server: members in different voice channels of one server count together; the Join button goes to the fullest channel.",
     "rule.minShort": "Min. people",
     "absence.on": "Absence alert",
-    "absence.desc": "Warn when someone you follow regularly has not been in voice for a while.",
+    "absence.desc": "Warns when a regular has stopped coming.",
     "absence.days": "Days without a connection",
     "absence.alert": "{name} has not been in voice for {days} days",
     "absence.title": "Absence",
@@ -401,14 +404,16 @@ const I18N = {
     "focus.desc": "Followed people with the Priority option still get through.",
     "focus.action": "Focus action",
     "hotkey.on": "Join shortcut",
-    "hotkey.desc": "Joins the latest alert from anywhere in Discord. Click the box, then press the new shortcut.",
+    "hotkey.desc": "Joins the latest alert from anywhere in Discord.",
+    "hotkey.key": "Keys",
+    "hotkey.keyDesc": "Click, then press the new keys.",
     "hotkey.none": "No recent alert to join",
     "digest.label": "Activity summary",
-    "digest.desc": "A notification with the joins, time in voice and busiest slot since the last summary.",
+    "digest.desc": "Joins, time in voice and peak.",
     "digest.off": "Off",
     "digest.daily": "Daily",
     "digest.weekly": "Weekly",
-    "digest.hour": "Send after (hour)",
+    "digest.hour": "Send after",
     "digest.title.daily": "Daily summary",
     "digest.title.weekly": "Weekly summary",
     "digest.joins": "{n} connections",
@@ -432,8 +437,10 @@ const I18N = {
     "digest.quiet": "A quiet period: nothing to report.",
     "digest.open": "Open statistics",
     "digest.joinsN": "{n} joins",
-    "data.csvStats": "Stats (CSV)",
-    "data.csvHistory": "History (CSV)",
+    "data.csv": "Spreadsheet",
+    "data.csvDesc": "To the clipboard, as CSV.",
+    "data.csvStats": "Statistics",
+    "data.csvHistory": "History",
     "data.csvCopied": "CSV copied to the clipboard",
     "sound.volume": "Volume",
     "test.discord": "Sound played through the Discord module",
@@ -454,7 +461,7 @@ const I18N = {
     "beh.cooldown": "Repeat delay",
     "beh.cooldownDesc": "Same person, same channel, same event.",
     "beh.batch": "Grouping",
-    "beh.batchDesc": "Merges events happening close together into one notification (0 = off).",
+    "beh.batchDesc": "One alert for events close together (0 = off).",
     "beh.toastSecs": "Discord toast duration",
     "beh.toastSecsDesc": "0 = stays until closed.",
 
@@ -628,7 +635,7 @@ const I18N = {
     "missed.recapOne": "1 alerte manquée : {names}",
     "missed.view": "Voir",
     "recap.on": "Récapitulatif des alertes manquées",
-    "recap.desc": "Une seule notification au retour des alertes, au lieu de perdre ce qui s'est passé pendant les heures calmes, la concentration, une pause ou Ne pas déranger.",
+    "recap.desc": "Une notification avec ce que tu as manqué, au retour des alertes.",
     "toast.pos": "Position des toasts",
     "btn.count": "Compteur en direct sur le bouton",
     "btn.countDesc": "Affiche combien de personnes suivies sont en vocal.",
@@ -682,10 +689,10 @@ const I18N = {
     "menu.toAdd": "{n} à ajouter",
     "menu.addedTo": "{n} ajouté(s) à {name}",
     "menu.newSquadHere": "Nouveau groupe avec ces personnes",
-    "habits.desc": "Apprises localement à partir des moments où tes personnes suivies et les membres de groupes rejoignent un vocal, seulement quand Discord est ouvert. Rien ne quitte ton PC.",
+    "habits.desc": "Quand viennent les personnes suivies. Rien ne quitte ton PC.",
     "habits.learn": "Apprendre les habitudes",
     "habits.unusual": "Signaler les horaires inhabituels",
-    "habits.unusualDesc": "Ajoute un badge « Inhabituel » quand quelqu'un se connecte à une heure où il le fait rarement.",
+    "habits.unusualDesc": "Un badge « Inhabituel » quand quelqu'un vient à une heure rare.",
     "habits.seen": "Vu {ago}",
     "habits.neverSeen": "Pas encore vu",
     "habits.next": "Probable : {when} vers {hour} · {pct} %",
@@ -729,13 +736,14 @@ const I18N = {
     "stats.d.meet": "Salon commun",
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
-    "erase.desc": "Ce qui est effacé ne peut pas être récupéré. Les personnes, salons et groupes suivis sont gardés.",
+    "erase.desc": "Impossible à annuler. Tout ce que tu suis est gardé.",
     "erase.stats": "Statistiques",
-    "erase.statsDesc": "La période Tout recommence à compter aujourd'hui. Le relevé quotidien est gardé.",
+    "erase.statsDesc": "La période Tout repart de zéro. Le relevé quotidien est gardé.",
     "erase.habitsDesc": "Les prévisions repartent de zéro, pour tout le monde.",
     "erase.historyDesc": "Tous les évènements de la liste.",
     "erase.go": "Effacer",
-    "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
+    "data.follows": "Ce que tu suis",
+    "data.desc": "Vers un autre PC, ou restaurer.",
     "data.export": "Exporter (copier)",
     "data.import": "Importer…",
     "data.exported": "Salons et personnes suivis copiés dans le presse-papiers",
@@ -744,8 +752,8 @@ const I18N = {
     "data.imported": "{c} salons et {u} personnes importés",
     "data.invalid": "Ce n'est pas un export VoiceRadar valide",
     "btn.tip": "Salons et personnes suivis",
-    "btn.title": "Bouton de la barre de titre",
-    "btn.desc": "Un bouton d'accès rapide à tes salons et personnes suivis, à côté des autres plugins de molotovah.",
+    "btn.title": "Bouton radar",
+    "btn.desc": "Ouvre VoiceRadar depuis la barre de titre de Discord.",
     "msg.join.one": "{names} a rejoint {where}",
     "msg.join.many": "{names} ont rejoint {where}",
     "msg.leave.one": "{names} a quitté {where}",
@@ -757,11 +765,12 @@ const I18N = {
     "unit.s": "s",
 
     "notif.test": "Notification de test",
+    "notif.testDesc": "Montre une alerte avec ces réglages.",
     "notif.type": "Type de notification",
-    "notif.typeDesc": "Le toast Discord a un bouton Rejoindre. Un clic sur la notification Windows ouvre le salon sans s'y connecter.",
+    "notif.typeDesc": "Discord : avec bouton Rejoindre.",
     "sound.enable": "Jouer un son",
     "sound.source": "Source du son",
-    "sound.sourceDesc": "Si le son Discord reste muet, utilise le bip intégré.",
+    "sound.sourceDesc": "Muet ? Prends le bip intégré.",
     "source.discord": "Son Discord",
     "source.builtin": "Bip intégré",
     "sound.join": "Son d'arrivée",
@@ -868,7 +877,8 @@ const I18N = {
     "set.cat.sound": "Sons",
     "set.cat.calm": "Calme et concentration",
     "set.cat.smart": "Alertes intelligentes",
-    "set.cat.general": "Général",
+    "set.cat.look": "Apparence",
+    "set.cat.bar": "Barre de titre",
     "set.cat.backup": "Sauvegarde",
     "set.cat.erase": "Effacer des données",
     "set.cat.about": "À propos",
@@ -882,7 +892,7 @@ const I18N = {
     "upd.pill": "Mettre à jour vers v{version}",
     "upd.pillTip": "Télécharger et installer la nouvelle version maintenant",
     "upd.auto": "Vérifier les mises à jour automatiquement",
-    "upd.autoDesc": "Une fois au démarrage, puis toutes les 6 heures. Seul le numéro de version publié est lu.",
+    "upd.autoDesc": "Au démarrage, puis toutes les 6 h. Seul le numéro de version est lu.",
     "stats.time": "Temps en vocal",
     "stats.avg": "Session moyenne",
     "stats.byTime": "Durée",
@@ -903,7 +913,7 @@ const I18N = {
     "squads.scopeDesc": "Sur le même serveur : les membres répartis dans plusieurs salons vocaux d'un même serveur comptent ensemble ; le bouton Rejoindre va vers le salon le plus peuplé.",
     "rule.minShort": "Min. de personnes",
     "absence.on": "Alerte d'absence",
-    "absence.desc": "Prévient quand une personne suivie régulièrement n'est pas venue en vocal depuis un moment.",
+    "absence.desc": "Prévient quand une personne régulière ne vient plus.",
     "absence.days": "Jours sans connexion",
     "absence.alert": "{name} n'est pas venu en vocal depuis {days} jours",
     "absence.title": "Absence",
@@ -912,14 +922,16 @@ const I18N = {
     "focus.desc": "Les personnes suivies avec l'option Prioritaire passent quand même.",
     "focus.action": "Action en concentration",
     "hotkey.on": "Raccourci pour rejoindre",
-    "hotkey.desc": "Rejoint la dernière alerte depuis n'importe où dans Discord. Clique dans la case puis tape le nouveau raccourci.",
+    "hotkey.desc": "Rejoint la dernière alerte depuis n'importe où dans Discord.",
+    "hotkey.key": "Touches",
+    "hotkey.keyDesc": "Clique, puis tape les touches.",
     "hotkey.none": "Aucune alerte récente à rejoindre",
     "digest.label": "Résumé d'activité",
-    "digest.desc": "Une notification avec les connexions, le temps en vocal et le créneau le plus actif depuis le dernier résumé.",
+    "digest.desc": "Connexions, temps et pic.",
     "digest.off": "Désactivé",
     "digest.daily": "Quotidien",
     "digest.weekly": "Hebdomadaire",
-    "digest.hour": "Envoyer après (heure)",
+    "digest.hour": "Envoyer après",
     "digest.title.daily": "Résumé du jour",
     "digest.title.weekly": "Résumé de la semaine",
     "digest.joins": "{n} connexions",
@@ -943,8 +955,10 @@ const I18N = {
     "digest.quiet": "Période calme : rien à signaler.",
     "digest.open": "Ouvrir les statistiques",
     "digest.joinsN": "{n} connexions",
-    "data.csvStats": "Stats (CSV)",
-    "data.csvHistory": "Historique (CSV)",
+    "data.csv": "Tableur",
+    "data.csvDesc": "Dans le presse-papiers, en CSV.",
+    "data.csvStats": "Statistiques",
+    "data.csvHistory": "Historique",
     "data.csvCopied": "CSV copié dans le presse-papiers",
     "sound.volume": "Volume",
     "test.discord": "Son joué via le module Discord",
@@ -965,7 +979,7 @@ const I18N = {
     "beh.cooldown": "Délai anti-répétition",
     "beh.cooldownDesc": "Même personne, même salon, même évènement.",
     "beh.batch": "Regroupement",
-    "beh.batchDesc": "Fusionne les évènements rapprochés en une seule notification (0 = désactivé).",
+    "beh.batchDesc": "Une alerte pour les évènements rapprochés (0 = désactivé).",
     "beh.toastSecs": "Durée du toast Discord",
     "beh.toastSecsDesc": "0 = reste affiché jusqu'à la fermeture.",
 
@@ -1341,7 +1355,12 @@ const CSS = `
 .pc-opt .pc-avatar{width:30px;height:30px;flex:none}
 .pc-card>.pc-row:not(:last-child){padding-bottom:12px;border-bottom:1px solid var(--pc-line)}
 .pc-card input[type=range]{accent-color:var(--pc-accent);width:150px}
-.pc-num{display:flex;align-items:center;gap:8px}
+/* a number and its unit in one box: the boxes line up whatever the length of the unit */
+.pc-num{display:flex;align-items:center;box-sizing:border-box;width:120px;padding-right:10px;background:var(--pc-card);border:1px solid var(--pc-line);border-radius:8px}
+.pc-num .pc-input{flex:1;width:0;min-width:0;border:0;background:transparent}
+.pc-num:focus-within{border-color:var(--pc-accent)}
+.pc-modal .pc-num .pc-input:focus-visible{outline:none}
+.pc-num:has(:focus-visible){outline:2px solid var(--pc-accent);outline-offset:2px}
 .pc-btn{border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--pc-accent);color:var(--pc-on-accent,#fff)}
 .pc-btn:hover{filter:brightness(1.1)}
 .pc-btn.ghost{background:color-mix(in srgb,var(--pc-text) 12%,transparent);color:var(--pc-text)}
@@ -1594,6 +1613,14 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-app .pc-root{padding:0}
 .pc-app .pc-modal-body,.pc-sheet,.pc-pal-list{scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
 .pc-settings{max-width:760px}
+/* one height for every control and one for every row, one width per kind of control */
+.pc-settings .pc-row :is(.pc-input,.pc-select,.pc-num){height:32px;box-sizing:border-box}
+.pc-settings .pc-row :is(.pc-select,.pc-input[readonly]){width:168px}
+.pc-settings .pc-num .pc-input{height:100%}
+.pc-settings .pc-row{min-height:56px}
+.pc-settings .pc-group-note{font-size:12px}
+.pc-settings .pc-row.clickable>.pc-ico:last-child{margin-right:-5px} /* the drawing of the arrow, not its box, ends on the edge of the controls */
+.pc-settings .pc-group-b>:empty{display:none}
 .pc-settings.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;max-width:none}
 .pc-setcol{display:flex;flex-direction:column;gap:14px;min-width:0}
 .pc-row.clickable{cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
@@ -1686,6 +1713,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .dense .pc-chan-top .pc-avatar{width:28px!important;height:28px!important}
 .dense .pc-frow>.pc-avatar,.dense .pc-frow .pc-avatar.pc-guild{width:28px!important;height:28px!important}
 .dense .pc-group .pc-row{padding-top:7px;padding-bottom:7px;min-height:42px}
+.dense .pc-settings .pc-row{min-height:48px}
 .dense .pc-chan{padding:8px 12px}
 .dense .pc-kpi{padding:10px 14px}
 .dense .pc-kpi b{font-size:20px}
@@ -1761,6 +1789,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.44.0", d: "2026-12-25", c: [
+    ["i", "Settings: how you are told on the left, the plugin on the right, General split into Appearance and Title bar, and every control lined up", "Réglages : ce qui te prévient à gauche, le plugin à droite, Général séparé en Apparence et Barre de titre, et tous les contrôles alignés"]] },
   { v: "0.43.0", d: "2026-12-24", c: [
     ["n", "Activity: the busiest channels and the time spent with you also exist for the last 7 and 30 days (counted from this update on)", "Activité : les salons les plus fréquentés et le temps passé avec toi existent aussi sur 7 et 30 jours (comptés à partir de cette mise à jour)"]] },
   { v: "0.42.1", d: "2026-12-24", c: [
@@ -4110,19 +4140,6 @@ module.exports = class VoiceRadar {
       }
       return d;
     };
-    const num = (value, min, max, onChange) =>
-      h("div", { class: "pc-num" },
-        h("input", {
-          class: "pc-input", type: "number", min, max, value,
-          onchange: (e) => {
-            let v = Number(e.target.value);
-            if (!Number.isFinite(v)) v = min;
-            v = Math.min(max, Math.max(min, v));
-            e.target.value = v;
-            onChange(v);
-          },
-        }),
-        h("span", { class: "pc-desc", textContent: t("unit.s") }));
     const plain = (value, min, max, onChange) =>
       h("input", { class: "pc-input", type: "number", min, max, value, style: "width:80px",
         onchange: (e) => { const v = Math.min(max, Math.max(min, Number(e.target.value) || 0)); e.target.value = v; onChange(v); } });
@@ -4377,7 +4394,7 @@ module.exports = class VoiceRadar {
       ["time", "type", "person", "channel", "server", "seconds", "message"],
       ...this.history.map((e) => [new Date(e.ts).toISOString(), e.type, e.name ?? "", e.channel ?? "", e.guild ?? "", e.dur ? Math.round(e.dur / 1000) : "", e.msg ?? ""]),
     ]);
-    const importBox = h("div", { class: "pc-sub", style: "flex-direction:column;align-items:stretch" });
+    const importBox = h("div", { class: "pc-sub pc-pad", style: "flex-direction:column;align-items:stretch" });
     const openImport = () => {
       const area = h("textarea", { class: "pc-input", rows: 6, placeholder: t("data.importTitle"), style: "width:100%;font-family:monospace;font-size:12px" });
       importBox.replaceChildren(area, btn(t("data.importGo"), "", () => { importData(area.value); importBox.replaceChildren(); }));
@@ -4425,7 +4442,7 @@ module.exports = class VoiceRadar {
     const toggleKey = (key, extra) => (v) => { cfg[key] = v; this.save(); extra?.(v); resetView(); };
 
     const catNotif = () => {
-      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:140px;text-align:center;cursor:pointer",
+      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, "aria-label": t("hotkey.key"), style: "text-align:center;cursor:pointer",
         onkeydown: (e) => {
           if (e.key === "Tab") return;
           e.preventDefault();
@@ -4437,9 +4454,11 @@ module.exports = class VoiceRadar {
         row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, toggleKey("mode"))),
         ...(cfg.mode !== "windows" ? [row(t("toast.pos"), null, select(labelled(TOAST_POS, "toast.pos"), cfg.toastPos, set("toastPos"))),
           row(t("beh.toastSecs"), t("beh.toastSecsDesc"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")))] : []),
-        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+        row(t("hotkey.on"), t("hotkey.desc"), sw(cfg.hotkeyOn, toggleKey("hotkeyOn"))),
+        ...(cfg.hotkeyOn ? [sub(row(t("hotkey.key"), t("hotkey.keyDesc"), hotkeyInput))] : []),
         row(t("beh.cooldown"), t("beh.cooldownDesc"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown"))),
         row(t("beh.batch"), t("beh.batchDesc"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs"))),
+        row(t("notif.test"), t("notif.testDesc"), btn(t("sound.test"), "ghost sm", () => this.testNotification())),
       ];
     };
 
@@ -4508,22 +4527,26 @@ module.exports = class VoiceRadar {
         ...(ui.hFormer ? ids.map((uid) => sub(row(this.userName(uid, this.habits.users[uid].name), habitMeta(this.habits.users[uid]), armedBtn(`hab${uid}`, t("remove"), () => forget([uid]))))) : [])];
     };
 
-    const catGeneral = () => {
+    const catLook = () => {
       const look = (key) => (v) => { cfg[key] = v; this.save(); this.syncLook(); resetView(); };
       return [
         row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); this.refreshModal?.(); })),
         row(t("look.accent"), t("look.accentDesc"), swatches(cfg.accent, look("accent"), t("look.auto"))),
         row(t("look.density"), null, seg({ cosy: t("look.cosy"), dense: t("look.dense") }, cfg.density, look("density"))),
         row(t("look.motion"), t("look.motionDesc"), sw(cfg.motion, look("motion"))),
-        row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); resetView(); })),
-        ...(cfg.showButton ? [sub(row(t("btn.peek"), t("btn.peekDesc"), sw(cfg.btnPeek, (v) => { cfg.btnPeek = v; this.save(); this.renderButton(); }))),
-          sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
       ];
     };
 
-    const catBackup = () => [note(t("data.desc")), h("div", { class: "pc-pad pc-stackbox" },
-      h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)),
-      importBox)];
+    const catBar = () => [
+        row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); resetView(); })),
+        ...(cfg.showButton ? [sub(row(t("btn.peek"), t("btn.peekDesc"), sw(cfg.btnPeek, (v) => { cfg.btnPeek = v; this.save(); this.renderButton(); }))),
+          sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
+    ];
+
+    const catBackup = () => [
+      row(t("data.follows"), t("data.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport))),
+      importBox, // empty, so not shown, until Import is pressed
+      row(t("data.csv"), t("data.csvDesc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)))];
 
     const catErase = () => [
       note(t("erase.desc")),
@@ -4555,12 +4578,12 @@ module.exports = class VoiceRadar {
       ];
     };
 
-    const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, general: catGeneral, backup: catBackup, erase: catErase, about: catAbout };
-    /** Fixed columns, so a block never jumps to the other side when a switch shows more rows. */
+    const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, bar: catBar, look: catLook, backup: catBackup, erase: catErase, about: catAbout };
+    /** How you are told on the left, what is learned and the plugin itself on the right. Fixed columns, so a block never jumps to the other side when a switch shows more rows. */
     const settingsView = () => {
-      const cols = window.matchMedia(WIDE).matches ? [["notif", "sound", "general", "backup", "erase"], ["calm", "smart", "about"]] : [Object.keys(CATS)];
+      const cols = window.matchMedia(WIDE).matches ? [["notif", "sound", "calm", "bar"], ["smart", "look", "backup", "erase", "about"]] : [Object.keys(CATS)];
       return h("div", { class: `pc-settings${cols.length > 1 ? " two" : ""}` }, cols.map((keys) => h("div", { class: "pc-setcol" }, keys.map((k) => {
-        const el = group(t(`set.cat.${k}`), CATS[k](), k === "notif" ? btn(t("notif.test"), "ghost sm", () => this.testNotification()) : null);
+        const el = group(t(`set.cat.${k}`), CATS[k]());
         el.dataset.cat = k;
         return el;
       }))));
@@ -5254,7 +5277,7 @@ module.exports = class VoiceRadar {
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "beh.skipOwn", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], general: ["lang.label", "look.accent", "look.density", "look.motion", "btn.title", "btn.peek", "btn.count"], backup: [], erase: [], about: ["upd.title", "upd.auto"] };
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], backup: ["data.follows", "data.csv"], erase: [], about: ["upd.title", "upd.auto"] };
       const pages = ["live", "activity", "settings"];
       const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];

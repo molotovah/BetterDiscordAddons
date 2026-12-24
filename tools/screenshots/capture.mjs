@@ -44,7 +44,7 @@ const shots = [
   ["voiceradar-trends", "activity", { per: "30", met: "time" }],
   ["voiceradar-history", "activity", { per: "7", met: "count", hiq: "raid" }],
   ["voiceradar-settings", "settings", {}],
-  ["voiceradar-settings-general", "settings", { block: "general" }],
+  ["voiceradar-settings-general", "settings", { block: "look" }],
   ["voiceradar-report", "settings", { block: "about", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }, ["hreport"]],
   ["voiceradar-about", "settings", { block: "about", clv: "0.23.0" }, ["hchangelog"]],
 ];

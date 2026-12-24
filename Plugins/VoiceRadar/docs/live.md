@@ -73,6 +73,6 @@ Point at the **radar icon** in the title bar: a small preview opens, without the
 - **Next**: the person expected first, from their habits.
 - **Pause for 1 h**, or **Resume alerts** while they are paused, and **Missed alerts** when there are some.
 
-With the keyboard, focus the icon and press the `Down` arrow; `Escape` closes the preview. Turn it off in *Settings → General → Preview on hover*.
+With the keyboard, focus the icon and press the `Down` arrow; `Escape` closes the preview. Turn it off in *Settings → Title bar → Preview on hover*.
 
 Next: [Following people and channels](following.md).

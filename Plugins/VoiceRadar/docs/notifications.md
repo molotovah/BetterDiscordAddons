@@ -35,7 +35,7 @@ Every toast has the same layout:
 
 ## Join shortcut
 
-A keyboard shortcut joins the latest alert from anywhere in Discord. The default is `Ctrl+Shift+J`. Change it in *Settings → Notifications → Join shortcut*: click the box, then press the new keys. The shortcut only works for alerts of the last 30 minutes.
+A keyboard shortcut joins the latest alert from anywhere in Discord. The default is `Ctrl+Shift+J`. Change it in *Settings → Notifications → Join shortcut*, line *Keys*: click the box, then press the new keys. The shortcut only works for alerts of the last 30 minutes.
 
 ## Sounds
 

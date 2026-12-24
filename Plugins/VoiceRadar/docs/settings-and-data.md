@@ -1,20 +1,23 @@
 # Settings, backup and updates
 
-Every setting is on one page, in blocks: Notifications, Sounds, Quiet & focus, Smart alerts, General, Backup, Erase data and About. They stand in two columns when the window is wide enough. To go straight to a setting, type its name in the search (`Ctrl+K`): the page opens on it and it lights up for a moment.
+Every setting is on one page, in blocks. When the window is wide enough they stand in two columns: how you are told on the left (Notifications, Sounds, Quiet & focus, Title bar), the rest on the right (Smart alerts, Appearance, Backup, Erase data, About). To go straight to a setting, type its name in the search (`Ctrl+K`): the page opens on it and it lights up for a moment.
 
 ![The Settings page](../screenshots/voiceradar-settings.png)
 
 Alerts have their own pages in this guide: [Notifications](notifications.md) and [Quiet hours, focus and anti-spam](quiet-and-focus.md).
 
-## General
+## Appearance
 
-![General, smart alerts and About](../screenshots/voiceradar-settings-general.png)
+![Appearance, Quiet & focus and the data blocks](../screenshots/voiceradar-settings-general.png)
 
 - **Language**: follow Discord's language, or force English or French.
 - **Accent colour**: follow your Discord theme, or pick one of six colours.
 - **Density**: *Comfortable*, or *Compact* for more lines on screen.
 - **Animations**: the radar sweep and the transitions.
-- **Title bar button**: the radar icon that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
+
+## Title bar
+
+- **Radar button**: the radar icon that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
   - **Preview on hover**: point at the icon to [see who is in voice and join them](live.md#preview), without opening the window.
   - **Live counter on the button**: how many people you follow are in voice.
 
@@ -67,7 +70,7 @@ What you type yourself is sent as you wrote it, so leave names out. The last 20 
 In *Settings → Backup*:
 
 - **Export (copy)** copies your followed channels, people and squads, with their options and your private notes, to the clipboard; **Import…** restores them, for example on another PC.
-- **Stats (CSV)** and **History (CSV)** copy the statistics or the history as CSV, ready to paste into a spreadsheet.
+- **Spreadsheet**: **Statistics** and **History** copy the figures or the history as CSV, ready to paste into a spreadsheet.
 
 ## Privacy
 
