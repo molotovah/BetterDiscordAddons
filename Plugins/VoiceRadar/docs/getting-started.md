@@ -10,6 +10,8 @@
 
 Click the **radar icon** in Discord's title bar. The first time, while you follow nobody, a guided tour opens by itself and shows the essentials in about one minute.
 
+![The guided tour, on the step about the side panel](../screenshots/voiceradar-tour.png)
+
 Each step lights up the real control it talks about, with a short explanation and a tip:
 
 | Step | What you learn |
