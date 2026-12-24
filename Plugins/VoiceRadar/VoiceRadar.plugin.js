@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.38.1
+ * @version 0.39.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -200,7 +200,6 @@ const I18N = {
     "habits.learning": "Still learning · {n}/{need} joins seen",
     "habits.summary": "Usually {from}–{to}h, mostly {days}",
     "habits.observed": "{n} joins over {d} days",
-    "habits.reset": "Reset habits",
     "habits.former": "No longer followed",
     "habits.formerDesc": "Their habits are kept in case you follow them again, and left out of every chart and forecast.",
     "habits.formerClear": "Clear all",
@@ -225,7 +224,6 @@ const I18N = {
     "stats.people": "Most active people",
     "stats.channels": "Busiest channels",
     "stats.empty": "Nothing yet: stats fill up as followed events happen.",
-    "stats.reset": "Reset",
     "stats.joins": "Joins",
     "stats.peopleN": "People",
     "stats.count": "{join} joins · {leave} leaves",
@@ -235,6 +233,13 @@ const I18N = {
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
     "sec.data": "Backup",
+    "sec.erase": "Erase data",
+    "erase.desc": "What is erased cannot be recovered. The people, channels and squads you follow are kept.",
+    "erase.stats": "Statistics",
+    "erase.statsDesc": "Overview starts counting again from today. Trends are kept.",
+    "erase.habitsDesc": "Forecasts start again from nothing, for everyone.",
+    "erase.historyDesc": "Every event of the list.",
+    "erase.go": "Erase",
     "data.desc": "Copy your followed channels and people to another PC, or restore them.",
     "data.export": "Export (copy)",
     "data.import": "Import…",
@@ -498,7 +503,6 @@ const I18N = {
     "history.k.leave": "Leaves",
     "history.k.other": "Other",
     "list.showMore": "Show {n} more",
-    "history.clear": "Clear",
 
     "menu.joins": "Notify on joins",
     "menu.leaves": "Notify on leaves",
@@ -724,7 +728,6 @@ const I18N = {
     "habits.learning": "Apprentissage en cours · {n}/{need} connexions vues",
     "habits.summary": "Plutôt de {from} h à {to} h, surtout {days}",
     "habits.observed": "{n} connexions sur {d} jours",
-    "habits.reset": "Réinitialiser les habitudes",
     "habits.former": "Plus suivies",
     "habits.formerDesc": "Leurs habitudes sont gardées si tu les suis de nouveau, et exclues de tous les graphiques et prévisions.",
     "habits.formerClear": "Tout vider",
@@ -749,7 +752,6 @@ const I18N = {
     "stats.people": "Personnes les plus actives",
     "stats.channels": "Salons les plus fréquentés",
     "stats.empty": "Rien pour l'instant : les stats se remplissent au fil des événements suivis.",
-    "stats.reset": "Réinitialiser",
     "stats.joins": "Connexions",
     "stats.peopleN": "Personnes",
     "stats.count": "{join} connexions · {leave} déconnexions",
@@ -759,6 +761,13 @@ const I18N = {
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
     "sec.data": "Sauvegarde",
+    "sec.erase": "Effacer les données",
+    "erase.desc": "Ce qui est effacé ne peut pas être récupéré. Les personnes, salons et groupes suivis sont gardés.",
+    "erase.stats": "Statistiques",
+    "erase.statsDesc": "L'aperçu recommence à compter aujourd'hui. Les tendances sont gardées.",
+    "erase.habitsDesc": "Les prévisions repartent de zéro, pour tout le monde.",
+    "erase.historyDesc": "Tous les évènements de la liste.",
+    "erase.go": "Effacer",
     "data.desc": "Copie tes salons et personnes suivis vers un autre PC, ou restaure-les.",
     "data.export": "Exporter (copier)",
     "data.import": "Importer…",
@@ -1022,7 +1031,6 @@ const I18N = {
     "history.k.leave": "Déconnexions",
     "history.k.other": "Autres",
     "list.showMore": "Afficher {n} de plus",
-    "history.clear": "Vider",
 
     "menu.joins": "Prévenir aux arrivées",
     "menu.leaves": "Prévenir aux départs",
@@ -1592,7 +1600,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-tl-h{align-self:stretch;padding:5px 0 3px;border-top:1px solid var(--pc-line);text-align:center;font-size:11px;color:var(--text-muted,#949ba4);white-space:nowrap}
 .pc-tl-col.has .pc-tl-h{color:var(--pc-strong);font-weight:600}
 .pc-sheet-back{position:absolute;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(0,0,0,.45);animation:pc-fade .15s ease}
-.pc-sheet{width:min(440px,100%);box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:18px;background:var(--pc-bg);border-left:1px solid var(--pc-edge);outline:none;animation:pc-slide .2s var(--pc-ease)}
+.pc-sheet{width:min(440px,100%);box-sizing:border-box;overflow-y:auto;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:16px;padding:18px 8px 18px 18px;background:var(--pc-bg);border-left:1px solid var(--pc-edge);outline:none;animation:pc-slide .2s var(--pc-ease)}
 .pc-sheet>*{flex:none}
 .pc-sheet:focus-visible{outline:none}
 .pc-sheet-head{display:flex;align-items:flex-start;gap:14px}
@@ -1634,7 +1642,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-page{flex:1;min-width:0;display:flex;flex-direction:column}
 .pc-page-head{flex:none;display:flex;align-items:center;gap:12px;padding:16px 18px 12px 24px}
 .pc-page-title{margin:0;font-size:20px;font-weight:700;line-height:1.25;color:var(--pc-strong)}
-.pc-app .pc-modal-body{padding:8px 24px 24px}
+.pc-app .pc-modal-body{padding:8px 14px 24px 24px;scrollbar-gutter:stable}
 .pc-app .pc-root{padding:0}
 .pc-app .pc-modal-body,.pc-sheet,.pc-pal-list{scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
 .pc-settings{display:flex;flex-direction:column;gap:14px;max-width:760px}
@@ -1711,7 +1719,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .dense .pc-live,.dense .pc-live-side{gap:14px}
 .dense .pc-nav-i{min-height:30px}
 .still *,.still *::after{animation:none!important;transition:none!important}
-@media (max-width:1000px){.pc-side{width:184px}.pc-app .pc-modal-body{padding:8px 16px 20px}.pc-page-head{padding:16px 12px 12px 16px}.pc-app .pc-filters{flex-wrap:wrap}.pc-live-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){.pc-side{width:184px}.pc-app .pc-modal-body{padding:8px 6px 20px 16px}.pc-page-head{padding:16px 12px 12px 16px}.pc-app .pc-filters{flex-wrap:wrap}.pc-live-top{grid-template-columns:minmax(0,1fr)}}
 @keyframes pc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 `;
 
@@ -1779,6 +1787,11 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.39.0", d: "2026-12-24", c: [
+    ["i", "Erasing statistics, habits or history is now in Settings, General, away from the filters", "Effacer les statistiques, les habitudes ou l'historique se fait maintenant dans Réglages, Général, loin des filtres"],
+    ["i", "Settings are where you expect them: Do Not Disturb with Quiet & focus, the toast duration next to its position, the Join shortcut in Notifications", "Les réglages sont là où tu les attends : Ne pas déranger avec Calme et concentration, la durée du toast à côté de sa position, le raccourci pour rejoindre dans Notifications"],
+    ["i", "The Alerts tab of a person or channel you do not follow has its Follow button", "L'onglet Alertes d'une personne ou d'un salon que tu ne suis pas a son bouton Suivre"],
+    ["f", "The content no longer shifts sideways when a scroll bar appears", "Le contenu ne se décale plus quand une barre de défilement apparaît"]]},
   { v: "0.38.1", d: "2026-12-22", c: [
     ["i", "VoiceRadar is now free software under the GPL-3.0 license: you may modify and share it", "VoiceRadar est maintenant un logiciel libre sous licence GPL-3.0 : tu peux le modifier et le partager"]]},
   { v: "0.38.0", d: "2026-12-22", c: [
@@ -4300,19 +4313,29 @@ module.exports = class VoiceRadar {
     const resetView = () => { if (only === "settings") root.replaceChildren(settingsView()); };
     const toggleKey = (key, extra) => (v) => { cfg[key] = v; this.save(); extra?.(v); resetView(); };
 
-    const catNotif = () => [
-      group(t("sec.alerts"), [
-        row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, toggleKey("mode"))),
-        ...(cfg.mode !== "windows" ? [row(t("toast.pos"), null, select(labelled(TOAST_POS, "toast.pos"), cfg.toastPos, set("toastPos")))] : []),
-        row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
-        row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
-      ], btn(t("notif.test"), "ghost sm", () => this.testNotification())),
-      group(t("sec.antispam"), [
-        row(t("beh.cooldown"), t("beh.cooldownDesc"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown"))),
-        row(t("beh.batch"), t("beh.batchDesc"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs"))),
-        row(t("beh.toastSecs"), t("beh.toastSecsDesc"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs"))),
-      ]),
-    ];
+    const catNotif = () => {
+      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:140px;text-align:center;cursor:pointer",
+        onkeydown: (e) => {
+          if (e.key === "Tab") return;
+          e.preventDefault();
+          e.stopPropagation();
+          const c = comboOf(e);
+          if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
+        } });
+      return [
+        group(t("sec.alerts"), [
+          row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, toggleKey("mode"))),
+          ...(cfg.mode !== "windows" ? [row(t("toast.pos"), null, select(labelled(TOAST_POS, "toast.pos"), cfg.toastPos, set("toastPos"))),
+            row(t("beh.toastSecs"), t("beh.toastSecsDesc"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")))] : []),
+          row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
+          row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+        ], btn(t("notif.test"), "ghost sm", () => this.testNotification())),
+        group(t("sec.antispam"), [
+          row(t("beh.cooldown"), t("beh.cooldownDesc"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown"))),
+          row(t("beh.batch"), t("beh.batchDesc"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs"))),
+        ]),
+      ];
+    };
 
     const catSound = () => {
       const sounds = labelled(SOUND_IDS, "snd");
@@ -4351,20 +4374,13 @@ module.exports = class VoiceRadar {
           row(t("focus.game"), null, sw(cfg.focusGame, toggleKey("focusGame"))),
           row(t("focus.voice"), null, sw(cfg.focusVoice, toggleKey("focusVoice"))),
           ...(cfg.focusGame || cfg.focusVoice ? [sub(row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))))] : []),
+          row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
         ]),
         group(null, [row(t("recap.on"), t("recap.desc"), sw(cfg.recap, set("recap")))]),
       ];
     };
 
     const catSmart = () => {
-      const hotkeyInput = h("input", { class: "pc-input", readOnly: true, value: cfg.hotkey, style: "width:140px;text-align:center;cursor:pointer",
-        onkeydown: (e) => {
-          if (e.key === "Tab") return;
-          e.preventDefault();
-          e.stopPropagation();
-          const c = comboOf(e);
-          if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
-        } });
       return [group(null, [
         row(t("habits.learn"), t("habits.desc"), sw(cfg.habitLearn, toggleKey("habitLearn"))),
         ...(cfg.habitLearn ? [sub(row(t("habits.unusual"), t("habits.unusualDesc"), sw(cfg.habitUnusual, set("habitUnusual"))))] : [])]),
@@ -4377,7 +4393,6 @@ module.exports = class VoiceRadar {
           resetView();
         })),
         ...(cfg.digest !== "off" ? [sub(row(t("digest.hour"), null, unitInput(cfg.digestHour, 0, 23, "h", set("digestHour")))), sub(row(t("digest.preview"), null, btn(t("digest.view"), "ghost sm", () => this.previewDigest())))] : []),
-        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
       ])];
     };
 
@@ -4409,6 +4424,12 @@ module.exports = class VoiceRadar {
           note(t("data.desc")),
           h("div", { class: "pc-sub pc-pad" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)),
           importBox,
+        ]),
+        group(t("sec.erase"), [
+          note(t("erase.desc")),
+          row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => { this.stats = this.emptyStats(); this.saveStats(); })),
+          row(t("act.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
+          row(t("act.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
         ]),
       ];
     };
@@ -4519,8 +4540,7 @@ module.exports = class VoiceRadar {
       statsHost.replaceChildren(
         h("div", { class: "pc-sec-head" },
           h("div", { class: "pc-desc pc-grow", textContent: t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) }),
-          hasData ? seg({ count: t("stats.joins"), time: t("stats.byTime"), you: t("stats.withYou") }, mode, (v) => { ui.stm = v; renderStats(); }) : null,
-          armedBtn("stats", t("stats.reset"), () => { this.stats = this.emptyStats(); this.saveStats(); renderStats(); })),
+          hasData ? seg({ count: t("stats.joins"), time: t("stats.byTime"), you: t("stats.withYou") }, mode, (v) => { ui.stm = v; renderStats(); }) : null),
         ...(hasData
           ? [h("div", { class: "pc-kpis" },
                kpi(sum("join"), t("stats.joins"), "join", t("stats.count", { join: sum("join"), leave: sum("leave") })),
@@ -4781,16 +4801,9 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-group-b" }, d.rows))));
       if (!shown.length) list.append(h("div", { class: "pc-empty", textContent: this.history.length ? t("filter.none", { q: ui.hiq.trim() }) : t("history.empty") }));
       if (shown.length > ui.hin) list.append(h("div", { class: "pc-more" }, btn(t("list.showMore", { n: Math.min(HIST_PAGE, shown.length - ui.hin) }), "ghost sm", () => { ui.hin += HIST_PAGE; renderHistory(); })));
-      // clearing is final: a first click arms the button, a second one within 5 s clears
-      const armed = ui.hiArm && Date.now() - ui.hiArm < 5000;
-      const clear = this.history.length ? btn(armed ? t("habits.formerSure") : t("history.clear"), armed ? "danger sm" : "ghost sm", () => {
-        if (armed) { ui.hiArm = 0; this.history = []; this.saveHistory(); renderHistory(); }
-        else { ui.hiArm = Date.now(); setTimeout(() => { if (historyHost.isConnected) renderHistory(); }, 5100); renderHistory(); }
-      }) : null;
       historyHost.replaceChildren(
         h("div", { class: "pc-sec-head" }, h("div", { class: "pc-grow" }, historySearch),
-          seg({ all: t("history.k.all"), join: t("history.k.join"), leave: t("history.k.leave"), other: t("history.k.other") }, ui.hik, (v) => { ui.hik = v; ui.hin = HIST_PAGE; renderHistory(); }),
-          clear),
+          seg({ all: t("history.k.all"), join: t("history.k.join"), leave: t("history.k.leave"), other: t("history.k.other") }, ui.hik, (v) => { ui.hik = v; ui.hin = HIST_PAGE; renderHistory(); })),
         h("div", { class: "pc-desc", textContent: t("history.desc") }),
         list);
     };
@@ -4994,8 +5007,7 @@ module.exports = class VoiceRadar {
       const historyHostAlive = () => habitsHost.isConnected;
 
       habitsHost.replaceChildren(
-        h("div", { class: "pc-sec-head" }, h("div", { class: "pc-grow" }, habitsSearch),
-          armedBtn("habits", t("habits.reset"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); renderHabits(); })),
+        h("div", { class: "pc-sec-head" }, h("div", { class: "pc-grow" }, habitsSearch)),
         cfg.habitLearn ? h("div", { class: "pc-desc", textContent: t("habits.desc") })
           : h("div", { class: "pc-sub" }, h("span", { class: "pc-desc", textContent: t("habits.off") }), btn(t("habits.openSet"), "ghost sm", () => this.goTab("settings", "smart"))),
         ...(slotChips.length ? [h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: t("habits.together") }), h("div", { class: "pc-soon slots" }, slotChips))] : []),
@@ -5170,16 +5182,18 @@ module.exports = class VoiceRadar {
     const people = (ids, onRemove) => h("div", { class: "pc-members" }, ids.map((m) => h("div", { class: "pc-member" }, personBtn(m, [(() => { const a = avatarEl(m, "pc-avatar sm", 28); a.classList.toggle("live", this.current.has(m)); return a; })(), h("span", { textContent: this.userName(m) })], "plain"),
       onRemove ? h("button", { class: "pc-x", title: t("remove"), "aria-label": `${t("remove")} ${this.userName(m)}`, onclick: () => onRemove(m) }, icon("x", 12)) : null)));
 
+    /** Alerts tab of someone or something not followed yet: why it is empty, and the button that fills it. */
+    const followFirst = (key, follow) => h("div", { class: "pc-sect" }, h("div", { class: "pc-empty", textContent: t(key) }), h("div", { class: "pc-sub" }, btn(t("person.follow"), "sm", follow)));
     const userSheet = (uid, tab) => {
       const u = this.habits.users[uid], st = this.stats, o = st.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid), seen = this.lastSeen(u);
       const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username;
       const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
       const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid),
-        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid))),
+        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule || tab === "alerts" ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid))),
         sheetTabs(tab)];
       if (tab === "alerts") {
-        if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.unfollowed") })];
+        if (!rule) return [...head, followFirst("sheet.unfollowed", follow)];
         const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
         return [...head,
           group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
@@ -5218,11 +5232,12 @@ module.exports = class VoiceRadar {
     const channelSheet = (cid, tab) => {
       const lbl = this.channelLabel(cid), rule = cfg.channels[cid], o = this.stats.byChannel[cid], seats = this.seats(cid);
       const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
+      const follow = () => { cfg.channels[cid] = this.newChannelRule({ join: true }); sheetUpd(); };
       const head = [sheetHead(h("div", { class: "pc-sheet-av" }, channelEl(cid, 62)), lbl.title, lbl.sub.split(" · ")[0], inside.length ? (seats.max ? `${inside.length}/${seats.max}` : inside.length === 1 ? t("live.countOne") : t("live.count", { n: inside.length })) : t("sheet.nobody"), inside.length > 0),
-        h("div", { class: "pc-sub" }, joinPair(cid), rule ? null : btn(t("person.follow"), "ghost sm", () => { cfg.channels[cid] = this.newChannelRule({ join: true }); sheetUpd(); })),
+        h("div", { class: "pc-sub" }, joinPair(cid), rule || tab === "alerts" ? null : btn(t("person.follow"), "ghost sm", follow)),
         sheetTabs(tab)];
       if (tab === "alerts") {
-        if (!rule) return [...head, h("div", { class: "pc-empty", textContent: t("sheet.channelOff") })];
+        if (!rule) return [...head, followFirst("sheet.channelOff", follow)];
         const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
         return [...head,
           group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave")))]),
@@ -5269,8 +5284,8 @@ module.exports = class VoiceRadar {
 
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
-      const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.skipOwn", "beh.skipDnd", "beh.cooldown", "beh.batch", "beh.toastSecs"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label", "hotkey.on"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data"] };
+      const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "beh.skipOwn", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "recap.on"],
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data", "sec.erase"] };
       const pages = [["live"], ["follow"], ["activity", "overview"], ["activity", "trends"], ["activity", "habits"], ["activity", "history"], ["settings", "notif"], ["about"]];
       const item = (label, sub_, lead, run) => ({ label, sub: sub_, lead, run });
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];

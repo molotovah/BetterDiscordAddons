@@ -35,7 +35,7 @@ Every toast has the same layout:
 
 ## Join shortcut
 
-A keyboard shortcut joins the latest alert from anywhere in Discord. The default is `Ctrl+Shift+J`. Change it in *Settings → Smart alerts → Join shortcut*: click the box, then press the new keys. The shortcut only works for alerts of the last 30 minutes.
+A keyboard shortcut joins the latest alert from anywhere in Discord. The default is `Ctrl+Shift+J`. Change it in *Settings → Notifications → Join shortcut*: click the box, then press the new keys. The shortcut only works for alerts of the last 30 minutes.
 
 ## Sounds
 
@@ -50,9 +50,7 @@ Any followed person, channel or squad can have its own sound in its row.
 
 ## Smart muting
 
-In *Settings → Notifications*:
-
-- **Ignore my current voice channel**: no alert for the channel you are already in.
-- **Ignore while on "Do Not Disturb"**: nothing pops up while your status is DND (except [priority people](quiet-and-focus.md#priority-people)).
+- **Ignore my current voice channel** (*Settings → Notifications*): no alert for the channel you are already in.
+- **Ignore while on "Do Not Disturb"** (*Settings → Quiet & focus*): nothing pops up while your status is DND (except [priority people](quiet-and-focus.md#priority-people)).
 
 Next: [Quiet hours, focus and anti-spam](quiet-and-focus.md).

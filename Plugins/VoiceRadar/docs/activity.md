@@ -13,7 +13,7 @@ A row with an arrow at its end opens what it is about: the [panel](live.md#the-s
 - The same switch has **With you**: how long each person spent in voice while you were in the same channel, and the channels where you meet. A channel adds up the time shared with each person.
 - **Your voice time**: your own time in voice over the last 14 days, counted from version 0.34.0 on.
 - **Records**: the longest session (from version 0.34.0 on), the busiest day and the longest run of days in a row still going.
-- **Reset** starts the counting again from today (it asks for a second click).
+- To start the counting again from today, use *Settings → General → Erase data*.
 
 ### Weekly rhythm
 
@@ -48,7 +48,7 @@ VoiceRadar learns when your followed people and squad members usually join voice
 - Cards are sorted: in voice first, then expected, then most recently seen.
 - **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time.
 - A person needs **5 observed joins** before the model gives a forecast; until then the person sits in the folded **Not enough data yet** list, with the last time they were seen.
-- **Learn habits**, in *Settings → Smart alerts*, turns learning on or off. **Reset habits**, on this page, clears the model.
+- **Learn habits**, in *Settings → Smart alerts*, turns learning on or off. *Settings → General → Erase data* clears the model.
 
 ![People without enough data are folded](../screenshots/voiceradar-habits-few.png)
 - **No longer followed**: people you stopped following keep their learned habits (they come back if you follow them again) but are left out of every chart and forecast. This folded list lets you forget one person or clear them all.
@@ -62,6 +62,6 @@ The latest events that matched your rules, kept even when an alert was muted by 
 - Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
 - Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
 - Click a row to open the person, the squad or the summary. **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
-- **Clear** asks for a second click within 5 seconds.
+- To empty the list, use *Settings → General → Erase data*.
 
 Next: [Settings, backup and updates](settings-and-data.md).

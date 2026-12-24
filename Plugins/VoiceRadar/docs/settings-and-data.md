@@ -16,6 +16,10 @@
 - **Title bar button**: the radar icon that opens the window (next to the other molotovah plugins' buttons). *Settings → Plugins* only offers buttons that open the same window.
 - **Check for updates automatically**: see below.
 
+## Erase data
+
+At the bottom of *General*, one button each for the **statistics**, the learned **habits** and the **history**. Each asks for a second click within 5 seconds, and what is erased cannot be recovered. The people, channels and squads you follow are kept, and so is the Trends record.
+
 ## Updates
 
 <a id="updates"></a>

@@ -14,7 +14,8 @@ At the bottom of *Settings → Notifications*:
 | --- | --- | --- |
 | **Repeat delay** | 30 s | The same person, channel and event does not alert again within this delay |
 | **Grouping** | 2 s | Events that arrive close together become one alert: "A, B and 2 others joined …" |
-| **Discord toast duration** | 8 s | How long a toast stays; 0 keeps it until you close it |
+
+**Discord toast duration** is just above, next to the toast position: how long a toast stays (8 s by default, 0 keeps it until you close it).
 
 ## Quiet hours and focus mode
 
@@ -29,6 +30,8 @@ At the bottom of *Settings → Notifications*:
 
 *Focus action* works like the quiet hours action: no notification, or a silent toast.
 
+**Ignore while on "Do Not Disturb"** holds alerts back while your Discord status is DND.
+
 ## Priority people
 
 Mark a followed person as **Priority** (in the Alerts tab of their panel). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
@@ -41,7 +44,6 @@ A [squad](squads.md) can be **Priority** too (in its options): its alerts get th
 
 - **Absence alert**: a warning when someone you follow regularly has not been in voice for a number of days (once per absence).
 - **Activity summary**: an optional daily or weekly report. A short notification arrives with a *View summary* button (clicking the Windows notification opens it too), and the report shows the connections and time in voice compared with the previous period, the three most active people, the busiest channels and a chart of the peak hours (and days, for the weekly one). Past summaries stay in the history. *Preview* in the settings opens the report for the period so far.
-- **Join shortcut**: see [Notifications](notifications.md#join-shortcut).
 
 ![Weekly activity summary](../screenshots/voiceradar-summary.png)
 
