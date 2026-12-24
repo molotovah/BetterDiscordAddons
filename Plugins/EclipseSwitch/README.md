@@ -92,6 +92,8 @@ Your options and statistics are kept, and an update never enables a theme you sw
 | :---: | :---: |
 | ![Accent, density and panels](screenshots/eclipseswitch-look.png) | ![Language, button, shortcuts and updates](screenshots/eclipseswitch-general.png) |
 
+![What's new: the state of the plugin and the theme, then the features by version](screenshots/eclipseswitch-news.png)
+
 <sub>The figures in these pictures are invented.</sub>
 
 </div>
