@@ -29,6 +29,7 @@ async function blank({ width = 1320, height = 900, classes = "theme-dark" } = {}
 /** VoiceRadar, started and filled with the invented data: `i` in the page is the running plugin. */
 export async function voiceRadar(options) {
   const page = await blank(options);
+  await page.evaluate((v) => { window.__version = v; }, /@version\s+(\S+)/.exec(read("Plugins/VoiceRadar/VoiceRadar.plugin.js"))[1]);
   await page.addScriptTag({ content: `{const module={exports:{}};${read("Plugins/VoiceRadar/VoiceRadar.plugin.js")}\nwindow.i=window.__inst=new module.exports();i.start();}` });
   await page.addScriptTag({ content: read("tools/screenshots/fixtures.js") });
   await page.evaluate(() => {

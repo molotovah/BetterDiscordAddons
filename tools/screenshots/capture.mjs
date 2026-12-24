@@ -46,7 +46,7 @@ const shots = [
   ["voiceradar-settings", "settings", {}],
   ["voiceradar-settings-general", "settings", { block: "look" }],
   ["voiceradar-report", "settings", { block: "about", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }, ["hreport"]],
-  ["voiceradar-about", "settings", { block: "about", clv: "0.23.0" }, ["hchangelog"]],
+  ["voiceradar-news", "news", {}],
 ];
 for (const [name, tab, ui, open = [], typed, scroll] of shots) {
   await page.evaluate(([tab, ui, open]) => {

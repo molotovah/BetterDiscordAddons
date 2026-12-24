@@ -34,7 +34,10 @@ for (const name of ["VoiceRadar", "EclipseSwitch"]) {
     assert.equal(log[0].v, /@version\s+(\S+)/.exec(src)[1]);
     for (const { v, d, c } of log) {
       assert.match(d, /^\d{4}-\d\d-\d\d$/, v);
-      for (const line of c) assert.ok("nif".includes(line[0]) && line[1] && line[2], `${v}: ${line[1]}`);
+      for (const line of c) {
+        assert.ok("nif".includes(line[0]) && line[1] && line[2], `${v}: ${line[1]}`);
+        if (name === "VoiceRadar" && line[0] === "n") assert.ok(["radar", "alerts", "activity", "squads", "window"].includes(line[3]), `${v}: no topic on "${line[1]}"`);
+      }
     }
   });
 }

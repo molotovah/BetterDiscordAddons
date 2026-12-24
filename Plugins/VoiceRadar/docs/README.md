@@ -13,7 +13,7 @@ This guide explains every part of the plugin. All pictures are rendered from the
 | [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |
 | [Quiet hours, focus and anti-spam](quiet-and-focus.md) | Keep alerts useful and silent when you need it |
 | [Activity: figures, chart, ranking and history](activity.md) | One page by period, and what the plugin learns about habits |
-| [Settings, about, backup and updates](settings-and-data.md) | The Settings page: general options, release notes, problem reports, export/import, CSV, privacy, updating |
+| [Settings, what's new, backup and updates](settings-and-data.md) | The Settings page: general options, what's new, problem reports, export/import, CSV, privacy, updating |
 
 ## Quick answers
 

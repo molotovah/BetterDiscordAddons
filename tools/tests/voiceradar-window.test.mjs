@@ -43,7 +43,7 @@ for (const [name, fill] of [["usual", () => {}], ["fullest", crowd], ["empty", n
           i.closeModal?.();
           Object.assign(i.cfg, { language: lang, density });
           const out = [], look = (where) => out.push(...misfits().map((x) => `${width} ${lang} ${density} ${where}: ${x}`));
-          for (const tab of ["live", "activity", "settings"]) {
+          for (const tab of ["live", "activity", "settings", "news"]) {
             i.goTab(tab); look(tab);
             if (!one(".pc-modal-body").innerText.trim()) out.push(`${width} ${lang} ${tab}: blank page`);
           }
@@ -130,7 +130,7 @@ test("the panel of a person, a channel, a squad and each About page opens and fi
         if (!i.sheet?.innerText.trim()) out.push(`${kind} blank`);
         out.push(...misfits().map((x) => `${lang} ${kind}: ${x}`));
       }
-      for (const id of ["changelog", "report", "credits"]) {
+      for (const id of ["report", "credits"]) {
         i.openHelp(id);
         if (i.modalTab !== "settings" || !i.sheet?.innerText.trim()) out.push(`${id} blank`);
         out.push(...misfits().map((x) => `${lang} ${id}: ${x}`));
@@ -289,6 +289,101 @@ test("map of the week: every total adds up, and a click shows who comes", async 
   assert.equal(await page.evaluate(() => i.sheet?.entry.kind), "user");
   await page.evaluate(() => { i.closeSheet(); i.habits = { users: {} }; i.goTab("activity"); });
   assert.ok(await page.evaluate(() => all(".pc-rh button").length) > 0, "without habits, the history fills it");
+  await done(page);
+});
+
+test("What's new: contents, topics and search lead to the right release", async () => {
+  for (const [width, lang] of [[1500, "en"], [1200, "fr"]]) {
+    const page = await voiceRadar({ width });
+    const found = await page.evaluate((lang) => {
+      Object.assign(i.cfg, { language: lang, motion: false }); i.goTab("news");
+      const out = [], body = one(".pc-modal-body"), rels = () => all(".pc-nw-rel"), goes = () => all(".pc-nw-go"), num = (e) => Number(e.querySelector("b").textContent);
+      const total = i.releases().reduce((n, r) => n + r.items.length, 0);
+      if (all(".pc-nw-item").length !== total || rels().length !== goes().length) out.push("something is missing");
+      if (one(".pc-page-title").textContent !== i.t("tab.news") || !one(".pc-nav-news").classList.contains("on") || all(".pc-side .on").length !== 1) out.push("navigation");
+      for (const k of [3, 12, goes().length - 1, 0]) {
+        goes()[k].click(); body.dispatchEvent(new Event("scroll"));
+        const r = rels()[k].getBoundingClientRect(), v = body.getBoundingClientRect(), bar = one(".pc-nw-top").getBoundingClientRect();
+        if (all(".pc-nw-go.on").length !== 1 || !goes()[k].classList.contains("on")) out.push(`${k}: not current in the contents`);
+        if (r.top < bar.bottom - 1 || r.top > v.bottom - 60) out.push(`${k}: not in view`);
+      }
+      for (const chip of all(".pc-nw-top .pc-fchip")) { const name = chip.textContent, n = num(chip); chip.click(); if (all(".pc-nw-item").length !== n || rels().length !== goes().length) out.push(`topic ${name}`); }
+      const chips = all(".pc-nw-top .pc-fchip"); if (chips.slice(1).reduce((n, c) => n + num(c), 0) !== num(chips[0]) || num(chips[0]) !== total) out.push("topics do not add up");
+      chips[0].click();
+      const wide = all(".pc-nw-side h2, .pc-nw-go b").filter((e) => e.scrollWidth > e.clientWidth + 1); if (wide.length) out.push("version cut");
+      return out;
+    }, lang);
+    assert.deepEqual(found, [], `${width}`);
+    await page.locator(".pc-dock .pc-find input").pressSequentially("ctrl+k");
+    assert.ok(await page.evaluate(() => all(".pc-nw-item").length > 0 && all(".pc-nw-item").every((e) => e.innerText.toLowerCase().includes("ctrl+k")) && one(".pc-dock").contains(document.activeElement)), "search");
+    await page.locator(".pc-dock .pc-find input").fill("zzz");
+    assert.ok(await page.evaluate(() => /zzz/.test(one(".pc-nw-feed").innerText)));
+    await page.locator(".pc-dock .pc-find-x").click();
+    await page.locator(".pc-nw-go.on").focus(); await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowDown");
+    assert.deepEqual(await page.evaluate(() => [all(".pc-nw-go").indexOf(document.activeElement), all('.pc-nw-go[tabindex="0"]').length]), [2, 1], "keyboard");
+    await page.locator(".pc-nw-item.clickable").first().click();
+    assert.notEqual(await page.evaluate(() => i.modalTab), "news", "a line opens the page it is about");
+    await done(page);
+  }
+});
+
+test("What's new: counted in the navigation until it is read", async () => {
+  const page = await voiceRadar();
+  const seen = await page.evaluate(() => {
+    const badge = () => one(".pc-nav-news .pc-nav-n").textContent, out = [];
+    i.goTab("live"); out.push(badge());
+    i.closeModal(); i.cfg.newsSeen = i.releases()[2].v; i.goTab("live"); i.refreshModal(); out.push(badge() === String(i.unreadNews()) && i.unreadNews() === i.releases().slice(0, 2).reduce((n, r) => n + r.items.length, 0));
+    one(".pc-nav-news").click(); out.push(badge(), all(".pc-nw-side .pc-badge.soft").length, i.unreadNews());
+    i.openChangelog(); out.push(i.modalTab);
+    return out;
+  });
+  assert.deepEqual(seen, ["", true, "", 2, 0, "news"]);
+  await done(page);
+});
+
+/** The published file, one version ahead, with what BetterDiscord and the disk are asked to do recorded in `did`. */
+const published = () => {
+  window.did = []; window.offline = false;
+  const js = `/**\n * @name VoiceRadar\n * @version 99.0.0\n */\nconst CHANGELOG = [\n  { v: "99.0.0", d: "2099-01-01", c: [\n    ["n", "Moon mode: alerts from the moon", "Mode lune : des alertes depuis la lune", "alerts"],\n    ["f", "Hidden fix", "Correction"]] },\n  { v: "0.1.0", d: "2020-01-01", c: [\n    ["n", "Old thing", "Vieux truc", "radar"]] },\n];\nmodule.exports = class {\n};\n`;
+  BdApi.Net.fetch = async () => { if (window.offline) throw new Error("offline"); return { ok: true, text: async () => js }; };
+  window.require = (m) => (m === "fs" ? { writeFileSync: (file, text) => did.push([file, text === js]) } : { join: (...x) => x.filter(Boolean).join("/") });
+};
+
+test("updates: What's new says it, shows what it brings and installs it on a click", async () => {
+  for (const [width, lang] of [[1320, "en"], [940, "fr"]]) {
+    const page = await voiceRadar({ width });
+    await page.evaluate(published);
+    const seen = await page.evaluate(async (lang) => {
+      i.cfg.language = lang; i.goTab("news");
+      const card = () => one(".pc-nw-upd"), button = () => card().querySelector(".pc-btn"), wait = async () => { for (let k = 0; k < 20; k++) await null; }, out = [];
+      window.offline = true; button().click(); out.push(button().disabled); await wait(); out.push(!!one(".pc-nw-err"), did.length);
+      window.offline = false; button().click(); await wait();
+      out.push(card().classList.contains("has"), card().innerText.includes("99.0.0"), /Moon mode|Mode lune/.test(card().innerText), /Hidden|Correction|Old|Vieux/.test(card().innerText), did.length);
+      out.push(one(".pc-nav-news .pc-nav-n").textContent === i.t("upd.badge"), getComputedStyle(one(".pc-pill")).display, misfits());
+      i.goTab("live"); out.push(getComputedStyle(one(".pc-pill")).display !== "none"); i.goTab("news");
+      button().click(); await wait(); out.push(did);
+      return out;
+    }, lang);
+    assert.deepEqual(seen, [true, true, 0, true, true, true, false, 0, true, "none", [], true, [["VoiceRadar.plugin.js", true]]], `${width}`);
+    await done(page);
+  }
+});
+
+test("updates: installed without a click only when the option is on and the window closed", async () => {
+  const page = await voiceRadar();
+  await page.evaluate(published);
+  const seen = await page.evaluate(async () => {
+    const out = [i.cfg.autoUpdate], minute = async () => { await i.autoInstall(); out.push(did.length); };
+    await i.checkPluginUpdate(); await minute(); // off, as at first
+    i.cfg.autoUpdate = true; i.goTab("news"); await minute(); // window open
+    i.closeModal(); i.cfg.updateCheck = false; await minute(); // no check, no install
+    i.cfg.updateCheck = true; await minute(); await i.checkPluginUpdate(); await minute(); // once per version
+    out.push(i.cfg.quietUpdate);
+    i.cfg.updateCheck = true; i.goTab("settings"); const rows = () => all('[data-cat="about"] .pc-row').some((r) => r.innerText.includes(i.t("upd.now")));
+    out.push(rows()); i.cfg.updateCheck = false; i.goTab("settings"); out.push(rows());
+    return out;
+  });
+  assert.deepEqual(seen, [false, 0, 0, 0, 1, 1, "99.0.0", true, false]);
   await done(page);
 });
 

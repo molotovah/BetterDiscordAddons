@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.47.0
+ * @version 0.48.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -135,6 +135,23 @@ const I18N = {
     "person.last14": "Last 14 days",
     "lang.label": "Language",
     "upd.title": "Plugin update",
+    "upd.now": "Install updates automatically",
+    "upd.nowDesc": "As soon as one is found and this window is closed.",
+    "upd.card": "Version {remote} is available",
+    "upd.cardDesc": "You have v{local}. Your settings and everything you follow are kept.",
+    "upd.brings": "What it brings",
+    "upd.more": "and {n} more",
+    "upd.ok": "VoiceRadar is up to date",
+    "upd.mine": "VoiceRadar v{version}",
+    "upd.checked": "v{version} · checked at {time}",
+    "upd.never": "Not checked for updates yet",
+    "upd.checkNow": "Check now",
+    "upd.retry": "Try again",
+    "upd.autoOn": "Installed automatically",
+    "upd.autoOff": "Automatic installation: off",
+    "upd.autoWait": "It installs by itself when you close this window.",
+    "upd.badge": "Update",
+    "upd.quiet": "VoiceRadar was updated to v{version}. See What's new in its window.",
     "upd.status": "Installed version: v{version}",
     "upd.available": "Update available: v{remote} (installed v{local})",
     "upd.latest": "Up to date (v{version})",
@@ -278,13 +295,21 @@ const I18N = {
     "act.formerN": "{n} people",
     "tab.settings": "Settings",
     "about.nav.credits": "Credits and license",
-    "cl.title": "Release notes",
-    "cl.desc": "The new features of each version.",
-    "cl.range": "v{from} to v{to}",
-    "cl.latest": "Latest",
-    "cl.news": "{n} new features",
-    "cl.newsOne": "1 new feature",
-    "cl.onlyNew": "Only new features are listed here.",
+    "cl.title": "What's new",
+    "tab.news": "What's new",
+    "cl.lead": "What was added to VoiceRadar, latest first. Fixes are not listed.",
+    "cl.unread": "New since your last visit: {n}",
+    "cl.new": "New",
+    "cl.upTo": "to v{v}",
+    "cl.versions": "Versions",
+    "cl.find": "Search the new features",
+    "cl.t.all": "All",
+    "cl.t.radar": "Radar",
+    "cl.t.alerts": "Alerts",
+    "cl.t.activity": "Activity",
+    "cl.t.squads": "Squads",
+    "cl.t.window": "Window",
+    "cl.open": "Open {page}",
     "stats.rhythm": "When they come",
     "rh.desc": "How many times the people you follow came into voice, since the start. Click a box, a day or a time to see who.",
     "rh.empty": "Nobody has come yet. The map fills up with each join.",
@@ -322,8 +347,6 @@ const I18N = {
     "list.searchShort": "Search",
     "list.showAll": "Show all {n}",
     "list.showLess": "Show less",
-    "cl.older": "Older",
-    "cl.newer": "Newer",
     "cl.installed": "Installed",
     "cl.updated": "VoiceRadar was updated to v{version}. Here is what changed.",
     "sup.desc": "If it saves you from missing a call, a donation pays for the time spent on updates and new features. Every bit helps and is never expected.",
@@ -391,7 +414,7 @@ const I18N = {
     "tour.pause.tip": "Quiet hours and focus do it by themselves: Settings, Quiet & focus.",
     "tour.bye": "You are ready",
     "tour.bye.text": "Click the radar icon at the top of Discord to come back here. Point at it to see who is in voice without opening the window.",
-    "tour.bye.tip": "To see this tour again: Guided tour, at the bottom of the menu on the left.",
+    "tour.bye.tip": "At the bottom of the menu on the left: this tour again, and what is new in each version.",
     "onb.title": "Get started",
     "onb.1": "Press Follow someone and type a name, or right-click a person or a voice channel in Discord.",
     "onb.2": "Click its line to choose sounds, priority and filters.",
@@ -418,7 +441,7 @@ const I18N = {
     "upd.pill": "Update to v{version}",
     "upd.pillTip": "Download and install the new version now",
     "upd.auto": "Check for updates automatically",
-    "upd.autoDesc": "At startup, then every 6 hours. Only the version number is read.",
+    "upd.autoDesc": "At startup, then every 6 hours. Nothing is installed.",
     "stats.time": "Time in voice",
     "stats.avg": "Avg. session",
     "stats.byTime": "Duration",
@@ -697,6 +720,23 @@ const I18N = {
     "person.last14": "14 derniers jours",
     "lang.label": "Langue",
     "upd.title": "Mise à jour du plugin",
+    "upd.now": "Installer les mises à jour automatiquement",
+    "upd.nowDesc": "Dès qu'une est trouvée et que cette fenêtre est fermée.",
+    "upd.card": "La version {remote} est disponible",
+    "upd.cardDesc": "Tu as la v{local}. Tes réglages et tout ce que tu suis sont gardés.",
+    "upd.brings": "Ce qu'elle apporte",
+    "upd.more": "et {n} de plus",
+    "upd.ok": "VoiceRadar est à jour",
+    "upd.mine": "VoiceRadar v{version}",
+    "upd.checked": "v{version} · vérifié à {time}",
+    "upd.never": "Mises à jour pas encore vérifiées",
+    "upd.checkNow": "Vérifier",
+    "upd.retry": "Réessayer",
+    "upd.autoOn": "Installation automatique",
+    "upd.autoOff": "Installation automatique : non",
+    "upd.autoWait": "Elle s'installe toute seule quand tu fermes cette fenêtre.",
+    "upd.badge": "MAJ",
+    "upd.quiet": "VoiceRadar est passé en v{version}. Vois les Nouveautés dans sa fenêtre.",
     "upd.status": "Version installée : v{version}",
     "upd.available": "Mise à jour disponible : v{remote} (installée v{local})",
     "upd.latest": "À jour (v{version})",
@@ -840,13 +880,21 @@ const I18N = {
     "act.formerN": "{n} personnes",
     "tab.settings": "Réglages",
     "about.nav.credits": "Crédits et licence",
-    "cl.title": "Notes de version",
-    "cl.desc": "Les nouveautés de chaque version.",
-    "cl.range": "v{from} à v{to}",
-    "cl.latest": "Dernière",
-    "cl.news": "{n} nouveautés",
-    "cl.newsOne": "1 nouveauté",
-    "cl.onlyNew": "Seules les nouveautés sont listées ici.",
+    "cl.title": "Nouveautés",
+    "tab.news": "Nouveautés",
+    "cl.lead": "Ce qui a été ajouté à VoiceRadar, du plus récent au plus ancien. Les corrections n'y sont pas.",
+    "cl.unread": "Nouveautés depuis ta dernière visite : {n}",
+    "cl.new": "Nouveau",
+    "cl.upTo": "à v{v}",
+    "cl.versions": "Versions",
+    "cl.find": "Chercher une nouveauté",
+    "cl.t.all": "Tout",
+    "cl.t.radar": "Radar",
+    "cl.t.alerts": "Alertes",
+    "cl.t.activity": "Activité",
+    "cl.t.squads": "Groupes",
+    "cl.t.window": "Fenêtre",
+    "cl.open": "Ouvrir {page}",
     "stats.rhythm": "Quand ils viennent",
     "rh.desc": "Combien de fois les personnes que tu suis sont arrivées en vocal, depuis le début. Clique sur une case, un jour ou une heure pour voir qui.",
     "rh.empty": "Personne n'est encore venu. La carte se remplit à chaque connexion.",
@@ -884,8 +932,6 @@ const I18N = {
     "list.searchShort": "Rechercher",
     "list.showAll": "Tout afficher ({n})",
     "list.showLess": "Réduire",
-    "cl.older": "Plus ancienne",
-    "cl.newer": "Plus récente",
     "cl.installed": "Installée",
     "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
     "sup.desc": "S'il t'évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
@@ -953,7 +999,7 @@ const I18N = {
     "tour.pause.tip": "Les heures calmes et la concentration le font toutes seules : Réglages, Calme et concentration.",
     "tour.bye": "C'est prêt",
     "tour.bye.text": "Clique sur l'icône radar en haut de Discord pour revenir ici. Pointe-la pour voir qui est en vocal sans ouvrir la fenêtre.",
-    "tour.bye.tip": "Pour revoir cette visite : Visite guidée, en bas du menu de gauche.",
+    "tour.bye.tip": "En bas du menu de gauche : cette visite, et les nouveautés de chaque version.",
     "onb.title": "Pour commencer",
     "onb.1": "Clique sur Suivre quelqu'un et tape un nom, ou fais un clic droit sur une personne ou un salon vocal dans Discord.",
     "onb.2": "Clique sur sa ligne pour choisir les sons, la priorité et les filtres.",
@@ -980,7 +1026,7 @@ const I18N = {
     "upd.pill": "Mettre à jour vers v{version}",
     "upd.pillTip": "Télécharger et installer la nouvelle version maintenant",
     "upd.auto": "Vérifier les mises à jour automatiquement",
-    "upd.autoDesc": "Au démarrage, puis toutes les 6 h. Seul le numéro de version est lu.",
+    "upd.autoDesc": "Au démarrage, puis toutes les 6 h. Rien n'est installé.",
     "stats.time": "Temps en vocal",
     "stats.avg": "Session moyenne",
     "stats.byTime": "Durée",
@@ -1140,7 +1186,7 @@ const I18N = {
   },
 };
 
-// The plugin file itself, fetched from the official repository only when the user asks for an update
+// The plugin file itself, read from the official repository to look for an update. It is installed on a click, or by itself when the option is on
 const PLUGIN_ID = "VoiceRadar";
 const PLUGIN_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js";
 const newer = (a, b) => { // is version a newer than b?
@@ -1205,7 +1251,10 @@ const DEFAULTS = {
   focusVoice: false, // focus mode: no alerts while I am in a voice channel
   focusAction: "silent", // "mute" | "silent"
   lastVersion: "", // version seen at the previous start: the release notes open when it changes
+  newsSeen: "", // newest version whose news were read: the ones after it are marked in the navigation
   updateCheck: true, // look for a newer published version at startup and every 6 hours, to show a dot on the radar button
+  autoUpdate: false, // install it too, while the window is closed
+  quietUpdate: "", // version installed that way: it is announced without opening the window
   hotkeyOn: true, // join the latest alert with a keyboard shortcut
   hotkey: "Ctrl+Shift+J",
   digest: "off", // "off" | "daily" | "weekly"
@@ -1474,22 +1523,6 @@ const CSS = `
 .pc-btn.ghost:hover{filter:none;background:color-mix(in srgb,var(--pc-text) 19%,transparent)}
 .pc-btn:active{transform:translateY(1px)}
 .pc-btn.danger{background:var(--status-danger,#da373c);color:#fff}
-.pc-cl{display:flex;flex-direction:column;gap:14px}
-.pc-cl-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:10px;padding:8px 0;background:var(--pc-bg);border-bottom:1px solid var(--pc-edge)}
-.pc-cl-nav{display:flex;align-items:center;justify-content:center;width:36px;height:30px;padding:0}
-.pc-cl-nav:disabled{opacity:.4;cursor:default}
-.pc-cl-pick{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.pc-cl-pick .pc-select{font-size:14px;font-weight:600;max-width:100%;text-align:center}
-.pc-cl-pos{font-size:11px;color:var(--text-muted,#949ba4);font-variant-numeric:tabular-nums}
-.pc-cl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.pc-cl-title{display:flex;align-items:center;gap:8px}
-.pc-cl-title h2{margin:0;font-size:20px;font-weight:700;color:var(--pc-strong)}
-.pc-cl-badge{font-size:10px;font-weight:700;border-radius:999px;padding:1px 8px;background:rgba(88,101,242,.2);color:var(--brand-360,#949cf7)}
-.pc-cl-badge.plain{background:var(--pc-line);color:var(--pc-text)}
-.pc-cl-list{display:flex;flex-direction:column;background:var(--pc-card);border:1px solid var(--pc-edge);border-radius:12px;overflow:hidden}
-.pc-cl-row{display:grid;grid-template-columns:8px minmax(0,1fr);align-items:start;gap:14px;padding:12px 16px;font-size:14px;line-height:1.5}
-.pc-cl-row+.pc-cl-row{border-top:1px solid var(--pc-edge)}
-.pc-cl-bullet{width:8px;height:8px;border-radius:50%;background:#4fb3ff;margin-top:7px}
 .pc-rep{display:flex;flex-direction:column;gap:14px}
 .pc-rep .pc-group{margin:0}
 .pc-rep-area{width:100%;box-sizing:border-box;resize:vertical;min-height:38px;line-height:1.4;font-size:13px}
@@ -1832,6 +1865,45 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-tour-tip{display:flex;gap:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--pc-accent) 12%,transparent);font-size:12px;line-height:1.4;color:var(--pc-text)}
 .pc-tour-tip svg{flex:none;color:var(--pc-accent)}
 .pc-tour-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
+.pc-nw{display:flex;flex-direction:column;gap:12px}
+.pc-app .pc-nw-top{position:sticky;top:-16px;z-index:3;gap:2px;flex-wrap:wrap;padding:8px 0;background:var(--pc-bg)}
+.pc-nw-top .pc-fchip{padding:5px 10px}
+.pc-nw-upd{margin-bottom:4px}
+.pc-nw-upd.has{border-color:color-mix(in srgb,var(--pc-accent) 60%,transparent);background:color-mix(in srgb,var(--pc-accent) 8%,transparent)}
+.pc-nw-updh{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px}
+.pc-nw-updh .pc-nw-say{padding:0}
+.pc-nw-upd.has .pc-nw-title{font-size:16px;font-weight:700}
+.pc-nw-err{padding:0 14px 12px 54px;font-size:13px;color:var(--status-danger,#f23f43);overflow-wrap:anywhere}
+.pc-nw-new{padding:0 14px 12px 54px;font-size:13px;line-height:1.5;color:var(--pc-text)}
+.pc-nw-new b{font-size:12px;font-weight:600;color:var(--text-muted,#949ba4)}
+.pc-nw-new ul{margin:4px 0 0;padding-left:18px;list-style:disc}
+.pc-nw-auto{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px 8px 54px;border-top:1px solid var(--pc-edge);font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-nw-feed{display:flex;flex-direction:column;gap:24px}
+.pc-nw-rel{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:start}
+.pc-nw-side{position:sticky;top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-top:12px;font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-nw-side h2{margin:0;font-size:16px;font-weight:700;line-height:1.25;color:var(--pc-strong);font-variant-numeric:tabular-nums}
+.pc-nw-side .pc-badge{margin:4px 0 0}
+.pc-nw-rel.flash .pc-group{animation:pc-flash 1.6s ease}
+.pc-nw-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px}
+.pc-nw-item+.pc-nw-item{border-top:1px solid var(--pc-edge)}
+.pc-nw-item>.pc-ico{align-self:center;color:var(--pc-icon)}
+.pc-nw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--pc-accent);background:color-mix(in srgb,var(--pc-accent) 16%,transparent)}
+.pc-nw-say{display:flex;flex-direction:column;gap:3px;min-width:0;padding-top:4px;overflow-wrap:anywhere}
+.pc-nw-title{font-size:14px;font-weight:500;line-height:1.4;color:var(--pc-strong)}
+.pc-nw-text{font-size:13px;line-height:1.5;color:var(--text-muted,#949ba4)}
+.pc-nw-index{display:flex;flex-direction:column;gap:1px}
+.pc-nw-day{padding:8px 10px 4px;font-size:12px;color:var(--text-muted,#949ba4)}
+.pc-nw-day:first-child{padding-top:0}
+.pc-nw-go{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;align-items:center;gap:8px;width:100%;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);font-family:inherit;font-size:12px;text-align:left;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
+.pc-nw-go b{font-size:13px;font-weight:600;color:var(--pc-text);font-variant-numeric:tabular-nums}
+.pc-nw-go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-nw-go i{font-style:normal;text-align:right}
+.pc-nw-go i.new{color:var(--pc-accent);font-weight:700}
+.pc-nw-go i.new:empty::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pc-accent)}
+.pc-nw-go:hover{background:var(--pc-hover)}
+.pc-nw-go.on{background:color-mix(in srgb,var(--pc-accent) 18%,transparent);color:var(--pc-strong)}
+.pc-nw-go.on b{color:var(--pc-strong)}
+.pc-nav-n.new{background:var(--pc-accent);color:var(--pc-on-accent,#fff)}
 .pc-pal-back{position:absolute;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;padding-top:72px;background:rgba(0,0,0,.5);animation:pc-fade .12s ease}
 .pc-pal{display:flex;flex-direction:column;width:min(560px,90%);max-height:min(520px,75%);overflow:hidden;border:1px solid var(--pc-line);border-radius:14px;background:var(--pc-float);box-shadow:0 24px 64px rgba(0,0,0,.5)}
 .pc-pal-top{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--pc-edge);color:var(--text-muted,#949ba4)}
@@ -1920,13 +1992,17 @@ const scrub = (text, names = []) => {
 /** Where an error happened in this file, as "function:line". Other files are left out: their paths can hold the Windows user name. */
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
-const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
+  // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.48.0", d: "2026-12-24", c: [
+    ["n", "Updates from What's new: a card says when a version is available and what it brings, and installs it in one click. It can also install by itself: Settings, About", "Mises à jour depuis Nouveautés : une carte dit quand une version est disponible et ce qu'elle apporte, et l'installe en un clic. Elle peut aussi s'installer toute seule : Réglages, À propos", "window"],
+    ["i", "What's new is a page of its own, above Support: every version on one page, a contents list, topics and a search", "Nouveautés a sa propre page, au-dessus de Soutenir : toutes les versions sur une page, un sommaire, des thèmes et une recherche"]] },
   { v: "0.47.0", d: "2026-12-24", c: [
-    ["n", "Activity: the map of the week is now a readable table, with a figure in each box. Click a box, a day or a time to see who comes and around what hour", "Activité : la carte de la semaine est maintenant un tableau lisible, avec un chiffre dans chaque case. Clique sur une case, un jour ou une heure pour voir qui vient et vers quelle heure"],
+    ["n", "Activity: the map of the week is now a readable table, with a figure in each box. Click a box, a day or a time to see who comes and around what hour", "Activité : la carte de la semaine est maintenant un tableau lisible, avec un chiffre dans chaque case. Clique sur une case, un jour ou une heure pour voir qui vient et vers quelle heure", "activity"],
     ["f", "The map of the week mixed two counts: its bars, its boxes and its title could disagree", "La carte de la semaine mélangeait deux comptages : ses barres, ses cases et son titre pouvaient se contredire"],
     ["i", "Guided tour: always at hand, above Support in the navigation", "Visite guidée : toujours sous la main, au-dessus de Soutenir dans la navigation"]] },
   { v: "0.46.0", d: "2026-12-24", c: [
-    ["n", "Guided tour: the essentials in one minute, step by step on the real screens. It opens by itself the first time, and stays in Settings, About", "Visite guidée : l'essentiel en une minute, étape par étape sur les vrais écrans. Elle s'ouvre toute seule la première fois, et reste dans Réglages, À propos"]] },
+    ["n", "Guided tour: the essentials in one minute, step by step on the real screens. It opens by itself the first time, and stays in Settings, About", "Visite guidée : l'essentiel en une minute, étape par étape sur les vrais écrans. Elle s'ouvre toute seule la première fois, et reste dans Réglages, À propos", "window"]] },
   { v: "0.45.0", d: "2026-12-25", c: [
     ["i", "Settings: sections stand apart and line up two by two, with a clear title that stays in view while you scroll", "Réglages : les sections se distinguent et s'alignent deux par deux, avec un titre net qui reste visible pendant le défilement"]] },
   { v: "0.44.1", d: "2026-12-25", c: [
@@ -1934,25 +2010,25 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.44.0", d: "2026-12-25", c: [
     ["i", "Settings: how you are told on the left, the plugin on the right, General split into Appearance and Title bar, and every control lined up", "Réglages : ce qui te prévient à gauche, le plugin à droite, Général séparé en Apparence et Barre de titre, et tous les contrôles alignés"]] },
   { v: "0.43.0", d: "2026-12-24", c: [
-    ["n", "Activity: the busiest channels and the time spent with you also exist for the last 7 and 30 days (counted from this update on)", "Activité : les salons les plus fréquentés et le temps passé avec toi existent aussi sur 7 et 30 jours (comptés à partir de cette mise à jour)"]] },
+    ["n", "Activity: the busiest channels and the time spent with you also exist for the last 7 and 30 days (counted from this update on)", "Activité : les salons les plus fréquentés et le temps passé avec toi existent aussi sur 7 et 30 jours (comptés à partir de cette mise à jour)", "activity"]] },
   { v: "0.42.1", d: "2026-12-24", c: [
     ["f", "Activity: in French, the filter of the history could be slightly wider than its column in a narrow window", "Activité : en français, le filtre de l'historique pouvait dépasser un peu de sa colonne dans une fenêtre étroite"]] },
   { v: "0.42.0", d: "2026-12-24", c: [
-    ["n", "Point at the radar icon of the title bar to see who is in voice and join them, without opening the window", "Survole l'icône radar de la barre de titre pour voir qui est en vocal et rejoindre, sans ouvrir la fenêtre"],
-    ["n", "Every setting is on one page, in two columns when the window is wide enough", "Tous les réglages tiennent sur une page, sur deux colonnes quand la fenêtre est assez large"],
+    ["n", "Point at the radar icon of the title bar to see who is in voice and join them, without opening the window", "Survole l'icône radar de la barre de titre pour voir qui est en vocal et rejoindre, sans ouvrir la fenêtre", "radar"],
+    ["n", "Every setting is on one page, in two columns when the window is wide enough", "Tous les réglages tiennent sur une page, sur deux colonnes quand la fenêtre est assez large", "window"],
     ["i", "About is now a block of Settings: release notes, problem report and credits open in the side panel", "À propos devient un bloc des Réglages : journal, signalement et crédits s'ouvrent dans le panneau latéral"],
     ["i", "Everything that holds alerts back is in Quiet & focus, including your current voice channel", "Tout ce qui retient les alertes est dans Calme et concentration, y compris ton salon vocal actuel"],
     ["f", "Changing the language no longer sends the page back to the top", "Changer de langue ne renvoie plus en haut de la page"]]},
   { v: "0.41.0", d: "2026-12-24", c: [
-    ["n", "Activity: Overview, Trends, Habits and History are now one page. Choose 7 days, 30 days or the whole record, and the figures, the chart and the ranking follow", "Activité : Aperçu, Tendances, Habitudes et Historique ne font plus qu'une page. Choisis 7 jours, 30 jours ou tout : les chiffres, le graphique et le classement suivent"],
-    ["n", "The ranking shows who is more or less active than in the period before, next to each name", "Le classement montre qui est plus ou moins actif que sur la période d'avant, à côté de chaque nom"],
-    ["n", "The history is always visible in the right column of Activity, and the panel of a person opens in its place", "L'historique est toujours visible dans la colonne de droite d'Activité, et la fiche d'une personne s'ouvre à sa place"],
+    ["n", "Activity: Overview, Trends, Habits and History are now one page. Choose 7 days, 30 days or the whole record, and the figures, the chart and the ranking follow", "Activité : Aperçu, Tendances, Habitudes et Historique ne font plus qu'une page. Choisis 7 jours, 30 jours ou tout : les chiffres, le graphique et le classement suivent", "activity"],
+    ["n", "The ranking shows who is more or less active than in the period before, next to each name", "Le classement montre qui est plus ou moins actif que sur la période d'avant, à côté de chaque nom", "activity"],
+    ["n", "The history is always visible in the right column of Activity, and the panel of a person opens in its place", "L'historique est toujours visible dans la colonne de droite d'Activité, et la fiche d'une personne s'ouvre à sa place", "activity"],
     ["i", "Habits are read in the panel of each person. Someone later than usual is marked in the Radar list", "Les habitudes se lisent dans la fiche de chacun. Une personne plus tardive que d'habitude est signalée dans la liste du Radar"],
     ["i", "Clearing the habits of people you no longer follow moved to Settings, General", "Effacer les habitudes des personnes que tu ne suis plus se fait dans Réglages, Général"]]},
   { v: "0.40.0", d: "2026-12-24", c: [
-    ["n", "Radar: Live and Following are now one page. Who is in voice, who is expected and everyone else you follow, in one list with Join, message and a bell for arrival alerts", "Radar : En direct et Suivi ne font plus qu'une page. Qui est en vocal, qui est attendu et tous les autres, dans une seule liste avec Rejoindre, message et une cloche pour l'alerte d'arrivée"],
-    ["n", "The panel of a person, channel or squad stays open next to the list: click another row to switch, nothing to close. Alerts and profile are on one page, without tabs", "La fiche d'une personne, d'un salon ou d'un groupe reste ouverte à côté de la liste : clique une autre ligne pour changer, rien à fermer. Alertes et profil sont sur une même page, sans onglets"],
-    ["n", "One search for everything (Ctrl+K or /): it also finds people and channels you do not follow yet, with a Follow button", "Une seule recherche pour tout (Ctrl+K ou /) : elle trouve aussi les personnes et salons que tu ne suis pas encore, avec un bouton Suivre"],
+    ["n", "Radar: Live and Following are now one page. Who is in voice, who is expected and everyone else you follow, in one list with Join, message and a bell for arrival alerts", "Radar : En direct et Suivi ne font plus qu'une page. Qui est en vocal, qui est attendu et tous les autres, dans une seule liste avec Rejoindre, message et une cloche pour l'alerte d'arrivée", "radar"],
+    ["n", "The panel of a person, channel or squad stays open next to the list: click another row to switch, nothing to close. Alerts and profile are on one page, without tabs", "La fiche d'une personne, d'un salon ou d'un groupe reste ouverte à côté de la liste : clique une autre ligne pour changer, rien à fermer. Alertes et profil sont sur une même page, sans onglets", "radar"],
+    ["n", "One search for everything (Ctrl+K or /): it also finds people and channels you do not follow yet, with a Follow button", "Une seule recherche pour tout (Ctrl+K ou /) : elle trouve aussi les personnes et salons que tu ne suis pas encore, avec un bouton Suivre", "window"],
     ["i", "The leave alert is no longer a button of the list: set it in the panel", "L'alerte de départ n'est plus un bouton de la liste : elle se règle dans la fiche"],
     ["i", "The window is wider when the screen allows it", "La fenêtre est plus large quand l'écran le permet"]]},
   { v: "0.39.0", d: "2026-12-24", c: [
@@ -1963,45 +2039,45 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.38.1", d: "2026-12-22", c: [
     ["i", "VoiceRadar is now free software under the GPL-3.0 license: you may modify and share it", "VoiceRadar est maintenant un logiciel libre sous licence GPL-3.0 : tu peux le modifier et le partager"]]},
   { v: "0.38.0", d: "2026-12-22", c: [
-    ["n", "Activity: one click per row. A row opens the person, channel, squad or summary it is about, with an arrow at its end, on every page", "Activité : un seul clic par ligne. Une ligne ouvre la personne, le salon, le groupe ou le résumé dont elle parle, avec une flèche au bout, sur toutes les pages"],
-    ["n", "Overview: a With you view ranks who you spend time with and where you meet", "Aperçu : une vue Avec toi classe les personnes avec qui tu passes du temps et les salons où vous vous retrouvez"],
+    ["n", "Activity: one click per row. A row opens the person, channel, squad or summary it is about, with an arrow at its end, on every page", "Activité : un seul clic par ligne. Une ligne ouvre la personne, le salon, le groupe ou le résumé dont elle parle, avec une flèche au bout, sur toutes les pages", "activity"],
+    ["n", "Overview: a With you view ranks who you spend time with and where you meet", "Aperçu : une vue Avec toi classe les personnes avec qui tu passes du temps et les salons où vous vous retrouvez", "activity"],
     ["i", "History offers Join only while the person is still in the channel", "L'historique ne propose Rejoindre que si la personne est encore dans le salon"],
     ["i", "Learn habits and Flag unusual times are now in Settings, Smart alerts", "Apprendre les habitudes et Signaler les horaires inhabituels sont maintenant dans Réglages, Alertes intelligentes"],
     ["f", "Rankings by joins no longer count leaves, and the more or less active lists of Trends follow the Joins or Duration choice", "Les classements par connexions ne comptent plus les déconnexions, et les listes plus ou moins actives des Tendances suivent le choix Connexions ou Durée"],
     ["f", "Forgetting the habits of one person asks for a second click", "Oublier les habitudes d'une personne demande un deuxième clic"]]},
   { v: "0.37.0", d: "2026-12-22", c: [
-    ["n", "Redesigned right-click menus: joining, alerts, squads and the card always come in the same order, and the VoiceRadar line says where the person is and whether you follow them", "Menus du clic droit repensés : rejoindre, alertes, groupes et fiche sont toujours dans le même ordre, et la ligne VoiceRadar dit où est la personne et si tu la suis"],
-    ["n", "Right-click a voice channel to join it muted, or to be told when there is room if it is full", "Clic droit sur un salon vocal pour le rejoindre muet, ou pour être prévenu quand une place se libère s'il est complet"],
+    ["n", "Redesigned right-click menus: joining, alerts, squads and the card always come in the same order, and the VoiceRadar line says where the person is and whether you follow them", "Menus du clic droit repensés : rejoindre, alertes, groupes et fiche sont toujours dans le même ordre, et la ligne VoiceRadar dit où est la personne et si tu la suis", "window"],
+    ["n", "Right-click a voice channel to join it muted, or to be told when there is room if it is full", "Clic droit sur un salon vocal pour le rejoindre muet, ou pour être prévenu quand une place se libère s'il est complet", "window"],
     ["i", "The exceptions of a filtered channel are no longer repeated in every person's menu: set them in the channel's panel, under Alerts", "Les exceptions d'un salon filtré ne sont plus répétées dans le menu de chaque personne : elles se règlent dans le panneau du salon, sous Alertes"],
     ["f", "Ticking an alert for someone you did not follow yet no longer risks breaking the open menu", "Cocher une alerte pour quelqu'un que tu ne suivais pas encore ne risque plus de casser le menu ouvert"],
     ["f", "Turning both alerts off from the right-click menu no longer erases the sound, colour, hours or priority you had set", "Couper les deux alertes depuis le menu du clic droit n'efface plus le son, la couleur, les horaires ou la priorité que tu avais réglés"]]},
   { v: "0.36.0", d: "2026-12-22", c: [
-    ["n", "Live: click \"+3 others\" on a channel to see everyone inside, in a compact list with the people you follow first and a search for crowded channels", "En direct : clique sur \"+3 autres\" dans un salon pour voir toutes les personnes présentes, dans une liste compacte avec tes suivis en premier et une recherche pour les salons bondés"],
-    ["n", "Redesigned notifications: every alert has the same layout, with what happened, who, and where with the number of people inside", "Notifications repensées : toutes les alertes ont la même présentation, avec ce qui s'est passé, qui, et où avec le nombre de présents"],
+    ["n", "Live: click \"+3 others\" on a channel to see everyone inside, in a compact list with the people you follow first and a search for crowded channels", "En direct : clique sur \"+3 autres\" dans un salon pour voir toutes les personnes présentes, dans une liste compacte avec tes suivis en premier et une recherche pour les salons bondés", "radar"],
+    ["n", "Redesigned notifications: every alert has the same layout, with what happened, who, and where with the number of people inside", "Notifications repensées : toutes les alertes ont la même présentation, avec ce qui s'est passé, qui, et où avec le nombre de présents", "alerts"],
     ["i", "A channel's panel lists everyone inside instead of the first 20", "Le panneau d'un salon liste toutes les personnes présentes au lieu des 20 premières"],
     ["i", "The radar shows how many more people do not fit on a ring", "Le radar indique combien de personnes ne tiennent pas sur un cercle"],
     ["f", "Leave alerts no longer offer to join the channel, and neither do alerts about the channel you are already in", "Les alertes de départ ne proposent plus de rejoindre le salon, et celles du salon où tu es déjà non plus"]]},
   { v: "0.35.0", d: "2026-12-22", c: [
-    ["n", "Report a problem from About: a GitHub issue opens already filled in, with technical details that never hold a name, an ID or a message, and that you can read before sending", "Signale un problème depuis À propos : un ticket GitHub s'ouvre déjà rempli, avec des détails techniques qui ne contiennent jamais de nom, d'ID ni de message, et que tu peux lire avant l'envoi"]]},
+    ["n", "Report a problem from About: a GitHub issue opens already filled in, with technical details that never hold a name, an ID or a message, and that you can read before sending", "Signale un problème depuis À propos : un ticket GitHub s'ouvre déjà rempli, avec des détails techniques qui ne contiennent jamais de nom, d'ID ni de message, et que tu peux lire avant l'envoi", "window"]]},
   { v: "0.34.0", d: "2026-12-22", c: [
-    ["n", "Redesigned window: a navigation on the left puts every page one click away, with no tabs inside tabs", "Fenêtre repensée : une navigation à gauche met chaque page à un clic, sans onglets dans des onglets"],
-    ["n", "One side panel for each person, channel and squad, with everything to read and to set in the same place", "Un seul panneau latéral pour chaque personne, salon et groupe, avec tout ce qui se lit et se règle au même endroit"],
-    ["n", "Search everything with Ctrl+K in the window: people, channels, squads, pages, settings and actions", "Recherche globale avec Ctrl+K dans la fenêtre : personnes, salons, groupes, pages, réglages et actions"],
-    ["n", "Alerts only at certain hours, for a person, a channel or a squad", "Alertes seulement à certaines heures, pour une personne, un salon ou un groupe"],
-    ["n", "Full channel? Ask in Live to be told when there is room", "Salon complet ? Demande dans En direct à être prévenu quand une place se libère"],
-    ["n", "Overview shows your own voice time and records: longest session, busiest day and best streak", "L'Aperçu montre ton propre temps en vocal et les records : plus longue session, journée la plus active et meilleure série"],
-    ["n", "Private notes on people, kept on your PC", "Notes privées sur les personnes, gardées sur ton PC"],
-    ["n", "Appearance settings: accent colour, compact density, animations on or off", "Réglages d'apparence : couleur d'accent, densité compacte, animations activées ou non"],
+    ["n", "Redesigned window: a navigation on the left puts every page one click away, with no tabs inside tabs", "Fenêtre repensée : une navigation à gauche met chaque page à un clic, sans onglets dans des onglets", "window"],
+    ["n", "One side panel for each person, channel and squad, with everything to read and to set in the same place", "Un seul panneau latéral pour chaque personne, salon et groupe, avec tout ce qui se lit et se règle au même endroit", "radar"],
+    ["n", "Search everything with Ctrl+K in the window: people, channels, squads, pages, settings and actions", "Recherche globale avec Ctrl+K dans la fenêtre : personnes, salons, groupes, pages, réglages et actions", "window"],
+    ["n", "Alerts only at certain hours, for a person, a channel or a squad", "Alertes seulement à certaines heures, pour une personne, un salon ou un groupe", "alerts"],
+    ["n", "Full channel? Ask in Live to be told when there is room", "Salon complet ? Demande dans En direct à être prévenu quand une place se libère", "alerts"],
+    ["n", "Overview shows your own voice time and records: longest session, busiest day and best streak", "L'Aperçu montre ton propre temps en vocal et les records : plus longue session, journée la plus active et meilleure série", "activity"],
+    ["n", "Private notes on people, kept on your PC", "Notes privées sur les personnes, gardées sur ton PC", "radar"],
+    ["n", "Appearance settings: accent colour, compact density, animations on or off", "Réglages d'apparence : couleur d'accent, densité compacte, animations activées ou non", "window"],
     ["i", "Following is a list of one-line rows that say where each person is, or when they were last seen", "Suivi est une liste de lignes simples qui disent où est chaque personne, ou quand elle a été vue"],
     ["i", "The backup also holds squads, notes, priorities and colours", "La sauvegarde contient aussi les groupes, les notes, les priorités et les couleurs"]]},
   { v: "0.33.0", d: "2026-12-22", c: [
-    ["n", "New Live tab with a real radar: people in voice in the centre, people expected within 2 hours and 12 hours further out, and one card per active channel with who is there, for how long and Join", "Nouvel onglet En direct avec un vrai radar : les personnes en vocal au centre, celles attendues dans les 2 heures puis les 12 heures plus loin, et une carte par salon actif avec qui est là, depuis combien de temps et Rejoindre"],
-    ["n", "Next 12 hours: a timeline of when the people you follow usually arrive", "12 prochaines heures : une frise de l'heure à laquelle les personnes que tu suis arrivent en général"],
-    ["n", "A card for each person, one click on their avatar anywhere: state, figures, when they connect, last 14 days, who they are often with and latest events", "Une fiche par personne, en un clic sur son avatar : état, chiffres, heures de connexion, 14 derniers jours, avec qui elle est souvent et derniers événements"],
-    ["n", "Pause alerts for 30 minutes, 1 hour, 3 hours or until 8:00 from the window, or with a right-click on the radar button. Priority people still get through", "Mets les alertes en pause 30 minutes, 1 heure, 3 heures ou jusqu'à 8:00 depuis la fenêtre, ou d'un clic droit sur le bouton radar. Les personnes prioritaires passent quand même"],
-    ["n", "Missed alerts: what was held back by a pause, quiet hours, focus or Do Not Disturb is listed in Live, with one recap when alerts come back", "Alertes manquées : ce qui a été retenu par une pause, les heures calmes, la concentration ou Ne pas déranger est listé dans En direct, avec un seul récapitulatif au retour des alertes"],
-    ["n", "The radar button shows how many people you follow are in voice", "Le bouton radar affiche combien de personnes suivies sont en vocal"],
-    ["n", "Toasts can sit in any corner, show the time left and wait while you point at them", "Les toasts peuvent se placer dans n'importe quel coin, montrent le temps restant et attendent tant que tu les pointes"],
+    ["n", "New Live tab with a real radar: people in voice in the centre, people expected within 2 hours and 12 hours further out, and one card per active channel with who is there, for how long and Join", "Nouvel onglet En direct avec un vrai radar : les personnes en vocal au centre, celles attendues dans les 2 heures puis les 12 heures plus loin, et une carte par salon actif avec qui est là, depuis combien de temps et Rejoindre", "radar"],
+    ["n", "Next 12 hours: a timeline of when the people you follow usually arrive", "12 prochaines heures : une frise de l'heure à laquelle les personnes que tu suis arrivent en général", "radar"],
+    ["n", "A card for each person, one click on their avatar anywhere: state, figures, when they connect, last 14 days, who they are often with and latest events", "Une fiche par personne, en un clic sur son avatar : état, chiffres, heures de connexion, 14 derniers jours, avec qui elle est souvent et derniers événements", "radar"],
+    ["n", "Pause alerts for 30 minutes, 1 hour, 3 hours or until 8:00 from the window, or with a right-click on the radar button. Priority people still get through", "Mets les alertes en pause 30 minutes, 1 heure, 3 heures ou jusqu'à 8:00 depuis la fenêtre, ou d'un clic droit sur le bouton radar. Les personnes prioritaires passent quand même", "alerts"],
+    ["n", "Missed alerts: what was held back by a pause, quiet hours, focus or Do Not Disturb is listed in Live, with one recap when alerts come back", "Alertes manquées : ce qui a été retenu par une pause, les heures calmes, la concentration ou Ne pas déranger est listé dans En direct, avec un seul récapitulatif au retour des alertes", "alerts"],
+    ["n", "The radar button shows how many people you follow are in voice", "Le bouton radar affiche combien de personnes suivies sont en vocal", "radar"],
+    ["n", "Toasts can sit in any corner, show the time left and wait while you point at them", "Les toasts peuvent se placer dans n'importe quel coin, montrent le temps restant et attendent tant que tu les pointes", "alerts"],
     ["i", "New look: larger window, one font everywhere, a status line that says when alerts are held back and why, calmer selected states, cards without side bars", "Nouveau style : fenêtre plus grande, une seule police partout, une ligne d'état qui dit quand les alertes sont retenues et pourquoi, sélections plus sobres, cartes sans barre latérale"],
     ["i", "Resetting statistics or habits asks for a second click, the history keeps 300 events and keys 1 to 5 switch tabs", "Réinitialiser les statistiques ou les habitudes demande un second clic, l'historique garde 300 événements et les touches 1 à 5 changent d'onglet"],
     ["f", "Buttons made of an icon alone are now named for screen readers", "Les boutons sans texte sont maintenant nommés pour les lecteurs d'écran"]]},
@@ -2016,28 +2092,28 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.32.1", d: "2026-12-20", c: [
     ["i", "Faster on big servers: each voice event costs about 25 times less (followed people are looked up in one step, and only the people who moved are checked for time with you)", "Plus rapide sur les gros serveurs : chaque événement vocal coûte environ 25 fois moins (les personnes suivies sont trouvées en une étape, et seules les personnes qui ont bougé sont vérifiées pour le temps avec toi)"]]},
   { v: "0.32.0", d: "2026-12-20", c: [
-    ["n", "History is grouped by day (Today, Yesterday, then the date) with a count per day, a filter for joins, leaves or other events, and a page of 20 at a time", "L'historique est groupé par jour (Aujourd'hui, Hier, puis la date) avec un compte par jour, un filtre connexions, déconnexions ou autres, et 20 lignes à la fois"],
-    ["n", "Quick actions where they help: a Message button on every person in History, Join on people in voice and Message on people expected soon in Habits, Message next to See habits in Overview", "Actions rapides là où elles servent : un bouton Message sur chaque personne de l'historique, Rejoindre sur les personnes en vocal et Message sur celles attendues bientôt dans Habitudes, Message à côté de Voir ses habitudes dans l'Aperçu"],
-    ["n", "A click on a person in Trends opens their habits", "Un clic sur une personne dans Tendances ouvre ses habitudes"],
+    ["n", "History is grouped by day (Today, Yesterday, then the date) with a count per day, a filter for joins, leaves or other events, and a page of 20 at a time", "L'historique est groupé par jour (Aujourd'hui, Hier, puis la date) avec un compte par jour, un filtre connexions, déconnexions ou autres, et 20 lignes à la fois", "activity"],
+    ["n", "Quick actions where they help: a Message button on every person in History, Join on people in voice and Message on people expected soon in Habits, Message next to See habits in Overview", "Actions rapides là où elles servent : un bouton Message sur chaque personne de l'historique, Rejoindre sur les personnes en vocal et Message sur celles attendues bientôt dans Habitudes, Message à côté de Voir ses habitudes dans l'Aperçu", "activity"],
+    ["n", "A click on a person in Trends opens their habits", "Un clic sur une personne dans Tendances ouvre ses habitudes", "activity"],
     ["i", "Clearing the history asks for a second click within 5 seconds", "Vider l'historique demande un second clic dans les 5 secondes"],
     ["i", "Settings: anti-spam delays, sounds and quiet hours are plain rows like every other setting, with their help text shown instead of hidden in a tooltip", "Réglages : délais anti-spam, sons et heures calmes sont des lignes comme les autres réglages, avec leur aide affichée au lieu d'être cachée dans une infobulle"],
     ["i", "The Support bar is hidden in About, which has its own Support view, and a long channel name in the live strip stays on one line", "La barre Soutenir est masquée dans À propos, qui a sa propre vue Soutien, et un long nom de salon dans le bandeau en direct reste sur une ligne"]]},
   { v: "0.31.0", d: "2026-12-20", c: [
-    ["n", "Overview has a Weekly rhythm chart: one weekday by hour map with joins per hour on top, per day on the right, the busiest slot named in its title and a colour legend", "L'Aperçu a un graphique Rythme de la semaine : une seule carte jour par heure avec les connexions par heure au-dessus, par jour à droite, le créneau le plus actif nommé dans son titre et une légende de couleurs"],
-    ["n", "Trends can show Days: the last 14 days, the last 7 compared with the 7 before. A record younger than three weeks opens on it", "Tendances peut afficher les Jours : les 14 derniers jours, les 7 derniers comparés aux 7 d'avant. Un historique de moins de trois semaines s'ouvre dessus"],
-    ["n", "Trends chart switches between joins and time in voice, with a dashed average line", "Le graphique Tendances bascule entre connexions et temps en vocal, avec une ligne de moyenne en pointillés"],
+    ["n", "Overview has a Weekly rhythm chart: one weekday by hour map with joins per hour on top, per day on the right, the busiest slot named in its title and a colour legend", "L'Aperçu a un graphique Rythme de la semaine : une seule carte jour par heure avec les connexions par heure au-dessus, par jour à droite, le créneau le plus actif nommé dans son titre et une légende de couleurs", "activity"],
+    ["n", "Trends can show Days: the last 14 days, the last 7 compared with the 7 before. A record younger than three weeks opens on it", "Tendances peut afficher les Jours : les 14 derniers jours, les 7 derniers comparés aux 7 d'avant. Un historique de moins de trois semaines s'ouvre dessus", "activity"],
+    ["n", "Trends chart switches between joins and time in voice, with a dashed average line", "Le graphique Tendances bascule entre connexions et temps en vocal, avec une ligne de moyenne en pointillés", "activity"],
     ["i", "Overview is shorter: four figures (with the average session), the Joins / Duration switch moves to the top row and Time with you uses two columns", "L'Aperçu est plus court : quatre chiffres (avec la session moyenne), la bascule Connexions / Durée passe sur la ligne du haut et Temps avec toi utilise deux colonnes"],
     ["i", "Trends: changes show as green or red chips, the period still running is hatched so a short bar does not look like a drop, and the more or less active lists use the same text sizes as Overview", "Tendances : les écarts s'affichent en pastilles vertes ou rouges, la période en cours est hachurée pour qu'une barre courte ne ressemble pas à une baisse, et les listes plus ou moins actives ont les mêmes tailles de texte que l'Aperçu"]]},
   { v: "0.30.1", d: "2026-12-19", c: [
     ["i", "Following: squad cards line up with the others (title and buttons on the same column), the filter row stays on one line, and the settings of an opened squad share one left edge", "Suivi : les cartes de groupe s'alignent sur les autres (titre et boutons sur la même colonne), la ligne de filtres reste sur une seule ligne, et les réglages d'un groupe ouvert partagent le même bord gauche"]]},
   { v: "0.30.0", d: "2026-12-19", c: [
-    ["n", "New Trends tab in Activity: a record kept for up to a year, with joins and time in voice by week or by month, a comparison with the previous period and the people who became more or less active", "Nouvel onglet Tendances dans Activité : un historique conservé jusqu'à un an, avec connexions et temps en vocal par semaine ou par mois, la comparaison avec la période précédente et les personnes devenues plus ou moins actives"],
-    ["n", "Share a squad with a friend: copy its share code, and import a code someone sent you from Following", "Partage un groupe avec un ami : copie son code de partage, et importe depuis Suivi un code qu'on t'a envoyé"],
-    ["n", "Finer forecasts in Habits: why a time is expected (present 5 weeks out of 7), a Later than usual badge when someone has not shown up at their usual hour, and a More or Less active badge from the last 14 days", "Prévisions plus fines dans Habitudes : pourquoi une heure est attendue (présent 5 semaines sur 7), un badge Plus tard que d'habitude quand quelqu'un n'est pas venu à son heure habituelle, et un badge Plus ou Moins active selon les 14 derniers jours"]]},
+    ["n", "New Trends tab in Activity: a record kept for up to a year, with joins and time in voice by week or by month, a comparison with the previous period and the people who became more or less active", "Nouvel onglet Tendances dans Activité : un historique conservé jusqu'à un an, avec connexions et temps en vocal par semaine ou par mois, la comparaison avec la période précédente et les personnes devenues plus ou moins actives", "activity"],
+    ["n", "Share a squad with a friend: copy its share code, and import a code someone sent you from Following", "Partage un groupe avec un ami : copie son code de partage, et importe depuis Suivi un code qu'on t'a envoyé", "squads"],
+    ["n", "Finer forecasts in Habits: why a time is expected (present 5 weeks out of 7), a Later than usual badge when someone has not shown up at their usual hour, and a More or Less active badge from the last 14 days", "Prévisions plus fines dans Habitudes : pourquoi une heure est attendue (présent 5 semaines sur 7), un badge Plus tard que d'habitude quand quelqu'un n'est pas venu à son heure habituelle, et un badge Plus ou Moins active selon les 14 derniers jours", "activity"]]},
   { v: "0.29.1", d: "2026-12-19", c: [
     ["i", "Release notes have no hole between versions: a release without a new feature is folded into the entry before it (for example v0.25.0 to v0.28.0)", "Les notes de version n'ont plus de trou entre les versions : une version sans nouveauté est regroupée avec l'entrée précédente (par exemple v0.25.0 à v0.28.0)"]]},
   { v: "0.29.0", d: "2026-12-19", c: [
-    ["n", "A person's row in Following has a See habits button, and a person's card in Habits has an Open in Following button, so you can move between the two in one click", "La ligne d'une personne dans Suivi a un bouton Voir ses habitudes, et sa carte dans Habitudes un bouton Voir dans Suivi : un clic pour passer de l'un à l'autre"],
+    ["n", "A person's row in Following has a See habits button, and a person's card in Habits has an Open in Following button, so you can move between the two in one click", "La ligne d'une personne dans Suivi a un bouton Voir ses habitudes, et sa carte dans Habitudes un bouton Voir dans Suivi : un clic pour passer de l'un à l'autre", "activity"],
     ["i", "Pressing Add with an empty box puts the cursor in the box instead of showing an error", "Appuyer sur Ajouter avec un champ vide place le curseur dans le champ au lieu d'afficher une erreur"]]},
   { v: "0.28.0", d: "2026-12-19", c: [
     ["i", "Following is more compact: filters, search and New squad share one row, the search only shows when the list is long, groups show six cards with a Show all button, and several live channels sit in two columns", "Suivi plus compact : filtres, recherche et Nouveau groupe tiennent sur une ligne, la recherche n'apparaît que si la liste est longue, chaque groupe montre six cartes avec un bouton Tout afficher, et plusieurs salons en vocal s'affichent sur deux colonnes"]]},
@@ -2054,16 +2130,16 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.25.1", d: "2026-12-19", c: [
     ["i", "Cleaner alignment in every tab: settings sit in bordered blocks with one text scale, cards have a visible edge in light and dark, section titles share one style, and the history rows line up", "Alignement plus net dans tous les onglets : les réglages sont dans des blocs encadrés avec une seule échelle de texte, les cartes ont un contour visible en clair comme en sombre, les titres de section partagent un même style et les lignes de l'historique s'alignent"]]},
   { v: "0.25.0", d: "2026-12-19", c: [
-    ["n", "Time with you now keeps where you were together: the average shared session and the channel where you meet most, per person (counted from this update on)", "Temps avec toi garde maintenant où vous étiez ensemble : la session commune moyenne et le salon où vous vous retrouvez le plus, par personne (compté à partir de cette mise à jour)"]]},
+    ["n", "Time with you now keeps where you were together: the average shared session and the channel where you meet most, per person (counted from this update on)", "Temps avec toi garde maintenant où vous étiez ensemble : la session commune moyenne et le salon où vous vous retrouvez le plus, par personne (compté à partir de cette mise à jour)", "activity"]]},
   { v: "0.24.0", d: "2026-12-19", c: [
     ["i", "In Overview, a person now opens facts that the ranking does not show: share of joins, time in voice, average session, favourite channel and last seen; or, under Time with you, the share of their voice time and of your time together", "Dans Aperçu, une personne ouvre maintenant des informations que le classement n'affiche pas : part des connexions, temps en vocal, session moyenne, salon préféré et dernière connexion ; ou, sous Temps avec toi, la part de son temps en vocal et de ton temps ensemble"],
     ["i", "The weekday and hour map stays in Habits, one click away", "La carte jours et heures reste dans Habitudes, à un clic"]]},
   { v: "0.23.1", d: "2026-12-19", c: [
     ["i", "Habits uses the same text sizes and header as Overview, with chips and cards on one grid and a more readable heatmap", "Habitudes reprend les mêmes tailles de texte et le même en-tête qu'Aperçu, avec chips et cartes sur une même grille et une heatmap plus lisible"]]},
   { v: "0.23.0", d: "2026-12-19", c: [
-    ["n", "Habits opens with who is in voice now (where, for how long) and who is expected soon", "Habitudes s'ouvre sur les personnes en vocal (où, depuis combien de temps) et celles attendues bientôt"],
-    ["n", "Each person shows when they were last seen and when they are likely to connect next", "Chaque personne affiche sa dernière connexion et sa prochaine connexion probable"],
-    ["n", "Best times to find people: the slots where several followed people are usually in voice together", "Meilleurs moments pour trouver du monde : les créneaux où plusieurs personnes suivies sont souvent en vocal ensemble"],
+    ["n", "Habits opens with who is in voice now (where, for how long) and who is expected soon", "Habitudes s'ouvre sur les personnes en vocal (où, depuis combien de temps) et celles attendues bientôt", "activity"],
+    ["n", "Each person shows when they were last seen and when they are likely to connect next", "Chaque personne affiche sa dernière connexion et sa prochaine connexion probable", "activity"],
+    ["n", "Best times to find people: the slots where several followed people are usually in voice together", "Meilleurs moments pour trouver du monde : les créneaux où plusieurs personnes suivies sont souvent en vocal ensemble", "activity"],
     ["i", "People without enough data are folded under their own heading; the detailed map opens on click", "Les personnes sans assez de données sont repliées sous leur propre titre ; la carte détaillée s'ouvre au clic"]]},
   { v: "0.22.4", d: "2026-12-19", c: [
     ["f", "The word \"null\" no longer shows at the bottom of Habits, and missing names are fetched there too", "Le mot « null » ne s'affiche plus en bas d'Habitudes, et les noms manquants y sont aussi récupérés"]] },
@@ -2074,43 +2150,45 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
   { v: "0.22.1", d: "2026-12-19", c: [
     ["f", "People Discord has not loaded no longer show as a number in Activity: their saved name is kept and missing names are fetched", "Les personnes que Discord n'a pas chargées ne s'affichent plus sous forme de numéro dans Activité : leur nom enregistré est conservé et les noms manquants sont récupérés"]] },
   { v: "0.22.0", d: "2026-12-19", c: [
-    ["n", "Squads can be priority: their alerts get through quiet hours, focus mode and Do Not Disturb", "Les groupes peuvent être prioritaires : leurs alertes passent malgré les heures calmes, le mode concentration et Ne pas déranger"],
-    ["n", "In Activity, hover a person to see when they are usually connected and click for their weekday and hour map", "Dans Activité, survole une personne pour voir quand elle est en général connectée et clique pour sa carte jours et heures"],
-    ["n", "People you no longer follow get their own collapsed list in Habits, with a button to forget one or all of them", "Les personnes que tu ne suis plus ont leur propre liste repliée dans Habitudes, avec un bouton pour en oublier une ou toutes"]] },
+    ["n", "Squads can be priority: their alerts get through quiet hours, focus mode and Do Not Disturb", "Les groupes peuvent être prioritaires : leurs alertes passent malgré les heures calmes, le mode concentration et Ne pas déranger", "squads"],
+    ["n", "In Activity, hover a person to see when they are usually connected and click for their weekday and hour map", "Dans Activité, survole une personne pour voir quand elle est en général connectée et clique pour sa carte jours et heures", "activity"],
+    ["n", "People you no longer follow get their own collapsed list in Habits, with a button to forget one or all of them", "Les personnes que tu ne suis plus ont leur propre liste repliée dans Habitudes, avec un bouton pour en oublier une ou toutes", "activity"]] },
   { v: "0.21.0", d: "2026-12-19", c: [
-    ["n", "Message button on a person's row and on alerts about one person: it opens the private conversation, nothing is sent", "Bouton Message sur la ligne d'une personne et sur les alertes qui la concernent : il ouvre la conversation privée, rien n'est envoyé"]] },
+    ["n", "Message button on a person's row and on alerts about one person: it opens the private conversation, nothing is sent", "Bouton Message sur la ligne d'une personne et sur les alertes qui la concernent : il ouvre la conversation privée, rien n'est envoyé", "radar"]] },
   { v: "0.20.0", d: "2026-12-19", c: [
-    ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles"]]},
+    ["n", "Right-click a voice channel to add everyone who is in it to a squad, or to start a new squad with them", "Clic droit sur un salon vocal pour ajouter toutes les personnes présentes à un groupe, ou créer un nouveau groupe avec elles", "squads"]]},
   { v: "0.19.1", d: "2026-12-19", c: [
-    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcours les suggestions avec les flèches du clavier et ajoute avec Entrée"]]},
+    ["n", "Move through the suggestions with the arrow keys and add with Enter", "Parcours les suggestions avec les flèches du clavier et ajoute avec Entrée", "window"]]},
   { v: "0.19.0", d: "2026-12-19", c: [
-    ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe"],
-    ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi"],
-    ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment"]]},
+    ["n", "The activity summary now opens as a report: connections compared with the previous period, time in voice, most active people, busiest channels and a chart of the peak hours", "Le résumé d'activité s'ouvre maintenant comme un rapport : connexions comparées à la période précédente, temps en vocal, personnes les plus actives, salons les plus fréquentés et graphique des heures de pointe", "activity"],
+    ["n", "The summary notification has a View summary button, and a click on the Windows notification opens it too", "La notification du résumé a un bouton Voir le résumé, et un clic sur la notification Windows l'ouvre aussi", "alerts"],
+    ["n", "Preview the summary from Settings at any time", "Aperçu du résumé depuis les réglages à tout moment", "activity"]]},
   { v: "0.18.5", d: "2026-12-18", c: [
     ["i", "Release notes open by themselves after an update", "Les notes de version s'ouvrent d'elles-mêmes après une mise à jour"],
     ["i", "Release notes are browsed by version, with a filter for new, improved and fixed", "Les notes de version se parcourent par version, avec un filtre nouveau, amélioré et corrigé"]]},
   { v: "0.18.4", d: "2026-12-18", c: [
     ["i", "About tab with release notes, support links, credits and the license", "Onglet À propos avec notes de version, liens de soutien, crédits et licence"]]},
   { v: "0.18.0", d: "2026-12-18", c: [
-    ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal"],
-    ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre"]]},
+    ["n", "Right-click menu on a member shows live state, with Join and Join muted when they are in voice", "Le menu clic droit d'un membre montre l'état en direct, avec Rejoindre et Rejoindre muet s'il est en vocal", "window"],
+    ["n", "Priority, Open in VoiceRadar and Stop following from the member menu", "Priorité, Ouvrir dans VoiceRadar et Arrêter de suivre depuis le menu d'un membre", "window"]]},
   { v: "0.17.0", d: "2026-12-17", c: [
     ["i", "PresenceChecker is now VoiceRadar, your settings are migrated", "PresenceChecker devient VoiceRadar, tes réglages sont repris"],
-    ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon"]]},
+    ["n", "Search by name or ID in every list and channel field", "Recherche par nom ou ID dans chaque liste et champ de salon", "window"]]},
   { v: "0.16.0", d: "2026-12-17", c: [
-    ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur"],
+    ["n", "Squads can count members per channel or per server", "Les groupes peuvent compter les membres par salon ou par serveur", "squads"],
     ["i", "One-click plugin updates from the update pill", "Mise à jour du plugin en un clic depuis la pastille"]]},
   { v: "0.15.0", d: "2026-12-17", c: [
-    ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages"]]},
+    ["n", "New interface: one Following list with a live strip, Activity and Settings tabs", "Nouvelle interface : une liste Suivi avec bandeau en direct, onglets Activité et Réglages", "window"]]},
   { v: "0.13.0", d: "2026-12-17", c: [
-    ["n", "Voice sessions and durations, priority people, notify once, absence alert", "Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence"],
+    ["n", "Voice sessions and durations, priority people, notify once, absence alert", "Sessions et durées en vocal, personnes prioritaires, notifier une fois, alerte d'absence", "alerts"],
     ["i", "Test and stop buttons next to every sound picker", "Boutons Tester et Arrêter à côté de chaque choix de son"]]},
 ];
 
 const NARROW = "(max-width:1000px)"; // under this width the window has no right column (same value in the style sheet)
 const WIDE = "(min-width:1200px)"; // from this width the settings stand in two columns
-const HELP = { changelog: "cl.title", report: "about.nav.report", credits: "about.nav.credits" }; // pages of the About block, shown in the side panel
+// topic of a new feature: [icon, the page its line opens]
+const NEWS_TOPICS = { radar: ["radar", "live"], alerts: ["bell", "settings", "notif"], activity: ["chart", "activity"], squads: ["users", "live"], window: ["settings"] };
+const HELP = { report: "about.nav.report", credits: "about.nav.credits" }; // pages of the About block, shown in the side panel
 const ICONS = {
   radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/>',
   bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
@@ -2135,6 +2213,8 @@ const ICONS = {
   moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
   sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/>',
+  download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  gift: '<path d="M4.5 11.5V20h15v-8.5M3 7.5h18v4H3zM12 7.5V20M12 7.5S10.8 3.5 8.4 3.5a2 2 0 0 0 0 4M12 7.5s1.2-4 3.6-4a2 2 0 0 1 0 4"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   heart: '<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor"/><circle cx="11" cy="7.6" r="1" fill="currentColor"/><circle cx="15.6" cy="8.4" r="1" fill="currentColor"/>',
@@ -2482,16 +2562,20 @@ module.exports = class VoiceRadar {
     document.addEventListener("keydown", this.keyHandler, true);
 
     // look for a newer published version: once shortly after start, then every 6 hours (silent when offline)
-    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().catch((e) => this.warn("update check failed", e)); };
+    const checkUpdate = () => { if (this.cfg.updateCheck) this.checkPluginUpdate().then(() => this.autoInstall()).catch((e) => this.warn("update check failed", e)); };
     this.updStart = setTimeout(checkUpdate, 15000);
     this.updTimer = setInterval(checkUpdate, 6 * 3600000);
 
     // after an update, show what changed
     const cur = this.localVersion(), prev = this.cfg.lastVersion;
     if (prev !== cur) {
+      this.cfg.newsSeen ||= prev || cur; // nothing to catch up on after a first install
       this.cfg.lastVersion = cur;
       this.save();
-      if (prev && newer(cur, prev)) this.clTimer = setTimeout(() => this.openChangelog(), 5000);
+      if (prev && newer(cur, prev)) this.clTimer = setTimeout(() => {
+        if (this.cfg.quietUpdate === cur) BdApi.UI.showToast(this.t("upd.quiet", { version: cur }), { type: "info", timeout: 8000 }); // nobody asked for it just now: no window
+        else this.openChangelog();
+      }, 5000);
     }
 
     // absence alerts and activity summaries are checked from time to time
@@ -2499,19 +2583,33 @@ module.exports = class VoiceRadar {
     this.tickStart = setTimeout(tick, 30000);
     this.tickTimer = setInterval(tick, 10 * 60000);
     // a pause, quiet hours or focus can end at any minute: refresh the button and send the recap then
-    this.minuteTimer = setInterval(() => { this.checkRecap(); this.syncButton(); }, 60000);
+    this.minuteTimer = setInterval(() => { this.checkRecap(); this.syncButton(); this.autoInstall(); }, 60000);
     this.recapStart = setTimeout(() => this.checkRecap(), 20000);
   }
 
   /** Where the user is in the window, kept while it is closed. */
   state() { return (this.ui ??= { filter: "all", hiq: "" }); }
 
-  /** Open the window on the release notes of the installed version. */
+  /** Releases with something new, latest first. One without a new feature joins the entry before it, whose `hi` is then the last version it covers. */
+  releases() {
+    const list = [];
+    let hi = null;
+    for (const r of CHANGELOG) {
+      hi ??= r.v;
+      const items = r.c.filter((x) => x[0] === "n");
+      if (items.length) { list.push({ v: r.v, d: r.d, hi, items }); hi = null; }
+    }
+    return list;
+  }
+
+  /** New features added since the page was last read. */
+  unreadNews() { return this.cfg.newsSeen ? this.releases().filter((r) => newer(r.v, this.cfg.newsSeen)).reduce((n, r) => n + r.items.length, 0) : 0; }
+
+  /** Open the window on what is new in the installed version. */
   openChangelog() {
-    const ui = this.state();
-    ui.clv = this.localVersion();
-    this.openHelp("changelog");
-    BdApi.UI.showToast(this.t("cl.updated", { version: ui.clv }), { type: "info" });
+    Object.assign(this.state(), { newsQ: "", newsT: "all" });
+    this.goTab("news");
+    BdApi.UI.showToast(this.t("cl.updated", { version: this.localVersion() }), { type: "info" });
   }
 
   /** Join the voice channel of the latest alert (kept for 30 minutes). */
@@ -2622,7 +2720,7 @@ module.exports = class VoiceRadar {
         this.snoozed() ? btn(t("pause.resume"), "ghost", () => this.snooze(0)) : btn(t("peek.pause"), "ghost", () => this.snooze(Date.now() + 3600000)),
         missed ? btn(`${t("missed.title")} (${missed})`, "ghost", go("live")) : null,
         this.trackedIds.size || Object.keys(this.cfg.channels).length ? null : btn(t("live.start"), "", () => { this.closePeek(); this.openSettingsModal("live"); this.openPalette(); }),
-        upd ? btn(t("upd.pill", { version: upd }), "ghost", go("settings", "about")) : null),
+        upd ? btn(t("upd.pill", { version: upd }), "ghost", go("news")) : null),
     ].filter(Boolean));
     if (at >= 0) (all()[at] ?? all()[0])?.focus();
   }
@@ -2692,7 +2790,7 @@ module.exports = class VoiceRadar {
     const nav = h("nav", { class: "pc-nav" });
     const pageTitle = h("h1", { class: "pc-page-title" });
     const syncNav = () => {
-      for (const b of nav.querySelectorAll("button[data-tab]")) {
+      for (const b of [nav, supBar].flatMap((e) => [...e.querySelectorAll("button[data-tab]")])) {
         const on = b.dataset.tab === this.modalTab;
         b.classList.toggle("on", on);
         if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -2709,6 +2807,7 @@ module.exports = class VoiceRadar {
       body.dataset.page = id;
       body.scrollTop = 0;
       syncNav();
+      pill.style.display = this.updateAvailable() && id !== "news" ? "" : "none"; // that page has its own card
     };
     const drawNav = () => {
       nav.replaceChildren(...pages.map(([tab, ic]) => {
@@ -2748,15 +2847,20 @@ module.exports = class VoiceRadar {
     };
     // support button at the foot of the navigation
     const supBar = h("div", { class: "pc-nav-foot" });
+    const newsBtn = () => {
+      const n = this.unreadNews(), label = this.t("tab.news"), upd = this.updateAvailable();
+      const b = h("button", { class: "pc-nav-i pc-nav-news", title: upd ? this.t("upd.card", { remote: upd }) : n ? `${label}: ${this.t("cl.unread", { n })}` : label, onclick: () => show("news") }, icon("gift", 18), h("span", { textContent: label }), h("b", { class: "pc-nav-n new", textContent: upd ? this.t("upd.badge") : n ? String(n) : "" }));
+      b.dataset.tab = "news";
+      return b;
+    };
     // relabel everything, e.g. after a language change
     this.refreshModal = () => {
       // the Support button opens a small menu: Patreon or PayPal
       const item = (key, href) => h("a", { class: "pc-sup-item", role: "menuitem", href, target: "_blank", rel: "noreferrer noopener", textContent: this.t(key) });
-      supBar.replaceChildren(h("button", { class: "pc-nav-i pc-nav-tour", title: this.t("tour.desc"), onclick: () => this.startTour() }, icon("compass", 18), h("span", { textContent: this.t("tour.name") })), dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL), h("div", { class: "pc-menu-note", textContent: this.t("sup.desc") })], "left"));
+      supBar.replaceChildren(h("button", { class: "pc-nav-i pc-nav-tour", title: this.t("tour.desc"), onclick: () => this.startTour() }, icon("compass", 18), h("span", { textContent: this.t("tour.name") })), newsBtn(), dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL), h("div", { class: "pc-menu-note", textContent: this.t("sup.desc") })], "left"));
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
-      pill.style.display = upd ? "" : "none";
       closeBtn.title = this.t("toast.close");
       closeBtn.setAttribute("aria-label", closeBtn.title);
       searchBtn.children[1].textContent = this.t("nav.search");
@@ -3356,7 +3460,7 @@ module.exports = class VoiceRadar {
     (line || block).classList.add("flash");
   }
 
-  /** Release notes, problem report or credits: in the side panel, over the Settings page they belong to. */
+  /** Problem report or credits: in the side panel, over the Settings page they belong to. */
   openHelp(id) {
     if (!this.modal || this.modalTab !== "settings") this.goTab("settings", "about");
     this.openEntry("help", id);
@@ -4323,15 +4427,39 @@ module.exports = class VoiceRadar {
     const js = await res.text();
     // refuse anything that does not look like this plugin (error page, captive portal...)
     const version = /@version\s+([\d.]+)/.exec(js.slice(0, 800))?.[1];
-    if (!/@name\s+VoiceRadar\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports")) throw new Error("unexpected content");
+    if (!/@name\s+VoiceRadar\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports") || !js.trimEnd().endsWith("};")) throw new Error("unexpected content");
     return { js, version };
   }
 
   /** Read the published version without installing anything. */
   async checkPluginUpdate() {
-    this.remoteVersion = (await this.fetchPlugin()).version;
+    const { js, version } = await this.fetchPlugin();
+    this.remoteVersion = version;
+    this.remoteNews = this.readNews(js);
+    this.checkedAt = Date.now();
     this.renderButton?.(); // the radar button shows a dot while a newer version exists
     this.refreshModal?.();
+  }
+
+  /** New features of the published file that the installed version does not have: read as text, never run. */
+  readNews(js) {
+    const out = [], from = js.indexOf("const CHANGELOG = ["), text = js.slice(from, js.indexOf("\n];", from));
+    if (from < 0) return out;
+    for (const part of text.split(/\n  \{ v: /).slice(1)) {
+      const v = /^"([\d.]+)"/.exec(part)?.[1];
+      if (!v || !newer(v, this.localVersion())) continue;
+      for (const [line] of part.matchAll(/\["n"(?:, "(?:[^"\\]|\\.)*")+\]/g)) { try { const x = JSON.parse(line); if (x[1] && x[2]) out.push(x); } catch {} }
+    }
+    return out;
+  }
+
+  /** The option of Settings > About: install what was found, but never under the user's hands, and only one try per version. */
+  async autoInstall() {
+    const v = this.updateAvailable();
+    if (!v || !this.cfg.updateCheck || !this.cfg.autoUpdate || this.modal || this.digestModal || this.peek || this.autoTried === v) return;
+    this.autoTried = v;
+    try { await this.installPluginUpdate(true); }
+    catch (e) { this.warn("automatic update failed", e); }
   }
 
   /** The published version when it is newer than the installed one, else null. */
@@ -4340,13 +4468,16 @@ module.exports = class VoiceRadar {
   }
 
   /** Overwrite the plugin file; BetterDiscord notices the change and reloads the plugin by itself. */
-  async installPluginUpdate() {
+  async installPluginUpdate(quiet = false) {
     const { js, version } = await this.fetchPlugin();
+    if (quiet && (this.modal || !newer(version, this.localVersion()))) { this.autoTried = null; return; } // the window was opened meanwhile: later
+    this.cfg.quietUpdate = quiet ? version : "";
+    this.save();
     const fs = require("fs"), path = require("path");
     fs.writeFileSync(path.join(BdApi.Plugins.folder, "VoiceRadar.plugin.js"), js);
     this.remoteVersion = null;
     this.renderButton?.();
-    BdApi.UI.showToast(this.t("upd.done", { version }), { type: "success" });
+    if (!quiet) BdApi.UI.showToast(this.t("upd.done", { version }), { type: "success" });
   }
 
   /** What Settings → Plugins shows: the whole interface lives in the VoiceRadar window. */
@@ -4823,10 +4954,11 @@ module.exports = class VoiceRadar {
         row(t("upd.title"),
           hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
           hasUpdate ? updBtn(t("upd.install"), "sm", () => this.installPluginUpdate(), "upd.fail") : updBtn(t("upd.check"), "ghost sm", () => this.checkPluginUpdate(), "upd.checkFail")),
-        row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck"))),
+        row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, (v) => { cfg.updateCheck = v; this.save(); resetView(); })),
+        cfg.updateCheck ? sub(row(t("upd.now"), t("upd.nowDesc"), sw(cfg.autoUpdate, set("autoUpdate")))) : null,
         opensRow(row(t("tour.name"), t("tour.desc"), null), () => this.startTour()),
-        page("changelog", t("cl.desc")), page("report", t("rep.short")), page("credits", t("cred.author")),
-      ];
+        page("report", t("rep.short")), page("credits", t("cred.author")),
+      ].filter(Boolean);
     };
 
     const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, bar: catBar, look: catLook, data: catData, about: catAbout };
@@ -5058,42 +5190,6 @@ module.exports = class VoiceRadar {
       const lang = this.lang() === "fr" ? 2 : 1;
       const installed = this.localVersion();
 
-      // Exceptionally the release notes list only the new features: fixes and improvements stay in the data but are not shown,
-      // and a version with nothing new is skipped.
-      // A release without a new feature joins the entry before it, so the list has no hole: each entry covers the versions from its own up to the next entry.
-      const NEWS = CHANGELOG.map((c) => ({ ...c, c: c.c.filter((x) => x[0] === "n") })).filter((c) => c.c.length);
-      NEWS.forEach((c, i) => { const next = NEWS[i - 1]; c.hi = next ? CHANGELOG[CHANGELOG.findIndex((x) => x.v === next.v) + 1].v : CHANGELOG[0].v; });
-      const span = (c) => (c.hi === c.v ? `v${c.v}` : t("cl.range", { from: c.v, to: c.hi }));
-      const holds = (c, v) => CHANGELOG.findIndex((x) => x.v === v) <= CHANGELOG.findIndex((x) => x.v === c.v) && CHANGELOG.findIndex((x) => x.v === v) >= CHANGELOG.findIndex((x) => x.v === c.hi);
-      const changelogView = () => {
-        const order = (v) => CHANGELOG.findIndex((x) => x.v === v);
-        if (!NEWS.some((c) => c.v === ui.clv)) ui.clv = (NEWS.find((c) => holds(c, installed)) ?? NEWS[0]).v; // the entry that covers the installed version
-        const wrap = h("div", { class: "pc-cl" });
-        const idx = () => NEWS.findIndex((x) => x.v === ui.clv);
-        const go = (i) => { if (i < 0 || i >= NEWS.length) return; ui.clv = NEWS[i].v; draw(); };
-        const draw = () => {
-          const i = idx(), c = NEWS[i];
-          // the bar never moves: older on the left, newer on the right, the version picker between them
-          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? `${t("cl.older")}: ${span(NEWS[i + 1])}` : "", "aria-label": t("cl.older"), onclick: () => go(i + 1) }, icon("chev", 14));
-          older.firstChild.style.transform = "rotate(180deg)";
-          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? `${t("cl.newer")}: ${span(NEWS[i - 1])}` : "", "aria-label": t("cl.newer"), onclick: () => go(i - 1) }, icon("chev", 14));
-          const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(NEWS.findIndex((x) => x.v === pick.value)) });
-          for (const x of NEWS) pick.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `${span(x)}${x.v === NEWS[0].v ? ` · ${t("cl.latest")}` : ""}${holds(x, installed) ? ` · ${t("cl.installed")}` : ""}` }));
-          wrap.replaceChildren(
-            h("div", { class: "pc-cl-bar" }, older, h("div", { class: "pc-cl-pick" }, pick, h("span", { class: "pc-cl-pos", textContent: `${i + 1} / ${NEWS.length}` })), newer),
-            h("div", { class: "pc-cl-head" },
-              h("div", {}, h("div", { class: "pc-cl-title" }, h("h2", { textContent: span(c) }),
-                  c.v === NEWS[0].v ? h("span", { class: "pc-cl-badge", textContent: t("cl.latest") }) : null,
-                  holds(c, installed) ? h("span", { class: "pc-cl-badge plain", textContent: t("cl.installed") }) : null),
-                h("div", { class: "pc-desc", textContent: `${c.d} · ${c.c.length === 1 ? t("cl.newsOne") : t("cl.news", { n: c.c.length })}` }))),
-            h("div", { class: "pc-cl-list" }, c.c.map((x) =>
-              h("div", { class: "pc-cl-row" }, h("span", { class: "pc-cl-bullet" }), h("span", { textContent: x[lang] })))),
-            h("div", { class: "pc-desc", textContent: t("cl.onlyNew") }));
-        };
-        draw();
-        return wrap;
-      };
-
       const creditsView = () => h("div", { class: "pc-setcol" },
         group(t("cred.title"), [h("div", { class: "pc-pad pc-credits" }, h("div", { textContent: t("cred.author") }), h("div", { textContent: t("cred.bd") }),
           h("div", { class: "pc-sub", style: "margin-top:6px" }, link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/VoiceRadar`, "ghost sm")))]),
@@ -5145,7 +5241,7 @@ module.exports = class VoiceRadar {
         return wrap;
       };
 
-      return [sheetHead(h("span", { class: "pc-logo" }, icon("radar", 20)), t(HELP[id]), "", `VoiceRadar v${installed}`), { changelog: changelogView, report: reportView, credits: creditsView }[id]()];
+      return [sheetHead(h("span", { class: "pc-logo" }, icon("radar", 20)), t(HELP[id]), "", `VoiceRadar v${installed}`), { report: reportView, credits: creditsView }[id]()];
     };
 
     // ── history: grouped by day, newest first, a page at a time ──
@@ -5563,8 +5659,8 @@ module.exports = class VoiceRadar {
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "beh.skipOwn", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], data: ["data.follows", "data.csv", "erase.stats", "erase.habits", "erase.history"], about: ["upd.title", "upd.auto"] };
-      const pages = ["live", "activity", "settings"];
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], data: ["data.follows", "data.csv", "erase.stats", "erase.habits", "erase.history"], about: ["upd.title", "upd.auto", ...(cfg.updateCheck ? ["upd.now"] : [])] };
+      const pages = ["live", "activity", "settings", "news"];
       const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
       const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id), cfg.users[id] ? null : () => addEntry("user", id));
@@ -5635,6 +5731,118 @@ module.exports = class VoiceRadar {
       return activityHost;
     };
 
+    // ── what is new: every release on one page, its version beside it, and the contents in the right column ──
+    const newsView = () => {
+      ui.newsQ ??= ""; ui.newsT ??= "all";
+      const lang = this.lang() === "fr" ? 2 : 1, page = this.modal.querySelector(".pc-modal-body"), releases = this.releases(), installed = this.localVersion();
+      // read now: what was unread stays marked until the window is opened again on something newer
+      if (this.unreadNews()) { ui.newsFrom = cfg.newsSeen; cfg.newsSeen = installed; this.save(); const n = this.modal.querySelector(".pc-nav-news .pc-nav-n"); if (n && !this.updateAvailable()) n.textContent = ""; }
+      const fresh = (r) => !!ui.newsFrom && newer(r.v, ui.newsFrom), smooth = cfg.motion && !window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+      /** "Today", "3 days ago", then the date. */
+      const date = (d) => {
+        const at = new Date(`${d}T12:00:00`), ago = Math.round((new Date().setHours(12, 0, 0, 0) - at) / 864e5);
+        const text = ago >= 0 && ago < 7 ? new Intl.RelativeTimeFormat(this.lang(), { numeric: "auto" }).format(-ago, "day") : new Intl.DateTimeFormat(this.lang(), { day: "numeric", month: "short", year: "numeric" }).format(at);
+        return text[0].toUpperCase() + text.slice(1);
+      };
+      /** A line of the changelog as [title, details]. The name of a page in front is dropped: the icon and the topic already say it. */
+      const split = (line) => {
+        const [, head, rest] = /^(.{3,90}?)\s?: (.+)$/.exec(line) ?? [];
+        const up = (x) => x[0].toUpperCase() + x.slice(1);
+        if (/^(Radar|Activity|Activité|Live|En direct|Overview|Aperçu)$/.test(head)) return split(up(rest));
+        if (head) return [head, up(rest)];
+        const dot = line.indexOf(". ");
+        return dot > 0 ? [line.slice(0, dot), line.slice(dot + 2)] : [line, ""];
+      };
+      const all = releases.map((r) => ({ ...r, items: r.items.map((x) => { const [title, text] = split(x[lang]); return { title, text, topic: x[3] }; }) }));
+      const chips = h("div", { class: "pc-filters pc-nw-top" }), feed = h("div", { class: "pc-nw-feed" }), index = h("div", { class: "pc-nw-index" });
+      const line = (x) => {
+        const [ic, tab, block] = NEWS_TOPICS[x.topic], el = h("div", { class: "pc-nw-item" }, h("span", { class: "pc-nw-ic", title: t(`cl.t.${x.topic}`) }, icon(ic, 16)),
+          h("div", { class: "pc-nw-say" }, h("div", { class: "pc-nw-title", textContent: x.title }), x.text ? h("div", { class: "pc-nw-text", textContent: x.text }) : null));
+        if (!tab) return el;
+        el.title = t("cl.open", { page: t(`tab.${tab}`) });
+        return opensRow(el, () => { if (tab === "live") ui.filter = x.topic === "squads" ? "squads" : "all"; this.goTab(tab, block); });
+      };
+      let marks = [], jump = null;
+      const mark = (at) => marks.forEach(([, b], k) => { b.classList.toggle("on", k === at); b.tabIndex = k === at ? 0 : -1; if (k === at) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      /** The contents follow the page: the release under the filters is the current one, or the one just chosen when the page cannot scroll that far. */
+      const follow = () => {
+        if (!marks.length) return;
+        const top = page.getBoundingClientRect().top + chips.offsetHeight + 24;
+        let at = 0;
+        marks.forEach(([el], k) => { if (el.getBoundingClientRect().top <= top) at = k; });
+        mark(jump ?? at);
+        const b = marks[jump ?? at][1], box = this.dock?.firstChild; // moved by hand: scrollIntoView would also move the page
+        if (box?.contains(b)) { const r = b.getBoundingClientRect(), v = box.getBoundingClientRect(); if (r.top < v.top + 60 || r.bottom > v.bottom - 20) box.scrollTop += r.top - v.top - v.height / 2; }
+      };
+      const go = (k) => {
+        jump = k;
+        const el = marks[k][0];
+        page.scrollTo({ top: page.scrollTop + el.getBoundingClientRect().top - page.getBoundingClientRect().top - chips.offsetHeight - 4, behavior: smooth ? "smooth" : "auto" });
+        for (const [x] of marks) x.classList.remove("flash");
+        void el.offsetWidth; // the same release chosen twice lights up twice
+        el.classList.add("flash");
+        follow();
+      };
+      const draw = () => {
+        const q = norm(ui.newsQ.trim()), hits = all.map((r) => ({ ...r, items: r.items.filter((x) => !q || norm(`${x.title} ${x.text} v${r.v}`).includes(q)) }));
+        const n = (topic) => hits.reduce((sum, r) => sum + r.items.filter((x) => topic === "all" || x.topic === topic).length, 0);
+        const shown = hits.map((r) => ({ ...r, items: r.items.filter((x) => ui.newsT === "all" || x.topic === ui.newsT) })).filter((r) => r.items.length);
+        chips.replaceChildren(...["all", ...Object.keys(NEWS_TOPICS)].map((k) => h("button", { class: `pc-fchip${ui.newsT === k ? " on" : ""}`, "aria-pressed": String(ui.newsT === k), onclick: () => { ui.newsT = k; keepFocus(chips, draw); page.scrollTop = 0; follow(); } }, t(`cl.t.${k}`), h("b", { textContent: String(n(k)) }))));
+        marks = []; jump = null;
+        let day = "";
+        const contents = [];
+        feed.replaceChildren(...(shown.length ? shown.map((r, k) => {
+          const el = h("section", { class: "pc-nw-rel" },
+            h("div", { class: "pc-nw-side" }, h("h2", { textContent: `v${r.v}` }), r.hi !== r.v ? h("span", { textContent: t("cl.upTo", { v: r.hi }) }) : null, h("span", { textContent: date(r.d) }),
+              fresh(r) ? h("span", { class: "pc-badge soft", textContent: t("cl.new") }) : !newer(r.v, installed) && !newer(installed, r.hi) ? h("span", { class: "pc-badge", textContent: t("cl.installed") }) : null),
+            h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, r.items.map(line))));
+          const b = h("button", { class: "pc-nw-go", title: r.items[0].title, onclick: () => go(k) }, h("b", { textContent: `v${r.v}` }), h("span", { textContent: r.items[0].title }), h("i", { class: fresh(r) ? "new" : "", textContent: r.items.length > 1 ? String(r.items.length) : "" }));
+          if (date(r.d) !== day) { day = date(r.d); contents.push(h("div", { class: "pc-nw-day", textContent: day })); }
+          contents.push(b);
+          marks.push([el, b]);
+          return el;
+        }) : [h("div", { class: "pc-empty", textContent: q ? t("filter.none", { q: ui.newsQ.trim() }) : t("filter.none", { q: t(`cl.t.${ui.newsT}`) }) })]));
+        index.replaceChildren(...contents);
+        follow();
+      };
+      // one Tab stop for the contents, then the arrows
+      index.onkeydown = (ev) => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key], at = marks.findIndex(([, b]) => b === ev.target);
+        if (!step || at < 0 || !marks[at + step]) return;
+        ev.preventDefault(); go(at + step); marks[at + step][1].focus({ preventScroll: true });
+      };
+      const find = filterBox("newsQ", () => { draw(); page.scrollTop = 0; }, "cl.find");
+      const unread = ui.newsFrom ? releases.filter(fresh).reduce((n, r) => n + r.items.length, 0) : 0;
+      /** First thing on the page: is there an update, what it brings, one button. */
+      const card = h("div", { class: "pc-group pc-nw-upd", role: "status" });
+      const drawCard = (busy = "", error = "") => {
+        const remote = this.updateAvailable(), auto = cfg.updateCheck && cfg.autoUpdate, brings = remote ? (this.remoteNews ?? []).map((x) => split(x[lang])[0]) : [], CAP = 4;
+        const work = async (kind) => {
+          drawCard(kind);
+          try { await (kind === "install" ? this.installPluginUpdate() : this.checkPluginUpdate()); if (card.isConnected) drawCard(kind === "install" ? "install" : ""); } // installed: BetterDiscord loads the new version in a moment
+          catch (err) { if (card.isConnected) { drawCard("", t(kind === "install" ? "upd.fail" : "upd.checkFail", { error: err.message })); card.querySelector(".pc-btn")?.focus(); } }
+        };
+        const run = btn(busy ? t("upd.busy") : error ? t("upd.retry") : t(remote ? "upd.install" : "upd.checkNow"), remote ? "" : "ghost sm", () => work(remote ? "install" : "check"));
+        run.disabled = !!busy;
+        card.classList.toggle("has", !!remote);
+        card.replaceChildren(...[
+          h("div", { class: "pc-nw-updh" }, h("span", { class: "pc-nw-ic" }, icon(remote ? "download" : this.checkedAt ? "check" : "info", 16)),
+            h("div", { class: "pc-nw-say" }, h("div", { class: "pc-nw-title", textContent: remote ? t("upd.card", { remote }) : this.checkedAt ? t("upd.ok") : t("upd.mine", { version: installed }) }),
+              h("div", { class: "pc-nw-text", textContent: remote ? t("upd.cardDesc", { local: installed }) : this.checkedAt ? t("upd.checked", { version: installed, time: this.clock(this.checkedAt) }) : t("upd.never") })), run),
+          error ? h("div", { class: "pc-nw-err", role: "alert", textContent: error }) : null,
+          brings.length ? h("div", { class: "pc-nw-new" }, h("b", { textContent: t("upd.brings") }), h("ul", {}, brings.slice(0, CAP).map((x) => h("li", { textContent: x })), brings.length > CAP ? h("li", { textContent: t("upd.more", { n: brings.length - CAP }) }) : null)) : null,
+          h("div", { class: "pc-nw-auto" }, h("span", { textContent: auto ? (remote ? t("upd.autoWait") : t("upd.autoOn")) : t("upd.autoOff") }), btn(t("habits.openSet"), "ghost sm", () => this.goTab("settings", "about", t(cfg.updateCheck ? "upd.now" : "upd.auto"))))].filter(Boolean));
+      };
+      drawCard();
+      const lead = h("div", { class: "pc-desc", textContent: unread ? t("cl.unread", { n: unread }) : t("cl.lead") });
+      if (!dockless()) this.dock.firstChild.replaceChildren(find, sect(t("cl.versions"), releases.length, index));
+      const free = () => { jump = null; }, gone = () => { if (feed.isConnected) follow(); else { page.removeEventListener("scroll", gone); page.removeEventListener("wheel", free); page.removeEventListener("pointerdown", free); } };
+      page.addEventListener("scroll", gone); page.addEventListener("wheel", free, { passive: true }); page.addEventListener("pointerdown", free);
+      draw();
+      setTimeout(follow, 0); // once on the page
+      return h("div", { class: "pc-nw" }, card, lead, dockless() ? find : null, chips, feed);
+    };
+
     // keep live bits (presence rings, "in voice" badges, forecast) fresh while the panel is on screen
     let liveTimer = null;
     const refresh = () => {
@@ -5649,6 +5857,7 @@ module.exports = class VoiceRadar {
     // only the tab on screen is computed
     if (only === "live") { liveFns.push(() => keepFocus(liveHost, renderLive)); renderLive(); root.replaceChildren(liveHost); }
     else if (only === "activity") root.replaceChildren(activityView());
+    else if (only === "news") root.replaceChildren(newsView());
     else root.replaceChildren(settingsView());
     return root;
   }

@@ -29,25 +29,35 @@ In *Settings → Data*, one button each for the **statistics**, the learned **ha
 
 <a id="updates"></a>
 
-The published version number is read at startup and every 6 hours (switch it off in *Settings → About*). Only that number is read: the plugin file itself is downloaded **only when you click** *Update*. When a newer version exists:
+The published version and its list of new features are read at startup and every 6 hours (switch it off in *Settings → About*). When a newer version exists:
 
-- a **red dot** appears on the radar icon,
-- the window shows an **Update to vX** button, and
-- *Settings → About* has the same button.
+- a **red dot** appears on the radar icon, and *Update* beside **What's new** in the navigation,
+- the other pages show an **Update to vX** button at the top, and
+- the **What's new** page opens with a card: the version available, what it brings, and an **Update now** button. The same card checks again on demand and says when the last check was.
 
-One click installs the update.
+One click installs the update. Your settings and everything you follow are kept.
 
-## About: release notes, credits and license
+**Automatic installation** is off at first. Turn it on in *Settings → About → Install updates automatically*: a new version is then installed as soon as it is found and the VoiceRadar window is closed, and a short message tells you. If an installation fails, the card stays there and you can start it yourself.
 
-The **About** block holds the updates, the [guided tour](getting-started.md#the-guided-tour), and three lines that open in the side panel:
+## About: credits and license
 
-![Release notes](../screenshots/voiceradar-about.png)
+The **About** block holds the updates, the [guided tour](getting-started.md#the-guided-tour), and two lines that open in the side panel:
 
-- **Release notes**: the new features of each version. The two arrows step through the versions, and the picker between them jumps to any version. Fixes and improvements are left out, and a version with no new feature is folded into the entry before it (for example *v0.25.0 to v0.28.0*), so no version number is missing. The notes **open by themselves after an update** so you see what changed.
 - **Report a problem**: see below.
 - **Credits and license**: who made it, and the license (GPL-3.0: free to use, modify and share under the same license).
 
 VoiceRadar is free and made by one person. The **Support** button at the bottom of the navigation offers Patreon and PayPal, if you want to help.
+
+## What's new
+
+**What's new**, at the bottom of the navigation, lists every new feature, latest version first.
+
+- **Contents**, in the right column: click a version to go to it; the list follows while you scroll. With the keyboard, use the up and down arrows.
+- **Topics** at the top (Radar, Alerts, Activity, Squads, Window) and the **search** narrow the list; the figures count what is left.
+- Click a line with an arrow to open the page it talks about.
+- After an update, a figure in the navigation counts what you have not read yet, and those versions are marked *New*. The page also opens by itself once, except after an automatic installation.
+
+Fixes and improvements are left out. A version with no new feature is folded into the entry before it (*v0.25.0 to v0.28.0*), so no number is missing. In a narrow window the contents are hidden and the search is above the topics.
 
 ## Report a problem
 
@@ -75,6 +85,6 @@ In *Settings → Data*:
 ## Privacy
 
 - Habits, statistics and history are computed and stored locally in BetterDiscord's data for the plugin.
-- The only network request is the optional update check (the version number), plus the file download when you press *Update*. A [problem report](#report) only opens a page in your browser: you send it yourself.
+- The only network request reads the published plugin file on GitHub, to look for an update (optional) and to install it when you press *Update* or turned the automatic installation on. A [problem report](#report) only opens a page in your browser: you send it yourself.
 
 [← Back to the guide](README.md)

@@ -29,8 +29,9 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- History ................. right column: search, filters, Join while they are there
 |
 +- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Data
-|   +- About .................. updates; Guided tour; Release notes, Report a problem and Credits open in the side panel
+|   +- About .................. updates; Guided tour; Report a problem and Credits open in the side panel
 +- Guided tour ................ the essentials in one minute, on the real screens
++- What's new ................. update available and its button; every new feature by version; contents, topics and search; a line opens the page it is about
 +- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)

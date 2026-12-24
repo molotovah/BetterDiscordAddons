@@ -25,11 +25,11 @@ Each step lights up the real control it talks about, with a short explanation an
 | Look back | The Activity page, and the map that shows when they come |
 | Choose how you are told | Alerts in Discord or Windows, and the *Test* button |
 | Take a break | The pause button, quiet hours and focus |
-| You are ready | How to come back, and the preview on the radar icon |
+| You are ready | How to come back, where to find this tour and what's new, and the preview on the radar icon |
 
 Move with **Next** and **Back** or the arrow keys, leave with **Skip** or `Escape`. The tour changes no setting and follows nobody for you. In a narrow window the radar is not shown, so its step is left out.
 
-To see it again: **Guided tour** at the bottom of the navigation, above *Support*. It is also in *Settings → About*, or type "tour" in the search (`Ctrl+K`).
+To see it again: **Guided tour** at the bottom of the navigation, with *What's new* and *Support*. It is also in *Settings → About*, or type "tour" in the search (`Ctrl+K`).
 
 ## Follow your first channel
 
@@ -47,7 +47,8 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | --- | --- |
 | **Radar** | Who is in voice, who is expected, missed alerts and everything you follow, see [Radar](live.md) |
 | **Activity** | Figures, chart and ranking by period, when they come and the history, see [Activity](activity.md) |
-| **Settings** | Every setting on one page, backup, updates, release notes and problem reports, see [Settings](settings-and-data.md) |
+| **Settings** | Every setting on one page, backup, updates and problem reports, see [Settings](settings-and-data.md) |
+| **What's new** | Every new feature by version, see [What's new](settings-and-data.md#whats-new) |
 
 Tips:
 

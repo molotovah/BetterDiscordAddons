@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.47.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.48.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -40,7 +40,7 @@ you who is expected tonight and draws the rhythm of your week. Everything runs l
 3. Enable **VoiceRadar**, then right-click a voice channel → **VoiceRadar** → **Notify on joins**.
 4. Click the **radar icon** in the title bar: a [guided tour](docs/getting-started.md#the-guided-tour) shows the essentials in one minute.
 
-Updates are one click away: a red dot on the radar icon shows when a newer version is published.
+Updates are one click away: a red dot on the radar icon shows when a newer version is published, and **What's new** says what it brings and installs it. It can also [install by itself](docs/settings-and-data.md#updates) if you turn that on.
 
 ## ✨ Highlights
 
