@@ -29,7 +29,7 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, side panel to open ("u", "c", "s" or "h" followed by the id), optional text typed in the search, optional scroll offset in px of the panel, or of the page when no panel is open]
+// [file name, tab, ui state, side panel to open ("u", "c", "s" or "h" followed by the id), optional text typed in the search, optional scroll offset in px of the panel, or of the page when no panel is open; or a selector to bring under the top of the page]
 const shots = [
   ["voiceradar-live", "live", {}],
   ["voiceradar-following", "live", { filter: "users" }],
@@ -40,7 +40,7 @@ const shots = [
   ["voiceradar-channel", "live", { filter: "channels", shMore: true }, [`c${CH.raid}`]],
   ["voiceradar-habits", "live", { filter: "all", shMore: false }, [`u${U(0)}`], undefined, 430],
   ["voiceradar-activity", "activity", { per: "7", met: "count", hiq: "" }],
-  ["voiceradar-rhythm", "activity", {}, [], undefined, 9999],
+  ["voiceradar-rhythm", "activity", {}, [], undefined, ".pc-rh-box"],
   ["voiceradar-trends", "activity", { per: "30", met: "time" }],
   ["voiceradar-history", "activity", { per: "7", met: "count", hiq: "raid" }],
   ["voiceradar-settings", "settings", {}],
@@ -58,6 +58,7 @@ for (const [name, tab, ui, open = [], typed, scroll] of shots) {
     for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad", h: "help" }[k[0]], k.slice(1));
   }, [tab, ui, open]);
   if (scroll != null) await page.evaluate((y) => {
+    if (typeof y === "string") { const el = document.querySelector(y), page = document.querySelector(".pc-modal-body"); page.scrollTop += el.getBoundingClientRect().top - page.getBoundingClientRect().top - 75; return; }
     const box = document.querySelector(".pc-sheet") ?? [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
     if (box) box.scrollTop = y;
   }, scroll);
