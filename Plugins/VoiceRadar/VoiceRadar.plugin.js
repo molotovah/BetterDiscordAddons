@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.44.1
+ * @version 0.45.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -218,8 +218,10 @@ const I18N = {
     "stats.d.meet": "Where you meet",
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
-    "erase.desc": "Cannot be undone. Everything you follow is kept.",
-    "erase.stats": "Statistics",
+    "erase.desc": "Erasing cannot be undone. Everything you follow is kept.",
+    "erase.stats": "Erase statistics",
+    "erase.habits": "Erase habits",
+    "erase.history": "Erase history",
     "erase.statsDesc": "The All period starts again. The daily record is kept.",
     "erase.habitsDesc": "Forecasts start again from nothing, for everyone.",
     "erase.historyDesc": "Every event of the list.",
@@ -361,8 +363,7 @@ const I18N = {
     "set.cat.smart": "Smart alerts",
     "set.cat.look": "Appearance",
     "set.cat.bar": "Title bar",
-    "set.cat.backup": "Backup",
-    "set.cat.erase": "Erase data",
+    "set.cat.data": "Data",
     "set.cat.about": "About",
     "bd.desc": "VoiceRadar has its own window: follow people and channels, see the activity and tune the settings.",
     "bd.open": "Open VoiceRadar",
@@ -640,7 +641,7 @@ const I18N = {
     "btn.count": "Compteur en direct sur le bouton",
     "btn.countDesc": "Affiche combien de personnes suivies sont en vocal.",
     "btn.peek": "Aperçu au survol",
-    "btn.peekDesc": "Qui est en vocal, avec un bouton Rejoindre, sans ouvrir la fenêtre.",
+    "btn.peekDesc": "Qui est en vocal, avec Rejoindre, sans ouvrir la fenêtre.",
     "peek.next": "Prochain : {name}, vers {hour}",
     "peek.pause": "Pause d'1 h",
     "person.open": "Voir sa fiche",
@@ -736,8 +737,10 @@ const I18N = {
     "stats.d.meet": "Salon commun",
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
-    "erase.desc": "Impossible à annuler. Tout ce que tu suis est gardé.",
-    "erase.stats": "Statistiques",
+    "erase.desc": "Effacer est définitif. Tout ce que tu suis est gardé.",
+    "erase.stats": "Effacer les statistiques",
+    "erase.habits": "Effacer les habitudes",
+    "erase.history": "Effacer l'historique",
     "erase.statsDesc": "La période Tout repart de zéro. Le relevé quotidien est gardé.",
     "erase.habitsDesc": "Les prévisions repartent de zéro, pour tout le monde.",
     "erase.historyDesc": "Tous les évènements de la liste.",
@@ -879,13 +882,12 @@ const I18N = {
     "set.cat.smart": "Alertes intelligentes",
     "set.cat.look": "Apparence",
     "set.cat.bar": "Barre de titre",
-    "set.cat.backup": "Sauvegarde",
-    "set.cat.erase": "Effacer des données",
+    "set.cat.data": "Données",
     "set.cat.about": "À propos",
     "bd.desc": "VoiceRadar a sa propre fenêtre : suivi des personnes et des salons, activité et réglages.",
     "bd.open": "Ouvrir VoiceRadar",
     "bd.openSettings": "Ouvrir les réglages",
-    "quiet.range": "Plage horaire",
+    "quiet.range": "Horaires",
     "quiet.weRange": "Week-end",
     "unit.d": "jours",
     "btn.tipUpdate": "Salons et personnes suivis · mise à jour disponible (v{version})",
@@ -1612,7 +1614,18 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-app .pc-modal-body{padding:8px 14px 24px 24px;scrollbar-gutter:stable}
 .pc-app .pc-root{padding:0}
 .pc-app .pc-modal-body,.pc-sheet,.pc-pal-list{scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
-.pc-settings{max-width:760px}
+.pc-settings{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);max-width:760px;--pc-sheet:color-mix(in srgb,#fff 5%,var(--pc-bg))}
+.theme-light .pc-settings{--pc-sheet:color-mix(in srgb,#fff 60%,var(--pc-bg))}
+/* a section: its title on the page, its card lifted from it; the title stays in view while its section scrolls */
+.pc-setsec{display:flex;flex-direction:column;min-width:0}
+.pc-setsec>.pc-group{flex:1}
+.pc-set-h{position:sticky;top:-8px;z-index:2;display:flex;align-items:center;gap:10px;height:44px;background:var(--pc-bg);color:var(--pc-strong);font-size:16px;font-weight:700}
+.pc-set-h .pc-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--pc-accent);background:color-mix(in srgb,var(--pc-accent) 16%,transparent)}
+.pc-settings .pc-group{background:var(--pc-sheet)}
+.theme-light .pc-settings .pc-seg button.on{background:var(--pc-sheet)}
+.pc-settings .pc-row{scroll-margin-top:52px}
+/* options hang from their setting: indented, no line between them */
+.pc-settings .pc-group .pc-row.sub{padding-left:32px;background:none;border-top-color:transparent}
 /* one height for every control and one for every row, one width per kind of control */
 .pc-settings .pc-row :is(.pc-input,.pc-select,.pc-num){height:32px;box-sizing:border-box}
 .pc-settings .pc-row :is(.pc-select,.pc-input[readonly]){width:168px}
@@ -1621,12 +1634,12 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-settings .pc-group-note{font-size:12px}
 .pc-settings .pc-row.clickable>.pc-ico:last-child{margin-right:-5px} /* the drawing of the arrow, not its box, ends on the edge of the controls */
 .pc-settings .pc-group-b>:empty{display:none}
-.pc-settings.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;max-width:none}
+.pc-settings.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:none}
 .pc-setcol{display:flex;flex-direction:column;gap:14px;min-width:0}
 .pc-row.clickable{cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
 .pc-row.clickable:hover{background:var(--pc-hover)}
 .pc-row.clickable:focus-visible{outline-offset:-2px!important}
-.pc-row.flash,.pc-group.flash{animation:pc-flash 1.6s ease}
+.pc-row.flash,.pc-setsec.flash .pc-group{animation:pc-flash 1.6s ease}
 .pc-sup-menu.left .pc-menu-note{width:230px}
 /* preview under the title bar button */
 .pc-peek{position:fixed;z-index:10000;width:min(340px,calc(100vw - 16px));padding-top:6px;-webkit-app-region:no-drag;animation:pc-in .12s ease}
@@ -1789,6 +1802,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.45.0", d: "2026-12-25", c: [
+    ["i", "Settings: sections stand apart and line up two by two, with a clear title that stays in view while you scroll", "Réglages : les sections se distinguent et s'alignent deux par deux, avec un titre net qui reste visible pendant le défilement"]] },
   { v: "0.44.1", d: "2026-12-25", c: [
     ["f", "Settings: with a wide font, an hour such as 08:00 AM could be cut", "Réglages : avec une police large, une heure comme 08:00 AM pouvait être coupée"]] },
   { v: "0.44.0", d: "2026-12-25", c: [
@@ -1996,6 +2011,8 @@ const ICONS = {
   sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/>',
   heart: '<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor"/><circle cx="11" cy="7.6" r="1" fill="currentColor"/><circle cx="15.6" cy="8.4" r="1" fill="currentColor"/>',
+  save: '<path d="M12 3v11M7.5 10 12 14.5 16.5 10M4 16v3.5h16V16"/>',
   cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
 };
 const icon = (name, size = 16) => h("span", { class: "pc-ico", innerHTML: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ""}</svg>` });
@@ -4545,17 +4562,15 @@ module.exports = class VoiceRadar {
           sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
     ];
 
-    const catBackup = () => [
+    const catData = () => [
       row(t("data.follows"), t("data.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport))),
       importBox, // empty, so not shown, until Import is pressed
-      row(t("data.csv"), t("data.csvDesc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)))];
-
-    const catErase = () => [
+      row(t("data.csv"), t("data.csvDesc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv))),
       note(t("erase.desc")),
       row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => { this.stats = this.emptyStats(); this.saveStats(); })),
-      row(t("act.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
+      row(t("erase.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
       ...formerRows(),
-      row(t("act.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
+      row(t("erase.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
     ];
 
     const catAbout = () => {
@@ -4580,15 +4595,17 @@ module.exports = class VoiceRadar {
       ];
     };
 
-    const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, bar: catBar, look: catLook, backup: catBackup, erase: catErase, about: catAbout };
-    /** How you are told on the left, what is learned and the plugin itself on the right. Fixed columns, so a block never jumps to the other side when a switch shows more rows. */
+    const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, bar: catBar, look: catLook, data: catData, about: catAbout };
+    const CAT_ICONS = { notif: "bell", sound: "volume", calm: "moon", smart: "sparkles", bar: "radar", look: "palette", data: "save", about: "info" };
+    /** Wide enough: a grid of pairs, so two blocks side by side start and end on the same lines. Each pair has about the same number of rows. */
     const settingsView = () => {
-      const cols = window.matchMedia(WIDE).matches ? [["notif", "sound", "calm", "bar"], ["smart", "look", "backup", "erase", "about"]] : [Object.keys(CATS)];
-      return h("div", { class: `pc-settings${cols.length > 1 ? " two" : ""}` }, cols.map((keys) => h("div", { class: "pc-setcol" }, keys.map((k) => {
-        const el = group(t(`set.cat.${k}`), CATS[k]());
+      const two = window.matchMedia(WIDE).matches, order = two ? ["notif", "smart", "sound", "look", "calm", "data", "bar", "about"] : Object.keys(CATS);
+      return h("div", { class: `pc-settings${two ? " two" : ""}` }, order.map((k) => {
+        const el = h("section", { class: "pc-setsec" },
+          h("div", { class: "pc-set-h" }, icon(CAT_ICONS[k], 16), h("span", { textContent: t(`set.cat.${k}`) })), group(null, CATS[k]()));
         el.dataset.cat = k;
         return el;
-      }))));
+      }));
     };
 
     /** [{ d: Date, v }] for the last n days, today last. */
@@ -5279,7 +5296,7 @@ module.exports = class VoiceRadar {
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "beh.skipOwn", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], backup: ["data.follows", "data.csv"], erase: [], about: ["upd.title", "upd.auto"] };
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], data: ["data.follows", "data.csv", "erase.stats", "erase.habits", "erase.history"], about: ["upd.title", "upd.auto"] };
       const pages = ["live", "activity", "settings"];
       const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];

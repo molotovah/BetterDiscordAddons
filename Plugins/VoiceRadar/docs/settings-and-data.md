@@ -1,6 +1,6 @@
 # Settings, backup and updates
 
-Every setting is on one page, in blocks. When the window is wide enough they stand in two columns: how you are told on the left (Notifications, Sounds, Quiet & focus, Title bar), the rest on the right (Smart alerts, Appearance, Backup, Erase data, About). To go straight to a setting, type its name in the search (`Ctrl+K`): the page opens on it and it lights up for a moment.
+Every setting is on one page, in blocks. When the window is wide enough they stand two by two: Notifications and Smart alerts, Sounds and Appearance, Quiet & focus and Data, Title bar and About. The title of a block stays in view while you scroll through it. To go straight to a setting, type its name in the search (`Ctrl+K`): the page opens on it and it lights up for a moment.
 
 ![The Settings page](../screenshots/voiceradar-settings.png)
 
@@ -8,7 +8,7 @@ Alerts have their own pages in this guide: [Notifications](notifications.md) and
 
 ## Appearance
 
-![Appearance, Quiet & focus and the data blocks](../screenshots/voiceradar-settings-general.png)
+![Sounds, Appearance, Quiet & focus and Data](../screenshots/voiceradar-settings-general.png)
 
 - **Language**: follow Discord's language, or force English or French.
 - **Accent colour**: follow your Discord theme, or pick one of six colours.
@@ -23,7 +23,7 @@ Alerts have their own pages in this guide: [Notifications](notifications.md) and
 
 ## Erase data
 
-One button each for the **statistics**, the learned **habits** and the **history**. **No longer followed**, shown when there is someone in it, forgets the habits of one person you stopped following, or of all of them. Each asks for a second click within 5 seconds, and what is erased cannot be recovered. The people, channels and squads you follow are kept, and so is the daily record behind the charts.
+In *Settings → Data*, one button each for the **statistics**, the learned **habits** and the **history**. **No longer followed**, shown when there is someone in it, forgets the habits of one person you stopped following, or of all of them. Each asks for a second click within 5 seconds, and what is erased cannot be recovered. The people, channels and squads you follow are kept, and so is the daily record behind the charts.
 
 ## Updates
 
@@ -67,7 +67,7 @@ What you type yourself is sent as you wrote it, so leave names out. The last 20 
 
 ## Backup and export
 
-In *Settings → Backup*:
+In *Settings → Data*:
 
 - **Export (copy)** copies your followed channels, people and squads, with their options and your private notes, to the clipboard; **Import…** restores them, for example on another PC.
 - **Spreadsheet**: **Statistics** and **History** copy the figures or the history as CSV, ready to paste into a spreadsheet.

@@ -27,7 +27,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- Ranking, records ........ a row shows the panel in the right column
 |   +- History ................. right column: search, filters, Join while they are there
 |
-+- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Backup, Erase data
++- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Data
 |   +- About .................. updates; Release notes, Report a problem and Credits open in the side panel
 +- Support .................... Patreon or PayPal
 

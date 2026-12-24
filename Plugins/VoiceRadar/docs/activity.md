@@ -20,7 +20,7 @@ Two switches at the top apply to the figures, the chart and the ranking:
 - **Most active people**: the first five, then *Show all*. The chip next to a figure is the change since the period before. In a narrow window the two rankings stand one under the other.
 - **Busiest channels**: the same ranking for the voice channels. With **With you**, the two lists are the time spent with each person and the channels where you meet.
 
-The daily record starts with version 0.30.0 and is kept for up to a year. Channels and time with you joined it in version 0.43.0: until they cover the period, the line under the switches gives the day they start from, and their changes show once the period before is covered too. *All* counts from the day the statistics started; to start again from today, use *Settings → Erase data*.
+The daily record starts with version 0.30.0 and is kept for up to a year. Channels and time with you joined it in version 0.43.0: until they cover the period, the line under the switches gives the day they start from, and their changes show once the period before is covered too. *All* counts from the day the statistics started; to start again from today, use *Settings → Data*.
 
 ## The whole record
 
@@ -42,7 +42,7 @@ The latest events that matched your rules, kept even when an alert was muted by 
 - Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
 - Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
 - **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
-- To empty the list, use *Settings → Erase data*.
+- To empty the list, use *Settings → Data*.
 
 ## Habits
 
@@ -59,6 +59,6 @@ Elsewhere:
 
 - Who is expected soon is on the [Radar](live.md) page. **Later than usual** appears there on the line of someone who is normally in voice around now and has not shown up yet.
 - **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time. **Learn habits**, at the same place, turns learning on or off.
-- People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → Erase data → No longer followed* forgets one person or all of them. The *Habits* line above it clears the whole model.
+- People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → Data → No longer followed* forgets one person or all of them. The *Erase habits* line above it clears the whole model.
 
 Next: [Settings, backup and updates](settings-and-data.md).

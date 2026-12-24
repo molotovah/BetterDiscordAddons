@@ -73,8 +73,16 @@ test("Settings: controls, titles and blocks are lined up, everything on or off",
       i.goTab("settings");
       const where = `${width} ${lang} ${density} ${full ? "on" : "off"}`, out = [], box = (e) => e.getBoundingClientRect(), name = (r) => r.querySelector(".pc-row-title").textContent;
       const same = (what, list) => { const values = [...new Set(list.map(([, v]) => Math.round(v * 2) / 2))]; if (values.length > 1) out.push(`${where} ${what}: ${list.map(([n, v]) => `${n} ${Math.round(v)}`).join(", ")}`); };
-      for (const col of all(".pc-setcol")) {
-        const rows = [...col.querySelectorAll(".pc-row")], arrow = (r) => r.lastElementChild.classList.contains("pc-ico");
+      const secs = all(".pc-setsec"), columns = [...new Set(secs.map((x) => Math.round(box(x).left)))].map((x) => secs.filter((e) => Math.round(box(e).left) === x));
+      if (columns.length !== (width >= 1200 ? 2 : 1)) out.push(`${where}: ${columns.length} columns`);
+      if (columns.length === 2) columns[0].forEach((e, n) => { // two blocks side by side: same title line, same top and bottom of the card
+        const pair = [e, columns[1][n]], card = (x) => box(x.querySelector(".pc-group"));
+        same(`pair ${n + 1}, title`, pair.map((x) => [x.dataset.cat, box(x.firstChild).top]));
+        same(`pair ${n + 1}, top`, pair.map((x) => [x.dataset.cat, card(x).top]));
+        same(`pair ${n + 1}, bottom`, pair.map((x) => [x.dataset.cat, card(x).bottom]));
+      });
+      for (const col of columns) {
+        const rows = col.flatMap((x) => [...x.querySelectorAll(".pc-row")]), arrow = (r) => r.lastElementChild.classList.contains("pc-ico");
         same("right edge", rows.filter((r) => !arrow(r)).map((r) => [name(r), box(r.lastElementChild).right]));
         same("title", rows.filter((r) => !r.classList.contains("sub")).map((r) => [name(r), box(r.querySelector(".pc-row-title")).left]));
         same("title of an option", rows.filter((r) => r.classList.contains("sub")).map((r) => [name(r), box(r.querySelector(".pc-row-title")).left]));
@@ -87,14 +95,27 @@ test("Settings: controls, titles and blocks are lined up, everything on or off",
         if (box(r.querySelector(".pc-row-title")).height > 26) out.push(`${where}: title on two lines: ${name(r)}`);
         if (width === 1500 && (r.querySelector(".pc-desc")?.offsetHeight ?? 0) > 20) out.push(`${where}: help on two lines: ${name(r)}`);
       }
-      same("height of a block title", all(".pc-settings .pc-group-h").map((e) => [e.textContent, box(e).height]));
-      same("top of the columns", all(".pc-setcol").map((c) => ["first row", box(c.querySelector(".pc-row")).top]).slice(0, width >= 1200 ? 2 : 0));
-      const heights = all(".pc-setcol").map((c) => box(c).height);
-      if (heights.length > 1 && Math.abs(heights[0] - heights[1]) > 320) out.push(`${where}: columns of ${heights.map(Math.round).join(" and ")}px`);
+      same("height of a block title", all(".pc-settings .pc-set-h").map((e) => [e.textContent, box(e).height]));
       return out;
     }, [width, full, lang, density]));
   }
   assert.deepEqual(found, []);
+  await done(page);
+});
+
+test("Settings: sections stand apart from the page, and their title stays in view", async () => {
+  const page = await voiceRadar({ width: 1500 });
+  for (const theme of ["dark", "light"]) {
+    const seen = await page.evaluate((theme) => {
+      document.documentElement.className = `theme-${theme}`;
+      i.closeModal?.(); i.goTab("settings");
+      const body = one(".pc-modal-body"), colour = (q) => getComputedStyle(one(q)).backgroundColor, heads = all(".pc-set-h");
+      body.scrollTop = 200;
+      const top = body.getBoundingClientRect().top, stuck = heads.slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().top - top));
+      return { lifted: colour(".pc-settings .pc-group") !== colour(".pc-modal"), icons: heads.every((e) => e.querySelector("svg")?.children.length), sections: heads.length, stuck };
+    }, theme);
+    assert.deepEqual(seen, { lifted: true, icons: true, sections: 8, stuck: [0, 0] }, theme);
+  }
   await done(page);
 });
 
@@ -216,7 +237,7 @@ test("erasing asks for a second click", async () => {
   const page = await voiceRadar();
   const left = await page.evaluate(() => {
     i.goTab("settings");
-    const button = [...one('[data-cat="erase"]').querySelectorAll(".pc-btn")].at(-1), out = [i.history.length > 0];
+    const button = [...one('[data-cat="data"]').querySelectorAll(".pc-btn")].at(-1), out = [i.history.length > 0];
     button.click(); out.push(i.history.length > 0); button.click(); out.push(i.history.length > 0);
     return out;
   });
