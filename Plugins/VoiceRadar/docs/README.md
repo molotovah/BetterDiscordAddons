@@ -6,14 +6,14 @@ This guide explains every part of the plugin. All pictures are rendered from the
 | Page | What it covers |
 | --- | --- |
 | [Getting started](getting-started.md) | Install, first follow, the window and the radar icon |
-| [Radar: the list, the radar and the side panel](live.md) | Who is in voice, who is expected, missed alerts, one panel per person |
+| [Radar: the list, the radar and the side panel](live.md) | Who is in voice, who is expected, missed alerts, one panel per person, the preview on the radar icon |
 | [Following people and channels](following.md) | Search by name or ID, per-person and per-channel options |
 | [Where each click leads](navigation.md) | One map of the window: pages, search, keyboard and where each click leads |
 | [Squads](squads.md) | One alert when enough friends are together |
 | [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |
 | [Quiet hours, focus and anti-spam](quiet-and-focus.md) | Keep alerts useful and silent when you need it |
 | [Activity: figures, chart, ranking and history](activity.md) | One page by period, and what the plugin learns about habits |
-| [Settings, about, backup and updates](settings-and-data.md) | Appearance, general settings, release notes and support, export/import, CSV, privacy, updating |
+| [Settings, about, backup and updates](settings-and-data.md) | The Settings page: general options, release notes, problem reports, export/import, CSV, privacy, updating |
 
 ## Quick answers
 

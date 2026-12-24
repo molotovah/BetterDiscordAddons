@@ -19,7 +19,7 @@ Two switches at the top apply to the figures, the chart and the ranking:
 - **Chart**: the last 14 days for *7 days* (the period in full colour, the one before dimmed), the last 30 days, or the whole record by week, then by month once it is longer than 26 weeks. The dashed line is the average, given in the title. The bar still running is hatched, so a short bar does not read as a drop.
 - **Most active people**: the first five, then *Show all*. The chip next to a figure is the change since the period before. *All* also ranks the **busiest channels**.
 
-The daily record starts with version 0.30.0 and is kept for up to a year. *All* counts from the day the statistics started; to start again from today, use *Settings → General → Erase data*.
+The daily record starts with version 0.30.0 and is kept for up to a year. *All* counts from the day the statistics started; to start again from today, use *Settings → Erase data*.
 
 ## The whole record
 
@@ -41,7 +41,7 @@ The latest events that matched your rules, kept even when an alert was muted by 
 - Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
 - Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
 - **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
-- To empty the list, use *Settings → General → Erase data*.
+- To empty the list, use *Settings → Erase data*.
 
 ## Habits
 
@@ -58,6 +58,6 @@ Elsewhere:
 
 - Who is expected soon is on the [Radar](live.md) page. **Later than usual** appears there on the line of someone who is normally in voice around now and has not shown up yet.
 - **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time. **Learn habits**, at the same place, turns learning on or off.
-- People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → General → Erase data → No longer followed* forgets one person or all of them. The *Habits* line above it clears the whole model.
+- People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → Erase data → No longer followed* forgets one person or all of them. The *Habits* line above it clears the whole model.
 
 Next: [Settings, backup and updates](settings-and-data.md).

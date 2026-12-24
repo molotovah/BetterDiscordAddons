@@ -61,4 +61,18 @@ Everything is on one page, from the most to the least used:
 
 `Escape` closes the panel, then the window.
 
+## Preview
+
+<a id="preview"></a>
+
+![Preview under the radar icon](../screenshots/voiceradar-peek.png)
+
+Point at the **radar icon** in the title bar: a small preview opens, without the window.
+
+- The channels where people you follow are, the fullest first, with **Join**. *Full* replaces the button when there is no place left, and *You are here* marks your own channel. Up to four channels, then **Show all**.
+- **Next**: the person expected first, from their habits.
+- **Pause for 1 h**, or **Resume alerts** while they are paused, and **Missed alerts** when there are some.
+
+With the keyboard, focus the icon and press the `Down` arrow; `Escape` closes the preview. Turn it off in *Settings → General → Preview on hover*.
+
 Next: [Following people and channels](following.md).

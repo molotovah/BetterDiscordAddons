@@ -8,7 +8,7 @@ While alerts are held back (pause, quiet hours, focus or Do Not Disturb), the li
 
 ## Anti-spam
 
-At the bottom of *Settings → Notifications*:
+In *Settings → Notifications*:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ At the bottom of *Settings → Notifications*:
 
 ## Quiet hours and focus mode
 
-![Quiet hours and focus mode](../screenshots/voiceradar-settings-quiet.png)
+![Quiet hours and focus mode, on the right](../screenshots/voiceradar-settings.png)
 
 **Quiet hours**: between the two times (a night running past midnight works), events are still **recorded** in the history, but nothing pops up. Turn on *Different hours on weekends* for separate Saturday and Sunday hours. *During quiet hours* chooses between **No notification** and a **Silent toast** (shown without sound).
 
@@ -40,7 +40,7 @@ A [squad](squads.md) can be **Priority** too (in its options): its alerts get th
 
 ## Smart alerts
 
-![Smart alerts](../screenshots/voiceradar-settings-smart.png)
+![Smart alerts, on the right](../screenshots/voiceradar-settings-general.png)
 
 - **Absence alert**: a warning when someone you follow regularly has not been in voice for a number of days (once per absence).
 - **Activity summary**: an optional daily or weekly report. A short notification arrives with a *View summary* button (clicking the Windows notification opens it too), and the report shows the connections and time in voice compared with the previous period, the three most active people, the busiest channels and a chart of the peak hours (and days, for the weekly one). Past summaries stay in the history. *Preview* in the settings opens the report for the period so far.

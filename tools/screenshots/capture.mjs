@@ -29,7 +29,7 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the search, optional scroll offset in px of the panel, or of the page when no panel is open]
+// [file name, tab, ui state, side panel to open ("u", "c", "s" or "h" followed by the id), optional text typed in the search, optional scroll offset in px of the panel, or of the page when no panel is open]
 const shots = [
   ["voiceradar-live", "live", {}],
   ["voiceradar-following", "live", { filter: "users" }],
@@ -43,14 +43,10 @@ const shots = [
   ["voiceradar-rhythm", "activity", {}, [], undefined, 9999],
   ["voiceradar-trends", "activity", { per: "30", met: "time" }],
   ["voiceradar-history", "activity", { per: "7", met: "count", hiq: "raid" }],
-  ["voiceradar-settings-notifications", "settings", { cat: "notif" }],
-  ["voiceradar-settings-sounds", "settings", { cat: "sound" }],
-  ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
-  ["voiceradar-settings-smart", "settings", { cat: "smart" }],
-  ["voiceradar-settings-look", "settings", { cat: "look" }],
-  ["voiceradar-settings-general", "settings", { cat: "general" }],
-  ["voiceradar-report", "about", { about: "report", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }],
-  ["voiceradar-about", "about", { about: "changelog", clv: "0.23.0", clf: "all" }],
+  ["voiceradar-settings", "settings", {}],
+  ["voiceradar-settings-general", "settings", { block: "general" }],
+  ["voiceradar-report", "settings", { block: "about", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }, ["hreport"]],
+  ["voiceradar-about", "settings", { block: "about", clv: "0.23.0" }, ["hchangelog"]],
 ];
 for (const [name, tab, ui, open = [], typed, scroll] of shots) {
   await page.evaluate(([tab, ui, open]) => {
@@ -58,7 +54,8 @@ for (const [name, tab, ui, open = [], typed, scroll] of shots) {
     i.closeModal?.();
     Object.assign(i.state(), ui);
     i.openSettingsModal(tab);
-    for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad" }[k[0]], k.slice(1));
+    if (ui.block) i.goTab(tab, ui.block); // a block of the Settings page brought into view
+    for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad", h: "help" }[k[0]], k.slice(1));
   }, [tab, ui, open]);
   if (scroll != null) await page.evaluate((y) => {
     const box = document.querySelector(".pc-sheet") ?? [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
@@ -114,6 +111,14 @@ await page.locator(".pc-pal-in").pressSequentially("ra");
 await page.waitForTimeout(400);
 await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-palette.png"), animations: "disabled" });
 console.log("wrote voiceradar-palette.png");
+
+// the preview under the title bar button
+await page.evaluate(() => { const i = window.__inst; i.closeModal?.(); i.openPeek(); });
+await page.waitForTimeout(400);
+const peek = await page.evaluate(() => { const r = document.querySelector(".pc-peek").getBoundingClientRect(); return { x: r.x - 16, y: 0, width: r.width + 32, height: r.bottom + 16 }; });
+await page.screenshot({ path: path.join(out, "voiceradar-peek.png"), clip: peek, animations: "disabled" });
+console.log("wrote voiceradar-peek.png");
+await page.evaluate(() => window.__inst.closePeek());
 
 // the weekly activity summary report, built from the invented statistics against an empty starting point
 await page.evaluate(() => {

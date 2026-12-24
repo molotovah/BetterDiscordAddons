@@ -79,7 +79,7 @@
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 | [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.3.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.41.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
+| [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.42.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
@@ -105,7 +105,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button an
 
 ## 💬 Feedback & support
 
-Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscordAddons/issues). In VoiceRadar, *About → Report a problem* fills it in for you, with technical details that never hold a name, an ID or a message. Everything here is free; if an addon saves you time you can support me on [Patreon](https://www.patreon.com/molotovah) or [PayPal](https://paypal.me/molotovah).
+Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscordAddons/issues). In VoiceRadar, *Settings → About → Report a problem* fills it in for you, with technical details that never hold a name, an ID or a message. Everything here is free; if an addon saves you time you can support me on [Patreon](https://www.patreon.com/molotovah) or [PayPal](https://paypal.me/molotovah).
 
 ## 🛠️ For contributors
 

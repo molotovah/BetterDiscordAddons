@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.41.0
+ * @version 0.42.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -54,7 +54,6 @@ const I18N = {
     "rec.streak": "Current best streak",
     "rec.dayN": "{n} joins",
     "rec.streakN": "{n} days in a row",
-    "set.cat.look": "Appearance",
     "look.accent": "Accent colour",
     "look.accentDesc": "The first choice follows your Discord theme.",
     "look.auto": "Theme colour",
@@ -122,6 +121,10 @@ const I18N = {
     "toast.pos": "Toast position",
     "btn.count": "Live counter on the button",
     "btn.countDesc": "Shows how many people you follow are in voice.",
+    "btn.peek": "Preview on hover",
+    "btn.peekDesc": "Who is in voice, with a Join button, without opening the window.",
+    "peek.next": "Next: {name}, around {hour}",
+    "peek.pause": "Pause for 1 h",
     "person.open": "See their card",
     "person.follow": "Follow",
     "person.withYou": "With you",
@@ -215,8 +218,6 @@ const I18N = {
     "stats.d.meet": "Where you meet",
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
-    "sec.data": "Backup",
-    "sec.erase": "Erase data",
     "erase.desc": "What is erased cannot be recovered. The people, channels and squads you follow are kept.",
     "erase.stats": "Statistics",
     "erase.statsDesc": "The All period starts counting again from today. The daily record is kept.",
@@ -269,12 +270,9 @@ const I18N = {
     "act.always": "Below: the whole record, whatever the period.",
     "act.formerN": "{n} people",
     "tab.settings": "Settings",
-    "tab.about": "About",
-    "about.nav.changelog": "Changelog",
-    "about.nav.support": "Support",
     "about.nav.credits": "Credits and license",
-    "about.version": "Version {version}",
     "cl.title": "Release notes",
+    "cl.desc": "The new features of each version.",
     "cl.range": "v{from} to v{to}",
     "cl.latest": "Latest",
     "cl.news": "{n} new features",
@@ -315,7 +313,6 @@ const I18N = {
     "cl.newer": "Newer",
     "cl.installed": "Installed",
     "cl.updated": "VoiceRadar was updated to v{version}. Here is what changed.",
-    "sup.title": "VoiceRadar is free, made by one person",
     "sup.desc": "If it saves you from missing a call, a donation pays for the time spent on updates and new features. Every bit helps and is never expected.",
     "sup.patreon": "Support on Patreon",
     "sup.paypal": "Donate with PayPal",
@@ -358,12 +355,12 @@ const I18N = {
     "set.cat.calm": "Quiet & focus",
     "set.cat.smart": "Smart alerts",
     "set.cat.general": "General",
+    "set.cat.backup": "Backup",
+    "set.cat.erase": "Erase data",
+    "set.cat.about": "About",
     "bd.desc": "VoiceRadar has its own window: follow people and channels, see the activity and tune the settings.",
     "bd.open": "Open VoiceRadar",
     "bd.openSettings": "Open the settings",
-    "sec.alerts": "Alerts",
-    "sec.antispam": "Anti-spam",
-    "sec.focus": "Focus mode",
     "quiet.range": "Hours",
     "quiet.weRange": "Weekend hours",
     "unit.d": "days",
@@ -499,6 +496,7 @@ const I18N = {
     "menu.stOff": "Alerts off",
     "menu.roomOff": "Stop waiting for room",
     "about.nav.report": "Report a problem",
+    "rep.short": "Opens a GitHub issue, already filled in.",
     "rep.desc": "Opens an issue on GitHub, already filled in. Nothing is sent until you press Create there. You need a free GitHub account, and issues are public.",
     "rep.kind": "What is it about?",
     "rep.k.alert": "Missing or wrong alert",
@@ -564,7 +562,6 @@ const I18N = {
     "rec.streak": "Meilleure série en cours",
     "rec.dayN": "{n} connexions",
     "rec.streakN": "{n} jours d'affilée",
-    "set.cat.look": "Apparence",
     "look.accent": "Couleur d'accent",
     "look.accentDesc": "Le premier choix suit ton thème Discord.",
     "look.auto": "Couleur du thème",
@@ -632,6 +629,10 @@ const I18N = {
     "toast.pos": "Position des toasts",
     "btn.count": "Compteur en direct sur le bouton",
     "btn.countDesc": "Affiche combien de personnes suivies sont en vocal.",
+    "btn.peek": "Aperçu au survol",
+    "btn.peekDesc": "Qui est en vocal, avec un bouton Rejoindre, sans ouvrir la fenêtre.",
+    "peek.next": "Prochain : {name}, vers {hour}",
+    "peek.pause": "Pause d'1 h",
     "person.open": "Voir sa fiche",
     "person.follow": "Suivre",
     "person.withYou": "Avec toi",
@@ -725,8 +726,6 @@ const I18N = {
     "stats.d.meet": "Salon commun",
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
-    "sec.data": "Sauvegarde",
-    "sec.erase": "Effacer les données",
     "erase.desc": "Ce qui est effacé ne peut pas être récupéré. Les personnes, salons et groupes suivis sont gardés.",
     "erase.stats": "Statistiques",
     "erase.statsDesc": "La période Tout recommence à compter aujourd'hui. Le relevé quotidien est gardé.",
@@ -779,12 +778,9 @@ const I18N = {
     "act.always": "Ci-dessous : depuis le début, quelle que soit la période.",
     "act.formerN": "{n} personnes",
     "tab.settings": "Réglages",
-    "tab.about": "À propos",
-    "about.nav.changelog": "Journal",
-    "about.nav.support": "Soutien",
     "about.nav.credits": "Crédits et licence",
-    "about.version": "Version {version}",
     "cl.title": "Notes de version",
+    "cl.desc": "Les nouveautés de chaque version.",
     "cl.range": "v{from} à v{to}",
     "cl.latest": "Dernière",
     "cl.news": "{n} nouveautés",
@@ -825,7 +821,6 @@ const I18N = {
     "cl.newer": "Plus récente",
     "cl.installed": "Installée",
     "cl.updated": "VoiceRadar est passé en v{version}. Voici ce qui a changé.",
-    "sup.title": "VoiceRadar est gratuit, fait par une seule personne",
     "sup.desc": "S'il t'évite de rater un appel, un don finance le temps passé sur les mises à jour et les nouveautés. Chaque geste aide et n'est jamais attendu.",
     "sup.patreon": "Soutenir sur Patreon",
     "sup.paypal": "Donner avec PayPal",
@@ -868,12 +863,12 @@ const I18N = {
     "set.cat.calm": "Calme et concentration",
     "set.cat.smart": "Alertes intelligentes",
     "set.cat.general": "Général",
+    "set.cat.backup": "Sauvegarde",
+    "set.cat.erase": "Effacer des données",
+    "set.cat.about": "À propos",
     "bd.desc": "VoiceRadar a sa propre fenêtre : suivi des personnes et des salons, activité et réglages.",
     "bd.open": "Ouvrir VoiceRadar",
     "bd.openSettings": "Ouvrir les réglages",
-    "sec.alerts": "Alertes",
-    "sec.antispam": "Anti-spam",
-    "sec.focus": "Mode concentration",
     "quiet.range": "Plage horaire",
     "quiet.weRange": "Plage du week-end",
     "unit.d": "jours",
@@ -1009,6 +1004,7 @@ const I18N = {
     "menu.stOff": "Alertes coupées",
     "menu.roomOff": "Ne plus attendre une place",
     "about.nav.report": "Signaler un problème",
+    "rep.short": "Ouvre un ticket GitHub déjà rempli.",
     "rep.desc": "Ouvre un ticket sur GitHub, déjà rempli. Rien n'est envoyé tant que tu n'as pas cliqué sur Create là-bas. Il faut un compte GitHub gratuit, et les tickets sont publics.",
     "rep.kind": "De quoi s'agit-il ?",
     "rep.k.alert": "Alerte absente ou fausse",
@@ -1114,6 +1110,7 @@ const DEFAULTS = {
   density: "cosy", // "cosy" | "dense"
   motion: true, // radar sweep and transitions
   showCount: true, // number of followed people in voice on the title bar button
+  btnPeek: true, // pointing at the title bar button shows who is in voice
 };
 
 const CSS = `
@@ -1344,15 +1341,9 @@ const CSS = `
 .pc-btn.ghost:hover{filter:none;background:color-mix(in srgb,var(--pc-text) 19%,transparent)}
 .pc-btn:active{transform:translateY(1px)}
 .pc-btn.danger{background:var(--status-danger,#da373c);color:#fff}
-.pc-about{display:flex;flex-direction:column;gap:14px}
-.pc-about-hero{display:flex;align-items:center;gap:12px;color:var(--pc-accent)}
-.pc-about-name{font-size:20px;font-weight:700;color:var(--pc-strong);line-height:1.2}
-.pc-about .pc-seg{align-self:flex-start;flex:none}
-.pc-about .pc-seg button{white-space:nowrap;flex:none}
-.pc-about .pc-group{margin:0 0 12px}
 .pc-cl{display:flex;flex-direction:column;gap:14px}
-.pc-cl-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:128px minmax(0,1fr) 128px;align-items:center;gap:10px;padding:8px 0;background:var(--pc-bg);border-bottom:1px solid var(--pc-edge)}
-.pc-cl-nav{display:flex;align-items:center;justify-content:center;gap:6px;width:128px;white-space:nowrap}
+.pc-cl-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:10px;padding:8px 0;background:var(--pc-bg);border-bottom:1px solid var(--pc-edge)}
+.pc-cl-nav{display:flex;align-items:center;justify-content:center;width:36px;height:30px;padding:0}
 .pc-cl-nav:disabled{opacity:.4;cursor:default}
 .pc-cl-pick{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .pc-cl-pick .pc-select{font-size:14px;font-weight:600;max-width:100%;text-align:center}
@@ -1366,10 +1357,6 @@ const CSS = `
 .pc-cl-row{display:grid;grid-template-columns:8px minmax(0,1fr);align-items:start;gap:14px;padding:12px 16px;font-size:14px;line-height:1.5}
 .pc-cl-row+.pc-cl-row{border-top:1px solid var(--pc-edge)}
 .pc-cl-bullet{width:8px;height:8px;border-radius:50%;background:#4fb3ff;margin-top:7px}
-.pc-sup-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:34px 24px;background:var(--pc-card2);border-radius:12px;color:#ff6b9a}
-.pc-sup-card h2{margin:0;font-size:22px;color:var(--pc-strong)}
-.pc-sup-card .pc-desc{max-width:460px;font-size:14px;line-height:1.5}
-.pc-sup-btns{justify-content:center;margin-top:6px}
 .pc-rep{display:flex;flex-direction:column;gap:14px}
 .pc-rep .pc-group{margin:0}
 .pc-rep-area{width:100%;box-sizing:border-box;resize:vertical;min-height:38px;line-height:1.4;font-size:13px}
@@ -1381,7 +1368,6 @@ const CSS = `
 .pc-credits{display:flex;flex-direction:column;gap:4px;font-size:13px}
 a.pc-btn{display:inline-block;text-decoration:none;color:var(--pc-on-accent,#fff)}
 a.pc-btn.ghost{color:var(--pc-text)}
-a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border-radius:8px}
 .pc-sup-wrap{position:relative}
 .pc-sup-menu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:190px;display:flex;flex-direction:column;padding:4px;background:var(--pc-float);border:1px solid var(--pc-edge);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
 .pc-sup-menu[hidden]{display:none}
@@ -1589,9 +1575,6 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-nav-i:hover{background:var(--pc-hover);color:var(--pc-text)}
 .pc-nav-i.on{background:color-mix(in srgb,var(--pc-accent) 18%,transparent);color:var(--pc-strong)}
 .pc-nav-i.on .pc-ico{color:var(--pc-accent)}
-.pc-nav-i.sub{min-height:30px;padding-left:38px;font-size:13px}
-.pc-nav-subs{display:flex;flex-direction:column;gap:2px}
-.pc-nav-subs[hidden]{display:none}
 .pc-nav-n{min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:9px;background:#1f8b4c;color:#fff;font-size:11px;line-height:18px;text-align:center}
 .pc-nav-n:empty{display:none}
 .pc-nav-foot .pc-sup-wrap{display:block}
@@ -1603,8 +1586,27 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-app .pc-modal-body{padding:8px 14px 24px 24px;scrollbar-gutter:stable}
 .pc-app .pc-root{padding:0}
 .pc-app .pc-modal-body,.pc-sheet,.pc-pal-list{scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent}
-.pc-settings{display:flex;flex-direction:column;gap:14px;max-width:760px}
-.pc-row.flash{animation:pc-flash 1.6s ease}
+.pc-settings{max-width:760px}
+.pc-settings.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;max-width:none}
+.pc-setcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pc-row.clickable{cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
+.pc-row.clickable:hover{background:var(--pc-hover)}
+.pc-row.clickable:focus-visible{outline-offset:-2px!important}
+.pc-row.flash,.pc-group.flash{animation:pc-flash 1.6s ease}
+.pc-sup-menu.left .pc-menu-note{width:230px}
+/* preview under the title bar button */
+.pc-peek{position:fixed;z-index:10000;width:min(340px,calc(100vw - 16px));padding-top:6px;-webkit-app-region:no-drag;animation:pc-in .12s ease}
+.pc-peek.still{animation:none}
+.pc-peek-box{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--pc-line);border-radius:12px;background:var(--pc-float);color:var(--pc-text);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pc-stackbox>:empty{display:none}
+.pc-peek-row{display:flex;align-items:center;gap:10px}
+.pc-peek-row>:last-child{flex:none;margin-left:0}
+.pc-peek-row>.pc-mini-stack,.pc-peek-ico{width:46px}
+.pc-peek-ico{flex:none;display:flex;padding-left:6px;box-sizing:border-box;color:var(--text-muted,#949ba4)}
+.pc-peek .pc-avatar{width:28px;height:28px;font-size:12px}
+.pc-peek .pc-mini-stack .pc-avatar{outline-color:var(--pc-float)}
+.pc-peek-foot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--pc-edge)}
+.pc-peek :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
 @keyframes pc-flash{0%,60%{background:color-mix(in srgb,var(--pc-accent) 22%,transparent)}}
 /* one-line rows of Following */
 .pc-frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 14px;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
@@ -1728,7 +1730,7 @@ const ISSUE_URL_MAX = 6500; // GitHub refuses addresses over about 8000 characte
 const REPORT_KEYS = {
   alert: ["mode", "skipOwnChannel", "skipDnd", "cooldown", "batchSecs", "toastSecs", "toastPos", "quietOn", "quietWeekend", "quietAction", "focusGame", "focusVoice", "focusAction", "recap", "absenceOn", "digest"],
   sound: ["mode", "sound", "soundSource", "volume", "quietAction", "focusAction"],
-  look: ["toastPos", "density", "motion", "showButton", "showCount"],
+  look: ["toastPos", "density", "motion", "showButton", "showCount", "btnPeek"],
   action: ["mode", "hotkeyOn", "toastSecs"],
   stats: ["habitLearn", "habitUnusual", "absenceOn", "absenceDays", "digest", "digestHour"],
 };
@@ -1752,6 +1754,12 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.42.0", d: "2026-12-24", c: [
+    ["n", "Point at the radar icon of the title bar to see who is in voice and join them, without opening the window", "Survole l'icône radar de la barre de titre pour voir qui est en vocal et rejoindre, sans ouvrir la fenêtre"],
+    ["n", "Every setting is on one page, in two columns when the window is wide enough", "Tous les réglages tiennent sur une page, sur deux colonnes quand la fenêtre est assez large"],
+    ["i", "About is now a block of Settings: release notes, problem report and credits open in the side panel", "À propos devient un bloc des Réglages : journal, signalement et crédits s'ouvrent dans le panneau latéral"],
+    ["i", "Everything that holds alerts back is in Quiet & focus, including your current voice channel", "Tout ce qui retient les alertes est dans Calme et concentration, y compris ton salon vocal actuel"],
+    ["f", "Changing the language no longer sends the page back to the top", "Changer de langue ne renvoie plus en haut de la page"]]},
   { v: "0.41.0", d: "2026-12-24", c: [
     ["n", "Activity: Overview, Trends, Habits and History are now one page. Choose 7 days, 30 days or the whole record, and the figures, the chart and the ranking follow", "Activité : Aperçu, Tendances, Habitudes et Historique ne font plus qu'une page. Choisis 7 jours, 30 jours ou tout : les chiffres, le graphique et le classement suivent"],
     ["n", "The ranking shows who is more or less active than in the period before, next to each name", "Le classement montre qui est plus ou moins actif que sur la période d'avant, à côté de chaque nom"],
@@ -1918,6 +1926,8 @@ const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only us
 ];
 
 const NARROW = "(max-width:1000px)"; // under this width the window has no right column (same value in the style sheet)
+const WIDE = "(min-width:1200px)"; // from this width the settings stand in two columns
+const HELP = { changelog: "cl.title", report: "about.nav.report", credits: "about.nav.credits" }; // pages of the About block, shown in the side panel
 const ICONS = {
   radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/>',
   bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
@@ -2307,16 +2317,13 @@ module.exports = class VoiceRadar {
   }
 
   /** Where the user is in the window, kept while it is closed. */
-  state() { return (this.ui ??= { filter: "all", cat: "notif", about: "changelog", hiq: "" }); }
+  state() { return (this.ui ??= { filter: "all", hiq: "" }); }
 
   /** Open the window on the release notes of the installed version. */
   openChangelog() {
     const ui = this.state();
-    ui.about = "changelog";
     ui.clv = this.localVersion();
-    ui.clf = "all";
-    this.modalTab = "about";
-    if (this.modal) this.refreshModal?.(); else this.openSettingsModal("about");
+    this.openHelp("changelog");
     BdApi.UI.showToast(this.t("cl.updated", { version: ui.clv }), { type: "info" });
   }
 
@@ -2333,11 +2340,18 @@ module.exports = class VoiceRadar {
 
   /** Quick access button in the shared title bar toolbar. */
   renderButton() {
+    this.closePeek();
     this.button?.remove();
     this.button = null;
     releaseToolbar();
     if (!this.cfg.showButton) return;
-    this.button = h("button", { class: "pc-bar-btn", onclick: () => this.openSettingsModal(),
+    const peek = this.cfg.btnPeek ? {
+      "aria-haspopup": "dialog", "aria-expanded": "false",
+      onmouseenter: () => { clearTimeout(this.peekTimer); this.peekTimer = setTimeout(() => this.openPeek(), 160); },
+      onmouseleave: () => this.closePeek(260),
+      onkeydown: (e) => { if (e.key === "ArrowDown") { e.preventDefault(); this.openPeek(); this.peek?.querySelector("button")?.focus(); } },
+    } : {};
+    this.button = h("button", { class: "pc-bar-btn", ...peek, onclick: () => this.openSettingsModal(),
       // right-click: pause for an hour, or resume
       oncontextmenu: (e) => { e.preventDefault(); e.stopPropagation(); this.snooze(this.snoozed() ? 0 : Date.now() + 3600000); } });
     this.button.style.order = "2";
@@ -2349,19 +2363,90 @@ module.exports = class VoiceRadar {
   syncButton() {
     const b = this.button;
     if (!b) return;
+    this.drawPeek();
     const upd = this.updateAvailable(), n = this.cfg.showCount ? this.trackedInVoice().length : 0, paused = this.snoozed();
     const state = `${upd}|${n}|${paused}|${this.lang()}|${this.cfg.snoozeUntil}`;
     if (b.dataset.state === state) return; // called for every voice event
     b.dataset.state = state;
     b.classList.toggle("paused", paused);
-    b.title = `${upd ? this.t("btn.tipUpdate", { version: upd }) : this.t("btn.tip")} · ${paused ? this.t("pause.btnTipOn", { time: this.clock(this.cfg.snoozeUntil) }) : this.t("pause.btnTip")}`;
-    b.setAttribute("aria-label", b.title);
+    const tip = `${upd ? this.t("btn.tipUpdate", { version: upd }) : this.t("btn.tip")} · ${paused ? this.t("pause.btnTipOn", { time: this.clock(this.cfg.snoozeUntil) }) : this.t("pause.btnTip")}`;
+    b.title = this.cfg.btnPeek ? "" : tip; // the preview says it already
+    b.setAttribute("aria-label", tip);
     b.innerHTML = RADAR_ICON;
     if (n) b.append(h("span", { class: "pc-bar-n", textContent: n > 9 ? "9+" : String(n) }));
     if (upd) b.append(h("span", { class: "pc-bar-dot" }));
   }
 
-  /** The VoiceRadar window: Following, Activity and Settings, without going through Settings → Plugins. */
+  /** Preview under the title bar button: who is in voice, with a Join button, without opening the window. */
+  openPeek() {
+    if (this.peek || this.modal || !this.button?.isConnected) return;
+    this.syncAccentInk();
+    const r = this.button.getBoundingClientRect();
+    this.peek = h("div", { class: `pc-peek${this.cfg.motion ? "" : " still"}`, role: "dialog", "aria-label": "VoiceRadar",
+      onmouseenter: () => clearTimeout(this.peekTimer), onmouseleave: () => this.closePeek(260),
+      onfocusout: (e) => { if (e.relatedTarget && !this.peek?.contains(e.relatedTarget)) this.closePeek(260); },
+      onkeydown: (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); this.closePeek(); this.button?.focus(); } } }, h("div", { class: "pc-peek-box" }));
+    this.peek.style.top = `${r.bottom}px`;
+    this.peek.style.right = `${Math.max(8, innerWidth - r.right)}px`;
+    this.drawPeek();
+    document.body.append(this.peek);
+    this.button.setAttribute("aria-expanded", "true");
+  }
+
+  /** `delay`: time left to move the pointer from the button to the preview. */
+  closePeek(delay = 0) {
+    clearTimeout(this.peekTimer);
+    if (delay) { this.peekTimer = setTimeout(() => this.closePeek(), delay); return; }
+    if (!this.peek) return;
+    const p = this.peek;
+    this.peek = null;
+    p.remove();
+    this.button?.setAttribute("aria-expanded", "false");
+  }
+
+  drawPeek() {
+    if (!this.peek) return;
+    const box = this.peek.firstChild, t = this.t.bind(this), CAP = 4;
+    const why = this.muteReason(), chans = this.busyChannels(), soon = this.upcoming(12), upd = this.updateAvailable(), missed = this.missed.list.length;
+    const mine = this.current.get(this.UserStore?.getCurrentUser()?.id);
+    const status = why ? t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : t("st.live", { n: this.trackedInVoice().length, m: this.upcoming(2).length });
+    const rows = chans.slice(0, CAP).map(([cid, uids]) => {
+      const n = Math.max(this.voiceCount(cid), uids.length), max = this.ChannelStore?.getChannel(cid)?.userLimit ?? 0;
+      return { cid, uids, where: this.channelWhere(cid), full: max > 0 && n >= max, meta: [uids.length ? this.formatNames(uids) : "", max ? `${n}/${max}` : n === 1 ? t("live.countOne") : t("live.count", { n })].filter(Boolean).join(" · ") };
+    });
+    const key = JSON.stringify([status, rows, chans.length, soon[0], upd, missed, mine, this.trackedIds.size, this.snoozed(), this.lang()]);
+    if (box.dataset.key === key) return; // called for every voice event: nothing is rebuilt under the pointer without a reason
+    box.dataset.key = key;
+    const all = () => [...box.querySelectorAll("button")], at = all().indexOf(document.activeElement);
+    const btn = (label, cls, run, tip = "") => h("button", { class: `pc-btn sm ${cls}`, textContent: label, title: tip, onclick: run });
+    const go = (...to) => () => { this.closePeek(); this.goTab(...to); };
+    box.replaceChildren(...[
+      h("div", { class: `pc-head-status${why ? " held" : ""}`, textContent: status, title: status }),
+      ...rows.map(({ cid, uids, where, meta, full }) => h("div", { class: "pc-peek-row" },
+        uids.length ? h("div", { class: "pc-mini-stack" }, uids.slice(0, 2).map((u) => this.avatarOf(u))) : h("span", { class: "pc-peek-ico" }, icon("volume", 16)),
+        h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: where, title: where }), h("div", { class: "pc-opt-sub", textContent: meta, title: meta })),
+        cid === mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") })
+          : full ? h("span", { class: "pc-badge warn", textContent: t("room.full") })
+          : btn(t("toast.join"), "", () => { this.closePeek(); this.joinChannel(cid, true); }))),
+      chans.length > CAP ? btn(t("list.showAll", { n: chans.length }), "ghost", go("live")) : null,
+      chans.length ? null : h("div", { class: "pc-desc", textContent: t("live.none") }),
+      soon.length ? h("div", { class: "pc-opt-sub", textContent: t("peek.next", { name: this.userName(soon[0].uid), hour: `${String(soon[0].hour).padStart(2, "0")}:00` }) }) : null,
+      h("div", { class: "pc-peek-foot" },
+        this.snoozed() ? btn(t("pause.resume"), "ghost", () => this.snooze(0)) : btn(t("peek.pause"), "ghost", () => this.snooze(Date.now() + 3600000)),
+        missed ? btn(`${t("missed.title")} (${missed})`, "ghost", go("live")) : null,
+        this.trackedIds.size || Object.keys(this.cfg.channels).length ? null : btn(t("live.start"), "", () => { this.closePeek(); this.openSettingsModal("live"); this.openPalette(); }),
+        upd ? btn(t("upd.pill", { version: upd }), "ghost", go("settings", "about")) : null),
+    ].filter(Boolean));
+    if (at >= 0) (all()[at] ?? all()[0])?.focus();
+  }
+
+  avatarOf(uid) {
+    let url = null;
+    try { url = this.UserStore.getUser(uid)?.getAvatarURL?.(undefined, 64, false); } catch {}
+    return url ? h("img", { class: "pc-avatar", src: url, alt: "" }) : h("div", { class: "pc-avatar pc-initial", textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
+  }
+
+  /** The VoiceRadar window: Radar, Activity and Settings, without going through Settings → Plugins. */
   // text on the accent colour: black or white, whichever reads better (a light accent such as Eclipse's makes white text hard to read)
   syncAccentInk() {
     const own = /^#[0-9a-f]{6}$/i.test(this.cfg.accent) ? this.cfg.accent : "";
@@ -2377,13 +2462,14 @@ module.exports = class VoiceRadar {
   openSettingsModal(tab = this.modalTab ?? "live") {
     if (this.modal) return;
     this.syncAccentInk(); // the accent may have changed since start (theme, server colour)
-    const close = () => { document.removeEventListener("keydown", onKey, true); narrow.removeEventListener("change", onNarrow); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = this.dock = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
+    const close = () => { document.removeEventListener("keydown", onKey, true); for (const q of widths) q.removeEventListener("change", onWidth); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = this.dock = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
     this.closeModal = close;
-    // crossing the width where the right column disappears: its content moves into the page, or back
-    const narrow = window.matchMedia(NARROW), onNarrow = () => show(this.modalTab);
-    narrow.addEventListener("change", onNarrow);
+    this.closePeek();
+    // crossing a width where the layout changes (right column, two columns of settings): the page is laid out again
+    const widths = [NARROW, WIDE].map((q) => window.matchMedia(q)), onWidth = () => show(this.modalTab);
+    for (const q of widths) q.addEventListener("change", onWidth);
     // every page is one click away: no tabs inside tabs
-    const pages = [["live", null, "radar"], ["activity", null, "chart"], ["settings", null, "settings"], ["about", null, "info"]];
+    const pages = [["live", "radar"], ["activity", "chart"], ["settings", "settings"]];
     const onKey = (e) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "");
       if (e.key === "Escape") { // closes the top layer only: menu, then person card, then window
@@ -2393,7 +2479,7 @@ module.exports = class VoiceRadar {
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !this.digestModal) { e.preventDefault(); e.stopImmediatePropagation(); this.openPalette(); } // before Discord's own quick switcher
       else if (typing || this.palette || e.ctrlKey || e.altKey || e.metaKey) return;
       else if (e.key === "/") { e.preventDefault(); this.openPalette(); }
-      else if (/^[1-4]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(...pages[e.key - 1]); }
+      else if (/^[1-3]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(pages[e.key - 1][0]); }
     };
     // small menu under or above a button: one open at a time, closed by a click elsewhere or Escape
     let openMenu = null;
@@ -2418,37 +2504,30 @@ module.exports = class VoiceRadar {
     const nav = h("nav", { class: "pc-nav" });
     const pageTitle = h("h1", { class: "pc-page-title" });
     const syncNav = () => {
-      const st = this.state();
       for (const b of nav.querySelectorAll("button[data-tab]")) {
-        const { tab, sub } = b.dataset, on = tab === this.modalTab && (!sub || sub === st.cat) && !(tab === "settings" && !sub);
+        const on = b.dataset.tab === this.modalTab;
         b.classList.toggle("on", on);
         if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       }
-      const setOpen = this.modalTab === "settings";
-      nav.querySelector(".pc-nav-subs").hidden = !setOpen;
-      nav.querySelector('[data-tab="settings"]:not([data-sub])').setAttribute("aria-expanded", String(setOpen));
-      pageTitle.textContent = setOpen ? this.t(`set.cat.${st.cat}`) : this.t(`tab.${this.modalTab}`);
+      pageTitle.textContent = this.t(`tab.${this.modalTab}`);
     };
-    const show = (id, sub) => {
-      const st = this.state();
-      if (sub) st.cat = sub;
+    const show = (id) => {
       this.modalTab = id;
       this.closeSheet();
       this.closePalette();
-      this.dock.hidden = id !== "live" && id !== "activity";
+      this.dock.hidden = id === "settings";
       this.dock.firstChild.scrollTop = 0;
       body.replaceChildren(this.buildPanel({ only: id }));
+      body.dataset.page = id;
       body.scrollTop = 0;
       syncNav();
     };
     const drawNav = () => {
-      const item = (tab, sub, ic, label, cls = "") => { const b = h("button", { class: `pc-nav-i ${cls}`, title: label, onclick: () => show(tab, sub) }, ic ? icon(ic, 18) : null, h("span", { textContent: label })); b.dataset.tab = tab; if (sub) b.dataset.sub = sub; return b; };
-      const live = item(...pages[0], this.t("tab.live"));
-      live.append(h("b", { class: "pc-nav-n" }));
-      nav.replaceChildren(live,
-        item(...pages[1], this.t("tab.activity")), item(...pages[2], this.t("tab.settings")),
-        h("div", { class: "pc-nav-subs", hidden: true }, ["notif", "sound", "calm", "smart", "look", "general"].map((c) => item("settings", c, null, this.t(`set.cat.${c}`), "sub"))),
-        item(...pages[3], this.t("tab.about")));
+      nav.replaceChildren(...pages.map(([tab, ic]) => {
+        const label = this.t(`tab.${tab}`), b = h("button", { class: "pc-nav-i", title: label, onclick: () => show(tab) }, icon(ic, 18), h("span", { textContent: label }), tab === "live" ? h("b", { class: "pc-nav-n" }) : null);
+        b.dataset.tab = tab;
+        return b;
+      }));
     };
     // one click installs the update: BetterDiscord reloads the plugin once the file is written
     const pill = h("button", { class: "pc-pill", onclick: async () => {
@@ -2485,7 +2564,7 @@ module.exports = class VoiceRadar {
     this.refreshModal = () => {
       // the Support button opens a small menu: Patreon or PayPal
       const item = (key, href) => h("a", { class: "pc-sup-item", role: "menuitem", href, target: "_blank", rel: "noreferrer noopener", textContent: this.t(key) });
-      supBar.replaceChildren(dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL)], "left"));
+      supBar.replaceChildren(dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL), h("div", { class: "pc-menu-note", textContent: this.t("sup.desc") })], "left"));
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
@@ -2497,7 +2576,9 @@ module.exports = class VoiceRadar {
       drawNav();
       this.syncLook();
       this.refreshHeader();
+      const y = body.dataset.page === this.modalTab ? body.scrollTop : 0;
       show(this.modalTab);
+      body.scrollTop = y; // the same page drawn again (language) stays where it was
     };
     // beside the Radar list: the radar itself, covered by the panel of whoever is selected
     this.dock = h("div", { class: "pc-dock", hidden: true }, h("div", { class: "pc-around" }));
@@ -2565,10 +2646,11 @@ module.exports = class VoiceRadar {
   drawSheet(idle = false) {
     const card = this.sheet?.firstChild;
     if (!card) return;
+    if (idle && this.sheet.entry.kind === "help") return; // nothing live in there
     if (idle && card.contains(document.activeElement) && document.activeElement.matches("input:not([type=checkbox]),textarea,select")) return;
     const top = card.scrollTop, all = () => [...card.querySelectorAll("button,input,select,textarea")], at = all().indexOf(document.activeElement);
     const { kind, id } = this.sheet.entry;
-    card.setAttribute("aria-label", kind === "user" ? this.userName(id) : kind === "channel" ? this.channelLabel(id).title : this.cfg.squads[id]?.name ?? "");
+    card.setAttribute("aria-label", kind === "help" ? this.t(HELP[id]) : kind === "user" ? this.userName(id) : kind === "channel" ? this.channelLabel(id).title : this.cfg.squads[id]?.name ?? "");
     card.replaceChildren(...this.entryView(kind, id).filter(Boolean));
     card.scrollTop = top;
     if (at >= 0) all()[at]?.focus({ preventScroll: true });
@@ -2633,6 +2715,7 @@ module.exports = class VoiceRadar {
     this.modal = null;
     this.digestModal?.remove();
     this.digestModal = null;
+    this.closePeek();
     this.button?.remove();
     this.button = null;
     releaseToolbar();
@@ -2932,6 +3015,7 @@ module.exports = class VoiceRadar {
     BdApi.UI.showToast(until ? this.t("pause.on", { time: this.clock(until) }) : this.t("pause.off"), { type: "info" });
     if (!until) this.checkRecap();
     this.liveRefresh?.();
+    this.syncButton();
   }
 
   /** "21:05" in the user's language. */
@@ -2959,11 +3043,22 @@ module.exports = class VoiceRadar {
       action: { label: this.t("missed.view"), run: () => this.goTab("live") } });
   }
 
-  /** Open the window on a tab, or switch to it when the window is already open. */
-  goTab(tab, sub) {
-    if (sub) this.state()[{ settings: "cat", about: "about" }[tab]] = sub;
+  /** Open the window on a page, or switch to it. For Settings: `cat` is the block to bring into view, `label` the title of one row in it. */
+  goTab(tab, cat, label) {
     this.modalTab = tab;
     if (this.modal) this.refreshModal?.(); else this.openSettingsModal(tab);
+    this.modal.querySelector(".pc-modal-body").scrollTop = 0;
+    const block = cat && this.modal.querySelector(`.pc-settings [data-cat="${cat}"]`);
+    if (!block) return;
+    const line = label && [...block.querySelectorAll(".pc-row")].find((e) => e.querySelector(".pc-row-title")?.textContent === label);
+    (line || block).scrollIntoView({ block: line ? "center" : "start" });
+    (line || block).classList.add("flash");
+  }
+
+  /** Release notes, problem report or credits: in the side panel, over the Settings page they belong to. */
+  openHelp(id) {
+    if (!this.modal || this.modalTab !== "settings") this.goTab("settings", "about");
+    this.openEntry("help", id);
   }
 
   // ───────────────────────── who is around ─────────────────────────
@@ -2972,6 +3067,16 @@ module.exports = class VoiceRadar {
   trackedInVoice() {
     this.isTracked(""); // builds the set after a config change
     return [...this.trackedIds].filter((uid) => this.current?.has(uid));
+  }
+
+  voiceCount(cid) { return Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}).length; }
+
+  /** Channels holding followed people, then followed channels that are not empty, as [channel, followed people in it]; the fullest first. */
+  busyChannels() {
+    const by = new Map();
+    for (const uid of this.trackedInVoice()) { const c = this.current.get(uid); (by.get(c) ?? by.set(c, []).get(c)).push(uid); }
+    for (const cid of Object.keys(this.cfg.channels)) if (!by.has(cid) && this.voiceCount(cid) > 0) by.set(cid, []);
+    return [...by].sort((a, b) => b[1].length - a[1].length || this.voiceCount(b[0]) - this.voiceCount(a[0]));
   }
 
   /** People not in voice who usually arrive within `hours`: one entry each, at their first likely hour (`k` hours from now). */
@@ -3529,11 +3634,7 @@ module.exports = class VoiceRadar {
     this.syncAccentInk();
     // every alert has the same four parts: a 44px lead, what happened, who, where; then its buttons on one row
     const t = this.t.bind(this);
-    const avatarOf = (uid) => {
-      let url = null;
-      try { url = this.UserStore.getUser(uid)?.getAvatarURL?.(undefined, 64, false); } catch {}
-      return url ? h("img", { class: "pc-avatar", src: url, alt: "" }) : h("div", { class: "pc-avatar pc-initial", textContent: (this.userName(uid) || "?").slice(0, 1).toUpperCase() });
-    };
+    const avatarOf = (uid) => this.avatarOf(uid);
     const people = extra.avatars?.length ? extra.avatars : firstUid ? [firstUid] : [];
     const lead = !people.length ? h("div", { class: "pc-toast-lead" }, icon(extra.icon ?? "bell", 20))
       : people.length === 1 ? h("div", { class: "pc-toast-lead" }, avatarOf(people[0]))
@@ -3958,7 +4059,7 @@ module.exports = class VoiceRadar {
       h("div", { class: "pc-sub" }, open(t("bd.open"), "", "live"), open(t("bd.openSettings"), "ghost", "settings"))));
   }
 
-  /** One view of the VoiceRadar window: "live", "activity", "settings" or "about". */
+  /** One page of the VoiceRadar window: "live", "activity" or "settings". */
   buildPanel({ only = "live" } = {}) {
     if (window.VoiceRadarLive === this) BdApi.DOM.addStyle("VoiceRadar", CSS);
     const cfg = this.cfg;
@@ -4294,14 +4395,14 @@ module.exports = class VoiceRadar {
     }));
     const sndName = (id) => (id ? t(`snd.${id}`) : "");
 
-    // ── settings: five categories, rail on the left, sub-options shown only when their switch is on ──
+    // ── settings: one page of blocks, sub-options shown only when their switch is on ──
     const group = (title, rows, right) => h("section", { class: "pc-group" },
       title || right ? h("div", { class: "pc-group-h" }, h("span", { textContent: title ?? "" }), right ?? null) : null,
       h("div", { class: "pc-group-b" }, rows));
     const note = (text) => h("div", { class: "pc-group-note", textContent: text });
     const sub = (el) => { el.classList.add("sub"); return el; };
     const unitInput = (value, min, max, unit, onChange) => h("div", { class: "pc-num" }, plain(value, min, max, onChange), h("span", { class: "pc-desc", textContent: unit }));
-    const resetView = () => { if (only === "settings") root.replaceChildren(settingsView()); };
+    const resetView = () => { if (only === "settings") keepFocus(root, () => root.replaceChildren(settingsView())); };
     const toggleKey = (key, extra) => (v) => { cfg[key] = v; this.save(); extra?.(v); resetView(); };
 
     const catNotif = () => {
@@ -4314,17 +4415,12 @@ module.exports = class VoiceRadar {
           if (c) { cfg.hotkey = c; this.save(); hotkeyInput.value = c; }
         } });
       return [
-        group(t("sec.alerts"), [
-          row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, toggleKey("mode"))),
-          ...(cfg.mode !== "windows" ? [row(t("toast.pos"), null, select(labelled(TOAST_POS, "toast.pos"), cfg.toastPos, set("toastPos"))),
-            row(t("beh.toastSecs"), t("beh.toastSecsDesc"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")))] : []),
-          row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
-          row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
-        ], btn(t("notif.test"), "ghost sm", () => this.testNotification())),
-        group(t("sec.antispam"), [
-          row(t("beh.cooldown"), t("beh.cooldownDesc"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown"))),
-          row(t("beh.batch"), t("beh.batchDesc"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs"))),
-        ]),
+        row(t("notif.type"), t("notif.typeDesc"), seg(labelled(MODE_IDS, "mode"), cfg.mode, toggleKey("mode"))),
+        ...(cfg.mode !== "windows" ? [row(t("toast.pos"), null, select(labelled(TOAST_POS, "toast.pos"), cfg.toastPos, set("toastPos"))),
+          row(t("beh.toastSecs"), t("beh.toastSecsDesc"), unitInput(cfg.toastSecs, 0, 120, t("unit.s"), set("toastSecs")))] : []),
+        row(t("hotkey.on"), t("hotkey.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, hotkeyInput, sw(cfg.hotkeyOn, set("hotkeyOn")))),
+        row(t("beh.cooldown"), t("beh.cooldownDesc"), unitInput(cfg.cooldown, 0, 3600, t("unit.s"), set("cooldown"))),
+        row(t("beh.batch"), t("beh.batchDesc"), unitInput(cfg.batchSecs, 0, 60, t("unit.s"), set("batchSecs"))),
       ];
     };
 
@@ -4338,7 +4434,7 @@ module.exports = class VoiceRadar {
           onchange: (e) => { cfg.volume = Number(e.target.value) / 100; this.save(); } });
         return h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, input, label);
       })();
-      return [group(null, [
+      return [
         row(t("sound.enable"), null, sw(cfg.sound, toggleKey("sound"))),
         ...(cfg.sound ? [
           sub(row(t("sound.source"), t("sound.sourceDesc"), select({ discord: t("source.discord"), builtin: t("source.builtin") }, cfg.soundSource, set("soundSource")))),
@@ -4346,36 +4442,32 @@ module.exports = class VoiceRadar {
           sub(row(t("sound.leave"), null, pick("soundLeave", "leave"))),
           sub(row(t("sound.volume"), null, slider)),
         ] : []),
-      ])];
+      ];
     };
 
     const catCalm = () => {
       const range = (ka, kb) => h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(cfg[ka], set(ka)), h("span", { class: "pc-desc", textContent: "→" }), time(cfg[kb], set(kb)));
       return [
-        group(null, [
-          row(t("sec.quiet"), t("quiet.desc"), sw(cfg.quietOn, toggleKey("quietOn"))),
-          ...(cfg.quietOn ? [sub(row(t("quiet.range"), null, range("quietStart", "quietEnd"))),
+        row(t("sec.quiet"), t("quiet.desc"), sw(cfg.quietOn, toggleKey("quietOn"))),
+        ...(cfg.quietOn ? [sub(row(t("quiet.range"), null, range("quietStart", "quietEnd"))),
           sub(row(t("quiet.weekend"), null, sw(cfg.quietWeekend, toggleKey("quietWeekend")))),
           ...(cfg.quietWeekend ? [sub(row(t("quiet.weRange"), null, range("quietWeStart", "quietWeEnd")))] : []),
           sub(row(t("quiet.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.quietAction, set("quietAction")))),
-          ] : []),
-        ]),
-        group(t("sec.focus"), [
-          note(t("focus.desc")),
-          row(t("focus.game"), null, sw(cfg.focusGame, toggleKey("focusGame"))),
-          row(t("focus.voice"), null, sw(cfg.focusVoice, toggleKey("focusVoice"))),
-          ...(cfg.focusGame || cfg.focusVoice ? [sub(row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))))] : []),
-          row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
-        ]),
-        group(null, [row(t("recap.on"), t("recap.desc"), sw(cfg.recap, set("recap")))]),
+        ] : []),
+        row(t("focus.game"), null, sw(cfg.focusGame, toggleKey("focusGame"))),
+        row(t("focus.voice"), null, sw(cfg.focusVoice, toggleKey("focusVoice"))),
+        ...(cfg.focusGame || cfg.focusVoice ? [sub(row(t("focus.action"), null, seg(labelled(QUIET_ACTIONS, "quiet"), cfg.focusAction, set("focusAction"))))] : []),
+        row(t("beh.skipDnd"), null, sw(cfg.skipDnd, set("skipDnd"))),
+        row(t("beh.skipOwn"), t("beh.skipOwnDesc"), sw(cfg.skipOwnChannel, set("skipOwnChannel"))),
+        row(t("recap.on"), t("recap.desc"), sw(cfg.recap, set("recap"))),
+        note(t("focus.desc")),
       ];
     };
 
     const catSmart = () => {
-      return [group(null, [
+      return [
         row(t("habits.learn"), t("habits.desc"), sw(cfg.habitLearn, toggleKey("habitLearn"))),
-        ...(cfg.habitLearn ? [sub(row(t("habits.unusual"), t("habits.unusualDesc"), sw(cfg.habitUnusual, set("habitUnusual"))))] : [])]),
-      group(null, [
+        ...(cfg.habitLearn ? [sub(row(t("habits.unusual"), t("habits.unusualDesc"), sw(cfg.habitUnusual, set("habitUnusual"))))] : []),
         row(t("absence.on"), t("absence.desc"), sw(cfg.absenceOn, toggleKey("absenceOn"))),
         ...(cfg.absenceOn ? [sub(row(t("absence.days"), null, unitInput(cfg.absenceDays, 1, 90, t("unit.d"), set("absenceDays"))))] : []),
         row(t("digest.label"), t("digest.desc"), seg({ off: t("digest.off"), daily: t("digest.daily"), weekly: t("digest.weekly") }, cfg.digest, (v) => {
@@ -4384,7 +4476,7 @@ module.exports = class VoiceRadar {
           resetView();
         })),
         ...(cfg.digest !== "off" ? [sub(row(t("digest.hour"), null, unitInput(cfg.digestHour, 0, 23, "h", set("digestHour")))), sub(row(t("digest.preview"), null, btn(t("digest.view"), "ghost sm", () => this.previewDigest())))] : []),
-      ])];
+      ];
     };
 
     /** People no longer followed: their habits come back if you follow them again. Forget one person, or everyone. */
@@ -4398,6 +4490,31 @@ module.exports = class VoiceRadar {
     };
 
     const catGeneral = () => {
+      const look = (key) => (v) => { cfg[key] = v; this.save(); this.syncLook(); resetView(); };
+      return [
+        row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); this.refreshModal?.(); })),
+        row(t("look.accent"), t("look.accentDesc"), swatches(cfg.accent, look("accent"), t("look.auto"))),
+        row(t("look.density"), null, seg({ cosy: t("look.cosy"), dense: t("look.dense") }, cfg.density, look("density"))),
+        row(t("look.motion"), t("look.motionDesc"), sw(cfg.motion, look("motion"))),
+        row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); resetView(); })),
+        ...(cfg.showButton ? [sub(row(t("btn.peek"), t("btn.peekDesc"), sw(cfg.btnPeek, (v) => { cfg.btnPeek = v; this.save(); this.renderButton(); }))),
+          sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
+      ];
+    };
+
+    const catBackup = () => [note(t("data.desc")), h("div", { class: "pc-pad pc-stackbox" },
+      h("div", { class: "pc-sub" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)),
+      importBox)];
+
+    const catErase = () => [
+      note(t("erase.desc")),
+      row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => { this.stats = this.emptyStats(); this.saveStats(); })),
+      row(t("act.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
+      ...formerRows(),
+      row(t("act.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
+    ];
+
+    const catAbout = () => {
       const local = this.localVersion(), remote = this.remoteVersion;
       const hasUpdate = !!remote && newer(remote, local);
       const updBtn = (label, cls, work, failKey) => {
@@ -4409,44 +4526,26 @@ module.exports = class VoiceRadar {
         } });
         return b;
       };
+      const page = (id, desc) => opensRow(row(t(HELP[id]), desc, null), () => this.openHelp(id));
       return [
-        group(null, [
-          row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); this.refreshModal?.(); })),
-          row(t("btn.title"), t("btn.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); resetView(); })),
-          ...(cfg.showButton ? [sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
-          row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck"))),
-          row(t("upd.title"),
-            hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
-            h("div", { class: "pc-sub", style: "flex-wrap:nowrap" },
-              updBtn(t("upd.check"), "ghost sm", () => this.checkPluginUpdate(), "upd.checkFail"),
-              hasUpdate && updBtn(t("upd.install"), "sm", () => this.installPluginUpdate(), "upd.fail"))),
-        ]),
-        group(t("sec.data"), [
-          note(t("data.desc")),
-          h("div", { class: "pc-sub pc-pad" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport), btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv)),
-          importBox,
-        ]),
-        group(t("sec.erase"), [
-          note(t("erase.desc")),
-          row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => { this.stats = this.emptyStats(); this.saveStats(); })),
-          row(t("act.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
-          ...formerRows(),
-          row(t("act.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
-        ]),
+        row(t("upd.title"),
+          hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
+          hasUpdate ? updBtn(t("upd.install"), "sm", () => this.installPluginUpdate(), "upd.fail") : updBtn(t("upd.check"), "ghost sm", () => this.checkPluginUpdate(), "upd.checkFail")),
+        row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck"))),
+        page("changelog", t("cl.desc")), page("report", t("rep.short")), page("credits", t("cred.author")),
       ];
     };
 
-    const catLook = () => {
-      const look = (key) => (v) => { cfg[key] = v; this.save(); this.syncLook(); resetView(); };
-      return [group(null, [
-        row(t("look.accent"), t("look.accentDesc"), swatches(cfg.accent, look("accent"), t("look.auto"))),
-        row(t("look.density"), null, seg({ cosy: t("look.cosy"), dense: t("look.dense") }, cfg.density, look("density"))),
-        row(t("look.motion"), t("look.motionDesc"), sw(cfg.motion, look("motion"))),
-      ])];
+    const CATS = { notif: catNotif, sound: catSound, calm: catCalm, smart: catSmart, general: catGeneral, backup: catBackup, erase: catErase, about: catAbout };
+    /** Fixed columns, so a block never jumps to the other side when a switch shows more rows. */
+    const settingsView = () => {
+      const cols = window.matchMedia(WIDE).matches ? [["notif", "sound", "general", "backup", "erase"], ["calm", "smart", "about"]] : [Object.keys(CATS)];
+      return h("div", { class: `pc-settings${cols.length > 1 ? " two" : ""}` }, cols.map((keys) => h("div", { class: "pc-setcol" }, keys.map((k) => {
+        const el = group(t(`set.cat.${k}`), CATS[k](), k === "notif" ? btn(t("notif.test"), "ghost sm", () => this.testNotification()) : null);
+        el.dataset.cat = k;
+        return el;
+      }))));
     };
-
-    const CATS = { notif: ["bell", catNotif], sound: ["volume", catSound], calm: ["moon", catCalm], smart: ["sparkles", catSmart], look: ["cog", catLook], general: ["cog", catGeneral] };
-    const settingsView = () => h("div", { class: "pc-settings" }, CATS[ui.cat][1]());
 
     /** [{ d: Date, v }] for the last n days, today last. */
     const lastDays = (n, value) => Array.from({ length: n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - n + 1 + i); return { d, v: value(this.dayKey(d.getTime())) }; });
@@ -4611,13 +4710,11 @@ module.exports = class VoiceRadar {
       this.markEntry();
     };
 
-    // ── about: release notes, support, credits and license ──
+    // ── about: release notes, problem report, credits and license ──
     const link = (label, href, cls = "") => h("a", { class: `pc-btn ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
-    const aboutView = () => {
-      ui.about ??= "changelog";
+    const helpSheet = (id) => {
       const lang = this.lang() === "fr" ? 2 : 1;
       const installed = this.localVersion();
-      const holder = h("div", { class: "pc-about-body" });
 
       // Exceptionally the release notes list only the new features: fixes and improvements stay in the data but are not shown,
       // and a version with nothing new is skipped.
@@ -4635,9 +4732,9 @@ module.exports = class VoiceRadar {
         const draw = () => {
           const i = idx(), c = NEWS[i];
           // the bar never moves: older on the left, newer on the right, the version picker between them
-          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? span(NEWS[i + 1]) : "", onclick: () => go(i + 1) }, icon("chev", 14), h("span", { textContent: t("cl.older") }));
+          const older = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i >= NEWS.length - 1, title: NEWS[i + 1] ? `${t("cl.older")}: ${span(NEWS[i + 1])}` : "", "aria-label": t("cl.older"), onclick: () => go(i + 1) }, icon("chev", 14));
           older.firstChild.style.transform = "rotate(180deg)";
-          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? span(NEWS[i - 1]) : "", onclick: () => go(i - 1) }, h("span", { textContent: t("cl.newer") }), icon("chev", 14));
+          const newer = h("button", { class: "pc-btn ghost sm pc-cl-nav", disabled: i <= 0, title: NEWS[i - 1] ? `${t("cl.newer")}: ${span(NEWS[i - 1])}` : "", "aria-label": t("cl.newer"), onclick: () => go(i - 1) }, icon("chev", 14));
           const pick = h("select", { class: "pc-select", "aria-label": t("cl.title"), onchange: () => go(NEWS.findIndex((x) => x.v === pick.value)) });
           for (const x of NEWS) pick.append(h("option", { value: x.v, selected: x.v === ui.clv, textContent: `${span(x)}${x.v === NEWS[0].v ? ` · ${t("cl.latest")}` : ""}${holds(x, installed) ? ` · ${t("cl.installed")}` : ""}` }));
           wrap.replaceChildren(
@@ -4655,13 +4752,7 @@ module.exports = class VoiceRadar {
         return wrap;
       };
 
-      const supportView = () => h("div", { class: "pc-sup-card" },
-        icon("heart", 36),
-        h("h2", { textContent: t("sup.title") }),
-        h("div", { class: "pc-desc", textContent: t("sup.desc") }),
-        h("div", { class: "pc-sub pc-sup-btns" }, link(`♥ ${t("sup.patreon")}`, PATREON_URL, "big"), link(t("sup.paypal"), PAYPAL_URL, "big ghost")));
-
-      const creditsView = () => h("div", { class: "pc-cred" },
+      const creditsView = () => h("div", { class: "pc-setcol" },
         group(t("cred.title"), [h("div", { class: "pc-pad pc-credits" }, h("div", { textContent: t("cred.author") }), h("div", { textContent: t("cred.bd") }),
           h("div", { class: "pc-sub", style: "margin-top:6px" }, link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/VoiceRadar`, "ghost sm")))]),
         group(t("lic.title"), [h("div", { class: "pc-pad" }, h("div", { class: "pc-desc", textContent: t("lic.desc") }),
@@ -4689,7 +4780,7 @@ module.exports = class VoiceRadar {
           wrap.replaceChildren(
             h("div", { class: "pc-desc", textContent: t("rep.desc") }),
             group(null, [
-              row(t("rep.kind"), null, select(kinds, rep.kind, (v) => { rep.kind = v; draw(); })),
+              stack(t("rep.kind"), null, select(kinds, rep.kind, (v) => { rep.kind = v; draw(); })),
               stack(t(idea ? "rep.idea" : "rep.what"), t("rep.names"), what),
               !idea && stack(t("rep.exp"), null, area("exp", t("rep.optional"), t("rep.exp"), 1, 400)),
               !idea && row(t("rep.log"), t("rep.logDesc"), sw(rep.log, (v) => { rep.log = v; draw(); })),
@@ -4712,14 +4803,7 @@ module.exports = class VoiceRadar {
         return wrap;
       };
 
-      const views = { changelog: changelogView, report: reportView, support: supportView, credits: creditsView };
-      const nav = seg({ changelog: t("about.nav.changelog"), report: t("about.nav.report"), support: t("about.nav.support"), credits: t("about.nav.credits") }, ui.about, (v) => { ui.about = v; holder.replaceChildren(views[v]()); });
-      holder.append(views[ui.about]());
-      return h("div", { class: "pc-about" },
-        h("div", { class: "pc-about-hero" }, icon("radar", 34),
-          h("div", {}, h("div", { class: "pc-about-name", textContent: "VoiceRadar" }),
-            h("div", { class: "pc-desc", textContent: `${t("about.version", { version: installed })} · molotovah` }))),
-        nav, holder);
+      return [sheetHead(h("span", { class: "pc-logo" }, icon("radar", 20)), t(HELP[id]), "", `VoiceRadar v${installed}`), { changelog: changelogView, report: reportView, credits: creditsView }[id]()];
     };
 
     // ── history: grouped by day, newest first, a page at a time ──
@@ -4772,7 +4856,7 @@ module.exports = class VoiceRadar {
     this.renderHistory = renderHistory;
 
     // ── rows of the Radar list ──
-    const voiceCount = (cid) => Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}).length;
+    const voiceCount = (cid) => this.voiceCount(cid);
 
     /** One line per person, channel or squad: who, where, what is on. A click shows the panel with every option. */
     const frow = ({ kind, id, lead, title, tags = [], meta, live, hour, actions, off, color }) => {
@@ -4958,10 +5042,7 @@ module.exports = class VoiceRadar {
         return;
       }
       // channels holding followed people, then followed channels that are not empty; the fullest first
-      const byChannel = new Map();
-      for (const uid of tracked) { const c = this.current.get(uid); (byChannel.get(c) ?? byChannel.set(c, []).get(c)).push(uid); }
-      for (const cid of Object.keys(cfg.channels)) if (!byChannel.has(cid) && voiceCount(cid) > 0) byChannel.set(cid, []);
-      const chans = [...byChannel].filter(([, uids]) => ui.filter !== "users" || uids.length).sort((a, b) => b[1].length - a[1].length || voiceCount(b[0]) - voiceCount(a[0]));
+      const chans = this.busyChannels().filter(([, uids]) => ui.filter !== "users" || uids.length);
       const shownChans = ui.lvAll ? chans : chans.slice(0, 3);
       const missed = this.missed.list, missShown = missed.slice(0, ui.msAll ? MISSED_MAX : 4);
       const missRow = (m) => {
@@ -5135,13 +5216,13 @@ module.exports = class VoiceRadar {
           catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
         }), armedBtn(`s${sid}`, t("squads.delete"), () => { delete cfg.squads[sid]; this.save(); this.seedSquads(); this.onFollowChange?.(); this.closeSheet(); }))];
     };
-    this.entryView = (kind, id) => ({ user: userSheet, channel: channelSheet, squad: squadSheet })[kind](id);
+    this.entryView = (kind, id) => ({ user: userSheet, channel: channelSheet, squad: squadSheet, help: helpSheet })[kind](id);
 
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
-      const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "beh.skipOwn", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data", "sec.erase"] };
-      const pages = [["live"], ["activity"], ["settings", "notif"], ["about"]];
+      const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "beh.skipOwn", "recap.on"],
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], general: ["lang.label", "look.accent", "look.density", "look.motion", "btn.title", "btn.peek", "btn.count"], backup: [], erase: [], about: ["upd.title", "upd.auto"] };
+      const pages = ["live", "activity", "settings"];
       const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
       const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id), cfg.users[id] ? null : () => addEntry("user", id));
@@ -5153,7 +5234,7 @@ module.exports = class VoiceRadar {
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
           item(t("squads.new"), "", icon("plus", 16), newSquad),
-          item(t("about.nav.report"), "", icon("info", 16), () => this.goTab("about", "report"))];
+          ...Object.entries(HELP).map(([id, key]) => item(t(key), t("set.cat.about"), icon("info", 16), () => this.openHelp(id)))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };
         if (!q) { add("pal.people", known().map(person), 5); add("pal.actions", actions, 5); return out; }
@@ -5166,8 +5247,11 @@ module.exports = class VoiceRadar {
         if (!fresh.length && !mine.length && !chans.length && isId(raw)) fresh.push(item(raw, t("pal.id"), icon("user", 16), () => addEntry("user", raw), () => addEntry("user", raw))); // someone Discord has not met yet
         add("pal.new", fresh, 9);
         add("pal.actions", actions.filter((a) => has(a.label)), 4);
-        add("pal.pages", pages.map(([tab, sub_]) => item(t(`tab.${tab}`), tab === "activity" ? t("act.history") : "", icon("chev", 16), () => this.goTab(tab, sub_))).filter((p) => has(p.label, p.sub)), 4);
-        add("pal.settings", Object.entries(SETTINGS).flatMap(([cat, keys]) => keys.filter((k) => has(t(k), t(`set.cat.${cat}`))).map((k) => item(t(k), t(`set.cat.${cat}`), icon("settings", 16), () => { this.goTab("settings", cat); const r_ = [...document.querySelectorAll(".pc-settings .pc-row, .pc-settings .pc-group-h")].find((e) => e.textContent.startsWith(t(k))); r_?.scrollIntoView({ block: "center" }); r_?.classList.add("flash"); }))), 5);
+        add("pal.pages", pages.map((tab) => item(t(`tab.${tab}`), tab === "activity" ? t("act.history") : "", icon("chev", 16), () => this.goTab(tab))).filter((p) => has(p.label, p.sub)), 4);
+        // a block first when its own name matches, then its settings
+        add("pal.settings", Object.entries(SETTINGS).flatMap(([cat, keys]) => { const block = t(`set.cat.${cat}`); return [
+          ...(has(block) ? [item(block, t("tab.settings"), icon("settings", 16), () => this.goTab("settings", cat))] : []),
+          ...keys.filter((k) => has(t(k), block)).map((k) => item(t(k), block, icon("settings", 16), () => this.goTab("settings", cat, t(k))))]; }), 6);
         return out;
       };
       const box = h("div", { class: "pc-pal", role: "dialog", "aria-label": t("nav.search") }), list = h("div", { class: "pc-pal-list", role: "listbox" });
@@ -5222,7 +5306,6 @@ module.exports = class VoiceRadar {
     // only the tab on screen is computed
     if (only === "live") { liveFns.push(() => keepFocus(liveHost, renderLive)); renderLive(); root.replaceChildren(liveHost); }
     else if (only === "activity") root.replaceChildren(activityView());
-    else if (only === "about") root.replaceChildren(aboutView());
     else root.replaceChildren(settingsView());
     return root;
   }

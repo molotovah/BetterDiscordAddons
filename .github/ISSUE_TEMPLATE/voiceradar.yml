@@ -1,5 +1,5 @@
 name: VoiceRadar problem
-description: Best opened from the plugin (About > Report a problem), which fills it in for you
+description: Best opened from the plugin (Settings > About > Report a problem), which fills it in for you
 title: "[VoiceRadar] "
 labels: [bug]
 body:

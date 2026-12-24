@@ -4,6 +4,7 @@ A map of the whole window. Every page is in the navigation on the left, and ever
 
 ```
 Radar button (top bar) ......... opens the window on the last page you used
+|                                pointing at it: who is in voice, Join, pause, missed alerts
 |                                right-click: pause alerts for 1 hour, or resume
 +- Search (Ctrl+K) ............. people, channels, squads, pages, settings, actions
 +- Pause alerts ................ 30 min, 1 h, 3 h or until 8:00; the same button resumes
@@ -26,8 +27,9 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- Ranking, records ........ a row shows the panel in the right column
 |   +- History ................. right column: search, filters, Join while they are there
 |
-+- Settings ................... Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General
-+- About ...................... Changelog, Support, Credits and license
++- Settings ................... one page: Notifications, Sounds, Quiet & focus, Smart alerts, General, Backup, Erase data
+|   +- About .................. updates; Release notes, Report a problem and Credits open in the side panel
++- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)
   Alerts ....................... the everyday switches, then More options
@@ -56,7 +58,7 @@ Unticking both alerts stops following. If you had set a sound, a colour, hours o
 
 ![Search](../screenshots/voiceradar-palette.png)
 
-Press `Ctrl+K` in the window, or click **Search**. It is the only search box you need: people and channels you do not follow yet have a **Follow** button. Type a part of a name, an ID, a setting or an action (*Join*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens on its page and lights up for a moment.
+Press `Ctrl+K` in the window, or click **Search**. It is the only search box you need: people and channels you do not follow yet have a **Follow** button. Type a part of a name, an ID, a setting or an action (*Join*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens the Settings page at the right place and lights up for a moment.
 
 ## Keyboard
 
@@ -64,6 +66,7 @@ Press `Ctrl+K` in the window, or click **Search**. It is the only search box you
 | --- | --- |
 | `Ctrl+K` | Search |
 | `/` | Search, same as `Ctrl+K` |
-| `1` to `4` | Open a page, in the order of the navigation |
+| `1` to `3` | Open a page, in the order of the navigation |
+| `Down` | On the radar icon: open the preview |
 | `Enter` | Open the focused row |
 | `Escape` | Close the top layer: menu, search, panel, then the window |
