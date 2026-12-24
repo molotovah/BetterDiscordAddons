@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.3.2
+ * @version 2.4.0
  * @license GPL-3.0-only
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
@@ -29,7 +29,6 @@ const I18N = {
     "pop.system": "System: follows your operating system",
     "pop.options": "Options",
     "tab.daynight": "Day and night",
-    "tab.general": "General",
     "tab.look": "Look",
     "rules.title": "Smart rules",
     "look.style": "Style",
@@ -61,10 +60,8 @@ const I18N = {
     "now.game": "game running",
     "theme.enable": "Enable",
     "theme.title": "Eclipse theme",
-    "theme.desc": "Downloaded from the official repository only when you click.",
+    "theme.desc": "Free, from the official repository.",
     "theme.missing": "Not installed",
-    "theme.off": "Installed (v{version}), disabled",
-    "theme.on": "Enabled (v{version})",
     "theme.install": "Download and install",
     "theme.offer": "Burn-in drift, dimming and night comfort need the Eclipse theme, made for OLED screens. Free, from the official repository.",
     "theme.later": "Not now",
@@ -82,8 +79,7 @@ const I18N = {
     "sun.polarDay": "Sun never sets today",
     "sun.polarNight": "Sun never rises today",
     "sun.range": "Sunrise {rise} · sunset {set}",
-    "hotkey.title": "Keyboard shortcut",
-    "hotkey.desc": "Toggles day/night. Click the field and press the keys; Backspace clears it.",
+    "hotkey.title": "Switch day and night",
     "hotkey.placeholder": "Press a shortcut…",
     "hotkey.none": "None",
     "fade.title": "Smooth transition",
@@ -105,11 +101,46 @@ const I18N = {
     "burnin.title": "Move and dim static areas",
     "burnin.desc": "The lists drift by up to 2 px, then dim when you are inactive.",
     "burnin.idle": "Dim after",
-    "theme.check": "Check for updates",
-    "theme.latest": "Up to date (v{version})",
-    "theme.available": "Update available: v{remote} (installed v{local})",
     "toast.checkFail": "Could not check for updates: {error}",
     "tab.oled": "OLED care",
+    "tab.settings": "Settings",
+    "tab.news": "What's new",
+    "care.now.off": "Nothing moves, nothing dims.",
+    "care.now.balanced": "Dims after 3 min, black screen after 10 min.",
+    "care.now.max": "Dims after 1 min, black screen after 5 min, images too.",
+    "care.now.custom": "Your own mix of the options below.",
+    "care.more": "Adjust each protection",
+    "blackout.nowTitle": "Black screen",
+    "blackout.go": "Start",
+    "keys.title": "Shortcuts",
+    "keys.desc": "Click a field and press the keys; Backspace clears it.",
+    "upd.title": "Updates",
+    "upd.auto": "Look for updates",
+    "upd.autoDesc": "At startup, then every 6 hours, from the official repository.",
+    "upd.now": "Install updates automatically",
+    "upd.nowDesc": "Plugin and theme, once this window is closed.",
+    "upd.plugin": "EclipseSwitch {remote} is available",
+    "upd.pluginDesc": "You have v{local}. Your options are kept.",
+    "upd.theme": "Eclipse theme {remote} is available",
+    "upd.themeDesc": "You have v{local}. The values you edited in it are kept.",
+    "upd.ok": "Up to date (v{version})",
+    "upd.version": "Version {version}",
+    "upd.themeOff": "Version {version}, disabled",
+    "upd.more": "and {n} more",
+    "upd.checked": "Checked at {time}.",
+    "upd.never": "Not checked yet.",
+    "upd.check": "Check now",
+    "upd.busy": "Please wait…",
+    "upd.autoOn": "Automatic installation: on.",
+    "upd.autoOff": "Automatic installation: off.",
+    "upd.change": "Change",
+    "upd.fail": "It did not work: {error}. Try again.",
+    "upd.badge": "Update",
+    "upd.menu": "Update available",
+    "upd.done": "EclipseSwitch was updated to v{version}. See What's new in its options.",
+    "upd.themeDone": "Eclipse theme updated",
+    "news.new": "New",
+    "news.open": "Open the page",
     "black.title": "{pct}% of Discord is pure black",
     "black.desc": "Estimate for what is behind this window. A pure black pixel is switched off.",
     "black.day": "The day theme is on: no pixel is switched off.",
@@ -117,7 +148,6 @@ const I18N = {
     "black.use": "Use pure black",
     "care.title": "Protection",
     "care.preset": "Level",
-    "care.presetDesc": "Sets the options below in one click.",
     "care.off": "Off",
     "care.balanced": "Balanced",
     "care.max": "Maximum",
@@ -126,7 +156,7 @@ const I18N = {
     "blackout.title": "Black screen after",
     "blackout.desc": "0 = never. Waits while a stream or a video is playing.",
     "blackout.now": "Black out now",
-    "blackout.key": "Black screen shortcut",
+    "blackout.key": "Start the black screen",
     "blackout.keyDesc": "Any key or mouse move wakes Discord up.",
     "comfort.title": "Night comfort",
     "text.title": "Text brightness",
@@ -184,10 +214,6 @@ const I18N = {
     "sup.paypal": "Donate with PayPal",
     "sup.free": "No feature is locked behind a donation.",
     "about.version": "Version {version} by molotovah",
-    "about.news": "What's new",
-    "about.older": "Older versions",
-    "cred.title": "Credits and license",
-    "cred.author": "Created and maintained by molotovah",
     "cred.bd": "Built for BetterDiscord, thanks to its developers and community. City search by open-meteo.com.",
     "cred.source": "Source code and guide",
     "cred.bug": "Report a problem",
@@ -210,7 +236,6 @@ const I18N = {
     "pop.system": "Système : suit le réglage de ton système",
     "pop.options": "Options",
     "tab.daynight": "Jour et nuit",
-    "tab.general": "Général",
     "tab.look": "Apparence",
     "rules.title": "Règles intelligentes",
     "look.style": "Style",
@@ -242,10 +267,8 @@ const I18N = {
     "now.game": "jeu en cours",
     "theme.enable": "Activer",
     "theme.title": "Thème Eclipse",
-    "theme.desc": "Téléchargé depuis le dépôt officiel seulement quand tu cliques.",
+    "theme.desc": "Gratuit, depuis le dépôt officiel.",
     "theme.missing": "Non installé",
-    "theme.off": "Installé (v{version}), désactivé",
-    "theme.on": "Activé (v{version})",
     "theme.install": "Télécharger et installer",
     "theme.offer": "Le décalage anti-burn-in, l'atténuation et le confort de nuit demandent le thème Eclipse, conçu pour écrans OLED. Gratuit, depuis le dépôt officiel.",
     "theme.later": "Plus tard",
@@ -263,8 +286,7 @@ const I18N = {
     "sun.polarDay": "Le soleil ne se couche pas aujourd'hui",
     "sun.polarNight": "Le soleil ne se lève pas aujourd'hui",
     "sun.range": "Lever {rise} · coucher {set}",
-    "hotkey.title": "Raccourci clavier",
-    "hotkey.desc": "Bascule jour/nuit. Clique le champ et appuie sur les touches ; Retour arrière l'efface.",
+    "hotkey.title": "Basculer jour et nuit",
     "hotkey.placeholder": "Appuie sur un raccourci…",
     "hotkey.none": "Aucun",
     "fade.title": "Transition douce",
@@ -286,11 +308,46 @@ const I18N = {
     "burnin.title": "Déplacer et atténuer les zones fixes",
     "burnin.desc": "Les listes glissent de 2 px au plus, puis s'atténuent sans activité.",
     "burnin.idle": "Atténuer après",
-    "theme.check": "Vérifier les mises à jour",
-    "theme.latest": "À jour (v{version})",
-    "theme.available": "Mise à jour disponible : v{remote} (installée v{local})",
     "toast.checkFail": "Impossible de vérifier les mises à jour : {error}",
     "tab.oled": "Soin OLED",
+    "tab.settings": "Réglages",
+    "tab.news": "Nouveautés",
+    "care.now.off": "Rien ne bouge, rien ne s'atténue.",
+    "care.now.balanced": "Atténue après 3 min, écran noir après 10 min.",
+    "care.now.max": "Atténue après 1 min, écran noir après 5 min, images aussi.",
+    "care.now.custom": "Ton propre mélange des options ci-dessous.",
+    "care.more": "Régler chaque protection",
+    "blackout.nowTitle": "Écran noir",
+    "blackout.go": "Lancer",
+    "keys.title": "Raccourcis",
+    "keys.desc": "Clique un champ et appuie sur les touches ; Retour arrière l'efface.",
+    "upd.title": "Mises à jour",
+    "upd.auto": "Chercher les mises à jour",
+    "upd.autoDesc": "Au démarrage, puis toutes les 6 h, sur le dépôt officiel.",
+    "upd.now": "Installer les mises à jour automatiquement",
+    "upd.nowDesc": "Plugin et thème, une fois cette fenêtre fermée.",
+    "upd.plugin": "EclipseSwitch {remote} est disponible",
+    "upd.pluginDesc": "Tu as la v{local}. Tes options sont gardées.",
+    "upd.theme": "Le thème Eclipse {remote} est disponible",
+    "upd.themeDesc": "Tu as la v{local}. Les valeurs que tu y as modifiées sont gardées.",
+    "upd.ok": "À jour (v{version})",
+    "upd.version": "Version {version}",
+    "upd.themeOff": "Version {version}, désactivé",
+    "upd.more": "et {n} de plus",
+    "upd.checked": "Vérifié à {time}.",
+    "upd.never": "Pas encore vérifié.",
+    "upd.check": "Vérifier",
+    "upd.busy": "Patiente…",
+    "upd.autoOn": "Installation automatique : oui.",
+    "upd.autoOff": "Installation automatique : non.",
+    "upd.change": "Modifier",
+    "upd.fail": "Ça n'a pas marché : {error}. Réessaie.",
+    "upd.badge": "MAJ",
+    "upd.menu": "Mise à jour disponible",
+    "upd.done": "EclipseSwitch est passé en v{version}. Vois les Nouveautés dans ses options.",
+    "upd.themeDone": "Thème Eclipse mis à jour",
+    "news.new": "Nouveau",
+    "news.open": "Ouvrir la page",
     "black.title": "{pct} % de Discord est en noir pur",
     "black.desc": "Estimation de ce qui est derrière cette fenêtre. Un pixel noir pur est éteint.",
     "black.day": "Le thème jour est actif : aucun pixel n'est éteint.",
@@ -298,7 +355,6 @@ const I18N = {
     "black.use": "Passer au noir pur",
     "care.title": "Protection",
     "care.preset": "Niveau",
-    "care.presetDesc": "Règle les options ci-dessous en un clic.",
     "care.off": "Aucune",
     "care.balanced": "Équilibrée",
     "care.max": "Maximale",
@@ -307,7 +363,7 @@ const I18N = {
     "blackout.title": "Écran noir après",
     "blackout.desc": "0 = jamais. Attend la fin d'un stream ou d'une vidéo.",
     "blackout.now": "Écran noir maintenant",
-    "blackout.key": "Raccourci de l'écran noir",
+    "blackout.key": "Lancer l'écran noir",
     "blackout.keyDesc": "Une touche ou un mouvement de souris réveille Discord.",
     "comfort.title": "Confort de nuit",
     "text.title": "Luminosité du texte",
@@ -365,10 +421,6 @@ const I18N = {
     "sup.paypal": "Donner avec PayPal",
     "sup.free": "Aucune fonction n'est réservée aux donateurs.",
     "about.version": "Version {version} par molotovah",
-    "about.news": "Nouveautés",
-    "about.older": "Versions précédentes",
-    "cred.title": "Crédits et licence",
-    "cred.author": "Créé et maintenu par molotovah",
     "cred.bd": "Conçu pour BetterDiscord, merci à ses développeurs et à sa communauté. Recherche de villes par open-meteo.com.",
     "cred.source": "Code source et guide",
     "cred.bug": "Signaler un problème",
@@ -386,36 +438,44 @@ const REPO_URL = "https://github.com/molotovah/BetterDiscordAddons";
 const PATREON_URL = "https://www.patreon.com/molotovah";
 const PAYPAL_URL = "https://paypal.me/molotovah";
 
-// Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed)
+const PLUGIN_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js";
+const CHECK_EVERY = 6 * 36e5;
+
+// Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed).
+// What's new shows the n lines, written "Title: details" and ending with the page they lead to.
 const CHANGELOG = [
+  { v: "2.4.0", d: "2026-12-24", c: [
+    ["n", "Updates in one click: What's new says when a version of the plugin or of the theme is available and installs it", "Mises à jour en un clic : Nouveautés dit quand une version du plugin ou du thème est disponible, et l'installe", "news"],
+    ["n", "Automatic updates: once turned on, new versions install by themselves while the window is closed", "Mises à jour automatiques : une fois activées, les nouvelles versions s'installent toutes seules, fenêtre fermée", "settings"],
+    ["n", "Simpler options: one level for the protection with the details folded, both shortcuts together, and one Settings page", "Options simplifiées : un niveau pour la protection avec les détails repliés, les deux raccourcis ensemble, et une seule page Réglages", "oled"]] },
   { v: "2.3.2", d: "2026-12-22", c: [
     ["i", "EclipseSwitch is now free software under the GPL-3.0 license: you may modify and share it", "EclipseSwitch est maintenant un logiciel libre sous licence GPL-3.0 : tu peux le modifier et le partager"]] },
   { v: "2.3.1", d: "2026-12-22", c: [
     ["f", "After a restart, Discord could stay in Dark instead of the chosen night theme (Midnight or Darker)", "Après un redémarrage, Discord pouvait rester en Sombre au lieu du thème de nuit choisi (Minuit ou Plus sombre)"]] },
   { v: "2.3.0", d: "2026-12-22", c: [
-    ["n", "Statistics: how long the fixed areas of Discord rested, day by day, compared with Discord alone", "Statistiques : combien de temps les zones fixes de Discord se sont reposées, jour par jour, comparé à Discord seul"],
-    ["n", "Support and About pages, with these release notes", "Pages Soutenir et À propos, avec ces notes de version"]] },
+    ["n", "Statistics: how long the fixed areas of Discord rested, day by day, compared with Discord alone", "Statistiques : combien de temps les zones fixes de Discord se sont reposées, jour par jour, comparé à Discord seul", "stats"],
+    ["n", "Support and About pages, with these release notes", "Pages Soutenir et À propos, avec ces notes de version", "news"]] },
   { v: "2.2.0", d: "2026-12-22", c: [
-    ["n", "On a first install, offers to download and install the Eclipse theme", "À la première installation, propose de télécharger et d'installer le thème Eclipse"],
+    ["n", "On a first install, offers to download and install the Eclipse theme", "À la première installation, propose de télécharger et d'installer le thème Eclipse", "look"],
     ["f", "The install banner was cut off", "Le bandeau d'installation était coupé"]] },
   { v: "2.1.0", d: "2026-12-22", c: [
-    ["n", "A first install starts with settings made for an OLED monitor", "Une première installation démarre avec des réglages pensés pour un moniteur OLED"],
+    ["n", "A first install starts with settings made for an OLED monitor", "Une première installation démarre avec des réglages pensés pour un moniteur OLED", "oled"],
     ["i", "Updates always keep your options and the values you edited in the theme", "Les mises à jour gardent toujours tes options et les valeurs modifiées dans le thème"]] },
   { v: "2.0.1", d: "2026-12-22", c: [
     ["f", "The accent colour and the pixel drift no longer disappear when Discord changes theme", "La couleur d'accent et le décalage des pixels ne disparaissent plus quand Discord change de thème"]] },
   { v: "2.0.0", d: "2026-12-22", c: [
-    ["n", "OLED care page: protection levels and an estimate of the pure black share", "Page Soin OLED : niveaux de protection et estimation de la part de noir pur"],
-    ["n", "Black screen when you are away, or with Ctrl+Alt+B", "Écran noir en ton absence, ou avec Ctrl+Alt+B"],
-    ["n", "Night comfort: text brightness, warm text, dimmed images", "Confort de nuit : luminosité du texte, texte chaud, images atténuées"],
+    ["n", "OLED care page: protection levels and an estimate of the pure black share", "Page Soin OLED : niveaux de protection et estimation de la part de noir pur", "oled"],
+    ["n", "Black screen when you are away, or with Ctrl+Alt+B", "Écran noir en ton absence, ou avec Ctrl+Alt+B", "oled"],
+    ["n", "Night comfort: text brightness, warm text, dimmed images", "Confort de nuit : luminosité du texte, texte chaud, images atténuées", "daynight"],
     ["i", "Redesigned menu and options window", "Menu et fenêtre d'options repensés"]] },
   { v: "1.7.0", d: "2026-12-20", c: [
-    ["n", "The accent can follow the colour of the open server's icon", "L'accent peut suivre la couleur de l'icône du serveur ouvert"]] },
+    ["n", "The accent can follow the colour of the open server's icon", "L'accent peut suivre la couleur de l'icône du serveur ouvert", "look"]] },
   { v: "1.6.0", d: "2026-12-20", c: [
-    ["n", "The status shows when the next switch happens", "L'état indique quand aura lieu la prochaine bascule"]] },
+    ["n", "The status shows when the next switch happens", "L'état indique quand aura lieu la prochaine bascule", "daynight"]] },
   { v: "1.4.0", d: "2026-12-17", c: [
-    ["n", "Mode menu on the title bar button", "Menu des modes sur le bouton de la barre de titre"]] },
+    ["n", "Mode menu on the title bar button", "Menu des modes sur le bouton de la barre de titre", "daynight"]] },
   { v: "1.3.0", d: "2026-12-17", c: [
-    ["n", "Burn-in protection, look options, city search", "Protection anti-burn-in, options d'apparence, recherche de ville"]] },
+    ["n", "Burn-in protection, look options, city search", "Protection anti-burn-in, options d'apparence, recherche de ville", "oled"]] },
 ];
 const STATS_DAYS = 90; // days kept one by one; older ones only stay in the totals
 const NO_TIME = { full: 0, dim: 0, black: 0, night: 0, shifts: 0, blackouts: 0 };
@@ -434,7 +494,7 @@ const PRESETS = {
 };
 const MODES = ["auto", "sun", "day", "night", "system"];
 
-// The companion theme, fetched from the official repository only when the user asks for it
+// The companion theme, installed from the official repository only when the user asks for it
 const THEME_ID = "Eclipse";
 const THEME_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css";
 
@@ -485,10 +545,15 @@ const DEFAULTS = {
   warm: "soft", // "off" | "soft" | "strong"
   mediaDim: false,
   layout: "islands", // "islands" | "flat"
+  updateCheck: true, // look for a newer plugin or theme at startup and every 6 hours
+  autoUpdate: false, // install it too, while the window is closed
+  newsSeen: "", // last version whose new features were read
+  lastVersion: "", // version that ran last time, to tell an update from a restart
+  openNews: "", // version installed with a click: What's new opens on it after the reload
 };
 
 // What these options were before 2.1. Frozen: an update must look the same to someone who never touched an option.
-const LEGACY = { mode: "auto", accent: "default", idleMinutes: 5, restBlur: false, blackout: 0, warm: "off" };
+const LEGACY = { mode: "auto", accent: "default", idleMinutes: 5, restBlur: false, blackout: 0, warm: "off", newsSeen: "2.3.2", lastVersion: "2.3.2" };
 
 /** New theme file, with the values changed by hand in the old one's settings block (each line states its own default). */
 const keepTweaks = (oldCss, newCss) => {
@@ -619,14 +684,14 @@ const CSS = `
 .es-modal-body{flex:1;min-height:0}
 .es-modal-body .es-wrap{height:100%}
 .es-modal-head .es-chip{margin-left:auto}
-.es-wrap{display:grid;grid-template-columns:172px minmax(0,1fr);min-height:0}
+.es-wrap{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:0}
 .es-nav{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-right:1px solid var(--es-border)}
-.es-nav button{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--es-muted);font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.es-nav button{white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--es-muted);font-size:14px;font-weight:500;text-align:left;cursor:pointer}
 .es-nav button:hover{background:var(--es-hover);color:var(--es-text)}
 .es-nav button.on{color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--es-accent) 55%,transparent)}
 .es-nav svg{width:18px;height:18px;flex:none}
 .es-nav button.on svg{color:var(--es-accent)}
-.es-page{min-width:0;display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--es-line) transparent}
+.es-page{min-width:0;display:flex;flex-direction:column;gap:16px;padding:16px 10px 20px 20px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--es-line) transparent}
 .es-hero{display:flex;align-items:center;gap:18px;padding:2px 2px 0}
 .es-dial{position:relative;flex:none;width:84px;height:84px}
 .es-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -637,10 +702,11 @@ const CSS = `
 .es-black div{position:absolute;display:flex;flex-direction:column;align-items:center;gap:14px;color:#6a6a6a;font-size:30px;font-weight:300;letter-spacing:.06em;font-variant-numeric:tabular-nums;transition:opacity .6s ease}
 .es-black svg{width:44px;height:44px;color:color-mix(in srgb,var(--es-accent) 60%,#000)}
 @keyframes es-black{from{opacity:0}}
-.es-btn:focus-visible,.es-modes button:focus-visible,.es-nav button:focus-visible,.es-seg button:focus-visible,.es-act:focus-visible,.es-dot:focus-visible,.es-modal-x:focus-visible{outline:2px solid var(--es-accent);outline-offset:1px}
+.es-btn:focus-visible,.es-modes button:focus-visible,.es-nav button:focus-visible,.es-item:focus-visible,.es-more summary:focus-visible,.es-seg button:focus-visible,.es-act:focus-visible,.es-dot:focus-visible,.es-modal-x:focus-visible{outline:2px solid var(--es-accent);outline-offset:1px}
+.es-item:focus-visible,.es-more summary:focus-visible{outline-offset:-3px;border-radius:10px}
 .es-switch input:focus-visible + span{outline:2px solid var(--es-accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.es-modes,.es-black{animation:none}}
-@media (max-width:720px){.es-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.es-wrap{grid-template-columns:52px minmax(0,1fr)}.es-nav button{padding:0;justify-content:center}.es-nav span{display:none}.es-row{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.es-modes,.es-black{animation:none}.es-more .es-go{transition:none}}
+@media (max-width:720px){.es-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.es-wrap{grid-template-columns:52px minmax(0,1fr)}.es-nav button{position:relative;padding:0;justify-content:center}.es-nav span{display:none}.es-n{position:absolute;top:4px;right:3px;min-width:8px;width:8px;height:8px;padding:0;font-size:0;background:var(--es-accent)}.es-rel{grid-template-columns:minmax(0,1fr);gap:6px}.es-rel-v{position:static}.es-upfoot{flex-wrap:wrap}.es-row{flex-wrap:wrap}}
 .es-chip{font-size:12px;font-weight:600;color:var(--es-sub);border:1px solid var(--es-edge);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .es-sect{display:flex;flex-direction:column;gap:10px}
 .es-card-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--es-muted)}
@@ -669,7 +735,7 @@ const CSS = `
 .es-time{background:var(--es-card);color:var(--es-text);border:1px solid var(--es-border);border-radius:8px;padding:6px 10px;font-size:14px}
 :root{--es-lit:#c98500;--es-dim:#7a6bf0}
 .theme-light{--es-lit:#b87500;--es-dim:#5846e8}
-.es-nav .es-nav-sup{margin-top:auto;color:var(--es-text)}
+.es-nav .es-nav-end{margin-top:auto}
 .es-nav-sup svg{color:#e0567f}
 .es-pad{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .es-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--es-muted)}
@@ -699,15 +765,37 @@ const CSS = `
 a.es-act{display:inline-block;text-decoration:none}
 .es-act.big{padding:10px 18px;font-size:14px;border-radius:9px}
 .es-act.danger{background:#d83c3e;color:#fff}
-.es-about{display:flex;align-items:center;gap:14px}
-.es-about svg{width:44px;height:44px;color:var(--es-accent)}
-.es-ver{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-top:1px solid var(--es-border);font-size:13px;color:var(--es-text)}
-.es-ver:first-child{border-top:0}
-.es-ver-h{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--es-muted)}
-.es-ver-h b{font-size:14px;color:var(--es-strong)}
-.es-ver ul{margin:0;padding:0 0 0 18px;list-style:disc;display:flex;flex-direction:column;gap:5px;line-height:1.4}
-.es-older summary{padding:11px 16px;cursor:pointer;font-size:13px;color:var(--es-muted);border-top:1px solid var(--es-border)}
-.es-older summary:hover{color:var(--es-text)}
+.es-n{flex:none;margin-left:auto;min-width:18px;box-sizing:border-box;padding:1px 6px;border-radius:9px;font-size:11px;font-style:normal;font-weight:700;line-height:16px;text-align:center;color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 24%,transparent)}
+.es-n.upd{color:var(--es-ink);background:var(--es-accent)}
+.es-btn{position:relative}
+.es-btn.upd::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--status-danger,#f23f43)}
+.es-modes-upd button{color:var(--es-strong)}
+.es-modes-upd svg{color:var(--es-accent)}
+.es-ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;color:var(--es-accent);background:color-mix(in srgb,var(--es-accent) 14%,transparent)}
+.es-ic svg{width:16px;height:16px}
+.es-go{display:flex;flex:none;color:var(--es-muted)}
+.es-go svg{width:16px;height:16px}
+.es-up{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--es-border)}
+.es-up:first-child{border-top:0}
+.es-up.has{background:color-mix(in srgb,var(--es-accent) 8%,transparent)}
+.es-up.has .es-row-title{font-weight:700}
+.es-up ul{margin:6px 0 0;padding-left:18px;list-style:disc;font-size:13px;line-height:1.5;color:var(--es-text)}
+.es-err{padding:10px 16px;border-top:1px solid var(--es-border);font-size:13px;color:var(--status-danger,#f23f43);overflow-wrap:anywhere}
+.es-upfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--es-border);font-size:12px;color:var(--es-muted)}
+.es-rel{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.es-rel-v{position:sticky;top:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding-top:12px;font-size:12px;color:var(--es-muted)}
+.es-rel-v b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--es-strong)}
+.es-tag{margin-top:3px;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;color:var(--es-strong);background:color-mix(in srgb,var(--es-accent) 24%,transparent)}
+.es-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 16px;border:0;border-top:1px solid var(--es-border);background:transparent;font-family:inherit;text-align:left}
+.es-item:first-child{border-top:0}
+.es-item .es-row-title,.es-item .es-desc{display:block;overflow-wrap:anywhere}
+button.es-item{cursor:pointer}
+button.es-item:hover,.es-more summary:hover{background:var(--es-hover)}
+.es-more summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;font-size:14px;font-weight:500;color:var(--es-strong);cursor:pointer;list-style:none}
+.es-more summary::-webkit-details-marker{display:none}
+.es-row + .es-more summary{border-top:1px solid var(--es-border)}
+.es-more .es-go{transition:transform .15s}
+.es-more[open] .es-go{transform:rotate(90deg)}
 .es-page > *{flex:none}
 .es-act{white-space:nowrap;border:0;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;background:var(--es-accent);color:var(--es-ink)}
 .es-act.ghost{background:var(--es-hover);color:var(--es-text)}
@@ -736,7 +824,9 @@ a.es-act{display:inline-block;text-decoration:none}
 const ICONS = {
   stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.800A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/></svg>',
-  about: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500C9 7.500 7.500 6.500 7.500 5S9.500 3 12 7.500C14.500 3 16.500 3.500 16.500 5S15 7.500 12 7.500z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg>',
+  go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
   oled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.500V6z"/><path d="M14.5 14.300a4 4 0 0 1-4.9-5.2 4 4 0 1 0 4.9 5.200z" fill="currentColor" stroke="none"/></svg>',
   look: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg>',
   blackout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" fill="currentColor"/><path d="M8 20h8M12 16v4"/></svg>',
@@ -943,17 +1033,18 @@ module.exports = class EclipseSwitch {
     return css;
   }
 
-  /** Download Eclipse into the BetterDiscord themes folder and enable it. Throws on any problem. */
+  /** Download Eclipse into the BetterDiscord themes folder; a first install enables it too, an update leaves that alone. Throws on any problem. */
   async installTheme() {
-    const css = await this.fetchTheme();
+    const css = await this.fetchTheme(), had = !!BdApi.Themes.get(THEME_ID);
     const fs = require("fs"), path = require("path");
     const file = path.join(BdApi.Themes.folder, "Eclipse.theme.css");
     fs.writeFileSync(file, fs.existsSync(file) ? keepTweaks(fs.readFileSync(file, "utf8"), css) : css);
     // BetterDiscord picks the file up on its own: wait for it before enabling
     for (let i = 0; i < 50 && !BdApi.Themes.get(THEME_ID); i++) await new Promise((r) => setTimeout(r, 100));
     if (!BdApi.Themes.get(THEME_ID)) throw new Error("BetterDiscord did not load the file");
-    if (!BdApi.Themes.isEnabled(THEME_ID)) BdApi.Themes.enable(THEME_ID);
+    if (!had && !BdApi.Themes.isEnabled(THEME_ID)) BdApi.Themes.enable(THEME_ID);
     this.remoteVersion = null;
+    this.renderButton();
   }
 
   /** First install only, once: offer the companion theme. Nothing is downloaded without a click. */
@@ -976,6 +1067,97 @@ module.exports = class EclipseSwitch {
     const css = await this.fetchTheme();
     this.remoteVersion = /@version\s+([\d.]+)/.exec(css.slice(0, 800))?.[1] ?? null;
   }
+
+  // ── updates of the plugin and of the theme ──
+
+  localVersion() { return BdApi.Plugins.get("EclipseSwitch")?.version ?? CHANGELOG[0].v; }
+
+  /** The published plugin file, read as text. */
+  async fetchPlugin() {
+    const res = await BdApi.Net.fetch(PLUGIN_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const js = await res.text(), version = /@version\s+([\d.]+)/.exec(js.slice(0, 800))?.[1];
+    // refuse anything that does not look like this plugin, or that is cut short
+    if (!/@name\s+EclipseSwitch\b/.test(js.slice(0, 800)) || !version || !js.includes("module.exports") || !js.trimEnd().endsWith("};")) throw new Error("unexpected content");
+    return { js, version };
+  }
+
+  /** New features of the published file that the installed version does not have: read as text, never run. */
+  readNews(js) {
+    const out = [], from = js.indexOf("const CHANGELOG = ["), text = js.slice(from, js.indexOf("\n];", from));
+    if (from < 0) return out;
+    for (const part of text.split(/\n  \{ v: /).slice(1)) {
+      const v = /^"([\d.]+)"/.exec(part)?.[1];
+      if (!v || !newer(v, this.localVersion())) continue;
+      for (const [line] of part.matchAll(/\["n"(?:, "(?:[^"\\]|\\.)*")+\]/g)) { try { const x = JSON.parse(line); if (x[1] && x[2]) out.push(x); } catch {} }
+    }
+    return out;
+  }
+
+  /** Read both published versions without installing anything. */
+  async checkUpdates() {
+    const { js, version } = await this.fetchPlugin();
+    this.pluginVersion = version;
+    this.pluginNews = this.readNews(js);
+    if (this.themeInfo().installed) await this.checkThemeUpdate();
+    this.checkedAt = Date.now();
+    this.renderButton();
+  }
+
+  /** The published version of "plugin" or "theme" when it is newer than the installed one, else "". */
+  updateOf(what) {
+    const theme = this.themeInfo(), [remote, local] = what === "plugin" ? [this.pluginVersion, this.localVersion()] : [theme.installed && this.remoteVersion, theme.version];
+    return remote && newer(remote, local) ? remote : "";
+  }
+
+  hasUpdate() { return !!(this.updateOf("plugin") || this.updateOf("theme")); }
+
+  /** Write the published plugin over the installed one: BetterDiscord loads it by itself. */
+  async installPlugin(quiet = false) {
+    const { js, version } = await this.fetchPlugin();
+    if (quiet && this.inUse()) return false; // a window was opened meanwhile: later
+    this.cfg.openNews = quiet ? "" : version;
+    this.save();
+    this.mark();
+    this.saveStats();
+    const fs = require("fs"), path = require("path");
+    fs.writeFileSync(path.join(BdApi.Plugins.folder, "EclipseSwitch.plugin.js"), js);
+    this.pluginVersion = null;
+    return true;
+  }
+
+  inUse() { return !!(this.modal || this.pop || this.black || this.panel?.isConnected); }
+
+  /** The option of Settings: install what was found, never under the user's hands, and only one try per version. */
+  async autoInstall() {
+    if (!this.cfg.updateCheck || !this.cfg.autoUpdate || this.installing) return;
+    this.installing = true;
+    this.tried ??= new Set();
+    try {
+      for (const what of ["theme", "plugin"]) {
+        const v = this.updateOf(what), id = `${what} ${v}`;
+        if (!v || this.tried.has(id) || this.inUse()) continue;
+        this.tried.add(id);
+        try { if (await (what === "theme" ? this.installTheme() : this.installPlugin(true)) === false) this.tried.delete(id); }
+        catch (e) { console.warn("[EclipseSwitch] automatic update failed", e); }
+      }
+    } finally { this.installing = false; }
+  }
+
+  /** First start of a version: open its notes after a click on Update, one line otherwise. */
+  greet() {
+    const cur = this.localVersion(), prev = this.cfg.lastVersion;
+    if (prev === cur) return;
+    this.cfg.newsSeen ||= cur; // a first install has nothing to catch up on
+    this.cfg.lastVersion = cur;
+    const asked = this.cfg.openNews === cur;
+    this.cfg.openNews = "";
+    this.save();
+    if (prev && newer(cur, prev)) this.greetTimer = setTimeout(() => (asked ? this.openOptions("news") : BdApi.UI.showToast(this.t("upd.done", { version: cur }), { type: "info", timeout: 8000 })), asked ? 800 : 5000);
+  }
+
+  /** New features not read yet. */
+  unread() { return CHANGELOG.filter((c) => newer(c.v, this.cfg.newsSeen || CHANGELOG[0].v)).reduce((n, c) => n + c.c.filter((x) => x[0] === "n").length, 0); }
 
   // ── look: accent, density, immersive mode, burn-in guard (styles the Eclipse theme) ──
 
@@ -1183,9 +1365,10 @@ module.exports = class EclipseSwitch {
     releaseToolbar();
     if (!this.cfg.showButton) return;
     const mode = this.cfg.mode;
+    const upd = this.hasUpdate();
     this.button = h("button", {
-      class: "es-btn",
-      title: this.t("tip", { mode: this.t(`mode.${mode}`) }),
+      class: `es-btn${upd ? " upd" : ""}`,
+      title: this.t("tip", { mode: this.t(`mode.${mode}`) }) + (upd ? `\n${this.t("upd.menu")}` : ""),
       innerHTML: ICONS[mode],
       oncontextmenu: (e) => { e.preventDefault(); this.openOptions(); },
       onclick: () => this.togglePopup(),
@@ -1205,6 +1388,7 @@ module.exports = class EclipseSwitch {
       this.statusLine("es-modes-now"),
       h("div", { class: "es-modes-row" }, MODES.map((m) => h("button", { class: m === this.cfg.mode ? "on" : "", role: "menuitemradio", ariaChecked: String(m === this.cfg.mode), title: tip(m), onclick: () => pick(m) },
         h("span", { style: "display:flex", innerHTML: ICONS[m] }), h("span", { textContent: this.t(`mode.${m}`) })))),
+      this.hasUpdate() && h("div", { class: "es-modes-foot es-modes-upd" }, action("download", this.t("upd.menu"), () => this.openOptions("news"))),
       h("div", { class: "es-modes-foot" }, action("blackout", this.t("blackout.now"), () => this.blackout()), action("options", this.t("pop.options"), () => this.openOptions())));
     document.body.append(pop);
     const r = this.button.getBoundingClientRect();
@@ -1245,9 +1429,10 @@ module.exports = class EclipseSwitch {
   }
 
   /** Show the settings in a modal (right-click on the title bar button). */
-  openOptions() {
+  openOptions(tab) {
     if (this.modal) return;
-    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; };
+    if (tab) this.tab = tab;
+    const close = () => { document.removeEventListener("keydown", onKey, true); this.modal?.remove(); this.modal = null; this.newsFrom = null; };
     const onKey = (e) => { if (e.key === "Escape" && !this.capturing) { e.stopPropagation(); close(); } };
     this.closeOptions = close;
     this.modal = h("div", { class: "es-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
@@ -1267,6 +1452,9 @@ module.exports = class EclipseSwitch {
     BdApi.DOM.addStyle("EclipseSwitch", CSS);
     this.renderButton();
     this.applyLook();
+    this.greet();
+    const check = () => { if (this.cfg.updateCheck) this.checkUpdates().then(() => this.autoInstall()).catch((e) => console.warn("[EclipseSwitch] update check failed", e)); };
+    this.checkTimer = setTimeout(() => { check(); this.checkTimer = setInterval(check, CHECK_EVERY); }, 20000);
     // After a reload Discord applies its own saved theme (and loads its helpers) late: keep enforcing the target for 30 s
     this.booting = true;
     let tries = 0;
@@ -1277,7 +1465,7 @@ module.exports = class EclipseSwitch {
     this.sync(false, false);
     // one light timer: day/night boundaries, smart rules and the idle dimming
     // every 30 s is plenty for a schedule, idle dimming and a 4-minute pixel shift; a hidden window needs none of it
-    this.timer = setInterval(() => { this.mark(); this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); this.updateBlackout(); } }, 30000);
+    this.timer = setInterval(() => { this.mark(); this.sync(false, true); if (!document.hidden) { this.updateIdle(); this.updateShift(); this.updateBlackout(); } this.autoInstall(); }, 30000);
     this.onBlur = () => { if (!this.cfg.restBlur) return; clearTimeout(this.blurTimer); this.blurTimer = setTimeout(() => this.updateIdle(), BLUR_DELAY + 100); };
     this.onFocus = () => { clearTimeout(this.blurTimer); this.lastActivity = Date.now(); this.updateIdle(); };
     window.addEventListener("blur", this.onBlur);
@@ -1345,6 +1533,9 @@ module.exports = class EclipseSwitch {
 
   stop() {
     clearTimeout(this.offerTimer);
+    clearTimeout(this.greetTimer);
+    clearTimeout(this.checkTimer); // one id space for both kinds of timers
+    clearInterval(this.checkTimer);
     this.closeOffer?.();
     clearInterval(this.timer);
     clearInterval(this.bootTimer);
@@ -1377,7 +1568,15 @@ module.exports = class EclipseSwitch {
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
     const set = (k, after) => (v) => { cfg[k] = v; this.save(); after?.(); };
-    const rerender = () => { const p = root.parentElement; if (!p) return; const top = root.lastChild.scrollTop; p.replaceChildren(this.getSettingsPanel()); p.querySelector(".es-page").scrollTop = top; const chip = this.modal?.querySelector(".es-modal-head .es-chip"); chip?.replaceWith(this.statusLine()); };
+    const rerender = () => {
+      const p = root.parentElement;
+      if (!p) return;
+      const FOCUS = "button,input,summary,a", top = root.lastChild.scrollTop, at = [...root.querySelectorAll(FOCUS)].indexOf(document.activeElement);
+      p.replaceChildren(this.getSettingsPanel());
+      p.querySelector(".es-page").scrollTop = top;
+      if (at >= 0) p.querySelectorAll(FOCUS)[at]?.focus({ preventScroll: true }); // the keyboard stays where it was
+      this.modal?.querySelector(".es-modal-head .es-chip")?.replaceWith(this.statusLine());
+    };
 
     const sw = (checked, onChange) =>
       h("label", { class: "es-switch" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), h("span"));
@@ -1399,13 +1598,6 @@ module.exports = class EclipseSwitch {
     const num = (value, onChange, step = 1) => h("input", { class: "es-in", type: "number", step, value, onchange: (e) => onChange(Number(e.target.value)) });
     const card = (title, ...rows) => h("div", { class: "es-sect" }, title && h("div", { class: "es-card-title", textContent: title }), h("div", { class: "es-card" }, rows.filter(Boolean)));
 
-    // theme card
-    const themeStatus = () => {
-      const i = this.themeInfo();
-      if (!i.installed) return t("theme.missing");
-      if (this.remoteVersion) return newer(this.remoteVersion, i.version) ? t("theme.available", { remote: this.remoteVersion, local: i.version }) : t("theme.latest", { version: i.version });
-      return t(i.enabled ? "theme.on" : "theme.off", { version: i.version });
-    };
     const busyButton = (label, work, okToast, ghost) => {
       const b = h("button", { class: `es-act${ghost ? " ghost" : ""}`, textContent: label, onclick: async () => {
         b.disabled = true; b.textContent = t("theme.busy");
@@ -1416,16 +1608,10 @@ module.exports = class EclipseSwitch {
       return b;
     };
     const info = this.themeInfo();
-    const outdated = info.installed && this.remoteVersion && newer(this.remoteVersion, info.version);
     const enableTheme = () => { BdApi.Themes.enable(THEME_ID); this.applyLook(); rerender(); };
-    // only the action that applies: Install when missing, Update when a newer version was found, Enable when switched off,
-    // otherwise a quiet Check (a permanent Update button next to Check was a duplicate)
+    // only the action that applies: Install when missing, Enable when switched off (updates are on What's new)
     const themeAction = () => !info.installed ? busyButton(t("theme.install"), () => this.installTheme(), "toast.themeOk")
-      : outdated ? busyButton(t("theme.update"), () => this.installTheme(), "toast.themeOk")
       : !info.enabled ? h("button", { class: "es-act", textContent: t("theme.enable"), onclick: enableTheme }) : null;
-    const themeControls = h("div", { class: "es-sw" },
-      info.installed && !outdated && busyButton(t("theme.check"), () => this.checkThemeUpdate(), null, true),
-      themeAction());
 
     // hotkey capture field
     const keyField = (key) => {
@@ -1525,8 +1711,8 @@ module.exports = class EclipseSwitch {
     const guildName = this.store("GuildStore")?.getGuild?.(this.store("SelectedGuildStore")?.getGuildId?.())?.name;
     const accentDesc = !serverOn ? null : this.serverColor && guildName ? t("accent.serverOn", { name: guildName }) : t("accent.serverDesc");
 
-    const tabs = { oled: t("tab.oled"), stats: t("tab.stats"), daynight: t("tab.daynight"), look: t("tab.look"), general: t("tab.general"), about: t("tab.about"), support: t("tab.support") };
-    const tabIcons = { oled: "oled", stats: "stats", daynight: "night", look: "look", general: "options", about: "about", support: "heart" };
+    const tabs = { oled: t("tab.oled"), daynight: t("tab.daynight"), look: t("tab.look"), stats: t("tab.stats"), settings: t("tab.settings"), news: t("tab.news"), support: t("tab.support") };
+    const tabIcons = { oled: "oled", stats: "stats", daynight: "night", look: "look", settings: "options", news: "gift", support: "heart" };
     const tab = (this.tab in tabs) ? this.tab : "oled";
     const smart = ["auto", "sun", "system"].includes(cfg.mode);
     const themeOn = info.installed && info.enabled;
@@ -1544,9 +1730,13 @@ module.exports = class EclipseSwitch {
         !day && !midnight ? h("button", { class: "es-act", textContent: t("black.use"), onclick: async () => { cfg.nightTheme = "midnight"; this.save(); await this.sync(true, false); setTimeout(rerender, 500); } }) : null,
         today.rest >= 60 && h("div", { class: "es-desc", textContent: t("stats.today", { rest: span(today.rest), total: span(today.total) }) })));
     };
-    const preset = Object.keys(PRESETS).find((p) => Object.entries(PRESETS[p]).every(([k, v]) => cfg[k] === v)) ?? "";
+    const preset = Object.keys(PRESETS).find((p) => Object.entries(PRESETS[p]).every(([k, v]) => cfg[k] === v)) ?? "custom";
 
-    const goTo = (id) => { this.tab = id; root.lastChild.scrollTop = 0; rerender(); };
+    const goTo = (id) => { this.tab = id; if (id !== "news") this.upd = this.upd?.busy ? this.upd : null; root.lastChild.scrollTop = 0; rerender(); this.panel.querySelector(".es-nav .on")?.focus({ preventScroll: true }); };
+    /** "Title: details" or "Title. Details" in two parts. */
+    const split = (x) => { const m = /^(.{3,70}?)(?: ?: |\. )(.+)$/.exec(x); return m ? [m[1], m[2][0].toUpperCase() + m[2].slice(1)] : [x, ""]; };
+    /** Rare options behind one line; it stays as the user left it. */
+    const fold = (id, label, open, rows) => h("details", { class: "es-more", open: this.folds?.[id] ?? open, ontoggle: (e) => { if (e.target.isConnected) (this.folds ??= {})[id] = e.target.open; } }, h("summary", {}, h("span", { textContent: label }), h("span", { class: "es-go", innerHTML: ICONS.go })), rows.filter(Boolean));
     const link = (label, href, cls = "") => h("a", { class: `es-act ${cls}`, href, target: "_blank", rel: "noreferrer noopener", textContent: label });
     const dial = (pct) => {
       const len = 2 * Math.PI * 38, box = h("div", { class: "es-dial" });
@@ -1567,7 +1757,7 @@ module.exports = class EclipseSwitch {
         h("div", { class: "es-desc", textContent: off ? t("stats.offDesc") : started ? t("stats.desc", { rest: span(all.rest), total: span(all.total), date: date(this.stats.since).replace(/\.$/, "") }) : t("stats.emptyDesc") }),
         turnOn));
       const bar = (parts) => h("div", { class: "es-bar", ariaHidden: "true" }, parts.filter(([, v]) => v > 0).map(([k, v]) => h("i", { class: `es-i-${k}`, style: `flex:${v} 0 0` })));
-      const why = card(t("stats.why"), ...["1", "2", "3"].map((n) => row(t(`why.${n}`), t(`why.${n}d`), null)));
+      const why = h("div", { class: "es-card" }, fold("why", t("stats.why"), !started, ["1", "2", "3"].map((n) => row(t(`why.${n}`), t(`why.${n}d`), null))));
       if (!started) return [head, why];
 
       const compare = card(t("stats.compare"), h("div", { class: "es-pad" },
@@ -1613,41 +1803,64 @@ module.exports = class EclipseSwitch {
       h("div", { class: "es-sw" }, link(`♥ ${t("sup.patreon")}`, PATREON_URL, "big"), link(t("sup.paypal"), PAYPAL_URL, "big ghost")),
       h("div", { class: "es-desc", textContent: t("sup.free") }))];
 
-    const aboutPage = () => {
-      const version = (c) => h("div", { class: "es-ver" },
-        h("div", { class: "es-ver-h" }, h("b", { textContent: c.v }), new Date(`${c.d}T12:00`).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" })),
-        h("ul", {}, c.c.map((x) => h("li", { textContent: x[lang === "fr" ? 2 : 1] }))));
-      const older = h("details", { class: "es-older" }, h("summary", { textContent: `${t("about.older")} (${CHANGELOG.length - 1})` }), CHANGELOG.slice(1).map(version));
-      return [
-        h("div", { class: "es-about" }, h("span", { style: "display:flex", innerHTML: ICONS.ring }), h("div", {},
-          h("div", { class: "es-hero-t", textContent: "EclipseSwitch" }),
-          h("div", { class: "es-desc", textContent: t("about.version", { version: BdApi.Plugins.get("EclipseSwitch")?.version ?? CHANGELOG[0].v }) }))),
-        card(t("about.news"), version(CHANGELOG[0]), older),
-        card(t("cred.title"),
-          row(t("cred.author"), t("cred.bd"), h("div", { class: "es-sw" }, link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/EclipseSwitch`, "ghost"))),
-          row(t("cred.bug"), null, link("GitHub", `${REPO_URL}/issues`, "ghost")),
-          row(t("lic.title"), t("lic.desc"), link(t("lic.full"), `${REPO_URL}/blob/main/LICENSE`, "ghost"))),
-      ];
+    /** Update card: the plugin, the theme, then when it was checked. One button per line, the one that applies. */
+    const updateCard = () => {
+      const state = this.upd ?? {}, lines = [];
+      const work = async (id, run) => {
+        this.upd = { busy: id };
+        rerender();
+        let error = "";
+        try { await run(); } catch (err) { error = err.message; }
+        this.upd = error ? { error } : null;
+        if (this.tab === "news") this.refresh?.(); // another page may be open by now
+      };
+      const act = (id, label, run, cls = "") => h("button", { class: `es-act ${cls}`.trim(), disabled: !!state.busy, textContent: state.busy === id ? t("upd.busy") : label, onclick: () => work(id, run) });
+      const line = (icon, title, desc, button, has, more) => lines.push(h("div", { class: `es-up${has ? " has" : ""}` }, h("span", { class: "es-ic", innerHTML: ICONS[icon] }),
+        h("div", { class: "es-lab" }, h("div", { class: "es-row-title", textContent: title }), h("div", { class: "es-desc", textContent: desc }), more), button));
+      const mine = this.updateOf("plugin"), local = this.localVersion(), theme = this.updateOf("theme"), CAP = 4;
+      const brings = mine ? (this.pluginNews ?? []).map((x) => split(x[lang === "fr" ? 2 : 1])[0]) : [];
+      line(mine ? "download" : "ring", mine ? t("upd.plugin", { remote: mine }) : "EclipseSwitch", mine ? t("upd.pluginDesc", { local }) : t(this.checkedAt ? "upd.ok" : "upd.version", { version: local }),
+        mine && act("plugin", t("theme.update"), () => this.installPlugin()), mine,
+        brings.length ? h("ul", {}, brings.slice(0, CAP).map((x) => h("li", { textContent: x })), brings.length > CAP && h("li", { textContent: t("upd.more", { n: brings.length - CAP }) })) : null);
+      line(theme ? "download" : "look", theme ? t("upd.theme", { remote: theme }) : t("theme.title"),
+        theme ? t("upd.themeDesc", { local: info.version }) : !info.installed ? t("theme.missing") : !info.enabled ? t("upd.themeOff", { version: info.version }) : t(this.checkedAt ? "upd.ok" : "upd.version", { version: info.version }),
+        theme ? act("theme", t("theme.update"), async () => { await this.installTheme(); BdApi.UI.showToast(t("upd.themeDone"), { type: "success" }); }) : themeAction(), theme);
+      const when = this.checkedAt ? t("upd.checked", { time: new Date(this.checkedAt).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }) }) : t("upd.never");
+      return h("div", { class: "es-card" }, lines, state.error && h("div", { class: "es-err", role: "alert", textContent: t("upd.fail", { error: state.error }) }),
+        h("div", { class: "es-upfoot" }, h("span", { textContent: `${when} ${t(cfg.updateCheck && cfg.autoUpdate ? "upd.autoOn" : "upd.autoOff")}` }),
+          h("div", { class: "es-sw" }, h("button", { class: "es-act ghost", textContent: t("upd.change"), onclick: () => goTo("settings") }), act("check", t("upd.check"), () => this.checkUpdates(), "ghost"))));
+    };
+
+    /** Every new feature, newest first: the version on the left, a click on a line opens its page. */
+    const newsPage = () => {
+      const seen = this.newsFrom ??= cfg.newsSeen || CHANGELOG[0].v; // what was unread stays marked while the window is open
+      if (cfg.newsSeen !== CHANGELOG[0].v) { cfg.newsSeen = CHANGELOG[0].v; this.save(); }
+      const releases = CHANGELOG.map((c) => ({ ...c, items: c.c.filter((x) => x[0] === "n") })).filter((c) => c.items.length);
+      return [updateCard(), ...releases.map((c) => h("section", { class: "es-rel" },
+        h("div", { class: "es-rel-v" }, h("b", { textContent: `v${c.v}` }), h("span", { textContent: new Date(`${c.d}T12:00`).toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" }) }), newer(c.v, seen) && h("span", { class: "es-tag", textContent: t("news.new") })),
+        h("div", { class: "es-card" }, c.items.map((x) => {
+          const [title, text] = split(x[lang === "fr" ? 2 : 1]), page = x[3], open = page in tabs && page !== "news";
+          return h(open ? "button" : "div", { class: "es-item", title: open ? `${t("news.open")} ${tabs[page]}` : null, onclick: open ? () => goTo(page) : null }, h("span", { class: "es-ic", innerHTML: ICONS[tabIcons[page] ?? "gift"] }),
+            h("span", { class: "es-lab" }, h("span", { class: "es-row-title", textContent: title }), text && h("span", { class: "es-desc", textContent: text })), open && h("span", { class: "es-go", innerHTML: ICONS.go }));
+        }))))];
     };
 
     const pages = {
       stats: tab === "stats" ? statsPage() : [],
       support: tab === "support" ? supportPage() : [],
-      about: tab === "about" ? aboutPage() : [],
+      news: tab === "news" ? newsPage() : [],
       oled: tab !== "oled" ? [] : [
         hero(),
         need(),
         card(t("care.title"),
-          row(t("care.preset"), t("care.presetDesc"), seg({ off: t("care.off"), balanced: t("care.balanced"), max: t("care.max") }, preset, (p) => { Object.assign(cfg, PRESETS[p]); this.save(); this.applyLook(); rerender(); })),
-          row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, look("burnin", rerender))),
-          cfg.burnin && row(t("burnin.idle"), null, unit(num(cfg.idleMinutes, look("idleMinutes", rerender)), "min"), "sub"),
-          cfg.burnin && row(t("blur.title"), t("blur.desc"), sw(cfg.restBlur, look("restBlur", rerender)), "sub"),
-          row(t("blackout.title"), t("blackout.desc"), unit(num(cfg.blackout, (v) => look("blackout", rerender)(Math.max(0, v || 0))), "min")),
-          row(t("blackout.key"), t("blackout.keyDesc"), h("div", { class: "es-sw" }, h("button", { class: "es-act ghost", textContent: t("blackout.now"), onclick: () => this.blackout() }), keyField("blackoutKey")))),
-        card(t("comfort.title"),
-          row(t("text.title"), null, seg({ dim: t("text.dim"), normal: t("text.normal"), bright: t("text.bright") }, cfg.textLight, look("textLight"))),
-          row(t("warm.title"), t("warm.desc"), seg({ off: t("warm.off"), soft: t("warm.soft"), strong: t("warm.strong") }, cfg.warm, look("warm"))),
-          row(t("media.title"), t("media.desc"), sw(cfg.mediaDim, look("mediaDim", rerender)))),
+          row(t("care.preset"), t(`care.now.${preset}`), seg({ off: t("care.off"), balanced: t("care.balanced"), max: t("care.max") }, preset, (p) => { Object.assign(cfg, PRESETS[p]); this.save(); this.applyLook(); rerender(); })),
+          row(t("blackout.nowTitle"), t("blackout.keyDesc"), h("button", { class: "es-act ghost", textContent: t("blackout.go"), title: cfg.blackoutKey || null, onclick: () => this.blackout() })),
+          fold("care", t("care.more"), preset === "custom", [
+            row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, look("burnin", rerender))),
+            cfg.burnin && row(t("burnin.idle"), null, unit(num(cfg.idleMinutes, look("idleMinutes", rerender)), "min"), "sub"),
+            cfg.burnin && row(t("blur.title"), t("blur.desc"), sw(cfg.restBlur, look("restBlur", rerender)), "sub"),
+            row(t("blackout.title"), t("blackout.desc"), unit(num(cfg.blackout, (v) => look("blackout", rerender)(Math.max(0, v || 0))), "min")),
+            row(t("media.title"), t("media.desc"), sw(cfg.mediaDim, look("mediaDim", rerender)))])),
       ],
       daynight: [
         card(null,
@@ -1658,17 +1871,29 @@ module.exports = class EclipseSwitch {
           cfg.mode === "sun" && row(t("sun.riseOff"), t("sun.offDesc"), unit(num(cfg.riseOffset, set("riseOffset", () => { this.sync(false, true); rerender(); })), "min")),
           cfg.mode === "sun" && row(t("sun.setOff"), null, unit(num(cfg.setOffset, set("setOffset", () => { this.sync(false, true); rerender(); })), "min")),
           cfg.mode !== "day" && row(t("night.title"), t("night.desc"), seg({ dark: t("night.dark"), darker: t("night.darker"), midnight: t("night.midnight") }, cfg.nightTheme, (v) => { cfg.nightTheme = v; this.save(); this.sync(true, false); }))),
+        cfg.mode !== "day" && need(),
+        cfg.mode !== "day" && card(t("comfort.title"),
+          row(t("text.title"), null, seg({ dim: t("text.dim"), normal: t("text.normal"), bright: t("text.bright") }, cfg.textLight, look("textLight"))),
+          row(t("warm.title"), t("warm.desc"), seg({ off: t("warm.off"), soft: t("warm.soft"), strong: t("warm.strong") }, cfg.warm, look("warm")))),
         smart && card(t("rules.title"),
           row(t("rules.voice"), null, sw(cfg.ruleVoice, set("ruleVoice", () => this.sync(false, true)))),
           row(t("rules.game"), null, sw(cfg.ruleGame, set("ruleGame", () => this.sync(false, true))))),
       ],
-      general: [
+      settings: [
         card(null,
           row(t("lang.label"), null, seg({ auto: t("lang.auto"), en: "English", fr: "Français" }, cfg.language, (v) => { cfg.language = v; this.save(); this.renderButton(); rerender(); })),
           row(t("button.title"), t("button.desc"), sw(cfg.showButton, (v) => { cfg.showButton = v; this.save(); this.renderButton(); })),
-          row(t("hotkey.title"), t("hotkey.desc"), keyField("hotkey")),
           row(t("fade.title"), t("fade.desc"), sw(cfg.fade, set("fade")))),
-        card(t("theme.title"), row(themeStatus(), t("theme.desc"), themeControls)),
+        card(t("keys.title"),
+          row(t("hotkey.title"), t("keys.desc"), keyField("hotkey")),
+          row(t("blackout.key"), t("blackout.keyDesc"), keyField("blackoutKey"))),
+        card(t("upd.title"),
+          row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck", rerender))),
+          cfg.updateCheck && row(t("upd.now"), t("upd.nowDesc"), sw(cfg.autoUpdate, set("autoUpdate")), "sub")),
+        card(t("tab.about"),
+          row(t("about.version", { version: this.localVersion() }), t("cred.bd"), link(t("cred.source"), `${REPO_URL}/tree/main/Plugins/EclipseSwitch`, "ghost")),
+          row(t("cred.bug"), null, link("GitHub", `${REPO_URL}/issues`, "ghost")),
+          row(t("lic.title"), t("lic.desc"), link(t("lic.full"), `${REPO_URL}/blob/main/LICENSE`, "ghost"))),
       ],
       look: [
         need(),
@@ -1682,10 +1907,13 @@ module.exports = class EclipseSwitch {
       ],
     };
 
-    const root = h("div", { class: "es-wrap" },
-      h("nav", { class: "es-nav" }, Object.entries(tabs).map(([id, label]) => h("button", { class: `${id === tab ? "on" : ""}${id === "support" ? " es-nav-sup" : ""}`, ariaCurrent: id === tab ? "page" : null, title: label, onclick: () => goTo(id) },
-        h("span", { style: "display:flex!important", innerHTML: ICONS[tabIcons[id]] }), h("span", { textContent: label })))),
+    const upd = this.hasUpdate(), unread = this.unread();
+    const badge = (id) => id === "news" && (upd || unread) ? h("i", { class: `es-n${upd ? " upd" : ""}`, textContent: upd ? t("upd.badge") : String(unread) }) : null;
+    const root = this.panel = h("div", { class: "es-wrap" },
+      h("nav", { class: "es-nav" }, Object.entries(tabs).map(([id, label]) => h("button", { class: `${id === tab ? "on" : ""}${id === "support" ? " es-nav-sup" : id === "news" ? " es-nav-end" : ""}`, ariaCurrent: id === tab ? "page" : null, title: label, onclick: () => goTo(id) },
+        h("span", { style: "display:flex!important", innerHTML: ICONS[tabIcons[id]] }), h("span", { textContent: label }), badge(id)))),
       h("div", { class: "es-page" }, pages[tab].filter(Boolean)));
+    this.refresh = rerender;
     return root;
   }
 };

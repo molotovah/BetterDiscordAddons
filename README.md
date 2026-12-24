@@ -47,13 +47,13 @@
 
 ### 🌗 EclipseSwitch
 **OLED care and day/night on autopilot.** By schedule, real sunset of your city or your OS.
-- **New: statistics.** See how long your screen's fixed areas rested, with and without the plugin
+- Statistics: how long your screen's fixed areas rested, with and without the plugin
 - Black screen when you are away, one protection level to pick
 - Ready for an OLED monitor from the first install
 - The accent takes the colour of the open server's icon
 - *"Night · day at 07:00"*: always know what comes next
 - Night while in voice or in game
-- One-click theme install and update
+- **New:** updates of the plugin and the theme in one click, or automatic
 
 [See EclipseSwitch →](Plugins/EclipseSwitch)
 </td>
@@ -78,7 +78,7 @@
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.3.2` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.4.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.48.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
@@ -101,7 +101,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button an
 
 4. Enable it in Discord: *Settings → Plugins* or *Themes*.
 
-**Updating:** the table above always lists the latest versions. Download the file again and replace the old one; VoiceRadar can also update itself in one click, and EclipseSwitch can install and update the Eclipse theme. Your options are kept.
+**Updating:** the table above always lists the latest versions. VoiceRadar and EclipseSwitch say when a version is available on their *What's new* page and install it in one click, or by themselves if you turn that on; EclipseSwitch does the same for the Eclipse theme. By hand: download the file again and replace the old one. Your options are kept.
 
 ## 💬 Feedback & support
 

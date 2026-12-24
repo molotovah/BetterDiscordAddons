@@ -52,6 +52,8 @@ VoiceRadar is free and made by one person. The **Support** button at the bottom 
 
 **What's new**, at the bottom of the navigation, lists every new feature, latest version first.
 
+![What's new: the update card, the features by version and their contents](../screenshots/voiceradar-news.png)
+
 - **Contents**, in the right column: click a version to go to it; the list follows while you scroll. With the keyboard, use the up and down arrows.
 - **Topics** at the top (Radar, Alerts, Activity, Squads, Window) and the **search** narrow the list; the figures count what is left.
 - Click a line with an arrow to open the page it talks about.

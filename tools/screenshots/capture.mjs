@@ -163,7 +163,7 @@ await page.screenshot({ path: path.join(out, "voiceradar-toast.png"), clip: box,
 console.log("wrote voiceradar-toast.png");
 
 // The page behind the window is empty here, so the black dial shows the value measured on the real Friends page.
-// EclipseSwitch: the title bar menu and the four option pages, in a fresh page (its own plugin instance and storage)
+// EclipseSwitch: the title bar menu and the option pages, in a fresh page (its own plugin instance and storage)
 const esOut = path.join(root, "Plugins", "EclipseSwitch", "screenshots");
 mkdirSync(esOut, { recursive: true });
 const esPlugin = read("Plugins", "EclipseSwitch", "EclipseSwitch.plugin.js");
@@ -190,7 +190,7 @@ const pb = await es.evaluate(() => { const r = document.querySelector(".es-modes
 await es.screenshot({ path: path.join(esOut, "eclipseswitch-menu.png"), clip: { x: Math.max(0, pb.x - 340), y: pb.y - 52, width: pb.w + 350, height: pb.h + 52 + 110 }, animations: "disabled" });
 console.log("wrote eclipseswitch-menu.png");
 await es.evaluate(() => window.__es.closePopup());
-for (const [name, tab] of [["eclipseswitch-oled", "oled"], ["eclipseswitch-stats", "stats"], ["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "general"], ["eclipseswitch-look", "look"]]) {
+for (const [name, tab] of [["eclipseswitch-oled", "oled"], ["eclipseswitch-stats", "stats"], ["eclipseswitch-settings", "daynight"], ["eclipseswitch-general", "settings"], ["eclipseswitch-news", "news"], ["eclipseswitch-look", "look"]]) {
   await es.evaluate((tab) => { const i = window.__es; if (i.modal) i.closeOptions(); i.tab = tab; i.openOptions(); }, tab);
   await es.waitForTimeout(300);
   await es.locator(".es-modal").screenshot({ path: path.join(esOut, `${name}.png`), animations: "disabled" });

@@ -55,6 +55,7 @@ export async function eclipseSwitch({ saved = null, enabled = false, ...options 
     if (saved) BdApi.Data.save("EclipseSwitch", "cfg", saved);
     BdApi.Plugins.isEnabled = () => enabled;
   }, [saved, enabled]);
+  await page.evaluate((v) => { window.__version = v; }, /@version\s+(\S+)/.exec(read("Plugins/EclipseSwitch/EclipseSwitch.plugin.js"))[1]);
   await page.addScriptTag({ content: `{const module={exports:{}};${read("Plugins/EclipseSwitch/EclipseSwitch.plugin.js")}\nwindow.i=new module.exports();i.start();}` });
   return page;
 }
