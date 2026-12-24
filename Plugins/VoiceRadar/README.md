@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.40.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.41.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -52,8 +52,8 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, a pause button, quiet hours, a recap of missed alerts, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: statistics with a weekly rhythm map, a year of **trends** by day, week or month, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
-| **Quick actions**: Join, Join muted and Message in one click from alerts, the Radar page, a person's panel and History, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |
+| **Insights**: one Activity page over 7 days, 30 days or everything, with what changed since the period before, a weekly rhythm map, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Quick actions**: Join, Join muted and Message in one click from alerts, the Radar page, a person's panel and the history, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |
 | **Yours**: accent colour, density, backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
@@ -65,9 +65,9 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | ![Search over people, channels, squads, settings and actions](screenshots/voiceradar-palette.png) | ![Statistics](screenshots/voiceradar-activity.png) |
 | **Squads**, shareable with a code | **Alerts** |
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
-| **Trends** | **Habits** |
-| ![Joins per week and who is more or less active](screenshots/voiceradar-trends.png) | ![Who is in voice, who is expected, and why](screenshots/voiceradar-habits.png) |
-| **Weekly rhythm** | **History by day** |
+| **The last 30 days** | **Habits, in the panel** |
+| ![Time in voice per day and who is more or less active](screenshots/voiceradar-trends.png) | ![When a person usually connects and what is expected](screenshots/voiceradar-habits.png) |
+| **Weekly rhythm and records** | **History, always in view** |
 | ![Weekday by hour map with totals](screenshots/voiceradar-rhythm.png) | ![History grouped by day with Join and Message](screenshots/voiceradar-history.png) |
 
 <sub>Pictures are rendered by GitHub Actions from the plugin itself, with invented people and channels.</sub>
@@ -80,7 +80,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 
 **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
 
-**The Trends page is empty.** The long-term record starts when you update to 0.30.0 and fills in as people join voice. It opens on the last 14 days until three weeks are kept, and keeps up to a year.
+**The figures show no comparison.** The daily record starts when you update to 0.30.0 and fills in as people join voice. A period is compared with the one before once both are on record: after 14 days for *7 days*, 60 for *30 days*.
 
 **How do I share a squad?** Open the squad and press *Copy share code*, send the code to a friend, and they press *Import* on the Radar page. The code holds only user IDs.
 

@@ -24,7 +24,7 @@ The same name-or-ID search is available in every place where you pick someone or
 | A channel's user filter | A person |
 | A person's *Only in this voice channel* | A voice channel |
 
-*Habits* and *History* also have their own **Search by name or ID** box. It filters what is already there; History also matches the channel and server of an event.
+The history of the *Activity* page also has its own **Search by name or ID** box. It filters what is already there, and also matches the channel and server of an event.
 
 ## A person
 

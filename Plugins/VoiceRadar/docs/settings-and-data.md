@@ -18,7 +18,7 @@
 
 ## Erase data
 
-At the bottom of *General*, one button each for the **statistics**, the learned **habits** and the **history**. Each asks for a second click within 5 seconds, and what is erased cannot be recovered. The people, channels and squads you follow are kept, and so is the Trends record.
+At the bottom of *General*, one button each for the **statistics**, the learned **habits** and the **history**. **No longer followed**, shown when there is someone in it, forgets the habits of one person you stopped following, or of all of them. Each asks for a second click within 5 seconds, and what is erased cannot be recovered. The people, channels and squads you follow are kept, and so is the daily record behind the charts.
 
 ## Updates
 

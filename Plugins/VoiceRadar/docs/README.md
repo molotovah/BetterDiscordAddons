@@ -12,7 +12,7 @@ This guide explains every part of the plugin. All pictures are rendered from the
 | [Squads](squads.md) | One alert when enough friends are together |
 | [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |
 | [Quiet hours, focus and anti-spam](quiet-and-focus.md) | Keep alerts useful and silent when you need it |
-| [Activity: statistics, habits and history](activity.md) | What the plugin learns and shows |
+| [Activity: figures, chart, ranking and history](activity.md) | One page by period, and what the plugin learns about habits |
 | [Settings, about, backup and updates](settings-and-data.md) | Appearance, general settings, release notes and support, export/import, CSV, privacy, updating |
 
 ## Quick answers

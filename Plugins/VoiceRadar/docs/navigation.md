@@ -20,15 +20,16 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- New squad, Import ...... creates a squad and shows its panel
 |   +- Radar, next 12 hours ... an avatar shows the person's panel
 |
-+- Overview ................... rankings and records open the panel
-+- Trends ..................... Days / Weeks / Months, people open the panel
-+- Habits ..................... a card opens the panel
-+- History .................... a row opens the person, squad or summary; Join while they are there
++- Activity
+|   +- 7 days / 30 days / All .. applies to the figures, the chart and the ranking
+|   +- Joins / Duration ........ same, plus With you when the period is All
+|   +- Ranking, records ........ a row shows the panel in the right column
+|   +- History ................. right column: search, filters, Join while they are there
 |
 +- Settings ................... Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General
 +- About ...................... Changelog, Support, Credits and license
 
-Side panel (beside the list on Radar, over the page elsewhere)
+Side panel (right column of Radar and Activity, over the page elsewhere)
   Alerts ....................... the everyday switches, then More options
   Figures and habits ........... private note, habits, last 14 days, company, latest events
   Stop following ............... at the bottom, asks for a second click
@@ -63,6 +64,6 @@ Press `Ctrl+K` in the window, or click **Search**. It is the only search box you
 | --- | --- |
 | `Ctrl+K` | Search |
 | `/` | Search, same as `Ctrl+K` |
-| `1` to `7` | Open a page, in the order of the navigation |
+| `1` to `4` | Open a page, in the order of the navigation |
 | `Enter` | Open the focused row |
 | `Escape` | Close the top layer: menu, search, panel, then the window |

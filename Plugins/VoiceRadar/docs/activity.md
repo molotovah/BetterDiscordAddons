@@ -1,67 +1,63 @@
-# Activity: statistics, trends, habits and history
+# Activity: figures, chart, ranking and history
 
-The **Activity** part of the navigation has four pages: *Overview*, *Trends*, *Habits* and *History*. Everything is computed on your PC from the events your rules matched, and is stored locally.
+The **Activity** page answers "what happened": figures on the left, the latest events on the right. Everything is computed on your PC from the events your rules matched, and is stored locally.
 
-A row with an arrow at its end opens what it is about: the [panel](live.md#the-side-panel) of a person, a channel or a squad, or a summary. That is its only click; messaging and every option are in the panel.
+![Activity](../screenshots/voiceradar-activity.png)
 
-## Overview
+A row with an arrow at its end opens what it is about: the [panel](live.md#the-side-panel) of a person, a channel or a squad, or a summary. The panel takes the place of the history; close it, or click the same row again, to get the history back.
 
-![Statistics](../screenshots/voiceradar-activity.png)
+## Period and metric
 
-- Four figures: **joins** (hover for the number of leaves), **time in voice**, **average session** and **people**.
-- **Most active people** and **busiest channels**, ranked by *Joins* or by *Duration* (switch at the top right).
-- The same switch has **With you**: how long each person spent in voice while you were in the same channel, and the channels where you meet. A channel adds up the time shared with each person.
+Two switches at the top apply to the figures, the chart and the ranking:
+
+- **7 days**, **30 days** or **All**.
+- **Joins** or **Duration**. With *All* there is also **With you**: how long each person spent in voice while you were in the same channel, and the channels where you meet.
+
+![The last 30 days by duration](../screenshots/voiceradar-trends.png)
+
+- **Figures**: joins, time in voice and people. With 7 or 30 days, a chip compares them with the 7 or 30 days before: green when it went up, red when it went down. It shows only when the whole period before is on record, otherwise everyone would look more active. *All* adds the average session.
+- **Chart**: the last 14 days for *7 days* (the period in full colour, the one before dimmed), the last 30 days, or the whole record by week, then by month once it is longer than 26 weeks. The dashed line is the average, given in the title. The bar still running is hatched, so a short bar does not read as a drop.
+- **Most active people**: the first five, then *Show all*. The chip next to a figure is the change since the period before. *All* also ranks the **busiest channels**.
+
+The daily record starts with version 0.30.0 and is kept for up to a year. *All* counts from the day the statistics started; to start again from today, use *Settings → General → Erase data*.
+
+## The whole record
+
+Below the ranking, whatever the period:
+
+![Weekly rhythm, best times, your time and records](../screenshots/voiceradar-rhythm.png)
+
+- **Weekly rhythm**: a weekday × hour map of every followed person (from the learned habits), joins per hour above it and per day on its right. The title names the busiest slot, today is in bold and the current hour is outlined.
+- **Best times to find people**: up to three weekday and hour slots where several followed people are usually in voice together.
 - **Your voice time**: your own time in voice over the last 14 days, counted from version 0.34.0 on.
 - **Records**: the longest session (from version 0.34.0 on), the busiest day and the longest run of days in a row still going.
-- To start the counting again from today, use *Settings → General → Erase data*.
-
-### Weekly rhythm
-
-![Weekly rhythm](../screenshots/voiceradar-rhythm.png)
-
-One chart answers "when does it happen": a weekday × hour map of every followed person (from the learned habits), joins per hour above it and per day on its right. The title names the busiest slot, the brightest bars mark the peak hour and day, today is in bold and the current hour is outlined. The legend at the bottom reads from *Less* to *More*.
-
-## Trends
-
-![Trends](../screenshots/voiceradar-trends.png)
-
-A long-term record, kept for up to a year (one small entry per day, only on your PC). It starts when you update to 0.30.0, so give it a few days.
-
-- Switch between **Days**, **Weeks** and **Months**. *Days* shows the last 14 days and compares the last 7 with the 7 before; a record younger than three weeks opens on it.
-- *Weeks* and *Months* show the last twelve, and compare the current period with the **same stretch of the one before** (so a half-finished week is not unfairly compared with a full one).
-- Three figures (joins, time in voice, people) carry a chip: green when it went up, red when it went down. Hover it to see what it is compared with.
-- **Joins** or **Duration** applies to the chart and to the lists below it. A dashed line shows the average, and the period still running is hatched so a short bar does not read as a drop.
-- **More active** and **Less active** list the people who changed the most.
-
-## Habits
-
-![Habits](../screenshots/voiceradar-habits.png)
-
-VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
-
-- Who is in voice now and who is expected soon is in the [Radar](live.md) page.
-- **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
-- Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and a one-line summary ("Usually 19-22h, mostly Fri, Sat"). Click it to open the [panel](live.md#the-side-panel) with the **weekday × hour heatmap**.
-- The panel explains why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
-- **Later than usual** appears when someone is normally in voice around now and has not shown up yet, with the hour they were expected.
-- **More active** or **Less active** compares the last 14 days with the 14 before (from the Trends record, so it needs a month of data).
-- Cards are sorted: in voice first, then expected, then most recently seen.
-- **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time.
-- A person needs **5 observed joins** before the model gives a forecast; until then the person sits in the folded **Not enough data yet** list, with the last time they were seen.
-- **Learn habits**, in *Settings → Smart alerts*, turns learning on or off. *Settings → General → Erase data* clears the model.
-
-![People without enough data are folded](../screenshots/voiceradar-habits-few.png)
-- **No longer followed**: people you stopped following keep their learned habits (they come back if you follow them again) but are left out of every chart and forecast. This folded list lets you forget one person or clear them all.
 
 ## History
 
-![History](../screenshots/voiceradar-history.png)
+The latest events that matched your rules, kept even when an alert was muted by quiet hours or focus mode. In a window too narrow for the right column, the history is at the end of the page.
 
-The latest events that matched your rules, kept even when an alert was muted by quiet hours or focus mode.
+![History filtered by "raid"](../screenshots/voiceradar-history.png)
 
 - Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
 - Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
-- Click a row to open the person, the squad or the summary. **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
+- **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
 - To empty the list, use *Settings → General → Erase data*.
+
+## Habits
+
+VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC. What it learned about a person is in their panel:
+
+![Habits in the panel of a person](../screenshots/voiceradar-habits.png)
+
+- **When they connect**: a one-line summary ("Usually 19-22h, mostly Fri, Sat"), the next likely connection and the **weekday × hour map**.
+- Why a time is expected (*Fri 21:00: present 5 weeks out of 7*).
+- **More active** or **Less active** compares the last 14 days with the 14 before, so it needs a month of data.
+- A person needs **5 observed joins** before the model gives a forecast; until then the panel says how many were seen.
+
+Elsewhere:
+
+- Who is expected soon is on the [Radar](live.md) page. **Later than usual** appears there on the line of someone who is normally in voice around now and has not shown up yet.
+- **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time. **Learn habits**, at the same place, turns learning on or off.
+- People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → General → Erase data → No longer followed* forgets one person or all of them. The *Habits* line above it clears the whole model.
 
 Next: [Settings, backup and updates](settings-and-data.md).

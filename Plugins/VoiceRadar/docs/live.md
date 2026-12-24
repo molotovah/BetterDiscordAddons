@@ -46,7 +46,7 @@ Under the radar, a timeline with one column per hour. Each person stands once, a
 
 ![A person's panel](../screenshots/voiceradar-card.png)
 
-Click a line of the list, an avatar anywhere, or right-click a person in Discord and choose **VoiceRadar** → **See their card**. Channels and squads have the same panel. On the Radar page it stays beside the list; on the other pages, and in a narrow window, it slides over the page.
+Click a line of the list, an avatar anywhere, or right-click a person in Discord and choose **VoiceRadar** → **See their card**. Channels and squads have the same panel. On Radar and [Activity](activity.md) it stays in the right column; on the other pages, and in a narrow window, it slides over the page.
 
 Everything is on one page, from the most to the least used:
 

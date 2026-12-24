@@ -21,13 +21,13 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | Page | What it is for |
 | --- | --- |
 | **Radar** | Who is in voice, who is expected, missed alerts and everything you follow, see [Radar](live.md) |
-| **Overview**, **Trends**, **Habits**, **History** | Statistics, long-term changes, learned habits and recent events, see [Activity](activity.md) |
+| **Activity** | Figures, chart and ranking by period, the weekly rhythm and the history, see [Activity](activity.md) |
 | **Settings** | Six categories: Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General |
 | **About** | Release notes (browsed by version, opened automatically after an update), ways to support the project, credits and the license |
 
 Tips:
 
-- Press `/` or `Ctrl+K` to [search everything](navigation.md#search) or follow someone new, `1` to `7` to change page.
+- Press `/` or `Ctrl+K` to [search everything](navigation.md#search) or follow someone new, `1` to `4` to change page.
 - Click any avatar to open that person's panel.
 - The green number on the radar icon is how many people you follow are in voice. Right-click the icon to pause alerts for an hour.
 - Click a line to see its options beside the list.

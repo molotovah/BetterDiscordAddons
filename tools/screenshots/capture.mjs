@@ -29,21 +29,20 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the search, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
+// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the search, optional scroll offset in px of the panel, or of the page when no panel is open]
 const shots = [
   ["voiceradar-live", "live", {}],
-  ["voiceradar-following", "live", { act: "overview", filter: "users" }],
+  ["voiceradar-following", "live", { filter: "users" }],
   ["voiceradar-search", "live", { filter: "all" }, [], "raid"],
   ["voiceradar-add", "live", { filter: "all" }, [], "mi"],
   ["voiceradar-squad", "live", { filter: "squads" }, ["ssqdemo1"]],
   ["voiceradar-person", "live", { filter: "users", shMore: true }, [`u${U(3)}`]],
   ["voiceradar-channel", "live", { filter: "channels", shMore: true }, [`c${CH.raid}`]],
-  ["voiceradar-activity", "activity", { act: "overview", filter: "all", shMore: false }],
-  ["voiceradar-rhythm", "activity", { act: "overview" }, [], undefined, 9999],
-  ["voiceradar-trends", "activity", { act: "trends", trp: "weeks" }],
-  ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [], undefined, undefined, [U(0), U(2), U(3), U(4)]],
-  ["voiceradar-habits-few", "activity", { act: "habits", hq: "", hFew: true }, [], undefined, 9999, [U(2), U(3), U(4)]],
-  ["voiceradar-history", "activity", { act: "history", hiq: "" }],
+  ["voiceradar-habits", "live", { filter: "all", shMore: false }, [`u${U(0)}`], undefined, 430],
+  ["voiceradar-activity", "activity", { per: "7", met: "count", hiq: "" }],
+  ["voiceradar-rhythm", "activity", {}, [], undefined, 9999],
+  ["voiceradar-trends", "activity", { per: "30", met: "time" }],
+  ["voiceradar-history", "activity", { per: "7", met: "count", hiq: "raid" }],
   ["voiceradar-settings-notifications", "settings", { cat: "notif" }],
   ["voiceradar-settings-sounds", "settings", { cat: "sound" }],
   ["voiceradar-settings-quiet", "settings", { cat: "calm" }],
@@ -53,17 +52,16 @@ const shots = [
   ["voiceradar-report", "about", { about: "report", rep: { kind: "alert", what: "No alert when a friend joins a voice channel, but it shows in the history", exp: "", log: true } }],
   ["voiceradar-about", "about", { about: "changelog", clv: "0.23.0", clf: "all" }],
 ];
-for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
-  await page.evaluate(([tab, ui, open, away]) => {
+for (const [name, tab, ui, open = [], typed, scroll] of shots) {
+  await page.evaluate(([tab, ui, open]) => {
     const i = window.__inst;
-    i.current = new Map([...(window.__voiceNow ??= [...i.current])].filter(([u]) => !away.includes(u)));
     i.closeModal?.();
     Object.assign(i.state(), ui);
     i.openSettingsModal(tab);
     for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad" }[k[0]], k.slice(1));
-  }, [tab, ui, open, away]);
+  }, [tab, ui, open]);
   if (scroll != null) await page.evaluate((y) => {
-    const box = [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
+    const box = document.querySelector(".pc-sheet") ?? [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
     if (box) box.scrollTop = y;
   }, scroll);
   if (typed) {
@@ -79,7 +77,6 @@ for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
 // the panel of one person, beside the Radar list
 await page.evaluate((u) => {
   const i = window.__inst;
-  i.current = new Map(window.__voiceNow);
   i.modal?.remove(); i.modal = null;
   i.openSettingsModal("live");
   i.openPerson(u);
