@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.45.0
+ * @version 0.46.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -349,6 +349,43 @@ const I18N = {
     "sheet.moreSet": "{n} in use",
     "pal.new": "Not followed yet",
     "pal.id": "Follow this ID",
+    "tour.name": "Guided tour",
+    "tour.desc": "The essentials in one minute, on the real screens.",
+    "tour.step": "Step {n} of {total}",
+    "tour.next": "Next",
+    "tour.back": "Back",
+    "tour.skip": "Skip",
+    "tour.end": "Done",
+    "tour.hello": "Welcome to VoiceRadar",
+    "tour.hello.text": "It tells you when your friends are in voice, even when you are not. This tour shows the essentials in one minute.",
+    "tour.hello.tip": "The arrow keys move from step to step, Escape leaves.",
+    "tour.follow": "Choose who to follow",
+    "tour.follow.text": "Press this button, then type the name of a person or a voice channel. You are only told about what you follow.",
+    "tour.follow.tip": "Even faster: right-click a person or a voice channel in Discord, then VoiceRadar.",
+    "tour.now": "See who is in voice",
+    "tour.now.text": "Whoever is in voice comes first, then whoever is expected soon. Join takes you to their channel.",
+    "tour.now.tip": "The bell at the end of a line turns the arrival alert on or off.",
+    "tour.radar": "Read the radar",
+    "tour.radar.text": "The closer to the centre, the sooner: in voice now, then within 2 hours, then within 12 hours.",
+    "tour.radar.tip": "Forecasts come from habits: they show after a few joins.",
+    "tour.panel": "Click a line for its options",
+    "tour.panel.text": "Everything about a person, a channel or a squad is in this panel: alerts first, then figures and habits.",
+    "tour.panel.tip": "Click the same line again to close the panel.",
+    "tour.search": "Find anything",
+    "tour.search.text": "One search for people, channels, squads, settings and actions. It is also where you follow someone new.",
+    "tour.search.tip": "Shortcut in this window: Ctrl+K or /.",
+    "tour.activity": "Look back",
+    "tour.activity.text": "Who came, how often and for how long, over 7 days, 30 days or everything. The history is on the same page.",
+    "tour.activity.tip": "These two switches change the figures, the chart and the ranking together.",
+    "tour.settings": "Choose how you are told",
+    "tour.settings.text": "In Discord, through Windows, or both. The Test button of this block shows what an alert looks like.",
+    "tour.settings.tip": "Every setting is on this page, in titled blocks.",
+    "tour.pause": "Take a break",
+    "tour.pause.text": "This button holds every alert for a while. What you missed waits for you on the Radar page.",
+    "tour.pause.tip": "Quiet hours and focus do it by themselves: Settings, Quiet & focus.",
+    "tour.bye": "You are ready",
+    "tour.bye.text": "Click the radar icon at the top of Discord to come back here. Point at it to see who is in voice without opening the window.",
+    "tour.bye.tip": "To see this tour again: Settings, About.",
     "onb.title": "Get started",
     "onb.1": "Press Follow someone and type a name, or right-click a person or a voice channel in Discord.",
     "onb.2": "Click its line to choose sounds, priority and filters.",
@@ -868,6 +905,43 @@ const I18N = {
     "sheet.moreSet": "{n} en place",
     "pal.new": "Pas encore suivis",
     "pal.id": "Suivre cet ID",
+    "tour.name": "Visite guidée",
+    "tour.desc": "L'essentiel en une minute, sur les vrais écrans.",
+    "tour.step": "Étape {n} sur {total}",
+    "tour.next": "Suivant",
+    "tour.back": "Retour",
+    "tour.skip": "Passer",
+    "tour.end": "Terminer",
+    "tour.hello": "Bienvenue dans VoiceRadar",
+    "tour.hello.text": "Il te prévient quand tes amis sont en vocal, même quand tu n'y es pas. Cette visite montre l'essentiel en une minute.",
+    "tour.hello.tip": "Les flèches du clavier changent d'étape, Échap quitte la visite.",
+    "tour.follow": "Choisis qui suivre",
+    "tour.follow.text": "Clique sur ce bouton, puis tape le nom d'une personne ou d'un salon vocal. Seul ce que tu suis te prévient.",
+    "tour.follow.tip": "Encore plus vite : clic droit sur une personne ou un salon vocal dans Discord, puis VoiceRadar.",
+    "tour.now": "Vois qui est en vocal",
+    "tour.now.text": "Les personnes en vocal sont en premier, puis celles attendues bientôt. Rejoindre t'emmène dans leur salon.",
+    "tour.now.tip": "La cloche au bout d'une ligne active ou coupe l'alerte d'arrivée.",
+    "tour.radar": "Lis le radar",
+    "tour.radar.text": "Plus c'est près du centre, plus c'est tôt : en vocal maintenant, puis d'ici 2 heures, puis d'ici 12 heures.",
+    "tour.radar.tip": "Les prévisions viennent des habitudes : elles apparaissent après quelques connexions.",
+    "tour.panel": "Clique sur une ligne pour ses options",
+    "tour.panel.text": "Tout sur une personne, un salon ou un groupe est dans ce panneau : les alertes d'abord, puis les chiffres et les habitudes.",
+    "tour.panel.tip": "Clique encore sur la même ligne pour fermer le panneau.",
+    "tour.search": "Trouve tout",
+    "tour.search.text": "Une seule recherche pour les personnes, les salons, les groupes, les réglages et les actions. C'est aussi là que tu suis quelqu'un de nouveau.",
+    "tour.search.tip": "Raccourci dans cette fenêtre : Ctrl+K ou /.",
+    "tour.activity": "Regarde en arrière",
+    "tour.activity.text": "Qui est venu, combien de fois et combien de temps, sur 7 jours, 30 jours ou tout. L'historique est sur la même page.",
+    "tour.activity.tip": "Ces deux sélecteurs changent ensemble les chiffres, le graphique et le classement.",
+    "tour.settings": "Choisis comment être prévenu",
+    "tour.settings.text": "Dans Discord, par Windows, ou les deux. Le bouton Tester de ce bloc montre à quoi ressemble une alerte.",
+    "tour.settings.tip": "Tous les réglages sont sur cette page, en blocs titrés.",
+    "tour.pause": "Fais une pause",
+    "tour.pause.text": "Ce bouton retient toutes les alertes pendant un moment. Ce que tu as manqué t'attend sur la page Radar.",
+    "tour.pause.tip": "Les heures calmes et la concentration le font toutes seules : Réglages, Calme et concentration.",
+    "tour.bye": "C'est prêt",
+    "tour.bye.text": "Clique sur l'icône radar en haut de Discord pour revenir ici. Pointe-la pour voir qui est en vocal sans ouvrir la fenêtre.",
+    "tour.bye.tip": "Pour revoir cette visite : Réglages, À propos.",
     "onb.title": "Pour commencer",
     "onb.1": "Clique sur Suivre quelqu'un et tape un nom, ou fais un clic droit sur une personne ou un salon vocal dans Discord.",
     "onb.2": "Clique sur sa ligne pour choisir les sons, la priorité et les filtres.",
@@ -1132,6 +1206,7 @@ const DEFAULTS = {
   density: "cosy", // "cosy" | "dense"
   motion: true, // radar sweep and transitions
   showCount: true, // number of followed people in voice on the title bar button
+  tourSeen: false, // the guided tour opens by itself once, when nothing is followed yet
   btnPeek: true, // pointing at the title bar button shows who is in voice
 };
 
@@ -1713,6 +1788,20 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-swatch.none{background:linear-gradient(135deg,transparent 46%,var(--status-danger,#da373c) 46% 54%,transparent 54%),var(--pc-line)}
 .pc-swatch.on{border-color:var(--pc-strong)}
 /* search */
+.pc-tour{position:absolute;inset:0;z-index:50;overflow:hidden}
+.pc-tour.plain{background:rgba(0,0,0,.6)}
+.pc-tour.plain .pc-tour-light{display:none}
+.pc-tour-light{position:absolute;box-sizing:border-box;border:2px solid var(--pc-accent);border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);transition:left .25s var(--pc-ease),top .25s var(--pc-ease),width .25s var(--pc-ease),height .25s var(--pc-ease)}
+.pc-tour-card{position:absolute;box-sizing:border-box;width:min(340px,calc(100% - 24px));display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--pc-line);border-radius:14px;background:var(--pc-float);box-shadow:0 24px 64px rgba(0,0,0,.5);transition:left .25s var(--pc-ease),top .25s var(--pc-ease)}
+.pc-tour-bar{display:flex;gap:4px}
+.pc-tour-bar i{flex:1;height:3px;border-radius:2px;background:var(--pc-line)}
+.pc-tour-bar i.on{background:var(--pc-accent)}
+.pc-tour-say{display:flex;flex-direction:column;gap:8px}
+.pc-tour-title{margin:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--pc-strong)}
+.pc-tour-text{margin:0;font-size:14px;line-height:1.45;color:var(--pc-text)}
+.pc-tour-tip{display:flex;gap:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--pc-accent) 12%,transparent);font-size:12px;line-height:1.4;color:var(--pc-text)}
+.pc-tour-tip svg{flex:none;color:var(--pc-accent)}
+.pc-tour-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
 .pc-pal-back{position:absolute;inset:0;z-index:40;display:flex;justify-content:center;align-items:flex-start;padding-top:72px;background:rgba(0,0,0,.5);animation:pc-fade .12s ease}
 .pc-pal{display:flex;flex-direction:column;width:min(560px,90%);max-height:min(520px,75%);overflow:hidden;border:1px solid var(--pc-line);border-radius:14px;background:var(--pc-float);box-shadow:0 24px 64px rgba(0,0,0,.5)}
 .pc-pal-top{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--pc-edge);color:var(--text-muted,#949ba4)}
@@ -1802,6 +1891,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.46.0", d: "2026-12-24", c: [
+    ["n", "Guided tour: the essentials in one minute, step by step on the real screens. It opens by itself the first time, and stays in Settings, About", "Visite guidée : l'essentiel en une minute, étape par étape sur les vrais écrans. Elle s'ouvre toute seule la première fois, et reste dans Réglages, À propos"]] },
   { v: "0.45.0", d: "2026-12-25", c: [
     ["i", "Settings: sections stand apart and line up two by two, with a clear title that stays in view while you scroll", "Réglages : les sections se distinguent et s'alignent deux par deux, avec un titre net qui reste visible pendant le défilement"]] },
   { v: "0.44.1", d: "2026-12-25", c: [
@@ -2412,7 +2503,7 @@ module.exports = class VoiceRadar {
       onmouseleave: () => this.closePeek(260),
       onkeydown: (e) => { if (e.key === "ArrowDown") { e.preventDefault(); this.openPeek(); this.peek?.querySelector("button")?.focus(); } },
     } : {};
-    this.button = h("button", { class: "pc-bar-btn", ...peek, onclick: () => this.openSettingsModal(),
+    this.button = h("button", { class: "pc-bar-btn", ...peek, onclick: () => { this.openSettingsModal(); if (!this.cfg.tourSeen && !this.followsAnything()) this.startTour(); },
       // right-click: pause for an hour, or resume
       oncontextmenu: (e) => { e.preventDefault(); e.stopPropagation(); this.snooze(this.snoozed() ? 0 : Date.now() + 3600000); } });
     this.button.style.order = "2";
@@ -2523,7 +2614,7 @@ module.exports = class VoiceRadar {
   openSettingsModal(tab = this.modalTab ?? "live") {
     if (this.modal) return;
     this.syncAccentInk(); // the accent may have changed since start (theme, server colour)
-    const close = () => { document.removeEventListener("keydown", onKey, true); for (const q of widths) q.removeEventListener("change", onWidth); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = this.dock = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
+    const close = () => { this.endTour(); document.removeEventListener("keydown", onKey, true); for (const q of widths) q.removeEventListener("change", onWidth); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = this.dock = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
     this.closeModal = close;
     this.closePeek();
     // crossing a width where the layout changes (right column, two columns of settings): the page is laid out again
@@ -2532,6 +2623,7 @@ module.exports = class VoiceRadar {
     // every page is one click away: no tabs inside tabs
     const pages = [["live", "radar"], ["activity", "chart"], ["settings", "settings"]];
     const onKey = (e) => {
+      if (this.tour && !this.digestModal) return this.tour.key(e);
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "");
       if (e.key === "Escape") { // closes the top layer only: menu, then person card, then window
         if (openMenu || this.digestModal) return;
@@ -2728,6 +2820,112 @@ module.exports = class VoiceRadar {
     if (!held) return;
     const row = s.back?.isConnected ? s.back : [...(this.modal?.querySelectorAll(".pc-frow") ?? [])].find((e) => e.dataset.entry === `${s.entry.kind}:${s.entry.id}`); // the list may have been redrawn
     row?.focus();
+  }
+
+  followsAnything() { return ["users", "channels", "squads"].some((k) => Object.keys(this.cfg[k]).length); }
+
+  /** Guided tour: one card at a time beside the real control it talks about, which stays lit while the rest is dimmed.
+   *  A step is [name, page, what it points at]; without a target the card stands in the middle. Nothing is changed, followed or sent. */
+  startTour() {
+    if (this.tour) return;
+    this.goTab("live");
+    const t = (key, vars) => this.t(key, vars), app = this.modal.querySelector(".pc-app"), body = app.querySelector(".pc-modal-body");
+    this.state().filter = "all";
+    const row = () => app.querySelector('.pc-modal-body [data-entry^="user:"]') ?? app.querySelector(".pc-modal-body [data-entry]");
+    const steps = [
+      ["hello", "live"],
+      ["follow", "live", ".pc-filters>.pc-btn,.pc-onb .pc-btn"],
+      ["now", "live", ".pc-modal-body .pc-sect,.pc-onb"],
+      this.dock.offsetParent && ["radar", "live", ".pc-dock"],
+      row() && ["panel", "live", ".pc-sheet"],
+      ["search", "live", ".pc-nav-search"],
+      ["activity", "activity", ".pc-act-bar"],
+      ["settings", "settings", ".pc-setsec"],
+      ["pause", "settings", ".pc-pause"],
+      ["bye", "live"]].filter(Boolean);
+    let at = 0;
+    const light = h("div", { class: "pc-tour-light" }), count = h("span", { class: "pc-desc" }), title = h("h2", { class: "pc-tour-title" }), text = h("p", { class: "pc-tour-text" }), tip = h("span");
+    const bar = h("div", { class: "pc-tour-bar" }, steps.map(() => h("i")));
+    const back = h("button", { class: "pc-btn ghost sm", textContent: t("tour.back"), onclick: () => go(at - 1) });
+    const next = h("button", { class: "pc-btn sm", onclick: () => go(at + 1) });
+    const skip = h("button", { class: "pc-btn ghost sm", textContent: t("tour.skip"), onclick: () => this.endTour() });
+    const card = h("div", { class: "pc-tour-card", role: "dialog", "aria-modal": "true", "aria-label": t("tour.name") },
+      count, bar, h("div", { class: "pc-tour-say", "aria-live": "polite" }, title, text, h("div", { class: "pc-tour-tip" }, icon("sparkles", 16), tip)),
+      h("div", { class: "pc-tour-foot" }, skip, h("span", { class: "pc-grow" }), back, next));
+    const layer = h("div", { class: "pc-tour" }, light, card);
+    /** The panel step opens a real panel; it is opened again if the page was drawn again meanwhile. */
+    const panel = () => {
+      const [kind, id] = (row()?.dataset.entry ?? "").split(":");
+      if (!id) return;
+      this.openEntry(kind, id);
+      hold();
+    };
+    /** The window stays in view but only the card can be used. */
+    const hold = () => { for (const el of app.children) el.inert = el !== layer; next.focus({ preventScroll: true }); };
+    /** The light on the target, and the card on the first side where it fits. */
+    const place = () => {
+      if (steps[at][0] === "panel" && !this.sheet) panel();
+      const box = app.getBoundingClientRect(), W = app.clientWidth, H = app.clientHeight, w = card.offsetWidth, ht = card.offsetHeight, GAP = 14, EDGE = 12;
+      const q = steps[at][2], el = q && [...app.querySelectorAll(q)].find((e) => e.offsetParent && !layer.contains(e));
+      layer.classList.toggle("plain", !el);
+      let x = (W - w) / 2, y = (H - ht) / 2;
+      if (el) {
+        const b = el.getBoundingClientRect(), v = body.contains(el) ? body.getBoundingClientRect() : box, PAD = 6;
+        const left = Math.max(b.left - PAD, v.left) - box.left - app.clientLeft, top = Math.max(b.top - PAD, v.top) - box.top - app.clientTop;
+        const right = Math.min(b.right + PAD, v.right) - box.left - app.clientLeft;
+        let bottom = Math.min(b.bottom + PAD, v.bottom) - box.top - app.clientTop;
+        const cx = Math.max(EDGE, Math.min(left, W - w - EDGE)), cy = Math.max(EDGE, Math.min(top, H - ht - EDGE));
+        let spot = [[right + GAP, cy], [cx, bottom + GAP], [left - w - GAP, cy], [cx, top - ht - GAP]].find(([a, c]) => a >= EDGE && c >= EDGE && a + w <= W - EDGE && c + ht <= H - EDGE);
+        if (!spot) { bottom = Math.max(top + 40, H - ht - GAP - EDGE); spot = [cx, Math.min(bottom + GAP, H - ht - EDGE)]; } // a target as large as the page: only its top is lit, the card goes under it
+        [x, y] = spot;
+        Object.assign(light.style, { left: `${left}px`, top: `${top}px`, width: `${right - left}px`, height: `${bottom - top}px` });
+      }
+      Object.assign(card.style, { left: `${Math.round(x)}px`, top: `${Math.round(y)}px` });
+    };
+    const go = (n) => {
+      if (n < 0) return;
+      if (n >= steps.length) { this.endTour(); if (!this.followsAnything()) this.openPalette(); return; } // the first thing to do comes next
+      at = n;
+      const [name, page] = steps[at], last = at === steps.length - 1;
+      if (this.modalTab !== page) this.goTab(page);
+      body.scrollTop = 0;
+      if (name !== "panel") this.closeSheet();
+      count.textContent = t("tour.step", { n: at + 1, total: steps.length });
+      title.textContent = t(`tour.${name}`); text.textContent = t(`tour.${name}.text`); tip.textContent = t(`tour.${name}.tip`);
+      [...bar.children].forEach((e, k) => e.classList.toggle("on", k <= at));
+      back.style.visibility = at ? "" : "hidden";
+      skip.style.visibility = last ? "hidden" : "";
+      next.textContent = !last ? t("tour.next") : this.followsAnything() ? t("tour.end") : t("live.start");
+      place();
+      hold();
+    };
+    const key = (e) => {
+      const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Escape") this.endTour();
+      else if (move) { if (at + move < steps.length) go(at + move); }
+      else if (e.key === "Tab") { const all = [skip, back, next].filter((b) => b.style.visibility !== "hidden"), k = all.indexOf(document.activeElement); all[(k + (e.shiftKey ? -1 : 1) + all.length) % all.length].focus(); }
+      else if (!((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+    };
+    // the page can be drawn again under the tour (someone joins, the window is resized) and panels slide in
+    const seen = new MutationObserver(place);
+    for (const el of app.children) seen.observe(el, { childList: true, subtree: true });
+    seen.observe(app, { childList: true });
+    window.addEventListener("resize", place);
+    app.addEventListener("animationend", place);
+    this.tour = { key, end: () => { seen.disconnect(); window.removeEventListener("resize", place); app.removeEventListener("animationend", place); layer.remove(); for (const el of app.children) el.inert = false; } };
+    app.append(layer);
+    go(0);
+  }
+
+  /** Finished, skipped or closed with the window: it never opens by itself again. */
+  endTour() {
+    if (!this.tour) return;
+    this.tour.end();
+    this.tour = null;
+    this.closeSheet();
+    if (!this.cfg.tourSeen) { this.cfg.tourSeen = true; this.save(); }
+    this.modal.querySelector(".pc-nav button.on")?.focus();
   }
 
   /** Search box over the window: people, channels, squads, pages, settings and actions. */
@@ -4591,6 +4789,7 @@ module.exports = class VoiceRadar {
           hasUpdate ? t("upd.available", { remote, local }) : remote ? t("upd.latest", { version: local }) : t("upd.status", { version: local }),
           hasUpdate ? updBtn(t("upd.install"), "sm", () => this.installPluginUpdate(), "upd.fail") : updBtn(t("upd.check"), "ghost sm", () => this.checkPluginUpdate(), "upd.checkFail")),
         row(t("upd.auto"), t("upd.autoDesc"), sw(cfg.updateCheck, set("updateCheck"))),
+        opensRow(row(t("tour.name"), t("tour.desc"), null), () => this.startTour()),
         page("changelog", t("cl.desc")), page("report", t("rep.short")), page("credits", t("cred.author")),
       ];
     };
@@ -5113,7 +5312,7 @@ module.exports = class VoiceRadar {
       if (!total) {
         liveHost.replaceChildren(h("div", { class: "pc-onb" }, h("div", { class: "pc-onb-title", textContent: t("onb.title") }),
           ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) }))),
-          h("div", { class: "pc-sub" }, follow, btn(`＋ ${t("squads.new")}`, "ghost sm", newSquad))));
+          h("div", { class: "pc-sub" }, follow, btn(`＋ ${t("squads.new")}`, "ghost sm", newSquad), btn(t("tour.name"), "ghost sm", () => this.startTour()))));
         return;
       }
       // channels holding followed people, then followed channels that are not empty; the fullest first
@@ -5309,6 +5508,7 @@ module.exports = class VoiceRadar {
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
           item(t("squads.new"), "", icon("plus", 16), newSquad),
+          item(t("tour.name"), t("set.cat.about"), icon("sparkles", 16), () => this.startTour()),
           ...Object.entries(HELP).map(([id, key]) => item(t(key), t("set.cat.about"), icon("info", 16), () => this.openHelp(id)))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };

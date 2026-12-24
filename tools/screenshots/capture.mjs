@@ -82,6 +82,14 @@ await page.waitForTimeout(400);
 await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-card.png"), animations: "disabled" });
 console.log("wrote voiceradar-card.png");
 
+// the guided tour, on the step that shows a panel
+await page.evaluate(() => { const i = window.__inst; i.closeModal?.(); i.startTour(); });
+for (let n = 0; n < 4; n++) await page.keyboard.press("Enter");
+await page.waitForTimeout(400);
+await page.locator(".pc-modal").screenshot({ path: path.join(out, "voiceradar-tour.png"), animations: "disabled" });
+console.log("wrote voiceradar-tour.png");
+await page.evaluate(() => window.__inst.closeModal());
+
 // a crowded channel with its list of people open; the crowd is taken out again afterwards
 await page.evaluate(([raid]) => {
   const i = window.__inst, f = window.__fake;

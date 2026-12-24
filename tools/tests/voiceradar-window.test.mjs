@@ -263,6 +263,76 @@ test("title bar preview: opens on hover, joins, closes", async () => {
   await done(page);
 });
 
+/** What is wrong with the step on screen: card out of the window, over its target, or a target that is not lit. */
+const tourStep = () => {
+  const box = (e) => e.getBoundingClientRect(), app = box(one(".pc-app")), card = box(one(".pc-tour-card")), light = box(one(".pc-tour-light")), title = one(".pc-tour-title").textContent, out = [];
+  if (card.left < app.left || card.top < app.top || card.right > app.right || card.bottom > app.bottom) out.push(`${title}: card out of the window`);
+  if (light.width) {
+    if (light.width < 30 || light.height < 25) out.push(`${title}: nothing lit`);
+    if (light.left < app.left - 1 || light.top < app.top - 1 || light.right > app.right + 1 || light.bottom > app.bottom + 1) out.push(`${title}: light out of the window`);
+    if (card.left < light.right && card.right > light.left && card.top < light.bottom && card.bottom > light.top) out.push(`${title}: card over its target`);
+  }
+  if (!one(".pc-tour").contains(document.activeElement)) out.push(`${title}: focus lost`);
+  return { out, title, lit: light.width > 0, page: i.modalTab };
+};
+
+for (const [name, fill, count] of [["usual", () => {}, 10], ["fullest", crowd, 10], ["empty", nothing, 9]]) {
+  test(`guided tour, ${name} data: every step fits beside what it shows`, async () => {
+    const page = await voiceRadar(), found = [];
+    await page.evaluate(fill);
+    for (const width of [1500, 1200, 940]) for (const lang of ["en", "fr"]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.evaluate((lang) => { i.closeModal?.(); Object.assign(i.cfg, { language: lang, motion: false }); i.openSettingsModal("settings"); i.startTour(); }, lang);
+      const steps = [];
+      while (await page.evaluate(() => !!i.tour) && steps.length < 12) { steps.push(await page.evaluate(tourStep)); await page.keyboard.press("Enter"); }
+      found.push(...steps.flatMap((x) => x.out).map((x) => `${width} ${lang} ${x}`));
+      assert.equal(steps.length, width < 1000 ? count - 1 : count, `${width}: number of steps`); // no radar without the right column
+      assert.deepEqual([steps[0].lit, steps.at(-1).lit, steps.slice(1, -1).every((x) => x.lit)], [false, false, true]);
+      assert.equal(await page.evaluate(() => !!i.palette), name === "empty", "with nothing followed, the search opens at the end");
+    }
+    assert.deepEqual(found, []);
+    await done(page);
+  });
+}
+
+test("guided tour: opens by itself once, only when nothing is followed", async () => {
+  const page = await voiceRadar(), click = () => page.evaluate(() => { i.closeModal?.(); i.button.click(); return !!i.tour; });
+  assert.equal(await click(), false, "someone already followed");
+  await page.evaluate(nothing);
+  assert.equal(await click(), true, "first time");
+  await page.keyboard.press("Escape");
+  assert.deepEqual(await page.evaluate(() => [!!i.tour, !!i.modal, i.cfg.tourSeen, all(".pc-app [inert]").length]), [false, true, true, 0], "Escape leaves the tour, not the window");
+  assert.equal(await click(), false, "never again by itself");
+  await done(page);
+});
+
+test("guided tour: the panel it shows comes back when the page is drawn again", async () => {
+  for (const width of [1320, 940]) {
+    const page = await voiceRadar({ width });
+    await page.evaluate(() => i.startTour());
+    while (!(await page.evaluate(() => !!i.sheet))) await page.keyboard.press("Enter");
+    await page.evaluate(() => i.refreshModal());
+    assert.deepEqual(await page.evaluate(() => [!!i.sheet, one(".pc-tour-light").getBoundingClientRect().width > 100, one(".pc-tour").contains(document.activeElement)]), [true, true, true], `${width}`);
+    await done(page);
+  }
+});
+
+test("guided tour: the keyboard stays in it, and it changes nothing", async () => {
+  const page = await voiceRadar();
+  await page.evaluate(() => { window.was = JSON.stringify([i.cfg.users, i.cfg.channels, i.cfg.squads]); i.goTab("settings", "about"); [...one('[data-cat="about"]').querySelectorAll(".pc-row")].find((e) => e.innerText.includes("Guided tour")).click(); });
+  const title = () => page.evaluate(() => one(".pc-tour-title").textContent);
+  const first = await title();
+  await page.keyboard.press("ArrowRight"); assert.notEqual(await title(), first);
+  await page.keyboard.press("ArrowLeft"); assert.equal(await title(), first);
+  for (const key of ["Tab", "Tab", "Tab", "Shift+Tab", "/", "2", "Control+k"]) await page.keyboard.press(key);
+  assert.deepEqual(await page.evaluate(() => [one(".pc-tour").contains(document.activeElement), !!i.palette, i.modalTab]), [true, false, "live"]);
+  for (let n = 0; n < 12; n++) await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => !!i.tour), true, "an arrow never closes it");
+  await page.evaluate(() => i.closeModal());
+  assert.deepEqual(await page.evaluate(() => [!!i.tour, was === JSON.stringify([i.cfg.users, i.cfg.channels, i.cfg.squads])]), [false, true]);
+  await done(page);
+});
+
 test("stopping the plugin leaves nothing in Discord", async () => {
   const page = await voiceRadar();
   const left = await page.evaluate(() => { i.openPeek(); i.goTab("settings"); i.stop(); return [...all("body > *:not(script)").map((e) => e.id || e.className), ...all("style[id^=bd-VoiceRadar]").map((e) => e.id)]; });

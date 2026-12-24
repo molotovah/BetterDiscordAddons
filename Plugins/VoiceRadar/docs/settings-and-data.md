@@ -39,7 +39,7 @@ One click installs the update.
 
 ## About: release notes, credits and license
 
-The **About** block holds the updates and three lines that open in the side panel:
+The **About** block holds the updates, the [guided tour](getting-started.md#the-guided-tour), and three lines that open in the side panel:
 
 ![Release notes](../screenshots/voiceradar-about.png)
 

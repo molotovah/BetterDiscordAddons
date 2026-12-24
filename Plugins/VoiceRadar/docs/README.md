@@ -5,7 +5,7 @@ This guide explains every part of the plugin. All pictures are rendered from the
 
 | Page | What it covers |
 | --- | --- |
-| [Getting started](getting-started.md) | Install, first follow, the window and the radar icon |
+| [Getting started](getting-started.md) | Install, the guided tour, first follow, the window and the radar icon |
 | [Radar: the list, the radar and the side panel](live.md) | Who is in voice, who is expected, missed alerts, one panel per person, the preview on the radar icon |
 | [Following people and channels](following.md) | Search by name or ID, per-person and per-channel options |
 | [Where each click leads](navigation.md) | One map of the window: pages, search, keyboard and where each click leads |
@@ -17,6 +17,7 @@ This guide explains every part of the plugin. All pictures are rendered from the
 
 ## Quick answers
 
+- **I do not know where to start.** Take the [guided tour](getting-started.md#the-guided-tour): one minute, on the real screens. It is in *Settings → About*.
 - **Nothing happens right after enabling the plugin.** Events during the first 5 seconds are ignored on purpose, so a burst of false alerts does not appear while Discord loads voice states.
 - **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
 - **I only want alerts from some people in a channel.** Use the channel's [user filter](following.md#only-some-people-in-a-channel).

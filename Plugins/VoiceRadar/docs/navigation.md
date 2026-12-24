@@ -28,7 +28,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- History ................. right column: search, filters, Join while they are there
 |
 +- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Data
-|   +- About .................. updates; Release notes, Report a problem and Credits open in the side panel
+|   +- About .................. updates; Guided tour; Release notes, Report a problem and Credits open in the side panel
 +- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)
@@ -69,4 +69,5 @@ Press `Ctrl+K` in the window, or click **Search**. It is the only search box you
 | `1` to `3` | Open a page, in the order of the navigation |
 | `Down` | On the radar icon: open the preview |
 | `Enter` | Open the focused row |
-| `Escape` | Close the top layer: menu, search, panel, then the window |
+| `Left`, `Right` | In the guided tour: previous or next step |
+| `Escape` | Close the top layer: guided tour, menu, search, panel, then the window |

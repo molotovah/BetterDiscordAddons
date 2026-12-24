@@ -6,6 +6,29 @@
 2. [Download `VoiceRadar.plugin.js`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) and put it in your BetterDiscord plugins folder (*Settings → Plugins → Open Plugins Folder*).
 3. Enable **VoiceRadar** in *Settings → Plugins*.
 
+## The guided tour
+
+Click the **radar icon** in Discord's title bar. The first time, while you follow nobody, a guided tour opens by itself and shows the essentials in about one minute.
+
+Each step lights up the real control it talks about, with a short explanation and a tip:
+
+| Step | What you learn |
+| --- | --- |
+| Welcome | What VoiceRadar does |
+| Choose who to follow | Where to add a person or a voice channel |
+| See who is in voice | How the Radar page is ordered, *Join* and the bell |
+| Read the radar | What the distance from the centre means |
+| Click a line for its options | The side panel, shown once you follow someone |
+| Find anything | The search and its shortcut |
+| Look back | The Activity page and its two switches |
+| Choose how you are told | Alerts in Discord or Windows, and the *Test* button |
+| Take a break | The pause button, quiet hours and focus |
+| You are ready | How to come back, and the preview on the radar icon |
+
+Move with **Next** and **Back** or the arrow keys, leave with **Skip** or `Escape`. The tour changes no setting and follows nobody for you. In a narrow window the radar is not shown, so its step is left out.
+
+To see it again: *Settings → About → Guided tour*, or type "tour" in the search (`Ctrl+K`).
+
 ## Follow your first channel
 
 Right-click a voice or stage channel, open **VoiceRadar** and tick **Notify on joins** (and **leaves** if you want). That is all: the next time someone joins that channel, an alert pops up.
