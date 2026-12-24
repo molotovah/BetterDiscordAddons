@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that looks after OLED screens (burn-in guard, black screen when you are away, warm and dim night) and switches Discord between day and night by itself.**
 
-![Version](https://img.shields.io/badge/version-2.4.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.5.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js)
@@ -13,10 +13,10 @@
 
 ---
 
-- 🛡️ **OLED care**: static areas drift and dim, and the whole screen can go black when you leave. One level to pick: Off, Balanced or Maximum.
+- 🛡️ **OLED care**: static areas drift and dim, the messages rest too when nobody is there, and the whole screen can go black when you leave. One level to pick: Off, Balanced or Maximum.
 - 📊 **Proof, not promises**: statistics show how long Discord's fixed areas were at full light, dimmed or black, next to what they would have been without the plugin.
 - ⚫ **See how black Discord is**: a dial estimates the share of pure black pixels in your window, on the page you are looking at.
-- 🌙 **Night comfort**: text brightness, warm text with less blue light, dimmed images and avatars.
+- 🌙 **Night comfort**: text brightness, warm text and accent with less blue light, dimmed images, avatars and server icons.
 - 🌅 **Dark mode on autopilot**: by schedule, by the real sunrise and sunset of your city, or by your OS.
 - 🎨 **Server colour**: the accent takes the colour of the open server's icon, orange on one server, blue on the next.
 - 🕑 **Always know what comes next**: *"Night · day at 07:00"*, or the rule holding the night (voice channel, game).
@@ -34,21 +34,23 @@ Static interface is what wears an OLED panel, and Discord keeps the same sidebar
 | Level | What it sets |
 | --- | --- |
 | **Off** | Nothing moves, nothing dims |
-| **Balanced** (default) | Static areas drift, dim after 3 minutes without input or when you use another window, black screen after 10 minutes |
+| **Balanced** (default) | Static areas drift, dim after 3 minutes without input or when you use another window, messages dim after 3 minutes without input, black screen after 10 minutes |
 | **Maximum** | The same with dimming after 1 minute, black screen after 5 minutes, and dimmed images |
 
 **Start** turns the screen black right away. Each option can also be set by hand, under **Adjust each protection** (a mix of your own shows no level selected):
 
-- **Pixel drift:** the server list, channel list, member list and user panel shift by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
-- **Dimming:** without input, the static areas (lists, headers, title bar, message box) fade to 35 % and return as soon as you move. Also 10 seconds after you switch to another window, for Discord left open on a second screen.
+- **Pixel drift:** everything that never moves (server list, channel list, member list, headers, title bar, message box, user panel) shifts by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels. The window buttons stay in their corner.
+- **Dimming:** without input, the static areas (lists, headers, title bar, message box) fade to 35 % and return as soon as you move. Also 10 seconds after you switch to another window, for Discord left open on a second screen. By day they are darkened instead of faded, so the light goes down there too.
+- **Dim the messages too:** after the same delay without any input, the messages fade to 55 %. They stay as they are while you use another window, so you can read them on a second screen, and while a video or a stream plays.
+- **Dim images and avatars** (*Maximum*): pictures in messages, avatars of the members, server icons and your own panel, at full brightness under the pointer.
 - **Black screen:** after the delay you choose, Discord turns fully black, with only a dim clock that jumps to a new place every 30 seconds. Any key or mouse move wakes it, and that key is not typed in Discord. It waits while a stream or a video is playing. Start it yourself with `Ctrl+Alt+B` or from the title bar menu.
 - **Almost no cost:** one 30-second timer does the work and the input listeners disarm themselves after each event.
 
-Drift, dimming and night comfort use rules carried by the [Eclipse](../../Themes/Eclipse/README.md) theme. The black screen and the dial work with any theme.
+Drift, dimming and night comfort use rules carried by the [Eclipse](../../Themes/Eclipse/README.md) theme, **2.1.0 or later** for all of them: the options say so when yours is older. The black screen and the dial work with any theme.
 
 It lowers the risk, it does not remove it: also set a short *screen off* delay in your OS power settings. The dial is an estimate read from the page, not a measure of your panel.
 
-**A first install starts with settings tuned for an OLED monitor**: Night mode in Midnight all the time, Balanced protection, softly warm text, accent from the server's icon. Change anything you like, or pick *Schedule* or *Sun* in *Day and night* to get a light theme by day. **An update never changes your options**, and values you edited at the top of `Eclipse.theme.css` are kept by every update.
+**A first install starts with settings tuned for an OLED monitor**: Night mode in Midnight all the time, Balanced protection, softly warm text, accent from the server's icon. Change anything you like, or pick *Schedule* or *Sun* in *Day and night* to get a light theme by day. **An update never changes your options**; a level you picked can gain a new protection, a mix of your own never does. Values you edited at the top of `Eclipse.theme.css` are kept by every update.
 
 ## 📊 Statistics
 
@@ -58,7 +60,7 @@ Discord keeps the same icons, lists and buttons lit in the same place for hours,
 - **Last 14 days**: full light, dimmed and black screen time for each day.
 - **Black screens, pixel shifts, time in the pure black theme** and days protected.
 
-Only time with Discord on screen is counted: a hidden window or a sleeping PC adds nothing. These are times, not a measure of wear on your panel. Everything is measured and kept on your PC (90 days in detail, then totals), and one button resets it.
+With an Eclipse theme older than 2.1.0, dimming by day is not counted, because it did not lower the light. Only time with Discord on screen is counted: a hidden window or a sleeping PC adds nothing. These are times, not a measure of wear on your panel. Everything is measured and kept on your PC (90 days in detail, then totals), and one button resets it.
 
 ## 🎁 What's new and updates
 
@@ -127,7 +129,7 @@ Your options and statistics are kept, and an update never enables a theme you sw
 - **Install, update or enable** the theme from this repository in one click: only the action that applies is shown, right where it is needed. The theme is never installed without a click; its updates follow [your choice](#-whats-new-and-updates).
 - **Server colour**: the accent takes the dominant colour of the open server's icon (orange on one server, blue on the next), cross-fading as you switch. Grey icons and private messages keep the default accent. Computed on your PC from the icon Discord already shows.
 - **Look options**: accent presets or any custom colour, compact/normal/airy density, floating or edge to edge panels, immersive mode (hide the server rail and/or member list).
-- **Night comfort** (*Day and night*): text Dim, Normal or Bright, warm text (soft or strong). Images and avatars dimmed until you point at them are with the protections of *OLED care*.
+- **Night comfort** (*Day and night*): text Dim, Normal or Bright, warm text (soft or strong), which takes blue out of the accent too. Images and avatars dimmed until you point at them are with the protections of *OLED care*.
 - **OLED burn-in guard**: drift, dimming and black screen. See [the section above](#%EF%B8%8F-oled-burn-in-guard).
 
 English and French, following Discord's language or your choice.

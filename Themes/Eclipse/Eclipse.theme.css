@@ -2,7 +2,7 @@
  * @name Eclipse
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.0.1
+ * @version 2.1.0
  * @license GPL-3.0-only
  * @description Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. / Discord pour écrans OLED et AMOLED : la nuit, chaque panneau est en vrai noir #000000, les formes sont tracées au contour au lieu d'être remplies, et le mode jour est un papier calme. Protection anti-burn-in, nuit chaude, luminosité du texte et atténuation des images avec EclipseSwitch. Suit le réglage Sombre, Clair ou Synchroniser de Discord.
  * @donate https://paypal.me/molotovah
@@ -27,13 +27,13 @@
 
    OPTIONS DRIVEN BY ECLIPSESWITCH (attributes it sets on <html>)
      data-eclipse-burnin="on"           slow pixel drift + dimming when idle (OLED care)
-     data-eclipse-idle                  set while you are idle: dims the side panels
+     data-eclipse-idle                  set while you are idle: dims what never moves; "all" dims the messages too
      data-eclipse-density="compact|airy"  message and channel list spacing
      data-eclipse-hide="rail members"   hide the server rail and/or member list
      data-eclipse-layout="flat"         no gaps between the panels
      data-eclipse-text="bright|dim"     text brightness at night
-     data-eclipse-warm="soft|strong"    warmer text at night (less blue light)
-     data-eclipse-media="dim"           images and avatars dimmed at night, full on hover
+     data-eclipse-warm="soft|strong"    warmer text and accent at night (less blue light)
+     data-eclipse-media="dim"           images, avatars and server icons dimmed at night, full on hover
 
    OLED RULES THIS FILE FOLLOWS
      1. Large areas are #000000 in Midnight: the pixel is off. Near-black (#050507) looks the same but keeps it lit.
@@ -92,9 +92,11 @@
   /* text: one brightness and one tint drive the whole scale, never #fff for body copy (less halo on black) */
   --eclipse-text: color-mix(in srgb, var(--eclipse-white) var(--eclipse-light), #000);
   --eclipse-strong: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) + 6%), #000);
-  --eclipse-subtle: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * 0.78), #000);
-  --eclipse-muted: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * 0.68), #000);
-  --eclipse-faint: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * 0.56), #000);
+  /* a dimmer or warmer text and a lifted surface all cost contrast: the quiet shades rise by as much, to stay at 4.5:1 */
+  --eclipse-lift: calc(var(--eclipse-lift-text, 0) + var(--eclipse-lift-warm, 0) + var(--eclipse-lift-surface, 0));
+  --eclipse-subtle: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * (0.78 + var(--eclipse-lift) * 0.8)), #000);
+  --eclipse-muted: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * (0.68 + var(--eclipse-lift))), #000);
+  --eclipse-faint: color-mix(in srgb, var(--eclipse-white) calc(var(--eclipse-light) * (0.56 + var(--eclipse-lift))), #000);
   --eclipse-link: var(--eclipse-accent-hi);
 }
 
@@ -103,6 +105,7 @@
    "Night theme" choice of EclipseSwitch (or Discord's Appearance) visibly does something. */
 /* (Discord also puts these classes on inner elements such as the sidebar and title bar, so the selectors are not tied to html) */
 .theme-darker.theme-darker.theme-darker:not(.theme-midnight) {
+  --eclipse-lift-surface: 0.02;
   --eclipse-bg-lowest: #050507;
   --eclipse-bg: #0d0d11;
   --eclipse-bg-alt: #0a0a0e;
@@ -113,6 +116,7 @@
   --eclipse-embed: #121217;
 }
 .theme-dark.theme-dark:not(.theme-darker):not(.theme-midnight) {
+  --eclipse-lift-surface: 0.045;
   --eclipse-bg-lowest: #0c0c10;
   --eclipse-bg: #17171d;
   --eclipse-bg-alt: #131319;
@@ -157,7 +161,7 @@
   --eclipse-strong: #0b0b10;
   --eclipse-subtle: #44444f;
   --eclipse-muted: #575762;
-  --eclipse-faint: #73737d;
+  --eclipse-faint: #62626c;
   --eclipse-link: var(--eclipse-accent-lo);
 }
 
@@ -307,6 +311,16 @@
   :root:root:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light),
   :is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):is(.theme-dark, .theme-darker, .theme-midnight, .theme-light) {
     --eclipse-ink: oklch(from var(--eclipse-accent) clamp(0.08, (0.58 - l) * 1000, 1) 0 0);
+  }
+  /* by day a pale accent (amber, green) vanishes on paper: cap its lightness, keep its hue */
+  :root:root.theme-light,
+  .theme-light.theme-light.theme-light {
+    --eclipse-accent: oklch(from var(--eclipse-day-accent) min(l, 0.53) c h);
+  }
+  /* warm text at night: the accent gives up as much blue, the light that keeps awake and the first OLED colour to fade */
+  html[data-eclipse-warm][data-eclipse-warm]:is(.theme-dark, .theme-darker, .theme-midnight),
+  html[data-eclipse-warm] :is(.theme-dark, .theme-darker, .theme-midnight):is(.theme-dark, .theme-darker, .theme-midnight):is(.theme-dark, .theme-darker, .theme-midnight) {
+    --eclipse-accent: color(from var(--eclipse-night-accent) srgb r g calc(b * var(--eclipse-blue, 1)));
   }
 }
 
@@ -465,8 +479,8 @@ section[class*="panels_"] {
 /* ───────────── readable role colours ─────────────
    Server owners pick role colours once, for one background: pale ones vanish on ivory, dark ones on black.
    Most names inherit the role colour from a parent, so cap its lightness while keeping its hue (fallback: mix with
-   black or white). Message authors carry the colour inline on the element itself, which CSS cannot read:
-   a brightness filter does the same job there. */
+   black or white). Message authors carry the colour inline on the element itself: there the fill
+   of the letters is capped instead, it can read that colour (gradient names paint their own fill, left alone). */
 .theme-light :is([class*="username_"], [class*="usernameFont_"], [class*="roleName_"]) {
   color: color-mix(in srgb, currentcolor 62%, #000);
 }
@@ -485,11 +499,19 @@ section[class*="panels_"] {
     color: oklch(from currentcolor max(l, 0.72) c h);
   }
 }
-.theme-light :is([class*="username_"], [class*="usernameFont_"])[style*="color"] {
-  filter: brightness(0.55);
+.theme-light :is([class*="username_"], [class*="usernameFont_"])[style*="color"]:not([class*="radient_"]) {
+  -webkit-text-fill-color: color-mix(in srgb, currentcolor 62%, #000);
 }
-:is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="username_"], [class*="usernameFont_"])[style*="color"] {
-  filter: brightness(1.45);
+:is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="username_"], [class*="usernameFont_"])[style*="color"]:not([class*="radient_"]) {
+  -webkit-text-fill-color: color-mix(in srgb, currentcolor 75%, #fff);
+}
+@supports (color: oklch(from red l c h)) {
+  .theme-light :is([class*="username_"], [class*="usernameFont_"])[style*="color"]:not([class*="radient_"]) {
+    -webkit-text-fill-color: oklch(from currentcolor min(l, 0.52) c h);
+  }
+  :is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="username_"], [class*="usernameFont_"])[style*="color"]:not([class*="radient_"]) {
+    -webkit-text-fill-color: oklch(from currentcolor max(l, 0.72) c h);
+  }
 }
 
 /* ───────────── polish ───────────── */
@@ -544,20 +566,54 @@ section[class*="panels_"] {
      data-eclipse-hide="rail members"         hide the server rail and/or the member list
      data-eclipse-layout="flat"               no gaps between the panels
      data-eclipse-text / -warm / -media       night comfort, see below
-     data-eclipse-idle                        set by the plugin after a period without input
+     data-eclipse-idle                        set by the plugin after a period without input ("all": messages too)
      --eclipse-dx / --eclipse-dy              pixel shift offsets, moved by the plugin every few minutes */
 
 /* burn-in guard: pixel shift. The plugin moves --eclipse-dx / --eclipse-dy (0-2px) every few minutes, so
    there is no running animation: the page only restyles once per step (imperceptible, spreads the wear) */
-html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="panels_"]) {
+html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], #molotovah-toolbar),
+/* title bar: everything but the window buttons, which stay in the corner where the pointer finds them */
+html[data-eclipse-burnin="on"] [class*="base_"] > [class*="bar_"] > [class*="leading_"],
+html[data-eclipse-burnin="on"] [class*="base_"] > [class*="bar_"] > [class*="trailing_"] > :not([class*="winButtons_"]) {
   transform: translate(var(--eclipse-dx, 0px), var(--eclipse-dy, 0px));
 }
 /* ...and dim the static chrome after a while without input, so it stops emitting at full strength */
-html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"]) {
-  transition: opacity 1.5s ease, border-color 0.18s ease;
+html[data-eclipse-burnin="on"] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"], #molotovah-toolbar, [class*="messagesWrapper_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"]) {
+  transition: opacity 1.5s ease, filter 1.5s ease, border-color 0.18s ease;
 }
-html[data-eclipse-burnin="on"][data-eclipse-idle] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"]) {
+html[data-eclipse-burnin="on"][data-eclipse-idle] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"], #molotovah-toolbar) {
   opacity: 0.35;
+}
+/* the messages too, less, and only when nobody touches the PC ("all"): with another window in front they stay readable */
+html[data-eclipse-burnin="on"][data-eclipse-idle="all"] :is([class*="messagesWrapper_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"]) {
+  opacity: 0.55;
+}
+/* by day, see-through panels only show the paper behind them: darken them instead. The filter needs their background
+   on the element itself, and what lies between two dimmed areas gets the same shade by hand */
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] :is(nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"], #molotovah-toolbar) {
+  opacity: 1;
+  filter: brightness(0.4);
+}
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle="all"] :is([class*="messagesWrapper_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"]) {
+  opacity: 1;
+  filter: brightness(0.55);
+  background-color: var(--eclipse-bg);
+}
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] :is([class*="sidebarList_"], [class*="membersWrap_"]) {
+  background-color: var(--eclipse-bg-alt);
+}
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle="all"] [class*="chatContent_"] {
+  background-color: color-mix(in srgb, var(--eclipse-bg) 55%, #000);
+}
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] [class*="baseLayer_"] [class*="base_"] > [class*="content_"] {
+  background: color-mix(in srgb, var(--eclipse-bg-lowest) 40%, #000);
+}
+/* the panels behind them as well: the drift uncovers up to 2px of paper along their edges */
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] [class*="baseLayer_"] [class*="base_"] > [class*="content_"] > :is([class*="sidebar_"], [class*="page_"]),
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] [class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="sidebar_"]::after,
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] [class*="baseLayer_"] [class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"],
+html.theme-light[data-eclipse-burnin="on"][data-eclipse-idle] :has(> [class*="membersWrap_"]) {
+  background: color-mix(in srgb, var(--eclipse-bg-alt) 40%, #000);
 }
 
 /* night comfort: text brightness, warmth, and images. Day themes ignore all three */
@@ -566,21 +622,32 @@ html[data-eclipse-text="bright"] {
 }
 html[data-eclipse-text="dim"] {
   --eclipse-light: 80%;
+  --eclipse-lift-text: 0.075;
 }
 html[data-eclipse-warm="soft"] {
   --eclipse-white: #ffecd6;
+  --eclipse-lift-warm: 0.035;
+  --eclipse-blue: 0.86;
 }
 html[data-eclipse-warm="strong"] {
   --eclipse-white: #ffd8a8;
+  --eclipse-lift-warm: 0.08;
+  --eclipse-blue: 0.7;
 }
 /* opacity over black is a dimmer that costs nothing, and HDR pictures stop at normal brightness */
-html[data-eclipse-media="dim"]:is(.theme-dark, .theme-darker, .theme-midnight) [class*="messagesWrapper_"] :is(img, video) {
+html[data-eclipse-media="dim"]:is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="messagesWrapper_"], [class*="membersWrap_"], nav[class*="guilds_"], section[class*="panels_"]) :is(img, video) {
   opacity: 0.68;
   dynamic-range-limit: standard;
   transition: opacity 0.18s ease;
 }
-html[data-eclipse-media="dim"]:is(.theme-dark, .theme-darker, .theme-midnight) [class*="messagesWrapper_"] :is(img, video):hover {
+html[data-eclipse-media="dim"]:is(.theme-dark, .theme-darker, .theme-midnight) :is([class*="messagesWrapper_"] :is(img, video):hover, :is(nav [class*="listItem_"], [class*="membersWrap_"] [class*="member_"], section[class*="panels_"]):hover img) {
   opacity: 1;
+}
+/* "reduce motion" in the system settings: every change is immediate */
+@media (prefers-reduced-motion: reduce) {
+  html :is(nav[class*="guilds_"] [class*="listItem_"], nav[class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], section[class*="title_"], section[class*="panels_"], [class*="channelTextArea_"], [class*="base_"] > [class*="bar_"], #molotovah-toolbar, [class*="messagesWrapper_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"], img, video) {
+    transition: none !important;
+  }
 }
 
 /* flat layout: panels edge to edge, one hairline between them */

@@ -18,6 +18,7 @@ async function blank({ width = 1320, height = 900, classes = "theme-dark" } = {}
   page.on("pageerror", (e) => page.errors.push(e.message));
   await page.clock.install({ time: NOW });
   await page.setContent(`<!doctype html><html class="${classes}" lang="en"><head><style>${read("Themes/Eclipse/Eclipse.theme.css")}</style><style>html,body{margin:0;background:#000;font-family:Inter,Arial,sans-serif}</style></head><body></body></html>`);
+  await page.evaluate((v) => { window.__theme = v; }, /@version\s+(\S+)/.exec(read("Themes/Eclipse/Eclipse.theme.css"))[1]);
   await page.addScriptTag({ content: read("tools/screenshots/bd-mock.js") });
   await page.evaluate(() => {
     window.one = (q) => document.querySelector(q);

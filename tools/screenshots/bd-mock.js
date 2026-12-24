@@ -45,7 +45,7 @@
     UI: { showToast() {} },
     ContextMenu: { buildItem: (o) => o, patch() {}, unpatch() {} },
     Net: { fetch: () => Promise.reject(new Error("offline")) },
-    Themes: { get: () => ({ version: "1.2.7" }), isEnabled: () => true, folder: "" },
+    Themes: { get: () => ({ version: window.__theme ?? "0.0.0" }), isEnabled: () => true, folder: "" },
     Plugins: { get: () => ({ version: window.__version ?? "0.0.0" }), isEnabled: () => false, folder: "" },
     Webpack: { getStore: (n) => stores[n], getModule: () => undefined, getByKeys: () => undefined },
   };

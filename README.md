@@ -78,15 +78,15 @@
 <!-- ADDONS:START -->
 | Name | Type | Description | Version | Download |
 | --- | --- | --- | :---: | :---: |
-| [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.0.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
-| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.4.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.1.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
+| [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.5.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.48.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
 Eclipse and EclipseSwitch work together: the plugin adds the day/night button, and can install the theme and keep it up to date for you.
 
-> **🛡️ OLED burn-in guard.** On an OLED or AMOLED screen, Discord's fixed sidebars are what wears the panel. EclipseSwitch drifts them by 0 to 2 px, dims them after a few idle minutes (on by default), and can turn the whole window black while you are away. Its statistics show the hours at full light, dimmed and black. It lowers the risk, it is not a guarantee. [Details](Plugins/EclipseSwitch/README.md#%EF%B8%8F-oled-burn-in-guard)
+> **🛡️ OLED burn-in guard.** On an OLED or AMOLED screen, Discord's fixed sidebars are what wears the panel. EclipseSwitch drifts them by 0 to 2 px, dims them and the messages after a few idle minutes (on by default), and can turn the whole window black while you are away. Its statistics show the hours at full light, dimmed and black. It lowers the risk, it is not a guarantee. [Details](Plugins/EclipseSwitch/README.md#%EF%B8%8F-oled-burn-in-guard)
 
 ## 📦 Install
 

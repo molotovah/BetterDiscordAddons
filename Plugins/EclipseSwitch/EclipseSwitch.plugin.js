@@ -2,7 +2,7 @@
  * @name EclipseSwitch
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 2.4.0
+ * @version 2.5.0
  * @license GPL-3.0-only
  * @description OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. / Soin OLED et bascule jour/nuit pour Discord : anti-burn-in, écran noir en ton absence, nuit chaude, luminosité du texte, atténuation des images et mesure de la part de noir pur. Bascule par horaire, vrai lever et coucher du soleil, système ou raccourci. Conçu pour le thème Eclipse.
  * @donate https://paypal.me/molotovah
@@ -33,6 +33,8 @@ const I18N = {
     "rules.title": "Smart rules",
     "look.style": "Style",
     "look.interface": "Interface",
+    "look.oldTheme": "Your Eclipse theme ({version}) is too old for some options: {min} or later is needed.",
+    "look.seeUpdate": "See the update",
     "look.needTheme": "These options need the Eclipse theme.",
     "modal.title": "EclipseSwitch",
     "modal.close": "Close",
@@ -99,7 +101,7 @@ const I18N = {
     "hide.rail": "Hide the server list",
     "hide.members": "Hide the member list",
     "burnin.title": "Move and dim static areas",
-    "burnin.desc": "The lists drift by up to 2 px, then dim when you are inactive.",
+    "burnin.desc": "Lists, headers and bars drift by up to 2 px, then dim when you are inactive.",
     "burnin.idle": "Dim after",
     "toast.checkFail": "Could not check for updates: {error}",
     "tab.oled": "OLED care",
@@ -151,6 +153,8 @@ const I18N = {
     "care.off": "Off",
     "care.balanced": "Balanced",
     "care.max": "Maximum",
+    "chat.title": "Dim the messages too",
+    "chat.desc": "Only when nobody touches the PC, never during a video.",
     "blur.title": "Dim when you use another window",
     "blur.desc": "For Discord left open on a second screen.",
     "blackout.title": "Black screen after",
@@ -164,12 +168,12 @@ const I18N = {
     "text.normal": "Normal",
     "text.dim": "Dim",
     "warm.title": "Warm text",
-    "warm.desc": "Less blue light at night.",
+    "warm.desc": "Less blue light at night, in the accent too.",
     "warm.off": "Off",
     "warm.soft": "Soft",
     "warm.strong": "Strong",
     "media.title": "Dim images and avatars",
-    "media.desc": "Full brightness under the pointer. HDR pictures stay at normal brightness.",
+    "media.desc": "Messages, members, servers and your panel. Full brightness under the pointer, HDR held back.",
     "layout.title": "Panels",
     "layout.islands": "Floating",
     "layout.flat": "Edge to edge",
@@ -240,6 +244,8 @@ const I18N = {
     "rules.title": "Règles intelligentes",
     "look.style": "Style",
     "look.interface": "Interface",
+    "look.oldTheme": "Ton thème Eclipse ({version}) est trop ancien pour certaines options : il faut la {min} ou plus.",
+    "look.seeUpdate": "Voir la mise à jour",
     "look.needTheme": "Ces options demandent le thème Eclipse.",
     "modal.title": "EclipseSwitch",
     "modal.close": "Fermer",
@@ -306,7 +312,7 @@ const I18N = {
     "hide.rail": "Masquer la liste des serveurs",
     "hide.members": "Masquer la liste des membres",
     "burnin.title": "Déplacer et atténuer les zones fixes",
-    "burnin.desc": "Les listes glissent de 2 px au plus, puis s'atténuent sans activité.",
+    "burnin.desc": "Listes, en-têtes et barres glissent de 2 px au plus, puis s'atténuent sans activité.",
     "burnin.idle": "Atténuer après",
     "toast.checkFail": "Impossible de vérifier les mises à jour : {error}",
     "tab.oled": "Soin OLED",
@@ -358,6 +364,8 @@ const I18N = {
     "care.off": "Aucune",
     "care.balanced": "Équilibrée",
     "care.max": "Maximale",
+    "chat.title": "Atténuer aussi les messages",
+    "chat.desc": "Seulement si personne ne touche au PC, jamais pendant une vidéo.",
     "blur.title": "Atténuer quand tu utilises une autre fenêtre",
     "blur.desc": "Pour Discord laissé ouvert sur un second écran.",
     "blackout.title": "Écran noir après",
@@ -371,12 +379,12 @@ const I18N = {
     "text.normal": "Normale",
     "text.dim": "Douce",
     "warm.title": "Texte chaud",
-    "warm.desc": "Moins de lumière bleue la nuit.",
+    "warm.desc": "Moins de lumière bleue la nuit, dans l'accent aussi.",
     "warm.off": "Non",
     "warm.soft": "Léger",
     "warm.strong": "Fort",
     "media.title": "Atténuer les images et avatars",
-    "media.desc": "Pleine luminosité sous le pointeur. Les images HDR restent à luminosité normale.",
+    "media.desc": "Messages, membres, serveurs et ton panneau. Pleine luminosité sous le pointeur, HDR retenu.",
     "layout.title": "Panneaux",
     "layout.islands": "Flottants",
     "layout.flat": "Bord à bord",
@@ -444,6 +452,12 @@ const CHECK_EVERY = 6 * 36e5;
 // Release notes: newest first, one entry per version, [type, en, fr] with type n (new), i (improved) or f (fixed).
 // What's new shows the n lines, written "Title: details" and ending with the page they lead to.
 const CHANGELOG = [
+  { v: "2.5.0", d: "2026-12-24", c: [
+    ["n", "Messages rest too: they dim with the rest when nobody touches the PC, and stay readable while you use another window", "Les messages se reposent aussi : ils s'atténuent avec le reste quand personne ne touche au PC, et restent lisibles quand tu utilises une autre fenêtre", "oled"],
+    ["n", "Dimmed icons and avatars: the image option also covers the server list, the members and your panel", "Icônes et avatars atténués : l'option des images couvre aussi la liste des serveurs, les membres et ton panneau", "oled"],
+    ["i", "With the Eclipse theme 2.1.0: every fixed area drifts, warm text also warms the accent, quiet texts and pale accents stay readable, and names keep their colour", "Avec le thème Eclipse 2.1.0 : toutes les zones fixes bougent, le texte chaud réchauffe aussi l'accent, les textes discrets et les accents pâles restent lisibles, et les pseudos gardent leur couleur"],
+    ["i", "Says when the installed Eclipse theme is too old for some options", "Dit quand le thème Eclipse installé est trop ancien pour certaines options"],
+    ["f", "In the day theme, dimming did not lower the light, yet the statistics counted it", "En thème jour, l'atténuation ne baissait pas la lumière, mais les statistiques la comptaient"]] },
   { v: "2.4.0", d: "2026-12-24", c: [
     ["n", "Updates in one click: What's new says when a version of the plugin or of the theme is available and installs it", "Mises à jour en un clic : Nouveautés dit quand une version du plugin ou du thème est disponible, et l'installe", "news"],
     ["n", "Automatic updates: once turned on, new versions install by themselves while the window is closed", "Mises à jour automatiques : une fois activées, les nouvelles versions s'installent toutes seules, fenêtre fermée", "settings"],
@@ -488,14 +502,15 @@ const span = (sec) => {
 
 // one-click protection levels: each one is only a set of the options below it
 const PRESETS = {
-  off: { burnin: false, restBlur: false, blackout: 0, mediaDim: false },
-  balanced: { burnin: true, idleMinutes: 3, restBlur: true, blackout: 10, mediaDim: false },
-  max: { burnin: true, idleMinutes: 1, restBlur: true, blackout: 5, mediaDim: true },
+  off: { burnin: false, restBlur: false, restChat: false, blackout: 0, mediaDim: false },
+  balanced: { burnin: true, idleMinutes: 3, restBlur: true, restChat: true, blackout: 10, mediaDim: false },
+  max: { burnin: true, idleMinutes: 1, restBlur: true, restChat: true, blackout: 5, mediaDim: true },
 };
 const MODES = ["auto", "sun", "day", "night", "system"];
 
 // The companion theme, installed from the official repository only when the user asks for it
 const THEME_ID = "Eclipse";
+const THEME_MIN = "2.1.0"; // the theme that carries every rule the options rely on: raise it with each new attribute or value
 const THEME_URL = "https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css";
 
 // name, latitude, longitude (computed locally by the Sun mode, no network involved)
@@ -539,6 +554,7 @@ const DEFAULTS = {
   burnin: true,
   idleMinutes: 3,
   restBlur: true, // dim while another window has the focus
+  restChat: true, // dim the messages too, only without any input
   blackout: 10, // minutes without input before the black screen, 0 = never
   blackoutKey: "Ctrl+Alt+B", // "" = none
   textLight: "normal", // "bright" | "normal" | "dim"
@@ -872,6 +888,8 @@ module.exports = class EclipseSwitch {
     // no saved options but already enabled: an update for someone who never changed anything, not a first install
     const known = saved || BdApi.Plugins.isEnabled("EclipseSwitch");
     this.cfg = { ...DEFAULTS, ...(known ? LEGACY : {}), ...saved };
+    // an option added to the levels: someone who picked a level gets it, someone with a mix of their own does not
+    if (known && !("restChat" in (saved ?? {}))) this.cfg.restChat = [PRESETS.balanced, PRESETS.max].some((p) => Object.entries(p).every(([k, v]) => k === "restChat" || this.cfg[k] === v));
     this.fresh = !known;
     this.unsaved = Object.keys(this.cfg).some((k) => !(k in (saved ?? {})));
     this.lastTarget = null; // last "day"/"night" we applied: we only act when it changes
@@ -1237,7 +1255,8 @@ module.exports = class EclipseSwitch {
     if (document.hidden) return null;
     if (this.black) return "black";
     const theme = this.themeInfo(); // the dimming rules are in the theme: without it nothing is dimmed
-    return theme.enabled && document.documentElement.hasAttribute("data-eclipse-idle") ? "dim" : "full";
+    const works = theme.enabled && (!this.isLightNow() || !newer(THEME_MIN, theme.version)); // before 2.1 the day theme did not get darker
+    return works && document.documentElement.hasAttribute("data-eclipse-idle") ? "dim" : "full";
   }
 
   /** Charge the time since the last call to the state we were in, then note the new state. Called at every change and every 30 s. */
@@ -1275,9 +1294,10 @@ module.exports = class EclipseSwitch {
   updateIdle() {
     const root = document.documentElement;
     const still = Date.now() - this.lastActivity;
-    const idle = this.cfg.burnin && (still > Math.max(1, Number(this.cfg.idleMinutes) || 5) * 60000
-      || (this.cfg.restBlur && !document.hasFocus() && still >= BLUR_DELAY));
-    if (idle) root.setAttribute("data-eclipse-idle", "");
+    const away = still > Math.max(1, Number(this.cfg.idleMinutes) || 5) * 60000;
+    const idle = this.cfg.burnin && (away || (this.cfg.restBlur && !document.hasFocus() && still >= BLUR_DELAY));
+    // "all" dims the messages too: never behind another window in use, nor while a video plays
+    if (idle) root.setAttribute("data-eclipse-idle", away && this.cfg.restChat && !this.watching() ? "all" : "");
     else root.removeAttribute("data-eclipse-idle");
     this.mark();
   }
@@ -1719,7 +1739,10 @@ module.exports = class EclipseSwitch {
 
     const unit = (input, u) => h("div", { class: "es-num" }, input, h("span", { class: "es-desc", textContent: u }));
 
-    const need = () => !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", {}, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), !info.installed && h("div", { class: "es-desc", textContent: t("theme.desc") })), themeAction());
+    const old = themeOn && newer(THEME_MIN, info.version);
+    const seeUpdate = () => { goTo("news"); if (!this.updateOf("theme")) this.checkUpdates().then(() => { if (this.tab === "news") this.refresh?.(); }).catch((err) => { this.upd = { error: err.message }; if (this.tab === "news") this.refresh?.(); }); };
+    const need = () => old ? h("div", { class: "es-card es-row es-need" }, h("div", { class: "es-lab" }, h("div", { class: "es-row-title", textContent: t("look.oldTheme", { version: info.version, min: THEME_MIN }) })), h("button", { class: "es-act", textContent: t("look.seeUpdate"), onclick: seeUpdate }))
+      : !themeOn && h("div", { class: "es-card es-row es-need" }, h("div", {}, h("div", { class: "es-row-title", textContent: t("look.needTheme") }), !info.installed && h("div", { class: "es-desc", textContent: t("theme.desc") })), themeAction());
     const look = (key, after) => (v) => { cfg[key] = v; this.save(); this.applyLook(); after?.(); };
     // the dial: how much of Discord is switched off right now
     const hero = () => {
@@ -1859,6 +1882,7 @@ module.exports = class EclipseSwitch {
             row(t("burnin.title"), t("burnin.desc"), sw(cfg.burnin, look("burnin", rerender))),
             cfg.burnin && row(t("burnin.idle"), null, unit(num(cfg.idleMinutes, look("idleMinutes", rerender)), "min"), "sub"),
             cfg.burnin && row(t("blur.title"), t("blur.desc"), sw(cfg.restBlur, look("restBlur", rerender)), "sub"),
+            cfg.burnin && row(t("chat.title"), t("chat.desc"), sw(cfg.restChat, look("restChat", rerender)), "sub"),
             row(t("blackout.title"), t("blackout.desc"), unit(num(cfg.blackout, (v) => look("blackout", rerender)(Math.max(0, v || 0))), "min")),
             row(t("media.title"), t("media.desc"), sw(cfg.mediaDim, look("mediaDim", rerender)))])),
       ],
