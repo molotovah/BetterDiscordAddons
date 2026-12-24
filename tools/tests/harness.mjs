@@ -41,6 +41,7 @@ export async function voiceRadar(options) {
     window.misfits = () => [
       ...[".pc-modal-body", ".pc-around", ".pc-sheet", ".pc-peek-box"].map(one).filter((e) => e?.offsetParent !== null && e && e.scrollWidth > e.clientWidth).map((e) => `${e.className} is ${e.scrollWidth - e.clientWidth}px too wide`),
       ...all(".pc-group .pc-row").filter((r) => { const edge = r.closest(".pc-group").getBoundingClientRect().right + 1; return [...r.querySelectorAll("*")].some((e) => e.getBoundingClientRect().right > edge); }).map((r) => `outside its block: ${r.innerText.split("\n")[0]}`),
+      ...all(".pc-modal .pc-stat-name").filter((e) => e.clientWidth < 60 && e.scrollWidth > e.clientWidth).map((e) => `name cut short: ${e.textContent}`),
       ...all(".pc-modal .pc-btn, .pc-peek .pc-btn").filter((b) => b.offsetHeight > 42).map((b) => `button on two lines: ${b.textContent}`)];
   });
   return page;

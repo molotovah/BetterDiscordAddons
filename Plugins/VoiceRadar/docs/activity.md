@@ -11,15 +11,16 @@ A row with an arrow at its end opens what it is about: the [panel](live.md#the-s
 Two switches at the top apply to the figures, the chart and the ranking:
 
 - **7 days**, **30 days** or **All**.
-- **Joins** or **Duration**. With *All* there is also **With you**: how long each person spent in voice while you were in the same channel, and the channels where you meet.
+- **Joins**, **Duration** or **With you**: how long each person spent in voice while you were in the same channel, and the channels where you meet.
 
 ![The last 30 days by duration](../screenshots/voiceradar-trends.png)
 
 - **Figures**: joins, time in voice and people. With 7 or 30 days, a chip compares them with the 7 or 30 days before: green when it went up, red when it went down. It shows only when the whole period before is on record, otherwise everyone would look more active. *All* adds the average session.
 - **Chart**: the last 14 days for *7 days* (the period in full colour, the one before dimmed), the last 30 days, or the whole record by week, then by month once it is longer than 26 weeks. The dashed line is the average, given in the title. The bar still running is hatched, so a short bar does not read as a drop.
-- **Most active people**: the first five, then *Show all*. The chip next to a figure is the change since the period before. *All* also ranks the **busiest channels**.
+- **Most active people**: the first five, then *Show all*. The chip next to a figure is the change since the period before. In a narrow window the two rankings stand one under the other.
+- **Busiest channels**: the same ranking for the voice channels. With **With you**, the two lists are the time spent with each person and the channels where you meet.
 
-The daily record starts with version 0.30.0 and is kept for up to a year. *All* counts from the day the statistics started; to start again from today, use *Settings → Erase data*.
+The daily record starts with version 0.30.0 and is kept for up to a year. Channels and time with you joined it in version 0.43.0: until they cover the period, the line under the switches gives the day they start from, and their changes show once the period before is covered too. *All* counts from the day the statistics started; to start again from today, use *Settings → Erase data*.
 
 ## The whole record
 

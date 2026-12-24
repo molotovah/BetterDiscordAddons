@@ -142,6 +142,22 @@ test("a squad alerts once, when enough members are together", async () => {
   await p.done();
 });
 
+test("the daily record keeps joins, time, channels and time with me", async () => {
+  const p = await setup(() => { follow(5, { leave: true }); follow(6, { leave: true }); i.trends = { days: {}, cs: i.dayKey() }; });
+  await p.move(SABLE, CH.chill); await p.move(TANGO, CH.game);
+  const me = (to) => p.page.evaluate((to) => { const id = __fake.me.id; i.handler({ voiceStates: [{ userId: id, channelId: to, oldChannelId: i.current.get(id) ?? null }] }); }, to);
+  await p.wait(600); await me(CH.chill); // Sable is there, Tango is not
+  await p.wait(1200); await me(CH.game); // now with Tango
+  await p.wait(300); await p.move(TANGO, null); await p.move(SABLE, null);
+  const [day, u, c, w] = await p.page.evaluate(() => { const min = (ms) => Math.round(ms / 60000), d = i.trends.days[i.dayKey()], pair = ([j, ms]) => [j, min(ms)];
+    return [[d.j, min(d.ms)], [pair(d.u[uid(5)]), pair(d.u[uid(6)])], d.c, d.w].map((x, n) => (n === 2 ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, pair(v)])) : n === 3 ? Object.entries(x).map(([k, v]) => [i.userName(k), Object.fromEntries(Object.entries(v).map(([a, b]) => [a, min(b)]))]) : x)); });
+  assert.deepEqual(day, [2, 70]);
+  assert.deepEqual(u, [[1, 35], [1, 35]]);
+  assert.deepEqual(c, { [CH.chill]: [1, 35], [CH.game]: [1, 35] });
+  assert.deepEqual(w, [["Sable", { [CH.chill]: 20 }], ["Tango", { [CH.game]: 5 }]]);
+  await p.done();
+});
+
 test("a problem report holds no name and no ID", async () => {
   const p = await setup(() => { follow(5, { vip: true }); follow(6); });
   await p.move(SABLE, CH.chill); await p.move(TANGO, CH.raid); await p.wait(3);

@@ -59,7 +59,7 @@
   st.togetherBy = { [uids[1]]: { [chanList[2][0]]: 3600e3 * 16, [chanList[1][0]]: 3600e3 * 6 }, [uids[3]]: { [chanList[2][0]]: 3600e3 * 13, [chanList[0][0]]: 3600e3 * 4 }, [uids[2]]: { [chanList[0][0]]: 3600e3 * 9 } };
   inst.stats = st;
   // long-term record: 90 days, one person getting busier and one fading out
-  const trends = { days: {} };
+  const trends = { days: {}, cs: inst.dayKey(Date.now() - 89 * 864e5) };
   for (let i = 89; i >= 0; i--) {
     const d = new Date(Date.now() - i * 864e5), key = inst.dayKey(d.getTime());
     const wk = d.getDay() === 5 || d.getDay() === 6 ? 1.8 : 1, day = { j: 0, ms: 0, u: {} };
@@ -67,6 +67,12 @@
       const j = Math.round(wk * w * (0.5 + rnd() * 1.6));
       if (j) { day.u[uids[n]] = [j, j * (35 + Math.round(rnd() * 70)) * 60e3]; day.j += j; day.ms += day.u[uids[n]][1]; }
     });
+    // where they went, and the evenings spent with them (same totals, split over the channels)
+    const share = (list, n) => list.forEach(([c, part]) => { const y = (day.c[chanList[c][0]] ??= [0, 0]); y[0] += Math.round(day.j * part * n); y[1] += day.ms * part * n; });
+    day.c = {}; day.w = {};
+    share(i < 7 ? [[2, 0.5], [0, 0.3], [3, 0.2]] : [[2, 0.35], [0, 0.4], [1, 0.25]], 1);
+    if (i % 2 === 0) { day.w[uids[3]] = { [chanList[2][0]]: (80 + (i % 5) * 15) * 60e3 }; day.w[uids[1]] = { [chanList[2][0]]: (i < 7 ? 60 : 95) * 60e3 }; }
+    if (i % 3 === 0) day.w[uids[2]] = { [chanList[0][0]]: 50 * 60e3 };
     trends.days[key] = day;
   }
   inst.trends = trends;

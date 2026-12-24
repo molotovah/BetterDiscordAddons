@@ -20,9 +20,10 @@ const crowd = () => {
     __fake.users[id] = { id, globalName: n % 2 ? `Person ${n}` : `A very long display name that never seems to end ${n}`, username: `p${n}`, bot: false, getAvatarURL: () => null };
     i.cfg.users[id] = { join: true, leave: true, vip: true };
     i.stats.byUser[id] = { name: "x", join: 1000 + n, leave: 3, ms: 9e8 + n };
-    for (const day of Object.keys(i.trends.days).slice(-40)) i.trends.days[day].u[id] = [3 + (n % 4), 36e5 * (n % 5)];
+    for (const day of Object.keys(i.trends.days).slice(-40)) { const d = i.trends.days[day]; d.u[id] = [3 + (n % 4), 36e5 * (n % 5)]; d.w[id] = { [channel]: 36e5 * (n + 1) }; d.c[id] = [n, 36e5 * n]; }
     i.history.unshift({ ts: Date.now() - n * 3e5, uid: id, name: "x", cid: channel, channel: "A voice channel with a really long name", guild: "A server with a long name as well", type: n % 2 ? "join" : "leave", dur: 4e6 });
   }
+  i.trends.cs = i.dayKey(Date.now() - 2 * 864e5); // the note on the first day shows
   i.trackedIds = null;
 };
 const nothing = () => {
@@ -47,7 +48,10 @@ for (const [name, fill] of [["usual", () => {}], ["fullest", crowd], ["empty", n
             if (!one(".pc-modal-body").innerText.trim()) out.push(`${width} ${lang} ${tab}: blank page`);
           }
           i.goTab("activity");
-          for (const n of [0, 1, 2]) { all(".pc-act-bar .pc-seg")[0]?.children[n].click(); look(`activity, period ${n}`); }
+          for (const n of [0, 1, 2]) for (const m of [0, 1, 2]) {
+            all(".pc-act-bar .pc-seg")[0].children[n].click(); all(".pc-act-bar .pc-seg")[1].children[m].click();
+            look(`activity, period ${n}, metric ${m}`);
+          }
           return out;
         }, [lang, density, width]));
       }
@@ -88,6 +92,36 @@ test("the figures of Activity match the record", async () => {
     return [[0, 1].map((n) => { all(".pc-act-bar .pc-seg")[0].children[n].click(); return one(".pc-kpi b").textContent; }), [sum(7), sum(30)]];
   });
   assert.deepEqual(shown, wanted);
+  await done(page);
+});
+
+test("channels and time with me follow the period, and are compared only when their own record is long enough", async () => {
+  const page = await voiceRadar();
+  const seen = await page.evaluate(() => {
+    const lists = () => all(".pc-act-bar ~ .pc-cols")[0], figs = (n) => [...lists().children[n].querySelectorAll(".pc-stat-fig")].map((e) => e.firstChild.textContent).filter((x) => x !== "0" && x !== "0 min"); // 0: only in the period before
+    const since = () => /counted since/.test(one(".pc-act-bar + .pc-desc").textContent), chips = (n) => lists().children[n].querySelectorAll(".pc-delta").length;
+    const pick = (group, n) => all(".pc-act-bar .pc-seg")[group].children[n].click();
+    const back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return i.dayKey(d.getTime()); };
+    const sum = (n, get) => { const o = {}; for (let k = 0; k < n; k++) for (const [id, v] of get(i.trends.days[back(k)] ?? {})) o[id] = (o[id] ?? 0) + v; return Object.values(o).filter(Boolean).sort((a, b) => b - a); };
+    const joins = (d) => Object.entries(d.c ?? {}).map(([id, x]) => [id, x[0]]), shared = (d) => Object.entries(d.w ?? {}).map(([id, by]) => [id, Object.values(by).reduce((a, b) => a + b, 0)]);
+    i.goTab("activity"); pick(0, 0); pick(1, 0);
+    const out = { channels: figs(1), wantChannels: sum(7, joins).slice(0, 5).map(String), chips: chips(1) > 0, plain: !since() };
+    pick(1, 2); out.you = figs(0); out.wantYou = sum(7, shared).slice(0, 5).map((ms) => i.fmtDur(ms));
+    i.trends.cs = back(3); pick(1, 0); // the record of the channels began three days ago
+    out.young = [chips(0) > 0, chips(1), since()];
+    i.trends.cs = back(10); pick(1, 0); // it covers the period, not the one before
+    out.covered = [chips(1), since()];
+    // just updated: nothing counted yet must not read as "no time shared"
+    i.trends.cs = back(0); for (const d of Object.values(i.trends.days)) { delete d.c; delete d.w; }
+    out.fresh = [0, 2].map((m) => { pick(1, m); return lists().children[1].querySelector(".pc-empty")?.textContent; });
+    return out;
+  });
+  assert.deepEqual(seen.fresh, Array(2).fill("Nothing counted yet: it fills in as people come and go in voice."));
+  assert.deepEqual(seen.channels, seen.wantChannels);
+  assert.deepEqual(seen.you, seen.wantYou);
+  assert.ok(seen.you.length && seen.chips && seen.plain);
+  assert.deepEqual(seen.young, [true, 0, true]);
+  assert.deepEqual(seen.covered, [0, false]);
   await done(page);
 });
 

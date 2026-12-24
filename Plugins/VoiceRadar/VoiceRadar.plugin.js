@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.42.1
+ * @version 0.43.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -267,6 +267,9 @@ const I18N = {
     "act.chart": "Day by day",
     "act.chartAll": "Over time",
     "act.quiet": "Nobody joined during this period.",
+    "act.soon": "Nothing counted yet: it fills in as people come and go in voice.",
+    "act.quietYou": "No time shared in voice during this period.",
+    "act.from": "Channels and time with you are counted since {date}.",
     "act.always": "Below: the whole record, whatever the period.",
     "act.formerN": "{n} people",
     "tab.settings": "Settings",
@@ -775,6 +778,9 @@ const I18N = {
     "act.chart": "Jour par jour",
     "act.chartAll": "Au fil du temps",
     "act.quiet": "Personne n'est venu sur cette période.",
+    "act.soon": "Rien de compté pour l'instant : ça se remplit au fil des passages en vocal.",
+    "act.quietYou": "Aucun temps partagé en vocal sur cette période.",
+    "act.from": "Les salons et le temps avec toi sont comptés depuis le {date}.",
     "act.always": "Ci-dessous : depuis le début, quelle que soit la période.",
     "act.formerN": "{n} personnes",
     "tab.settings": "Réglages",
@@ -1151,6 +1157,7 @@ const CSS = `
 .pc-stat-track{height:5px;border-radius:3px;background:var(--pc-card);overflow:hidden}
 .pc-stat-track i{display:block;height:100%;border-radius:3px;background:var(--pc-accent)}
 .pc-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pc-cols.rk{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))} /* a name, its figure and its change need this much */
 @media (max-width:640px){.pc-cols{grid-template-columns:1fr}}
 .pc-sect{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pc-sect-title{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
@@ -1754,6 +1761,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.43.0", d: "2026-12-24", c: [
+    ["n", "Activity: the busiest channels and the time spent with you also exist for the last 7 and 30 days (counted from this update on)", "Activité : les salons les plus fréquentés et le temps passé avec toi existent aussi sur 7 et 30 jours (comptés à partir de cette mise à jour)"]] },
   { v: "0.42.1", d: "2026-12-24", c: [
     ["f", "Activity: in French, the filter of the history could be slightly wider than its column in a narrow window", "Activité : en français, le filtre de l'historique pouvait dépasser un peu de sa colonne dans une fenêtre étroite"]] },
   { v: "0.42.0", d: "2026-12-24", c: [
@@ -1990,8 +1999,9 @@ module.exports = class VoiceRadar {
     this.stats.togetherBy ??= {}; // userId -> channelId -> ms spent together there
     this.stats.togetherN ??= {}; // userId -> number of shared sessions
     this.digest = load("digest") ?? null; // stats snapshot taken at the last activity summary
-    this.trends = load("trends") ?? { days: {} }; // one small record per day, kept for a year: { "2026-12-19": { j: joins, ms: time in voice, u: { userId: [joins, ms] } } }
+    this.trends = load("trends") ?? { days: {} }; // one small record per day, kept for a year: { "2026-12-19": { j: joins, ms: time in voice, u: { userId: [joins, ms] }, c: { channelId: [joins, ms] }, w: { userId: { channelId: ms with me } } } }
     this.trends.days ??= {};
+    this.trends.cs ??= this.dayKey(); // first day with `c` and `w`: they came after `u`, so an older record has days without them
     this.stats.mine ??= {}; // "2026-12-22" -> ms I spent in voice
     this.stats.best ??= null; // longest session seen: { uid, cid, ms, ts }
     this.stats.pairs ??= {}; // "idA|idB" (sorted) -> times one joined a channel where the other was
@@ -2806,19 +2816,25 @@ module.exports = class VoiceRadar {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
-  /** Add to today's long-term record: field 0 = joins, 1 = time in voice (ms). Records older than a year are dropped. */
-  bumpTrend(uid, field, amount) {
+  /** Today's long-term record, about to be changed. Records older than a year are dropped. */
+  today() {
     const days = this.trends.days, key = this.dayKey();
     if (!days[key]) {
       days[key] = { j: 0, ms: 0, u: {} };
       const keep = Object.keys(days).sort().slice(-400);
       for (const k of Object.keys(days)) if (!keep.includes(k)) delete days[k];
     }
-    const day = days[key];
-    if (field === 0) day.j += amount; else day.ms += amount;
-    (day.u[uid] ??= [0, 0])[field] += amount;
     this.dirty.add("trends");
     this.scheduleFlush();
+    return days[key];
+  }
+
+  /** Add to today's long-term record: field 0 = joins, 1 = time in voice (ms), for a person and the channel they are in. */
+  bumpTrend(uid, cid, field, amount) {
+    const day = this.today();
+    if (field === 0) day.j += amount; else day.ms += amount;
+    (day.u[uid] ??= [0, 0])[field] += amount;
+    ((day.c ??= {})[cid] ??= [0, 0])[field] += amount;
   }
 
   /** Cumulative counters behind the Statistics card. */
@@ -2826,7 +2842,7 @@ module.exports = class VoiceRadar {
     const st = this.stats;
     this.statUser(uid)[type]++;
     this.statChannel(channelId)[type]++;
-    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; this.bumpTrend(uid, 0, 1); }
+    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; this.bumpTrend(uid, channelId, 0, 1); }
     this.saveStats();
   }
 
@@ -2855,7 +2871,7 @@ module.exports = class VoiceRadar {
     this.statUser(uid).ms += dur;
     if (dur > (st.best?.ms ?? 0)) st.best = { uid, cid, ms: dur, ts: Date.now() };
     this.statChannel(cid).ms += dur;
-    this.bumpTrend(uid, 1, dur);
+    this.bumpTrend(uid, cid, 1, dur);
     this.saveStats();
     return dur;
   }
@@ -2921,6 +2937,7 @@ module.exports = class VoiceRadar {
     st.together[uid] = (st.together[uid] ?? 0) + ms;
     st.togetherN[uid] = (st.togetherN[uid] ?? 0) + 1;
     if (cid) { const by = (st.togetherBy[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
+    if (cid) { const by = ((this.today().w ??= {})[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
     this.saveStats();
   }
 
@@ -4571,29 +4588,33 @@ module.exports = class VoiceRadar {
       const first = keys[0] ? new Date(`${keys[0]}T12:00:00`) : null;
       ui.per ??= "7"; ui.met ??= "count";
       const all = ui.per === "all", len = all ? 0 : Number(ui.per);
-      if (!all && ui.met === "you") ui.met = "count"; // time shared with you is only kept as a total
       const mode = ui.met, timed = mode !== "count";
-      const fig = (v) => (timed ? this.fmtDur(v) : String(v));
+      const fig = (v) => (timed ? (v ? this.fmtDur(v) : "0 min") : String(v));
       const dayAt = (back) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
-      const add = (o, x) => { o.j += x.j; o.ms += x.ms; for (const [uid, [j, ms]] of Object.entries(x.u ?? {})) { const y = (o.u[uid] ??= [0, 0]); y[0] += j; y[1] += ms; } };
-      const between = (from, to) => { const o = { from, to, j: 0, ms: 0, u: {} }; for (const k of keys) { const at = new Date(`${k}T12:00:00`); if (at >= from && at < to) add(o, days[k]); } return o; };
+      const add = (o, x) => { o.j += x.j; o.ms += x.ms; for (const [uid, [j, ms]] of Object.entries(x.u ?? {})) { const y = (o.u[uid] ??= [0, 0]); y[0] += j; y[1] += ms; }
+        for (const [cid, [j, ms]] of Object.entries(x.c ?? {})) { const y = (o.c[cid] ??= [0, 0]); y[0] += j; y[1] += ms; }
+        for (const [uid, by] of Object.entries(x.w ?? {})) for (const [cid, ms] of Object.entries(by)) { o.w[uid] = (o.w[uid] ?? 0) + ms; o.wc[cid] = (o.wc[cid] ?? 0) + ms; } };
+      const between = (from, to) => { const o = { from, to, j: 0, ms: 0, u: {}, c: {}, w: {}, wc: {} }; for (const k of keys) { const at = new Date(`${k}T12:00:00`); if (at >= from && at < to) add(o, days[k]); } return o; };
       const cur = between(dayAt(len - 1), dayAt(-1)), prev = between(dayAt(2 * len - 1), dayAt(len - 1));
       // a comparison needs the whole period before: with half of it on record, everyone would look more active
       const compared = !all && !!first && first < new Date(dayAt(2 * len - 1).getTime() + 864e5);
-      const delta = (a, b, text) => (compared && (a || b) ? h("span", { class: `pc-delta${a > b ? " up" : a < b ? " down" : ""}`, title: t("act.vs", { n: len }), textContent: text }) : null);
+      // channels and time with you have a record of their own, younger: same rule, and its first day is given while the period is not covered
+      const since = new Date(`${this.trends.cs}T12:00:00`), comparedC = !all && since < dayAt(2 * len - 1);
+      const from = !all && since >= dayAt(len - 1) ? ` ${t("act.from", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(since) })}` : "";
+      const delta = (a, b, text, ok = compared) => (ok && (a || b) ? h("span", { class: `pc-delta${a > b ? " up" : a < b ? " down" : ""}`, title: t("act.vs", { n: len }), textContent: text }) : null);
       const pct = (a, b) => (!b ? t("tr.new") : a === b ? "=" : `${a > b ? "+" : ""}${Math.round(((a - b) / b) * 100)} %`);
 
       // ranking: the figure that decides the order, what changed since the period before, a bar below
       const ranking = (kind, entries, meet) => {
-        const open = ui[`rk${kind}`], rows = entries.filter((e) => e.v > 0 || e.b > 0).sort((x, y) => y.v - x.v || y.b - x.b), m = Math.max(1, ...rows.map((e) => e.v));
-        if (!rows.length) return h("div", { class: "pc-empty", textContent: t(all ? "tr.none" : "act.quiet") });
+        const open = ui[`rk${kind}`], own = kind === "channel" || mode === "you", rows = entries.filter((e) => e.v > 0 || e.b > 0).sort((x, y) => y.v - x.v || y.b - x.b), m = Math.max(1, ...rows.map((e) => e.v));
+        if (!rows.length) return h("div", { class: "pc-empty", textContent: t(all ? "tr.none" : own && from ? "act.soon" : mode === "you" ? "act.quietYou" : "act.quiet") });
         return [h("div", { class: "pc-stat-list" }, (open ? rows : rows.slice(0, 5)).map((e) => {
           const fill = h("i");
           fill.style.width = `${e.v ? Math.max(4, Math.round((e.v / m) * 100)) : 0}%`;
           const el = h("div", { class: "pc-stat-row", title: meet ? t("stats.meetTip") : e.tip ?? "" },
             kind === "user" ? avatarEl(e.id, "pc-avatar", 34) : channelEl(e.id),
             h("div", { class: "pc-stat-main" },
-              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: e.name, title: e.name }), h("b", { class: "pc-stat-fig", textContent: fig(e.v) }, e.v === e.b ? null : delta(e.v, e.b, `${e.v > e.b ? "+" : "-"}${fig(Math.abs(e.v - e.b))}`))),
+              h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: e.name, title: e.name }), h("b", { class: "pc-stat-fig", textContent: fig(e.v) }, e.v === e.b ? null : delta(e.v, e.b, `${e.v > e.b ? "+" : "-"}${fig(Math.abs(e.v - e.b))}`, own ? comparedC : compared))),
               h("div", { class: "pc-stat-track" }, fill)));
           el.dataset.entry = `${kind}:${e.id}`;
           return opensRow(el, () => this.toggleEntry(kind, e.id));
@@ -4601,13 +4622,24 @@ module.exports = class VoiceRadar {
       };
       const total = (o) => (timed ? o.ms ?? 0 : o.join ?? 0);
       const tipOf = (o) => `${t("stats.count", { join: o.join, leave: o.leave })}${o.ms ? ` · ${this.fmtDur(o.ms)}` : ""}`;
-      let people, places = [];
-      if (!all) people = [...new Set([...Object.keys(cur.u), ...Object.keys(prev.u)])].map((id) => { const k = timed ? 1 : 0, c = cur.u[id] ?? [0, 0]; return { id, name: this.userName(id, st.byUser[id]?.name), v: c[k], b: compared ? prev.u[id]?.[k] ?? 0 : 0, tip: t("tr.tip", { j: c[0], time: this.fmtDur(c[1]) }) }; });
+      const chName = (id) => this.ChannelStore?.getChannel(id)?.name ?? st.byChannel[id]?.name ?? id;
+      const ids = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])];
+      let people, places;
+      if (!all && mode === "you") {
+        const shared = (a, b, name) => ids(a, b).map((id) => ({ id, name: name(id), v: a[id] ?? 0, b: comparedC ? b[id] ?? 0 : 0 }));
+        people = shared(cur.w, prev.w, (id) => this.userName(id, st.byUser[id]?.name));
+        places = shared(cur.wc, prev.wc, chName);
+      } else if (!all) {
+        const k = timed ? 1 : 0;
+        const ranked = (a, b, name, ok) => ids(a, b).map((id) => { const c = a[id] ?? [0, 0]; return { id, name: name(id), v: c[k], b: ok ? b[id]?.[k] ?? 0 : 0, tip: t("tr.tip", { j: c[0], time: this.fmtDur(c[1]) }) }; });
+        people = ranked(cur.u, prev.u, (id) => this.userName(id, st.byUser[id]?.name), compared);
+        places = ranked(cur.c, prev.c, chName, comparedC);
+      }
       else if (mode === "you") {
         people = Object.entries(st.together).map(([id, ms]) => ({ id, name: this.userName(id, st.byUser[id]?.name), v: ms }));
         const by = {};
         for (const o of Object.values(st.togetherBy ?? {})) for (const [cid, ms] of Object.entries(o)) by[cid] = (by[cid] ?? 0) + ms;
-        places = Object.entries(by).map(([id, ms]) => ({ id, name: this.ChannelStore?.getChannel(id)?.name ?? st.byChannel[id]?.name ?? id, v: ms }));
+        places = Object.entries(by).map(([id, ms]) => ({ id, name: chName(id), v: ms }));
       } else {
         people = Object.entries(st.byUser).map(([id, o]) => ({ id, name: this.userName(id, o.name), v: total(o), tip: tipOf(o) }));
         places = Object.entries(st.byChannel).map(([id, o]) => ({ id, name: o.name, v: total(o), tip: tipOf(o) }));
@@ -4693,15 +4725,14 @@ module.exports = class VoiceRadar {
       activityHost.replaceChildren(...[
         h("div", { class: "pc-act-bar" },
           choice(t("act.period"), { "p7": t("act.p7"), "p30": t("act.p30"), "pall": t("act.pall") }, `p${ui.per}`, (v) => { ui.per = v.slice(1); redraw(); }),
-          choice(t("act.metric"), { count: t("stats.joins"), time: t("stats.byTime"), ...(all ? { you: t("stats.withYou") } : {}) }, mode, (v) => { ui.met = v; redraw(); })),
-        h("div", { class: "pc-desc", textContent: all ? t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) : first ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(first), n: keys.length }) : t("tr.collecting") }),
+          choice(t("act.metric"), { count: t("stats.joins"), time: t("stats.byTime"), you: t("stats.withYou") }, mode, (v) => { ui.met = v; redraw(); })),
+        h("div", { class: "pc-desc", textContent: all ? t("stats.desc", { date: new Date(st.since).toLocaleDateString(this.lang()) }) : first ? t("tr.since", { date: new Intl.DateTimeFormat(this.lang(), { dateStyle: "medium" }).format(first), n: keys.length }) + from : t("tr.collecting") }),
         ...(!hasData ? [h("div", { class: "pc-empty", textContent: t(all ? "stats.empty" : "tr.empty") })] : [
           h("div", { class: `pc-kpis${all ? " four" : ""}` }, all
             ? [kpi(sum("join"), t("stats.joins"), null, null, t("stats.count", { join: sum("join"), leave: sum("leave") })), kpi(st.time.ms ? this.fmtDur(st.time.ms) : "-", t("stats.time")), kpi(avgMs ? this.fmtDur(avgMs) : "-", t("stats.avg")), kpi(Object.keys(st.byUser).length, t("stats.peopleN"))]
             : [kpi(cur.j, t("stats.joins"), cur.j, prev.j), kpi(cur.ms ? this.fmtDur(cur.ms) : "-", t("stats.time"), cur.ms, prev.ms), kpi(Object.keys(cur.u).length, t("stats.peopleN"), Object.keys(cur.u).length, Object.keys(prev.u).length)]),
           keys.length && mode !== "you" ? chart() : null,
-          all ? h("div", { class: "pc-cols" }, section(t(mode === "you" ? "stats.together" : "stats.people"), ranking("user", people)), section(t(mode === "you" ? "stats.meet" : "stats.channels"), ranking("channel", places, mode === "you")))
-            : section(t("stats.people"), ranking("user", people))]),
+          h("div", { class: "pc-cols rk" }, section(t(mode === "you" ? "stats.together" : "stats.people"), ranking("user", people)), section(t(mode === "you" ? "stats.meet" : "stats.channels"), ranking("channel", places, mode === "you")))]),
         keys.length || Object.keys(st.byUser).length ? h("div", { class: "pc-desc", textContent: t("act.always") }) : null,
         ...(keys.length || Object.keys(st.byUser).length ? [
           section(`${t("stats.rhythm")}${pk ? ` · ${t("stats.peakSlot", { day: dayName(pk.d), hour: pk.hr })}` : ""}`, h("div", { class: "pc-chart" }, rhythm, legend),
