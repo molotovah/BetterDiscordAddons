@@ -1,7 +1,7 @@
 {
   "name": "addon-screenshots",
   "private": true,
-  "description": "Renders the VoiceRadar window with fake data in headless Chromium (no Discord needed).",
+  "description": "Renders the VoiceRadar and EclipseSwitch windows with invented data in headless Chromium (no Discord needed).",
   "type": "module",
   "scripts": { "capture": "node capture.mjs" },
   "devDependencies": { "playwright": "^1.50.0" }

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something does not work or looks wrong
+description: Something does not work or looks wrong (for VoiceRadar, prefer Settings > About > Report a problem in the plugin)
 labels: [bug]
 body:
   - type: dropdown
@@ -13,7 +13,8 @@ body:
     id: version
     attributes:
       label: Addon version
-      placeholder: "e.g. 1.0.1"
+      description: For the plugins and the Eclipse theme, on the What's new page of VoiceRadar or EclipseSwitch. Please update first if a newer one is offered.
+      placeholder: "e.g. EclipseSwitch 2.4.0"
   - type: textarea
     id: what
     attributes:

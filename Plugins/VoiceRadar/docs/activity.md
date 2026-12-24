@@ -42,7 +42,7 @@ The latest events that matched your rules, kept even when an alert was muted by 
 
 ![History filtered by "raid"](../screenshots/voiceradar-history.png)
 
-- Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show more* loads the next ones.
+- Events are grouped by day (*Today*, *Yesterday*, then the date) with a count per day, 20 at a time: *Show N more* loads the next ones.
 - Filter by **Joins**, **Leaves** or **Other** (summaries, absences), and search by person, channel, server or ID.
 - **Join** shows only while someone of the event is still in that channel, once per channel. Each leave shows the session length.
 - To empty the list, use *Settings → Data*.
@@ -64,4 +64,4 @@ Elsewhere:
 - **Flag unusual times** (in *Settings → Smart alerts*) puts an *unusual* badge on a join that happens at a rare time. **Learn habits**, at the same place, turns learning on or off.
 - People you stopped following keep their habits, in case you follow them again, but are left out of every chart and forecast. *Settings → Data → No longer followed* forgets one person or all of them. The *Erase habits* line above it clears the whole model.
 
-Next: [Settings, backup and updates](settings-and-data.md).
+Next: [Settings, what's new, backup and updates](settings-and-data.md).

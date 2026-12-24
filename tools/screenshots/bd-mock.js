@@ -1,4 +1,4 @@
-// Minimal stand-in for BetterDiscord and the Discord stores, just enough to run VoiceRadar in a plain browser page.
+// Minimal stand-in for BetterDiscord and the Discord stores, just enough to run VoiceRadar and EclipseSwitch in a plain browser page.
 // Everything here is fake: names, IDs, avatars, channels and activity are invented for the screenshots.
 (() => {
   const data = new Map();

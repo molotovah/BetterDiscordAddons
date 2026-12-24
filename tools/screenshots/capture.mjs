@@ -1,4 +1,4 @@
-// Renders VoiceRadar in headless Chromium with invented data and writes Plugins/VoiceRadar/screenshots/*.png.
+// Renders VoiceRadar, then EclipseSwitch, in headless Chromium with invented data and writes Plugins/<name>/screenshots/*.png.
 // No Discord, no account, no personal data: see bd-mock.js and fixtures.js.
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";

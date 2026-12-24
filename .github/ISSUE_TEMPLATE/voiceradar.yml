@@ -21,7 +21,7 @@ body:
     id: version
     attributes:
       label: Versions
-      placeholder: "e.g. VoiceRadar 0.35.0, BetterDiscord 1.14, Discord stable, Windows 11"
+      placeholder: "e.g. VoiceRadar 0.48.0, BetterDiscord 1.14, Discord stable, Windows 11"
     validations:
       required: true
   - type: textarea

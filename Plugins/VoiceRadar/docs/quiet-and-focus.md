@@ -19,14 +19,14 @@ In *Settings → Notifications*:
 
 ## Quiet hours and focus mode
 
-![Quiet hours and focus mode, on the right](../screenshots/voiceradar-settings.png)
+![Quiet hours and focus mode, at the bottom left](../screenshots/voiceradar-settings-general.png)
 
 **Quiet hours**: between the two times (a night running past midnight works), events are still **recorded** in the history, but nothing pops up. Turn on *Different hours on weekends* for separate Saturday and Sunday hours. *Action* chooses between **No notification** and a **Silent toast** (shown without sound).
 
 **Focus mode** stops alerts while you are:
 
-- **playing a game** (Discord shows a game activity), and/or
-- **in a voice channel**.
+- playing a game (*Focus while I am playing*: Discord shows a game activity), and/or
+- in a voice channel (*Focus while I am in a voice channel*).
 
 *Action*, under the focus switches, works like the quiet hours action: no notification, or a silent toast.
 
