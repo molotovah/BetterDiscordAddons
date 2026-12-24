@@ -1,0 +1,179 @@
+// VoiceRadar: every page in every layout, the side panel, the search, the keyboard and the title bar preview.
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import { closeBrowser, voiceRadar } from "./harness.mjs";
+
+after(closeBrowser);
+
+const done = async (page) => {
+  assert.deepEqual(page.errors, [], "errors in the page");
+  assert.deepEqual(await page.evaluate(() => [...badTexts]), [], "unknown texts or empty placeholders");
+  await page.context().close();
+};
+
+/** The fullest case: every option on, thirty more people, long names. */
+const crowd = () => {
+  Object.assign(i.cfg, { mode: "both", sound: true, quietOn: true, quietWeekend: true, focusGame: true, focusVoice: true, habitLearn: true, absenceOn: true, digest: "weekly", showButton: true });
+  const channel = Object.keys(__fake.live)[0];
+  for (let n = 0; n < 30; n++) {
+    const id = String(500000000000000000n + BigInt(n));
+    __fake.users[id] = { id, globalName: n % 2 ? `Person ${n}` : `A very long display name that never seems to end ${n}`, username: `p${n}`, bot: false, getAvatarURL: () => null };
+    i.cfg.users[id] = { join: true, leave: true, vip: true };
+    i.stats.byUser[id] = { name: "x", join: 1000 + n, leave: 3, ms: 9e8 + n };
+    for (const day of Object.keys(i.trends.days).slice(-40)) i.trends.days[day].u[id] = [3 + (n % 4), 36e5 * (n % 5)];
+    i.history.unshift({ ts: Date.now() - n * 3e5, uid: id, name: "x", cid: channel, channel: "A voice channel with a really long name", guild: "A server with a long name as well", type: n % 2 ? "join" : "leave", dur: 4e6 });
+  }
+  i.trackedIds = null;
+};
+const nothing = () => {
+  Object.assign(i.cfg, { users: {}, channels: {}, squads: {}, notes: {} });
+  i.stats = i.emptyStats(); i.trends.days = {}; i.history = []; i.habits = { users: {} }; i.missed.list = []; i.current.clear(); i.trackedIds = null;
+};
+
+for (const [name, fill] of [["usual", () => {}], ["fullest", crowd], ["empty", nothing]]) {
+  test(`${name} data: every page fits, in both languages, at every width`, async () => {
+    const page = await voiceRadar();
+    await page.evaluate(fill);
+    const found = [];
+    for (const width of [1320, 1200, 1100, 940]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const lang of ["en", "fr"]) for (const density of ["cosy", "dense"]) {
+        found.push(...await page.evaluate(([lang, density, width]) => {
+          i.closeModal?.();
+          Object.assign(i.cfg, { language: lang, density });
+          const out = [], look = (where) => out.push(...misfits().map((x) => `${width} ${lang} ${density} ${where}: ${x}`));
+          for (const tab of ["live", "activity", "settings"]) {
+            i.goTab(tab); look(tab);
+            if (!one(".pc-modal-body").innerText.trim()) out.push(`${width} ${lang} ${tab}: blank page`);
+          }
+          i.goTab("activity");
+          for (const n of [0, 1, 2]) { all(".pc-act-bar .pc-seg")[0]?.children[n].click(); look(`activity, period ${n}`); }
+          return out;
+        }, [lang, density, width]));
+      }
+    }
+    assert.deepEqual(found, []);
+    await done(page);
+  });
+}
+
+test("the panel of a person, a channel, a squad and each About page opens and fits", async () => {
+  const page = await voiceRadar();
+  const found = await page.evaluate(() => {
+    const out = [];
+    for (const lang of ["en", "fr"]) {
+      i.cfg.language = lang; i.closeModal?.(); i.state().shMore = true;
+      for (const [kind, id] of [...Object.keys(i.cfg.users).map((x) => ["user", x]), ...Object.keys(i.cfg.channels).map((x) => ["channel", x]), ...Object.keys(i.cfg.squads).map((x) => ["squad", x])]) {
+        i.goTab("live"); i.openEntry(kind, id);
+        if (!i.sheet?.innerText.trim()) out.push(`${kind} blank`);
+        out.push(...misfits().map((x) => `${lang} ${kind}: ${x}`));
+      }
+      for (const id of ["changelog", "report", "credits"]) {
+        i.openHelp(id);
+        if (i.modalTab !== "settings" || !i.sheet?.innerText.trim()) out.push(`${id} blank`);
+        out.push(...misfits().map((x) => `${lang} ${id}: ${x}`));
+      }
+    }
+    return out;
+  });
+  assert.deepEqual(found, []);
+  await done(page);
+});
+
+test("the figures of Activity match the record", async () => {
+  const page = await voiceRadar();
+  const [shown, wanted] = await page.evaluate(() => {
+    const sum = (n) => { let j = 0; for (let k = 0; k < n; k++) { const d = new Date(); d.setDate(d.getDate() - k); j += i.trends.days[i.dayKey(d.getTime())]?.j ?? 0; } return String(j); };
+    i.goTab("activity");
+    return [[0, 1].map((n) => { all(".pc-act-bar .pc-seg")[0].children[n].click(); return one(".pc-kpi b").textContent; }), [sum(7), sum(30)]];
+  });
+  assert.deepEqual(shown, wanted);
+  await done(page);
+});
+
+test("the history moves into the page when the right column disappears, and back", async () => {
+  const page = await voiceRadar({ width: 1100 });
+  await page.evaluate(() => i.goTab("activity"));
+  const where = (q) => page.waitForFunction((q) => { const seen = all(".pc-history").filter((e) => e.offsetParent); return seen.length === 1 && !!seen[0].closest(q); }, q, { polling: 50, timeout: 5000 });
+  await where(".pc-around");
+  await page.setViewportSize({ width: 940, height: 900 }); await where(".pc-modal-body");
+  await page.setViewportSize({ width: 1100, height: 900 }); await where(".pc-around");
+  await done(page);
+});
+
+test("keyboard: pages by number, Escape closes one layer at a time", async () => {
+  const page = await voiceRadar();
+  await page.evaluate(() => { i.goTab("live"); one(".pc-nav button").focus(); });
+  for (const [key, tab] of [["2", "activity"], ["3", "settings"], ["1", "live"]]) {
+    await page.keyboard.press(key);
+    assert.equal(await page.evaluate(() => i.modalTab), tab);
+  }
+  await page.evaluate(() => { i.openHelp("credits"); i.openPalette(); });
+  const layers = () => page.evaluate(() => [!!i.palette, !!i.sheet, !!i.modal]);
+  await page.evaluate(() => i.closePalette());
+  assert.deepEqual(await layers(), [false, true, true]);
+  await page.keyboard.press("Control+k"); assert.deepEqual(await layers(), [true, true, true]);
+  await page.keyboard.press("Escape"); assert.deepEqual(await layers(), [false, true, true]);
+  await page.keyboard.press("Escape"); assert.deepEqual(await layers(), [false, false, true]);
+  await page.keyboard.press("Escape"); assert.deepEqual(await layers(), [false, false, false]);
+  await done(page);
+});
+
+test("the search finds a person, and a setting which it lights up", async () => {
+  const page = await voiceRadar();
+  const search = async (text) => { await page.evaluate(() => { i.goTab("live"); i.openPalette(); }); await page.locator(".pc-pal-in").fill(text); await page.keyboard.press("Enter"); };
+  await search("okami");
+  assert.equal(await page.evaluate(() => i.userName(i.sheet?.entry.id)), "Okami");
+  await search("accent");
+  assert.deepEqual(await page.evaluate(() => [i.modalTab, one(".pc-row.flash .pc-row-title")?.textContent]), ["settings", "Accent colour"]);
+  await done(page);
+});
+
+test("a switch in Settings keeps the scroll and the keyboard position", async () => {
+  const page = await voiceRadar();
+  const kept = await page.evaluate(() => {
+    i.goTab("settings");
+    const body = one(".pc-modal-body"), box = () => one('[data-cat="calm"] input[type=checkbox]');
+    body.scrollTop = 150; box().focus({ preventScroll: true }); const was = i.cfg.quietOn; box().click();
+    return [body.scrollTop, document.activeElement === box(), i.cfg.quietOn !== was];
+  });
+  assert.deepEqual(kept, [150, true, true]);
+  await done(page);
+});
+
+test("erasing asks for a second click", async () => {
+  const page = await voiceRadar();
+  const left = await page.evaluate(() => {
+    i.goTab("settings");
+    const button = [...one('[data-cat="erase"]').querySelectorAll(".pc-btn")].at(-1), out = [i.history.length > 0];
+    button.click(); out.push(i.history.length > 0); button.click(); out.push(i.history.length > 0);
+    return out;
+  });
+  assert.deepEqual(left, [true, true, false]);
+  await done(page);
+});
+
+test("title bar preview: opens on hover, joins, closes", async () => {
+  const page = await voiceRadar();
+  await page.evaluate(() => { window.joined = []; i.joinChannel = (...a) => joined.push(a); });
+  const hover = async () => { await page.mouse.move(600, 600); await page.clock.runFor(500); await page.locator(".pc-bar-btn").hover(); await page.clock.runFor(400); };
+  await hover();
+  assert.equal(await page.evaluate(() => all(".pc-peek-row").length), 2);
+  assert.deepEqual(await page.evaluate(() => misfits()), []);
+  await page.locator(".pc-peek-row .pc-btn").first().click();
+  assert.deepEqual(await page.evaluate(() => [joined, !!i.peek, !!i.modal]), [[["800000000000000003", true]], false, false]);
+  await hover(); await page.mouse.move(300, 700); await page.clock.runFor(500);
+  assert.equal(await page.evaluate(() => !!i.peek), false, "leaving closes it");
+  await page.locator(".pc-bar-btn").focus(); await page.keyboard.press("ArrowDown");
+  assert.equal(await page.evaluate(() => i.peek.contains(document.activeElement)), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.evaluate(() => !i.peek && document.activeElement === i.button), true);
+  await done(page);
+});
+
+test("stopping the plugin leaves nothing in Discord", async () => {
+  const page = await voiceRadar();
+  const left = await page.evaluate(() => { i.openPeek(); i.goTab("settings"); i.stop(); return [...all("body > *:not(script)").map((e) => e.id || e.className), ...all("style[id^=bd-VoiceRadar]").map((e) => e.id)]; });
+  assert.deepEqual(left, []);
+  await done(page);
+});

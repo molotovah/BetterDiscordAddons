@@ -1,0 +1,38 @@
+name: Tests
+
+# Runs the addons in headless Chromium against the invented data of tools/screenshots: no Discord, no account.
+on:
+  push:
+    branches: [main]
+    paths: ["Plugins/**", "Themes/**", "tools/**", "README.md", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["Plugins/**", "Themes/**", "tools/**", "README.md", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser
+        working-directory: tools/screenshots
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-inter
+
+      - name: Test
+        run: node --test tools/tests/*.test.mjs

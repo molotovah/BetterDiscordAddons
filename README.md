@@ -113,6 +113,7 @@ Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscor
 - Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`). Bump `@version` on every release.
 - The addon table above is generated: run `node scripts/update-readme.js`, or let the GitHub Action do it. `--check` validates the headers.
 - The screenshots of VoiceRadar and EclipseSwitch are rendered by a workflow (`tools/screenshots`) with invented data; see its header for how.
+- Tests run on every push and pull request, on the same invented data. To run them: `npm ci` then `npx playwright install chromium` in `tools/screenshots`, and `node --test tools/tests/*.test.mjs` from the root.
 - Code comments are in English; user-facing text exists in English and French.
 
 ---
