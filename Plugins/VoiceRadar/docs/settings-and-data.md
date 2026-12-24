@@ -1,4 +1,4 @@
-# Settings, backup and updates
+# Settings, what's new, backup and updates
 
 Every setting is on one page, in blocks. When the window is wide enough they stand two by two: Notifications and Smart alerts, Sounds and Appearance, Quiet & focus and Data, Title bar and About. The title of a block stays in view while you scroll through it. To go straight to a setting, type its name in the search (`Ctrl+K`): the page opens on it and it lights up for a moment.
 

@@ -6,8 +6,10 @@ A map of the whole window. Every page is in the navigation on the left, and ever
 Radar button (top bar) ......... opens the window on the last page you used
 |                                pointing at it: who is in voice, Join, pause, missed alerts
 |                                right-click: pause alerts for 1 hour, or resume
+|                                red dot: an update is available
 +- Search (Ctrl+K) ............. people, channels, squads, pages, settings, actions
 +- Pause alerts ................ 30 min, 1 h, 3 h or until 8:00; the same button resumes
++- Update to vX ................ only when there is one: opens What's new
 |
 +- Radar
 |   +- Follow someone ......... opens the search, with a Follow button on each result
@@ -28,8 +30,8 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- When they come .......... a box, a day or a time shows who comes; a person shows their panel
 |   +- History ................. right column: search, filters, Join while they are there
 |
-+- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Data
-|   +- About .................. updates; Guided tour; Report a problem and Credits open in the side panel
++- Settings ................... one page: Notifications, Smart alerts, Sounds, Appearance, Quiet & focus, Data, Title bar, About
+|   +- About .................. look for updates, install them automatically; Guided tour; Report a problem and Credits open in the side panel
 +- Guided tour ................ the essentials in one minute, on the real screens
 +- What's new ................. update available and its button; every new feature by version; contents, topics and search; a line opens the page it is about
 +- Support .................... Patreon or PayPal
@@ -73,4 +75,5 @@ Press `Ctrl+K` in the window, or click **Search**. It is the only search box you
 | `Down` | On the radar icon: open the preview |
 | `Enter` | Open the focused row |
 | `Left`, `Right` | In the guided tour: previous or next step |
+| `Up`, `Down` | In the contents of What's new: previous or next version |
 | `Escape` | Close the top layer: guided tour, menu, search, panel, then the window |

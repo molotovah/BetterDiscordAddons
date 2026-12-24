@@ -48,7 +48,7 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | **Radar** | Who is in voice, who is expected, missed alerts and everything you follow, see [Radar](live.md) |
 | **Activity** | Figures, chart and ranking by period, when they come and the history, see [Activity](activity.md) |
 | **Settings** | Every setting on one page, backup, updates and problem reports, see [Settings](settings-and-data.md) |
-| **What's new** | Every new feature by version, see [What's new](settings-and-data.md#whats-new) |
+| **What's new** | The update when there is one, and every new feature by version, see [What's new](settings-and-data.md#whats-new) |
 
 Tips:
 

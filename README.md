@@ -29,6 +29,7 @@
 - Learns habits: *"Dheos is usually here around 21:00"*
 - Weekly rhythm map, trends, history by day
 - Quiet hours, focus mode, priority people
+- Guided tour on the first launch, updates in one click or automatic
 
 [See VoiceRadar →](Plugins/VoiceRadar)
 </td>
@@ -53,7 +54,7 @@
 - The accent takes the colour of the open server's icon
 - *"Night · day at 07:00"*: always know what comes next
 - Night while in voice or in game
-- **New:** updates of the plugin and the theme in one click, or automatic
+- Updates of the plugin and the theme in one click, or automatic
 
 [See EclipseSwitch →](Plugins/EclipseSwitch)
 </td>
@@ -83,7 +84,7 @@
 <!-- ADDONS:END -->
 
 Each addon page has screenshots and details. **VoiceRadar** also has a [step-by-step guide](Plugins/VoiceRadar/docs/README.md).
-Eclipse and EclipseSwitch work together: the plugin adds the day/night button and can install the theme for you.
+Eclipse and EclipseSwitch work together: the plugin adds the day/night button, and can install the theme and keep it up to date for you.
 
 > **🛡️ OLED burn-in guard.** On an OLED or AMOLED screen, Discord's fixed sidebars are what wears the panel. EclipseSwitch drifts them by 0 to 2 px, dims them after a few idle minutes (on by default), and can turn the whole window black while you are away. Its statistics show the hours at full light, dimmed and black. It lowers the risk, it is not a guarantee. [Details](Plugins/EclipseSwitch/README.md#%EF%B8%8F-oled-burn-in-guard)
 
@@ -114,6 +115,7 @@ Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscor
 - The addon table above is generated: run `node scripts/update-readme.js`, or let the GitHub Action do it. `--check` validates the headers.
 - The screenshots of VoiceRadar and EclipseSwitch are rendered by a workflow (`tools/screenshots`) with invented data; see its header for how.
 - Tests run on every push and pull request, on the same invented data. To run them: `npm ci` then `npx playwright install chromium` in `tools/screenshots`, and `node --test tools/tests/*.test.mjs` from the root.
+- A change to a feature or to the interface updates the addon's README and guide in the same commit.
 - Code comments are in English; user-facing text exists in English and French.
 
 ---

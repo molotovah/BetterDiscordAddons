@@ -30,7 +30,7 @@ It follows Discord's own **Dark / Light / Sync with computer** setting. Pure CSS
 ## 🛡️ OLED burn-in guard
 
 Static interface is what burns in OLED panels: the server list, the channel list, the member list and the title bar sit in the same place for hours.
-Eclipse is built to protect them, with the **EclipseSwitch** plugin switching the guard on (it is **on by default** there and one switch turns it off):
+Eclipse is built to protect them, with the **EclipseSwitch** plugin switching the guard on (it is **on by default** there; pick the *Off*, *Balanced* or *Maximum* level):
 
 - **Pixel drift:** the server list, channel list, member list and user panel move by 0 to 2 px, one pixel every 4 minutes, so no edge stays on the same pixels.
 - **Idle dimming:** after a few minutes without keyboard or mouse input (3 by default, you choose), the static areas (lists, headers, title bar, message box) fade to 35 % and come back the moment you move.
@@ -76,7 +76,7 @@ It lowers the risk, it is not a guarantee: pair it with a short *screen off* del
 ## 🔀 Day / night
 
 A stylesheet cannot read the clock or show a switch, so the companion plugin [**EclipseSwitch**](../../Plugins/EclipseSwitch/README.md)
-adds a title bar menu (Schedule, Sun, Day, Night, System) and can **install this theme for you**. It also provides the look options
+adds a title bar menu (Schedule, Sun, Day, Night, System) and can **install this theme and keep it up to date for you**. It also provides the look options
 (accent presets, density, panels, immersive mode, night comfort, OLED care).
 
 Without the plugin, pick the mode in **Settings → Appearance → Theme**:
@@ -115,6 +115,8 @@ EclipseSwitch's options set attributes on `<html>`, which you can also set yours
 
 1. Download [`Eclipse.theme.css`](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) (keep the file name) into your BetterDiscord `themes` folder.
 2. Enable it in **Settings → Themes**.
+
+**Updating:** with EclipseSwitch, its *What's new* page says when a version is available and installs it in one click, or by itself if you turn that on. The values you edited in the settings block at the top of `Eclipse.theme.css` are kept. By hand, download the file again and replace the old one: edits made in the file are then lost, those in *Custom CSS* stay.
 
 ## ❓ FAQ
 
