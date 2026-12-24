@@ -15,7 +15,7 @@ const plugin = read("Plugins", "VoiceRadar", "VoiceRadar.plugin.js");
 const theme = read("Themes", "Eclipse", "Eclipse.theme.css");
 
 const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2, locale: "en-US", timezoneId: "Europe/Paris", colorScheme: "dark" });
+const context = await browser.newContext({ viewport: { width: 1320, height: 900 }, deviceScaleFactor: 2, locale: "en-US", timezoneId: "Europe/Paris", colorScheme: "dark" });
 const page = await context.newPage();
 // a fixed clock keeps the pictures identical from one run to the next
 await page.clock.install({ time: new Date("2026-01-15T21:30:00+01:00") });
@@ -29,16 +29,16 @@ await page.addScriptTag({ content: read("tools", "screenshots", "fixtures.js") }
 const U = (n) => String(300000000000000000n + BigInt(n) * 1111111111111n + 17n); // fake person n
 const CH = { lounge: "800000000000000001", raid: "800000000000000003", chill: "800000000000000004" };
 
-// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the add box, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
+// [file name, tab, ui state, side panel to open ("u", "c" or "s" followed by the id), optional text typed in the search, optional scroll offset of the window body in px, optional people taken out of voice for this picture]
 const shots = [
   ["voiceradar-live", "live", {}],
-  ["voiceradar-following", "follow", { act: "overview", q: "", filter: "all" }],
-  ["voiceradar-search", "follow", { q: "raid", filter: "all" }],
-  ["voiceradar-add", "follow", { q: "", filter: "all" }, [], "mi"],
-  ["voiceradar-squad", "follow", { q: "", filter: "squads" }, ["ssqdemo1"]],
-  ["voiceradar-person", "follow", { q: "", filter: "users" }, [`u${U(3)}`]],
-  ["voiceradar-channel", "follow", { q: "", filter: "channels" }, [`c${CH.raid}`]],
-  ["voiceradar-activity", "activity", { act: "overview" }],
+  ["voiceradar-following", "live", { act: "overview", filter: "users" }],
+  ["voiceradar-search", "live", { filter: "all" }, [], "raid"],
+  ["voiceradar-add", "live", { filter: "all" }, [], "mi"],
+  ["voiceradar-squad", "live", { filter: "squads" }, ["ssqdemo1"]],
+  ["voiceradar-person", "live", { filter: "users", shMore: true }, [`u${U(3)}`]],
+  ["voiceradar-channel", "live", { filter: "channels", shMore: true }, [`c${CH.raid}`]],
+  ["voiceradar-activity", "activity", { act: "overview", filter: "all", shMore: false }],
   ["voiceradar-rhythm", "activity", { act: "overview" }, [], undefined, 9999],
   ["voiceradar-trends", "activity", { act: "trends", trp: "weeks" }],
   ["voiceradar-habits", "activity", { act: "habits", hq: "" }, [], undefined, undefined, [U(0), U(2), U(3), U(4)]],
@@ -60,29 +60,23 @@ for (const [name, tab, ui, open = [], typed, scroll, away = []] of shots) {
     i.closeModal?.();
     Object.assign(i.state(), ui);
     i.openSettingsModal(tab);
-    for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad" }[k[0]], k.slice(1), "alerts");
+    for (const k of open) i.openEntry({ u: "user", c: "channel", s: "squad" }[k[0]], k.slice(1));
   }, [tab, ui, open, away]);
   if (scroll != null) await page.evaluate((y) => {
     const box = [...document.querySelectorAll(".pc-modal *")].filter((e) => e.scrollHeight > e.clientHeight + 30 && ["auto", "scroll"].includes(getComputedStyle(e).overflowY)).sort((a, b) => b.scrollHeight - a.scrollHeight)[0];
     if (box) box.scrollTop = y;
   }, scroll);
   if (typed) {
-    const box = page.locator(".pc-modal .pc-add input").first();
-    await box.focus();
-    await box.pressSequentially(typed);
+    await page.evaluate(() => window.__inst.openPalette());
+    await page.locator(".pc-pal-in").pressSequentially(typed);
   }
   await page.waitForTimeout(400);
   const file = path.join(out, `${name}.png`);
-  if (typed) { // the suggestion list floats outside the window box: take the whole area
-    const r = await page.locator(".pc-modal").boundingBox();
-    await page.screenshot({ path: file, clip: { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, 520) }, animations: "disabled" });
-  } else {
-    await page.locator(".pc-modal").screenshot({ path: file, animations: "disabled" });
-  }
+  await page.locator(".pc-modal").screenshot({ path: file, animations: "disabled" });
   console.log("wrote", `${name}.png`);
 }
 
-// the card of one person, over the Live tab
+// the panel of one person, beside the Radar list
 await page.evaluate((u) => {
   const i = window.__inst;
   i.current = new Map(window.__voiceNow);

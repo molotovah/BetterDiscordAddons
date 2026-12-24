@@ -13,6 +13,7 @@
     users[id] = { id, globalName, username, bot: false, getAvatarURL: () => svg(globalName[0], hue) };
   });
   const uids = Object.keys(users);
+  users["310000000000000017"] = { id: "310000000000000017", globalName: "Mika", username: "mika.wav", bot: false, getAvatarURL: () => svg("M", 300) }; // someone not followed, for the search picture
   const me = { id: "300009999999999999", globalName: "You", username: "you", bot: false, getAvatarURL: () => svg("Y", 250) };
   users[me.id] = me;
 

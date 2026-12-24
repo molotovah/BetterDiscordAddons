@@ -4,7 +4,7 @@
 
 **Pause alerts**, at the top of the window, holds alerts back for 30 minutes, 1 hour, 3 hours or until 8:00. The same button resumes them. A right-click on the radar icon pauses for an hour, or resumes.
 
-While alerts are held back (pause, quiet hours, focus or Do Not Disturb), the line under the window title says why. What you miss is kept in *Live → Missed alerts*, and one **recap** notification sums it up when alerts come back. Turn the recap off in *Settings → Quiet & focus*. [Priority people](#priority-people) always get through.
+While alerts are held back (pause, quiet hours, focus or Do Not Disturb), the line under the window title says why. What you miss is kept in *Radar → Missed alerts*, and one **recap** notification sums it up when alerts come back. Turn the recap off in *Settings → Quiet & focus*. [Priority people](#priority-people) always get through.
 
 ## Anti-spam
 
@@ -34,7 +34,7 @@ At the bottom of *Settings → Notifications*:
 
 ## Priority people
 
-Mark a followed person as **Priority** (in the Alerts tab of their panel). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
+Mark a followed person as **Priority** (in their panel). Their alerts get through quiet hours, focus mode and Do Not Disturb. You can give them a colour that shows on their toasts.
 
 A [squad](squads.md) can be **Priority** too (in its options): its alerts get through in the same way.
 

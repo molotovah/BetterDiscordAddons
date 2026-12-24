@@ -4,7 +4,7 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 
 ## Create a squad
 
-- Click **+ New squad** on the Following page, or
+- Click **+ New squad** on the Radar page, or
 - right-click a user → **VoiceRadar** → **New squad with this person**. Once you have squads, the **Squads** submenu lists them as tick boxes, to add or remove that person in one click.
 - right-click a voice channel → **VoiceRadar** → **Add the N here to a squad** → pick a squad (or **New squad with these people**) to add everyone currently in that channel, except you and bots. Each squad shows how many people would be added.
 
@@ -12,7 +12,7 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 
 ![A squad's options](../screenshots/voiceradar-squad.png)
 
-On the row you see the live state ("3/4 in Raid Room"), the **Join** button and an on/off switch. When members are spread over several channels the row says so ("2 in Lounge · 1 in Chill").
+On the row you see the live state ("3/4 in Raid Room"), the **Join** button and a bell that turns its alerts on or off. When members are spread over several channels the row says so ("2 in Lounge · 1 in Chill").
 
 Click the row to open its panel and set:
 
@@ -29,7 +29,7 @@ Click the row to open its panel and set:
 
 ## Share a squad
 
-Open a squad and press **Copy share code**. Send the code (a line starting with `VR1:`) to a friend in any chat. They press **Import squad** in Following, paste it and press **Import**: they get the same members, name, colour and rules. The code holds no account information, only user IDs, and the importer checks everything it contains.
+Open a squad and press **Copy share code**. Send the code (a line starting with `VR1:`) to a friend in any chat. They press **Import**, next to *New squad* on the Radar page, paste it and press **Import**: they get the same members, name, colour and rules. The code holds no account information, only user IDs, and the importer checks everything it contains.
 
 ## How the count works
 

@@ -39,7 +39,7 @@ A long-term record, kept for up to a year (one small entry per day, only on your
 
 VoiceRadar learns when your followed people and squad members usually join voice. It only learns while Discord is open, and nothing leaves your PC.
 
-- Who is in voice now and who is expected soon is in the [Live](live.md) page.
+- Who is in voice now and who is expected soon is in the [Radar](live.md) page.
 - **Best times to find people** lists up to three weekday and hour slots where several followed people are usually in voice together.
 - Each person has a card: last seen ("Seen 3 h ago"), the next likely connection ("Likely: today around 21:00") and a one-line summary ("Usually 19-22h, mostly Fri, Sat"). Click it to open the [panel](live.md#the-side-panel) with the **weekday × hour heatmap**.
 - The panel explains why a time is expected (*Fri 21:00: present 5 weeks out of 7*).

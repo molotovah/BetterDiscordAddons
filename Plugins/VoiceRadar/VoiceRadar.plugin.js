@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.39.0
+ * @version 0.40.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -34,11 +34,6 @@ const I18N = {
     "pal.actions": "Actions",
     "pal.join": "Join {name}",
     "pal.hint": "Arrows to move, Enter to open, Escape to close",
-    "sheet.profile": "Profile",
-    "sheet.alerts": "Alerts",
-    "sheet.now": "Now",
-    "sheet.unfollowed": "You do not follow this person. Follow them to choose alerts.",
-    "sheet.channelOff": "You do not follow this channel. Follow it to choose alerts.",
     "sheet.nobody": "Nobody is in this channel.",
     "sheet.about": "Good to know",
     "hours.on": "Only at certain hours",
@@ -68,7 +63,7 @@ const I18N = {
     "look.cosy": "Comfortable",
     "look.motion": "Animations",
     "look.motionDesc": "The radar sweep and transitions.",
-    "tab.live": "Live",
+    "tab.live": "Radar",
     "live.none": "None of the people you follow are in voice right now.",
     "live.here": "You are here",
     "live.count": "{n} people",
@@ -86,20 +81,16 @@ const I18N = {
     "toast.k.join": "Joined voice",
     "toast.k.leave": "Left voice",
     "live.for": "for {t}",
-    "live.soon": "Expected soon",
-    "live.soonNone": "Nobody is expected in the next 2 hours.",
     "live.next": "Next 12 hours",
     "live.nextDesc": "When the people you follow usually arrive, from their habits.",
     "live.nextNone": "No arrival to predict yet: forecasts start after {n} joins per person.",
     "live.nextEmpty": "None of the people you follow usually arrive in the next 12 hours.",
     "live.leg2": "Within 2 h",
     "live.leg12": "Within 12 h",
-    "live.now": "now",
     "live.you": "You",
     "live.blipNow": "{name}: {where}",
     "live.blipSoon": "{name}: around {hour}, {pct}%",
     "live.start": "Follow someone",
-    "live.startDesc": "The radar shows who is in voice in the centre, and who is expected further out. It starts with one person, channel or squad.",
     "st.live": "{n} in voice · {m} expected soon",
     "st.snooze": "Alerts paused until {time}",
     "st.quiet": "Quiet hours: alerts are held back",
@@ -154,7 +145,6 @@ const I18N = {
     "toast.join": "Join",
     "toast.close": "Close",
     "toast.joinMuted": "Join muted",
-    "tab.follow": "Following",
     "squads.new": "New squad",
     "squads.defaultName": "Squad {n}",
     "squads.namePh": "Squad name",
@@ -182,7 +172,6 @@ const I18N = {
     "habits.learn": "Learn habits",
     "habits.unusual": "Flag unusual times",
     "habits.unusualDesc": "Adds an “Unusual” badge when someone joins at a time they rarely do.",
-    "habits.soonItem": "around {hour} · {pct}%",
     "habits.liveItem": "{where} · for {t}",
     "habits.seen": "Last seen {ago}",
     "habits.neverSeen": "Not seen yet",
@@ -354,14 +343,23 @@ const I18N = {
     "flt.users": "People",
     "flt.channels": "Channels",
     "flt.squads": "Squads",
-    "add.ph": "Add a person or a voice channel (name or ID)  ·  press / to focus",
     "live.title": "In voice now",
+    "live.around": "Around you",
+    "live.expected": "Expected within 12 hours",
+    "live.offline": "Not in voice",
+    "live.chance": "{pct}% likely",
+    "row.bellOn": "Alert on arrival: on",
+    "row.bellOff": "Alert on arrival: off",
+    "row.leaves": "leaves too",
+    "row.leavesOnly": "leaves only",
+    "sheet.more": "More options",
+    "sheet.moreSet": "{n} in use",
+    "pal.new": "Not followed yet",
+    "pal.id": "Follow this ID",
     "onb.title": "Get started",
-    "onb.1": "Add a person or a voice channel with the box above, or right-click one in Discord.",
-    "onb.2": "Open its row to choose sounds, priority and filters.",
+    "onb.1": "Press Follow someone and type a name, or right-click a person or a voice channel in Discord.",
+    "onb.2": "Click its line to choose sounds, priority and filters.",
     "onb.3": "Test the sound, then wait for the first alert.",
-    "empty.all": "Nothing followed yet.",
-    "empty.users": "Nobody followed.",
     "empty.channels": "No channel followed.",
     "empty.squads": "No squad yet. Create one to know when your friends gather.",
     "act.overview": "Overview",
@@ -472,8 +470,6 @@ const I18N = {
     "beh.toastSecs": "Discord toast duration",
     "beh.toastSecsDesc": "0 = stays until closed.",
 
-    "chip.join": "Joins",
-    "chip.leave": "Leaves",
     "remove": "Remove",
     "msg.open": "Message",
     "msg.tip": "Open the private conversation (nothing is sent)",
@@ -492,8 +488,6 @@ const I18N = {
     "filter.clear": "Clear the search",
     "ph.channelId": "Voice channel name or ID",
 
-    "chip.connects": "Connections",
-    "chip.disconnects": "Disconnections",
 
     "history.desc": "Last events matching your rules (kept even if a notification was muted).",
     "history.empty": "No activity yet.",
@@ -562,11 +556,6 @@ const I18N = {
     "pal.actions": "Actions",
     "pal.join": "Rejoindre {name}",
     "pal.hint": "Flèches pour bouger, Entrée pour ouvrir, Échap pour fermer",
-    "sheet.profile": "Profil",
-    "sheet.alerts": "Alertes",
-    "sheet.now": "Maintenant",
-    "sheet.unfollowed": "Tu ne suis pas cette personne. Suis-la pour choisir ses alertes.",
-    "sheet.channelOff": "Tu ne suis pas ce salon. Suis-le pour choisir ses alertes.",
     "sheet.nobody": "Personne dans ce salon.",
     "sheet.about": "Bon à savoir",
     "hours.on": "Seulement à certaines heures",
@@ -596,7 +585,7 @@ const I18N = {
     "look.cosy": "Confortable",
     "look.motion": "Animations",
     "look.motionDesc": "Le balayage du radar et les transitions.",
-    "tab.live": "En direct",
+    "tab.live": "Radar",
     "live.none": "Aucune des personnes que tu suis n'est en vocal pour le moment.",
     "live.here": "Tu es ici",
     "live.count": "{n} présents",
@@ -614,20 +603,16 @@ const I18N = {
     "toast.k.join": "Arrivée en vocal",
     "toast.k.leave": "Départ du vocal",
     "live.for": "depuis {t}",
-    "live.soon": "Attendus bientôt",
-    "live.soonNone": "Personne n'est attendu dans les 2 prochaines heures.",
     "live.next": "12 prochaines heures",
     "live.nextDesc": "Quand les personnes que tu suis arrivent en général, d'après leurs habitudes.",
     "live.nextNone": "Aucune arrivée à prévoir pour l'instant : les prévisions commencent après {n} connexions par personne.",
     "live.nextEmpty": "Aucune des personnes que tu suis n'arrive en général dans les 12 prochaines heures.",
     "live.leg2": "D'ici 2 h",
     "live.leg12": "D'ici 12 h",
-    "live.now": "maintenant",
     "live.you": "Toi",
     "live.blipNow": "{name} : {where}",
     "live.blipSoon": "{name} : vers {hour}, {pct} %",
     "live.start": "Suivre quelqu'un",
-    "live.startDesc": "Le radar montre au centre qui est en vocal, et plus loin qui est attendu. Il démarre avec une personne, un salon ou un groupe.",
     "st.live": "{n} en vocal · {m} à venir bientôt",
     "st.snooze": "Alertes en pause jusqu'à {time}",
     "st.quiet": "Heures calmes : alertes retenues",
@@ -682,7 +667,6 @@ const I18N = {
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
     "toast.joinMuted": "Rejoindre muet",
-    "tab.follow": "Suivi",
     "squads.new": "Nouveau groupe",
     "squads.defaultName": "Groupe {n}",
     "squads.namePh": "Nom du groupe",
@@ -710,7 +694,6 @@ const I18N = {
     "habits.learn": "Apprendre les habitudes",
     "habits.unusual": "Signaler les horaires inhabituels",
     "habits.unusualDesc": "Ajoute un badge « Inhabituel » quand quelqu'un se connecte à une heure où il le fait rarement.",
-    "habits.soonItem": "vers {hour} · {pct} %",
     "habits.liveItem": "{where} · depuis {t}",
     "habits.seen": "Vu {ago}",
     "habits.neverSeen": "Pas encore vu",
@@ -882,14 +865,23 @@ const I18N = {
     "flt.users": "Personnes",
     "flt.channels": "Salons",
     "flt.squads": "Groupes",
-    "add.ph": "Ajouter une personne ou un salon vocal (nom ou ID)  ·  touche / pour cibler",
     "live.title": "En vocal maintenant",
+    "live.around": "Autour de toi",
+    "live.expected": "Attendus d'ici 12 heures",
+    "live.offline": "Pas en vocal",
+    "live.chance": "probable à {pct} %",
+    "row.bellOn": "Alerte à l'arrivée : active",
+    "row.bellOff": "Alerte à l'arrivée : inactive",
+    "row.leaves": "départs aussi",
+    "row.leavesOnly": "départs seulement",
+    "sheet.more": "Plus d'options",
+    "sheet.moreSet": "{n} en place",
+    "pal.new": "Pas encore suivis",
+    "pal.id": "Suivre cet ID",
     "onb.title": "Pour commencer",
-    "onb.1": "Ajoute une personne ou un salon vocal avec la barre ci-dessus, ou fais un clic droit dessus dans Discord.",
-    "onb.2": "Ouvre sa ligne pour choisir les sons, la priorité et les filtres.",
+    "onb.1": "Clique sur Suivre quelqu'un et tape un nom, ou fais un clic droit sur une personne ou un salon vocal dans Discord.",
+    "onb.2": "Clique sur sa ligne pour choisir les sons, la priorité et les filtres.",
     "onb.3": "Teste le son, puis attends la première alerte.",
-    "empty.all": "Rien de suivi pour l'instant.",
-    "empty.users": "Personne de suivi.",
     "empty.channels": "Aucun salon suivi.",
     "empty.squads": "Aucun groupe. Crées-en un pour savoir quand tes amis se retrouvent.",
     "act.overview": "Aperçu",
@@ -1000,8 +992,6 @@ const I18N = {
     "beh.toastSecs": "Durée du toast Discord",
     "beh.toastSecsDesc": "0 = reste affiché jusqu'à la fermeture.",
 
-    "chip.join": "Arrivées",
-    "chip.leave": "Départs",
     "remove": "Retirer",
     "msg.open": "Message",
     "msg.tip": "Ouvrir la conversation privée (rien n'est envoyé)",
@@ -1020,8 +1010,6 @@ const I18N = {
     "filter.clear": "Effacer la recherche",
     "ph.channelId": "Nom ou ID du salon vocal",
 
-    "chip.connects": "Connexions",
-    "chip.disconnects": "Déconnexions",
 
     "history.desc": "Derniers évènements correspondant à tes règles (conservés même si la notification était coupée).",
     "history.empty": "Aucune activité pour l'instant.",
@@ -1212,11 +1200,7 @@ const CSS = `
 @keyframes pc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .pc-modal :focus-visible,.pc-root :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
 .pc-test{display:inline-flex;align-items:center;gap:6px}
-.pc-follow,.pc-stats,.pc-host{display:flex;flex-direction:column;gap:14px}
-.pc-add{position:relative}
-.pc-add>.pc-ico{position:absolute;left:13px;top:12px;color:var(--text-muted,#949ba4);z-index:1;pointer-events:none}
-.pc-add .pc-sub{flex-wrap:nowrap}
-.pc-add .pc-input{height:40px;padding-left:38px;border-radius:var(--pc-r2);font-size:14px}
+.pc-stats,.pc-host{display:flex;flex-direction:column;gap:14px}
 .pc-find{position:relative;margin:2px 0 4px}
 .pc-find>.pc-ico{position:absolute;left:12px;top:9px;color:var(--text-muted,#949ba4);pointer-events:none}
 .pc-find .pc-input{width:100%;box-sizing:border-box;height:34px;padding-left:36px;padding-right:34px;border-radius:var(--pc-r2)}
@@ -1282,11 +1266,9 @@ const CSS = `
 .pc-combo{position:relative}
 .pc-combo .pc-input{width:100%;box-sizing:border-box}
 .pc-pop{position:fixed;max-height:300px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;padding:4px 0;z-index:3000;background:var(--pc-float);border:1px solid var(--pc-line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.pc-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 12px;text-align:center;color:var(--text-muted,#949ba4);border:1px dashed var(--pc-line);border-radius:10px}
 .pc-swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
 .pc-swatch.none{background:var(--pc-line)}
 .pc-swatch.on{border-color:var(--pc-text);box-shadow:0 0 0 2px var(--pc-card) inset}
-.pc-sw-label{display:flex}
 .pc-sec-head{display:flex;align-items:center;gap:8px}
 .pc-sec-head .pc-btn{flex:none;white-space:nowrap}
 .pc-sec-head h3{margin:0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
@@ -1294,8 +1276,6 @@ const CSS = `
 .pc-list{display:flex;flex-direction:column;gap:6px}
 .pc-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
 .pc-list.grid .pc-li.open{grid-column:1/-1}
-.pc-list-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted,#949ba4)}
-.pc-list-head:first-child{margin-top:0}
 .pc-more{grid-column:1/-1;display:flex;justify-content:center}
 .pc-import{margin:-4px 0 4px}
 .pc-sect-stack{display:flex;flex-direction:column;gap:14px}
@@ -1527,10 +1507,9 @@ a.pc-btn.big,.pc-btn.big{padding:10px 22px;font-size:14px;font-weight:600;border
 .pc-sup-menu.down{bottom:auto;top:calc(100% + 8px);min-width:210px;z-index:30}
 button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointer}
 .pc-menu-note{padding:8px 12px 6px;margin-top:4px;border-top:1px solid var(--pc-edge);font-size:12px;font-weight:400;color:var(--text-muted,#949ba4)}
-.pc-sect-title .pc-count,.pc-list-head .pc-count{margin-left:8px;padding:0 7px;font-size:11px;letter-spacing:0;background:color-mix(in srgb,var(--pc-text) 10%,transparent)}
-.pc-list-head .pc-count{margin-left:0}
-.pc-sect-title,.pc-list-head{display:flex;align-items:center}
-.pc-sect-title .pc-count,.pc-list-head .pc-count{display:inline-flex;align-items:center;height:16px;line-height:1}
+.pc-sect-title .pc-count{margin-left:8px;padding:0 7px;font-size:11px;letter-spacing:0;background:color-mix(in srgb,var(--pc-text) 10%,transparent)}
+.pc-sect-title{display:flex;align-items:center}
+.pc-sect-title .pc-count{display:inline-flex;align-items:center;height:16px;line-height:1}
 .pc-avatar.pc-guild{border-radius:10px}
 .pc-avatar.pc-initial{background:var(--pc-accent)}
 .pc-avatar.pc-guild.pc-initial{background:color-mix(in srgb,var(--pc-text) 14%,var(--pc-card));color:var(--pc-strong)}
@@ -1540,9 +1519,6 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-av-btn:hover .pc-avatar{box-shadow:0 0 0 2px var(--pc-accent)}
 .pc-hrow .pc-av-btn .pc-avatar{width:24px;height:24px}
 .pc-live{display:flex;flex-direction:column;gap:20px}
-.pc-live-top{display:grid;grid-template-columns:336px minmax(0,1fr);gap:20px;align-items:start}
-.pc-live-side{display:flex;flex-direction:column;gap:20px;min-width:0}
-@media (max-width:800px){.pc-live-top{grid-template-columns:minmax(0,1fr)}}
 .pc-radar-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:15px 0 12px;border:1px solid var(--pc-edge);border-radius:16px;background:var(--pc-card)}
 .pc-radar{position:relative;width:304px;height:304px;border-radius:50%}
 .pc-ring{position:absolute;left:50%;top:50%;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--pc-accent) 30%,transparent);pointer-events:none}
@@ -1616,7 +1592,13 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 @keyframes pc-fade{from{opacity:0}}
 @keyframes pc-slide{from{transform:translateX(24px);opacity:0}}
 /* window shell: navigation on the left, one page on the right */
-.pc-app{flex-direction:row}
+.pc-app{flex-direction:row;width:min(1240px,94vw)}
+.pc-work{flex:1;min-height:0;display:flex}
+.pc-dock{position:relative;flex:none;width:clamp(352px,31vw,390px);box-sizing:border-box;border-left:1px solid var(--pc-edge);border-top:1px solid var(--pc-edge);background:color-mix(in srgb,var(--pc-text) 3%,var(--pc-bg))}
+.pc-dock[hidden]{display:none}
+.pc-around{height:100%;box-sizing:border-box;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--pc-line) transparent;display:flex;flex-direction:column;gap:20px;padding:16px 8px 18px 18px}
+.pc-sheet-back.docked{background:var(--pc-bg);animation:none}
+.pc-sheet-back.docked .pc-sheet{width:100%;border:0;animation:none;padding-top:16px;background:color-mix(in srgb,var(--pc-text) 3%,var(--pc-bg))}
 .pc-side{flex:none;width:212px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 10px 10px;border-right:1px solid var(--pc-edge);background:color-mix(in srgb,var(--pc-text) 3%,var(--pc-bg))}
 .pc-brand{display:flex;align-items:center;gap:10px;padding:0 6px;color:var(--pc-strong)}
 .pc-side .pc-logo{width:32px;height:32px;border-radius:9px}
@@ -1649,11 +1631,23 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-row.flash{animation:pc-flash 1.6s ease}
 @keyframes pc-flash{0%,60%{background:color-mix(in srgb,var(--pc-accent) 22%,transparent)}}
 /* one-line rows of Following */
-.pc-frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto 92px 16px;align-items:center;gap:14px;min-height:56px;box-sizing:border-box;padding:8px 14px;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
+.pc-frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 14px;cursor:pointer;transition:background var(--pc-dur) var(--pc-ease)}
 .pc-frow:hover,.pc-pcard[role=button]:hover,.pc-rec.clickable:hover{background:var(--pc-hover)}
+.pc-frow.sel,.pc-frow.sel:hover{background:color-mix(in srgb,var(--pc-accent) 18%,transparent)}
 .pc-frow:focus-visible{outline-offset:-2px!important}
 .pc-frow.off>:not(.pc-frow-tog){opacity:.5}
-.pc-frow>.pc-ico,.pc-pcard>.pc-ico{color:var(--text-muted,#949ba4)}
+.pc-frow-hour{margin-right:4px;font-size:13px;font-weight:700;color:var(--pc-strong);font-variant-numeric:tabular-nums}
+.pc-bell.on{color:var(--pc-accent)}
+.pc-bell.on svg{fill:currentColor}
+.pc-chan-rows{margin:0 -12px;border-top:1px solid var(--pc-edge)}
+.pc-chan-rows:last-child{margin-bottom:-12px}
+.pc-chan-rows .pc-frow{padding-left:12px;padding-right:12px}
+.pc-chan>.pc-chan-who .pc-badge,.pc-chan>.pc-sub .pc-badge{margin-left:0}
+.pc-fold .pc-count{font-size:11px;text-transform:none;letter-spacing:0}
+.pc-chan-rows>*+*{border-top:1px solid var(--pc-edge)}
+.pc-chan-rows:not(:last-child){border-bottom:1px solid var(--pc-edge)}
+.pc-chan{overflow:hidden}
+.pc-pcard>.pc-ico{color:var(--text-muted,#949ba4)}
 .pc-frow-title{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--pc-strong)}
 .pc-frow-title>span:not(.pc-ico):not(.pc-badge){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-frow-title .pc-badge{flex:none;margin-left:2px}
@@ -1663,13 +1657,10 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-frow-meta.live{color:var(--status-positive,#23a55a)}
 .theme-light .pc-frow-meta.live{color:#146c37}
 .theme-light .pc-frow-tag{color:#8a5a00}
-.pc-frow-tog{display:flex;align-items:center;gap:6px}
-.pc-frow-tog .pc-chip .pc-ico{display:inline-flex;visibility:hidden}
-.pc-frow-tog .pc-chip.on .pc-ico{visibility:visible}
-.pc-frow-tog .pc-chip{padding:3px 14px 3px 8px;white-space:nowrap}
-.pc-frow-act{display:flex;justify-content:flex-end}
+.pc-frow-tog{display:flex;align-items:center;gap:4px}
 .pc-frow .pc-avatar.pc-guild{width:36px!important;height:36px!important}
-.pc-frow .pc-av-btn .pc-avatar{width:36px;height:36px}
+.pc-frow>.pc-avatar{width:36px!important;height:36px!important}
+.pc-frow>.pc-avatar.live{box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--status-positive,#23a55a)}
 .pc-av-btn.on .pc-avatar{box-shadow:0 0 0 2px var(--pc-card),0 0 0 4px var(--status-positive,#23a55a)}
 .pc-pcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--pc-edge);border-radius:12px;background:var(--pc-card)}
 .pc-pcard[role=button]{cursor:pointer}
@@ -1711,15 +1702,17 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-pal-foot{flex:none;padding:8px 16px;border-top:1px solid var(--pc-edge);font-size:12px;color:var(--text-muted,#949ba4)}
 /* appearance settings */
 .dense .pc-frow{min-height:44px;padding:4px 14px}
-.dense .pc-frow .pc-av-btn .pc-avatar,.dense .pc-frow .pc-avatar.pc-guild{width:28px!important;height:28px!important}
+.dense .pc-chan-top .pc-avatar{width:28px!important;height:28px!important}
+.dense .pc-frow>.pc-avatar,.dense .pc-frow .pc-avatar.pc-guild{width:28px!important;height:28px!important}
 .dense .pc-group .pc-row{padding-top:7px;padding-bottom:7px;min-height:42px}
 .dense .pc-pcard,.dense .pc-chan{padding:8px 12px}
 .dense .pc-kpi{padding:10px 14px}
 .dense .pc-kpi b{font-size:20px}
-.dense .pc-live,.dense .pc-live-side{gap:14px}
+.dense .pc-live,.dense .pc-around{gap:14px}
 .dense .pc-nav-i{min-height:30px}
 .still *,.still *::after{animation:none!important;transition:none!important}
-@media (max-width:1000px){.pc-side{width:184px}.pc-app .pc-modal-body{padding:8px 6px 20px 16px}.pc-page-head{padding:16px 12px 12px 16px}.pc-app .pc-filters{flex-wrap:wrap}.pc-live-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1180px){.pc-app .pc-filters{flex-wrap:wrap}}
+@media (max-width:1000px){.pc-side{width:184px}.pc-app .pc-modal-body{padding:8px 6px 20px 16px}.pc-page-head{padding:16px 12px 12px 16px}.pc-app .pc-filters{flex-wrap:wrap}.pc-dock{display:none}}
 @keyframes pc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 `;
 
@@ -1787,6 +1780,12 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.40.0", d: "2026-12-24", c: [
+    ["n", "Radar: Live and Following are now one page. Who is in voice, who is expected and everyone else you follow, in one list with Join, message and a bell for arrival alerts", "Radar : En direct et Suivi ne font plus qu'une page. Qui est en vocal, qui est attendu et tous les autres, dans une seule liste avec Rejoindre, message et une cloche pour l'alerte d'arrivée"],
+    ["n", "The panel of a person, channel or squad stays open next to the list: click another row to switch, nothing to close. Alerts and profile are on one page, without tabs", "La fiche d'une personne, d'un salon ou d'un groupe reste ouverte à côté de la liste : clique une autre ligne pour changer, rien à fermer. Alertes et profil sont sur une même page, sans onglets"],
+    ["n", "One search for everything (Ctrl+K or /): it also finds people and channels you do not follow yet, with a Follow button", "Une seule recherche pour tout (Ctrl+K ou /) : elle trouve aussi les personnes et salons que tu ne suis pas encore, avec un bouton Suivre"],
+    ["i", "The leave alert is no longer a button of the list: set it in the panel", "L'alerte de départ n'est plus un bouton de la liste : elle se règle dans la fiche"],
+    ["i", "The window is wider when the screen allows it", "La fenêtre est plus large quand l'écran le permet"]]},
   { v: "0.39.0", d: "2026-12-24", c: [
     ["i", "Erasing statistics, habits or history is now in Settings, General, away from the filters", "Effacer les statistiques, les habitudes ou l'historique se fait maintenant dans Réglages, Général, loin des filtres"],
     ["i", "Settings are where you expect them: Do Not Disturb with Quiet & focus, the toast duration next to its position, the Join shortcut in Notifications", "Les réglages sont là où tu les attends : Ne pas déranger avec Calme et concentration, la durée du toast à côté de sa position, le raccourci pour rejoindre dans Notifications"],
@@ -2399,10 +2398,10 @@ module.exports = class VoiceRadar {
   openSettingsModal(tab = this.modalTab ?? "live") {
     if (this.modal) return;
     this.syncAccentInk(); // the accent may have changed since start (theme, server colour)
-    const close = () => { document.removeEventListener("keydown", onKey, true); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
+    const close = () => { document.removeEventListener("keydown", onKey, true); clearInterval(tick); closeMenus(); this.modal?.remove(); this.modal = this.sheet = this.palette = this.dock = null; this.refreshModal = this.refreshHeader = this.closeModal = null; };
     this.closeModal = close;
     // every page is one click away: no tabs inside tabs
-    const pages = [["live", null, "radar"], ["follow", null, "user"],
+    const pages = [["live", null, "radar"],
       ["activity", "overview", "chart"], ["activity", "trends", "activity"], ["activity", "habits", "calendar"], ["activity", "history", "clock"],
       ["settings", null, "settings"], ["about", null, "info"]];
     const onKey = (e) => {
@@ -2413,11 +2412,8 @@ module.exports = class VoiceRadar {
         if (this.palette) this.closePalette(); else if (this.sheet) this.closeSheet(); else close();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !this.digestModal) { e.preventDefault(); e.stopImmediatePropagation(); this.openPalette(); } // before Discord's own quick switcher
       else if (typing || this.palette || e.ctrlKey || e.altKey || e.metaKey) return;
-      else if (e.key === "/") { // "/" jumps to the add box
-        e.preventDefault();
-        if (this.modalTab !== "follow") show("follow");
-        this.modal?.querySelector(".pc-add input")?.focus();
-      } else if (/^[1-8]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(...pages[e.key - 1]); }
+      else if (e.key === "/") { e.preventDefault(); this.openPalette(); }
+      else if (/^[1-7]$/.test(e.key) && this.modal?.contains(e.target)) { e.preventDefault(); show(...pages[e.key - 1]); }
     };
     // small menu under or above a button: one open at a time, closed by a click elsewhere or Escape
     let openMenu = null;
@@ -2459,6 +2455,7 @@ module.exports = class VoiceRadar {
       this.modalTab = id;
       this.closeSheet();
       this.closePalette();
+      this.dock.hidden = id !== "live";
       body.replaceChildren(this.buildPanel({ only: id }));
       body.scrollTop = 0;
       syncNav();
@@ -2467,11 +2464,11 @@ module.exports = class VoiceRadar {
       const item = (tab, sub, ic, label, cls = "") => { const b = h("button", { class: `pc-nav-i ${cls}`, title: label, onclick: () => show(tab, sub) }, ic ? icon(ic, 18) : null, h("span", { textContent: label })); b.dataset.tab = tab; if (sub) b.dataset.sub = sub; return b; };
       const live = item(...pages[0], this.t("tab.live"));
       live.append(h("b", { class: "pc-nav-n" }));
-      nav.replaceChildren(live, item(...pages[1], this.t("tab.follow")),
-        h("div", { class: "pc-nav-h", textContent: this.t("tab.activity") }), ...pages.slice(2, 6).map(([tab, sub, ic]) => item(tab, sub, ic, this.t(`act.${sub}`))),
-        h("div", { class: "pc-nav-h", textContent: "VoiceRadar" }), item(...pages[6], this.t("tab.settings")),
+      nav.replaceChildren(live,
+        h("div", { class: "pc-nav-h", textContent: this.t("tab.activity") }), ...pages.slice(1, 5).map(([tab, sub, ic]) => item(tab, sub, ic, this.t(`act.${sub}`))),
+        h("div", { class: "pc-nav-h", textContent: "VoiceRadar" }), item(...pages[5], this.t("tab.settings")),
         h("div", { class: "pc-nav-subs", hidden: true }, ["notif", "sound", "calm", "smart", "look", "general"].map((c) => item("settings", c, null, this.t(`set.cat.${c}`), "sub"))),
-        item(...pages[7], this.t("tab.about")));
+        item(...pages[6], this.t("tab.about")));
     };
     // one click installs the update: BetterDiscord reloads the plugin once the file is written
     const pill = h("button", { class: "pc-pill", onclick: async () => {
@@ -2522,6 +2519,8 @@ module.exports = class VoiceRadar {
       this.refreshHeader();
       show(this.modalTab);
     };
+    // beside the Radar list: the radar itself, covered by the panel of whoever is selected
+    this.dock = h("div", { class: "pc-dock", hidden: true }, h("div", { class: "pc-around" }));
     this.modal = h("div", { class: "pc-modal-back", onmousedown: (e) => { if (e.target === this.modal) close(); } },
       h("div", { class: "pc-modal pc-app", role: "dialog", "aria-label": "VoiceRadar" },
         h("div", { class: "pc-side" },
@@ -2529,7 +2528,7 @@ module.exports = class VoiceRadar {
           searchBtn, nav, supBar),
         h("div", { class: "pc-page" },
           h("header", { class: "pc-page-head" }, h("div", { class: "pc-head-main" }, h("div", { class: "pc-sub" }, pageTitle, pill), status), pauseSlot, closeBtn),
-          body)));
+          h("div", { class: "pc-work" }, body, this.dock))));
     this.modalTab = tab;
     this.refreshModal();
     const tick = setInterval(() => this.liveRefresh?.(), 60000); // durations and forecasts move on even when nobody joins
@@ -2545,40 +2544,67 @@ module.exports = class VoiceRadar {
     box?.classList.toggle("still", !this.cfg.motion);
   }
 
-  openPerson(uid) { this.openEntry("user", uid, "profile"); }
+  openPerson(uid) { this.openEntry("user", uid); }
 
-  /** Side panel about one person, channel or squad: the only place where they are read and set. Opens the window first when needed. */
-  openEntry(kind, id, tab = "alerts") {
-    if (!this.modal) this.openSettingsModal();
+  /** The panel of one person, channel or squad: the only place where they are read and set.
+   *  On the Radar page it takes the place beside the list, which stays usable; elsewhere, or in a narrow window, it slides over the page. */
+  openEntry(kind, id) {
+    if (!this.modal) this.openSettingsModal("live");
     this.closePalette();
-    const back = this.sheet?.back?.isConnected ? this.sheet.back : document.activeElement;
+    const docked = this.modalTab === "live" && !!this.dock?.offsetParent;
+    const from = document.activeElement, keyboard = !!from?.matches?.(".pc-frow:focus-visible,.pc-av-btn:focus-visible,.pc-link:focus-visible");
+    const back = this.sheet?.back?.isConnected ? this.sheet.back : from;
     this.sheet?.remove();
-    const card = h("aside", { class: "pc-sheet", role: "dialog", tabIndex: -1 });
-    this.sheet = h("div", { class: "pc-sheet-back", onmousedown: (e) => { if (e.target === this.sheet) this.closeSheet(); } }, card);
-    Object.assign(this.sheet, { back, entry: { kind, id, tab } });
+    const card = h("aside", { class: "pc-sheet", role: docked ? "region" : "dialog", tabIndex: -1 });
+    this.sheet = h("div", { class: `pc-sheet-back${docked ? " docked" : ""}`, onmousedown: (e) => { if (e.target === this.sheet && !docked) this.closeSheet(); } }, card);
+    Object.assign(this.sheet, { back, entry: { kind, id } });
     this.drawSheet();
-    this.modal.querySelector(".pc-modal").append(this.sheet);
-    card.focus();
+    (docked ? this.dock : this.modal.querySelector(".pc-modal")).append(this.sheet);
+    if (docked) this.dock.firstChild.inert = true;
+    this.markEntry();
+    if (!docked || keyboard) card.focus(); // with the mouse the list keeps its place, ready for the next click
   }
 
-  /** Redraw the open panel in place: scroll position and keyboard focus stay. */
-  drawSheet() {
+  /** A click on the selected row closes its panel. */
+  toggleEntry(kind, id) {
+    const e = this.sheet?.entry;
+    if (e?.kind === kind && e.id === id) this.closeSheet(); else this.openEntry(kind, id);
+  }
+
+  /** The row of the open panel is highlighted in the list. */
+  markEntry() {
+    const e = this.sheet?.entry, key = e ? `${e.kind}:${e.id}` : "";
+    for (const row of this.modal?.querySelectorAll(".pc-frow") ?? []) {
+      const on = row.dataset.entry === key;
+      row.classList.toggle("sel", on);
+      row.setAttribute("aria-pressed", String(on));
+    }
+  }
+
+  /** Redraw the open panel in place: scroll position and keyboard focus stay. `idle`: not while a field is being filled in. */
+  drawSheet(idle = false) {
     const card = this.sheet?.firstChild;
     if (!card) return;
+    if (idle && card.contains(document.activeElement) && document.activeElement.matches("input:not([type=checkbox]),textarea,select")) return;
     const top = card.scrollTop, all = () => [...card.querySelectorAll("button,input,select,textarea")], at = all().indexOf(document.activeElement);
-    const { kind, id, tab } = this.sheet.entry;
+    const { kind, id } = this.sheet.entry;
     card.setAttribute("aria-label", kind === "user" ? this.userName(id) : kind === "channel" ? this.channelLabel(id).title : this.cfg.squads[id]?.name ?? "");
-    card.replaceChildren(...this.entryView(kind, id, tab).filter(Boolean));
+    card.replaceChildren(...this.entryView(kind, id).filter(Boolean));
     card.scrollTop = top;
-    if (at >= 0) all()[at]?.focus();
+    if (at >= 0) all()[at]?.focus({ preventScroll: true });
   }
 
   closeSheet() {
     const s = this.sheet;
     if (!s) return;
+    const held = s.contains(document.activeElement);
     this.sheet = null;
     s.remove();
-    if (s.back?.isConnected) s.back.focus();
+    if (this.dock) this.dock.firstChild.inert = false;
+    this.markEntry();
+    if (!held) return;
+    const row = s.back?.isConnected ? s.back : [...(this.modal?.querySelectorAll(".pc-frow") ?? [])].find((e) => e.dataset.entry === `${s.entry.kind}:${s.entry.id}`); // the list may have been redrawn
+    row?.focus();
   }
 
   /** Search box over the window: people, channels, squads, pages, settings and actions. */
@@ -3855,7 +3881,7 @@ module.exports = class VoiceRadar {
     const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
     const here = inside.filter((id) => id !== me && !this.UserStore?.getUser(id)?.bot);
     const flag = (k, label) => ({ type: "toggle", id: `pc-${k}`, label: t(label), checked: !!rule?.[k], action: () => this.setChannelFlag(cid, k) });
-    const newSquad = { type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"), action: () => this.openEntry("squad", this.createSquad(here), "alerts") };
+    const newSquad = { type: "text", id: "pc-ch-sq-new", label: t("menu.newSquadHere"), action: () => this.openEntry("squad", this.createSquad(here)) };
     const squads = Object.entries(this.cfg.squads).map(([sid, sq]) => {
       const missing = here.filter((id) => !sq.members.includes(id));
       return {
@@ -3875,7 +3901,7 @@ module.exports = class VoiceRadar {
         : [{ type: "text", id: "pc-ch-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) }],
       [flag("join", "menu.joins"), flag("leave", "menu.leaves")],
       !here.length ? [] : [squads.length ? { type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: [...squads, { type: "separator" }, newSquad] } : newSquad],
-      [{ type: "text", id: "pc-ch-card", label: t("menu.channelCard"), action: () => this.openEntry("channel", cid, "profile") }],
+      [{ type: "text", id: "pc-ch-card", label: t("menu.channelCard"), action: () => this.openEntry("channel", cid) }],
     ]);
   }
 
@@ -3888,7 +3914,7 @@ module.exports = class VoiceRadar {
     const flip = (list) => { const i = list.indexOf(uid); if (i >= 0) list.splice(i, 1); else list.push(uid); this.save(); };
     const flag = (k, label) => ({ type: "toggle", id: `pc-u-${k}`, label: t(label), checked: !!rule?.[k], action: () => this.setUserFlag(uid, k) });
     const squads = Object.entries(this.cfg.squads);
-    const newSquad = { type: "text", id: "pc-sq-new", label: t("menu.newSquad"), action: () => this.openEntry("squad", this.createSquad([uid]), "alerts") };
+    const newSquad = { type: "text", id: "pc-sq-new", label: t("menu.newSquad"), action: () => this.openEntry("squad", this.createSquad([uid])) };
     this.addMenu(tree, "presence-checker-user", [short(where, 24), this.ruleState(rule)], [
       cid && cid !== this.current.get(me) ? [
         { type: "text", id: "pc-u-join-now", label: where ? t("menu.joinCh", { channel: short(where, 24) }) : t("toast.join"), action: () => this.joinChannel(cid, true) },
@@ -3964,11 +3990,11 @@ module.exports = class VoiceRadar {
     return h("div", { class: "pc-root" }, h("div", { class: "pc-card" },
       h("h3", { textContent: "VoiceRadar" }),
       h("div", { class: "pc-desc", textContent: t("bd.desc") }),
-      h("div", { class: "pc-sub" }, open(t("bd.open"), "", "follow"), open(t("bd.openSettings"), "ghost", "settings"))));
+      h("div", { class: "pc-sub" }, open(t("bd.open"), "", "live"), open(t("bd.openSettings"), "ghost", "settings"))));
   }
 
-  /** One view of the VoiceRadar window: "live", "follow", "activity", "settings" or "about". */
-  buildPanel({ only = "follow" } = {}) {
+  /** One view of the VoiceRadar window: "live", "activity", "settings" or "about". */
+  buildPanel({ only = "live" } = {}) {
     if (window.VoiceRadarLive === this) BdApi.DOM.addStyle("VoiceRadar", CSS);
     const cfg = this.cfg;
     const t = (k, v) => this.t(k, v);
@@ -4249,7 +4275,7 @@ module.exports = class VoiceRadar {
         cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "", vip: r.vip === true, color: SQUAD_COLORS.includes(r.color) ? r.color : "", ...hoursOf(r) };
         u++;
       }
-      this.save(); renderFollow();
+      this.save(); this.onFollowChange?.();
       BdApi.UI.showToast(t("data.imported", { c, u }), { type: "success" });
     };
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -4478,7 +4504,7 @@ module.exports = class VoiceRadar {
             kind === "user" ? avatarEl(id, "pc-avatar", 34) : channelEl(id),
             h("div", { class: "pc-stat-main" },
               h("div", { class: "pc-stat-line" }, h("span", { class: "pc-stat-name", textContent: kind === "user" ? this.userName(id, o.name) : o.name }), h("b", { class: "pc-stat-fig", textContent: timed ? this.fmtDur(o.ms ?? 0) : String(o.join) })),
-              h("div", { class: "pc-stat-track" }, fill))), () => this.openEntry(kind, id, "profile"));
+              h("div", { class: "pc-stat-track" }, fill))), () => this.openEntry(kind, id));
         }));
       };
       // weekly rhythm: one weekday x hour map of every followed person, joins by hour on top and by day on the right
@@ -4783,7 +4809,7 @@ module.exports = class VoiceRadar {
         const sid = e.squad ? (cfg.squads[e.sid] ? e.sid : Object.keys(cfg.squads).find((k) => cfg.squads[k].name === e.squad)) : null;
         const there = e.type === "join" && e.cid && !offered.has(e.cid) && (e.squad ? cfg.squads[sid]?.members ?? [] : [e.uid]).some((u) => this.current.get(u) === e.cid);
         if (there) offered.add(e.cid);
-        const run = e.report ? () => this.openDigest(e.report) : sid ? () => this.openEntry("squad", sid, "profile") : e.uid && !e.squad ? () => this.openPerson(e.uid) : null;
+        const run = e.report ? () => this.openDigest(e.report) : sid ? () => this.openEntry("squad", sid) : e.uid && !e.squad ? () => this.openPerson(e.uid) : null;
         const el = h("div", { class: `pc-hrow ${e.type}`, title: e.report ? t("digest.view") : "" },
           h("span", { class: "pc-hdot" }),
           e.uid ? avatarEl(e.uid, "pc-avatar", 24) : h("span", { class: "pc-ph" }),
@@ -4810,42 +4836,47 @@ module.exports = class VoiceRadar {
     const historySearch = filterBox("hiq", () => { ui.hin = HIST_PAGE; renderHistory(); });
     this.renderHistory = renderHistory;
 
-    // ── following: one list for people, channels and squads ──
-    const followHost = h("div", { class: "pc-follow" });
+    // ── rows of the Radar list ──
     const voiceCount = (cid) => Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {}).length;
 
-    /** One line per person, channel or squad: who, where, what is on. A click opens the side panel with every option. */
-    const frow = ({ kind, id, lead, title, tags = [], meta, live, toggles, action, off, color }) => {
+    /** One line per person, channel or squad: who, where, what is on. A click shows the panel with every option. */
+    const frow = ({ kind, id, lead, title, tags = [], meta, live, hour, actions, off, color }) => {
       const el = h("div", { class: `pc-frow${off ? " off" : ""}` }, lead,
         h("div", { class: "pc-li-main" },
           h("div", { class: "pc-frow-title" }, color ? (() => { const d = h("i", { class: "pc-frow-dot" }); d.style.background = color; return d; })() : null, h("span", { textContent: title, title }), tags),
           h("div", { class: `pc-frow-meta${live ? " live" : ""}`, textContent: meta, title: meta })),
-        h("div", { class: "pc-frow-tog", onclick: (e) => e.stopPropagation() }, toggles),
-        h("div", { class: "pc-frow-act", onclick: (e) => e.stopPropagation() }, action ?? null), icon("chev", 16));
-      return opens(el, () => this.openEntry(kind, id, "alerts"));
+        h("div", { class: "pc-frow-tog", onclick: (e) => e.stopPropagation() }, hour ? h("span", { class: "pc-frow-hour", textContent: hour }) : null, actions));
+      el.dataset.entry = `${kind}:${id}`;
+      return opens(el, () => this.toggleEntry(kind, id));
     };
     const tag = (ic, tip) => { const e = icon(ic, 13); e.title = tip; e.classList.add("pc-frow-tag"); return e; };
-    const hoursTag = (rule) => (rule.from ? tag("clock", `${rule.from} → ${rule.to}`) : null);
+    const hoursTag = (rule) => (rule?.from ? tag("clock", `${rule.from} → ${rule.to}`) : null);
     const joinBtn = (cid) => btn(t("toast.join"), "sm", () => this.joinChannel(cid, true));
+    /** The everyday alert of a row, on or off in one click. */
+    const bell = (on, run, label) => {
+      const tip = label ?? t(on ? "row.bellOn" : "row.bellOff");
+      return h("button", { class: `pc-iconbtn pc-bell${on ? " on" : ""}`, title: tip, "aria-label": label ?? t("menu.conn"), "aria-pressed": String(!!on), onclick: (e) => { e.stopPropagation(); run(!on); this.save(); this.onFollowChange?.(); this.drawSheet(); } }, icon(on ? "bell" : "bellOff", 17));
+    };
+    const leaveNote = (rule) => (rule?.leave ? t(rule.join ? "row.leaves" : "row.leavesOnly") : "");
 
-    const userRow = (id, rule) => {
-      const cid = this.current.get(id), since = this.voiceSince.get(id), seen = this.lastSeen(this.habits.users[id]);
-      const extra = [sndName(rule.sound), rule.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : ""].filter(Boolean);
-      const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
-      return frow({ kind: "user", id, live: !!cid, color: rule.color, title: this.userName(id), meta: [state, ...extra].join(" · "),
-        lead: personBtn(id, avatarEl(id, "pc-avatar", 42), cid ? "on" : ""),
-        tags: [rule.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
-        toggles: [chip(t("chip.connects"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.disconnects"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-        action: cid ? joinBtn(cid) : msgBtn(id) });
+    /** `inChannel`: the card around the row already says where they are. `soon`: their forecast. */
+    const userRow = (id, { inChannel, soon } = {}) => {
+      const rule = cfg.users[id], cid = this.current.get(id), since = this.voiceSince.get(id), seen = this.lastSeen(this.habits.users[id]);
+      const time = since ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : "";
+      const state = cid ? (inChannel ? time || t("habits.inVoice") : [this.channelWhere(cid), time].filter(Boolean).join(" · ")) : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
+      const lead = avatarEl(id, "pc-avatar", 42);
+      lead.classList.toggle("live", !!cid);
+      return frow({ kind: "user", id, live: !!cid && !inChannel, color: rule?.color, title: this.userName(id), lead, hour: soon ? hourLabel(soon.hour) : "",
+        meta: [state, soon ? t("live.chance", { pct: soon.pct }) : "", rule?.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "", leaveNote(rule)].filter(Boolean).join(" · "),
+        tags: [rule?.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
+        actions: [cid ? null : msgBtn(id), bell(!!rule?.join, (v) => { (cfg.users[id] ??= { join: false, leave: false }).join = v; })] }); // a squad member may not be followed yet
     };
 
     const channelRow = (id, rule) => {
       const lbl = this.channelLabel(id), n = voiceCount(id);
-      const extra = [lbl.sub.split(" · ")[0], rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", sndName(rule.sound)].filter(Boolean);
-      return frow({ kind: "channel", id, title: lbl.title, live: n > 0, meta: [n ? (n === 1 ? t("live.countOne") : t("live.count", { n })) : "", ...extra].filter(Boolean).join(" · "),
-        lead: channelEl(id, 42), tags: [hoursTag(rule)],
-        toggles: [chip(t("chip.join"), rule.join, (v) => { rule.join = v; this.save(); }), chip(t("chip.leave"), rule.leave, (v) => { rule.leave = v; this.save(); })],
-        action: n ? joinBtn(id) : null });
+      return frow({ kind: "channel", id, title: lbl.title, live: n > 0, lead: channelEl(id, 42), tags: [hoursTag(rule)],
+        meta: [n ? (n === 1 ? t("live.countOne") : t("live.count", { n })) : "", lbl.sub.split(" · ")[0], rule.filterMode !== "off" ? t(`filter.${rule.filterMode}`) : "", rule.minUsers > 0 ? `≥ ${rule.minUsers}` : "", leaveNote(rule)].filter(Boolean).join(" · "),
+        actions: [n ? joinBtn(id) : null, bell(rule.join, (v) => { rule.join = v; })] });
     };
 
     /** "2/3 in Wardogs", or "2 in Wardogs · 1 in General" when the members are spread out. */
@@ -4859,82 +4890,18 @@ module.exports = class VoiceRadar {
       const st = this.squadStatus(sq);
       return frow({ kind: "squad", id: sid, title: sq.name, color: sq.color, off: sq.enabled === false, live: !!st.best, meta: squadState(sq, st), lead: squadStack(sq),
         tags: [sq.vip ? tag("star", t("vip.label")) : null, hoursTag(sq)],
-        toggles: [h("label", { class: "pc-sw-label", title: t("squads.enabled") }, sw(sq.enabled !== false, (v) => { sq.enabled = v; this.save(); this.seedSquads(); renderList(); }))],
-        action: st.best ? joinBtn(st.best.cid) : null });
+        actions: [st.best ? joinBtn(st.best.cid) : null, bell(sq.enabled !== false, (v) => { sq.enabled = v; this.seedSquads(); }, `${t("squads.enabled")}: ${sq.name}`)] });
     };
 
-    // one search box for everything: people and voice channels, told apart by their icon
-    const searchAll = (q) => [...searchUsers(q).slice(0, 5).map((i) => ({ ...i, kind: "user" })), ...searchVoiceChannels(q).slice(0, 4).map((i) => ({ ...i, kind: "channel" }))];
-    const addEntry = (id, item) => {
-      const kind = item?.kind ?? (this.ChannelStore?.getChannel(id) ? "channel" : "user");
-      if (kind === "channel") { cfg.channels[id] ??= this.newChannelRule({ join: true }); }
-      else { cfg.users[id] ??= { join: true, leave: false }; }
-      ui.filter = kind === "channel" ? "channels" : "users";
-      this.save(); renderFollow();
-      this.openEntry(kind, id, "alerts");
+    /** Start following from the search, then show the panel. */
+    const addEntry = (kind, id) => {
+      if (kind === "channel") cfg.channels[id] ??= this.newChannelRule({ join: true });
+      else cfg.users[id] ??= { join: true, leave: false };
+      this.save();
+      if (this.modalTab !== "live") this.goTab("live"); else this.onFollowChange?.();
+      this.openEntry(kind, id);
     };
-
-    const renderFollow = () => {
-      const counts = { users: Object.keys(cfg.users).length, channels: Object.keys(cfg.channels).length, squads: Object.keys(cfg.squads).length };
-      const total = counts.users + counts.channels + counts.squads;
-      const filters = h("div", { class: "pc-filters" },
-        ["all", "squads", "users", "channels"].map((k) => h("button", { class: `pc-fchip${ui.filter === k ? " on" : ""}`, onclick: () => { ui.filter = k; renderFollow(); } },
-          t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))),
-        h("span", { class: "pc-grow" }),
-        total > 6 || ui.q ? followSearch : null,
-        btn(t("squads.importShort"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderFollow(); if (ui.impOpen) followHost.querySelector(".pc-import input")?.focus(); }),
-        btn(`＋ ${t("squads.new")}`, "ghost sm", () => { const id = this.createSquad(); ui.filter = "squads"; renderFollow(); this.openEntry("squad", id, "alerts"); }));
-      followHost.replaceChildren(
-        h("div", { class: "pc-add" }, icon("search", 16), addRow(t("add.ph"), addEntry, searchAll)));
-      if (!total) {
-        followHost.append(h("div", { class: "pc-onb" },
-          h("div", { class: "pc-onb-title", textContent: t("onb.title") }),
-          ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) })))));
-        return;
-      }
-      followHost.append(filters);
-      if (ui.impOpen) {
-        const input = h("input", { class: "pc-input", placeholder: t("squads.importPh"), autocomplete: "off", spellcheck: false });
-        const go = () => {
-          const id = this.importSquad(input.value);
-          if (!id) return BdApi.UI.showToast(t("squads.importBad"), { type: "error" });
-          BdApi.UI.showToast(t("squads.importOk", { name: this.cfg.squads[id].name }), { type: "success" });
-          ui.impOpen = false; ui.filter = "squads"; renderFollow(); this.openEntry("squad", id, "alerts");
-        };
-        input.onkeydown = (e) => { if (e.key === "Enter") go(); };
-        followHost.append(h("div", { class: "pc-import pc-sub" }, h("div", { class: "pc-grow" }, input), btn(t("squads.importGo"), "", go)));
-      }
-      followHost.append(listHost);
-      renderList();
-    };
-    // the list is redrawn on its own while typing, so the search box keeps its focus
-    const followSearch = filterBox("q", () => renderList(), "list.searchShort"); // short: it shares a row with the filters
-    const listHost = h("div");
-    const renderList = () => {
-      const fq = norm(ui.q.trim());
-      // squads, then people, then channels; inside each group the ones in voice come first, then by name
-      const entries = [];
-      if (ui.filter === "all" || ui.filter === "squads") for (const [id, sq] of Object.entries(cfg.squads)) if (hit(fq, id, sq.name) || sq.members.some((m) => userHit(fq, m))) entries.push({ kind: 0, live: sq.members.some((m) => this.current.has(m)), name: sq.name, make: () => squadRow(id, sq) });
-      if (ui.filter === "all" || ui.filter === "users") for (const [id, r] of Object.entries(cfg.users)) if (userHit(fq, id)) entries.push({ kind: 1, live: this.current.has(id), name: this.userName(id), make: () => userRow(id, r) });
-      if (ui.filter === "all" || ui.filter === "channels") for (const [id, r] of Object.entries(cfg.channels)) if (hit(fq, id, this.channelLabel(id).title, this.channelLabel(id).sub.split(" · ")[0])) entries.push({ kind: 2, live: voiceCount(id) > 0, name: this.channelLabel(id).title, make: () => channelRow(id, r) });
-      entries.sort((a, b) => (a.kind - b.kind) || (b.live - a.live) || String(a.name).localeCompare(String(b.name)));
-      // with the "All" filter each kind gets a heading, and a group shows its first 6 cards until "Show all" is pressed
-      const kinds = new Set(entries.map((e) => e.kind));
-      const headKey = ["flt.squads", "flt.users", "flt.channels"];
-      const CAP = 8;
-      const capped = ui.filter === "all" && !fq;
-      const more = (ui.more ??= {});
-      const blocks = [];
-      for (const k of [0, 1, 2]) {
-        const group = entries.filter((e) => e.kind === k);
-        if (!group.length) continue;
-        if (ui.filter === "all" && kinds.size > 1) blocks.push(h("div", { class: "pc-list-head" }, h("span", { textContent: t(headKey[k]) }), h("span", { class: "pc-count", textContent: String(group.length) })));
-        const fold = capped && group.length > CAP && !more[k];
-        blocks.push(h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, (fold ? group.slice(0, CAP) : group).map((e) => e.make()))));
-        if (capped && group.length > CAP) blocks.push(h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: group.length }) : t("list.showLess"), "ghost sm", () => { more[k] = !more[k]; renderList(); })));
-      }
-      listHost.replaceChildren(entries.length ? h("div", { class: "pc-list" }, blocks) : h("div", { class: "pc-empty", textContent: fq ? t("filter.none", { q: ui.q.trim() }) : t(`empty.${ui.filter}`) }));
-    };
+    const newSquad = () => { const id = this.createSquad(); if (this.modalTab === "live") this.onFollowChange?.(); this.openEntry("squad", id); };
 
     // ── habits ──
     const habitsHost = h("div", { class: "pc-host" });
@@ -5056,7 +5023,7 @@ module.exports = class VoiceRadar {
       box.draw();
       return box.el;
     };
-    // ── live: the radar, who is in voice, who is expected, what was missed ──
+    // ── radar page: one list sorted by presence, the radar beside it ──
     const liveHost = h("div", { class: "pc-live" });
     const sect = (title, count, ...kids) => h("section", { class: "pc-sect" }, h("div", { class: "pc-sect-title" }, title, count ? h("span", { class: "pc-count", textContent: String(count) }) : null), ...kids);
     let blipKey = "";
@@ -5101,13 +5068,13 @@ module.exports = class VoiceRadar {
       return h("div", { class: "pc-chan" },
         h("div", { class: "pc-chan-top" }, channelEl(cid, 42),
           h("div", { class: "pc-li-main" },
-            h("button", { class: "pc-link", textContent: ch?.name ?? cid, title: ch?.name ?? cid, onclick: () => this.openEntry("channel", cid, "profile") }),
+            h("button", { class: "pc-link", textContent: ch?.name ?? cid, title: ch?.name ?? cid, onclick: () => this.toggleEntry("channel", cid) }),
             h("div", { class: "pc-chan-meta", textContent: [g?.name, seats.max ? `${n}/${seats.max}` : n === 1 ? t("live.countOne") : t("live.count", { n }), Number.isFinite(since) ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : ""].filter(Boolean).join(" · ") })),
           mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") }) : h("div", { class: "pc-li-act" }, btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)))),
         seats.full && !mine ? h("div", { class: "pc-sub" }, h("span", { class: "pc-badge warn", textContent: t("room.full") }), chip(waiting ? t("room.on") : t("room.notify"), waiting, () => { this.toggleRoom(cid); renderLive(); })) : null,
-        h("div", { class: "pc-chan-who" }, uids.slice(0, 6).map((u) => personBtn(u, [avatarEl(u, "pc-avatar", 26), h("span", { textContent: this.userName(u) })], "pc-who")),
-          hidden.length ? h("button", { class: "pc-av-btn pc-who more", title: t("live.whoTip"), "aria-expanded": String(open), onclick: () => { ui.lvOpen = open ? null : cid; keepFocus(liveHost, renderLive); if (!open) this.resolveUsers(hidden, () => { if (liveHost.isConnected) keepFocus(liveHost, renderLive); }); } },
-            h("span", { class: "pc-who-stack" }, hidden.slice(0, 3).map((u) => avatarEl(u, "pc-avatar", 28))), h("span", { textContent: hidden.length === 1 ? t("live.otherOne") : t("live.others", { n: hidden.length }) }), icon("chev", 12)) : null),
+        uids.length ? h("div", { class: "pc-chan-rows" }, uids.slice(0, 6).map((u) => userRow(u, { inChannel: true }))) : null,
+        hidden.length ? h("div", { class: "pc-chan-who" }, h("button", { class: "pc-av-btn pc-who more", title: t("live.whoTip"), "aria-expanded": String(open), onclick: () => { ui.lvOpen = open ? null : cid; keepFocus(liveHost, renderLive); if (!open) this.resolveUsers(hidden, () => { if (liveHost.isConnected) keepFocus(liveHost, renderLive); }); } },
+            h("span", { class: "pc-who-stack" }, hidden.slice(0, 3).map((u) => avatarEl(u, "pc-avatar", 28))), h("span", { textContent: hidden.length === 1 ? t("live.otherOne") : t("live.others", { n: hidden.length }) }), icon("chev", 12))) : null,
         open ? roster(`lvq|${cid}`, everyone, hidden) : null);
     };
     /** One column per hour: each person stands once, at the hour they usually arrive. */
@@ -5118,57 +5085,99 @@ module.exports = class VoiceRadar {
         return h("div", { class: `pc-tl-col${here.length ? " has" : ""}` },
           h("div", { class: "pc-tl-stack" }, here.length > CAP ? h("span", { class: "pc-tl-more", textContent: `+${here.length - CAP}`, title: here.slice(CAP).map((f) => this.userName(f.uid)).join(", ") }) : null,
             here.slice(0, CAP).reverse().map((f) => { const b = personBtn(f.uid, avatarEl(f.uid, "pc-avatar", 32)); b.title = t("live.blipSoon", { name: this.userName(f.uid), hour: hourLabel(f.hour), pct: f.pct }); b.setAttribute("aria-label", b.title); return b; })),
-          h("span", { class: "pc-tl-h", textContent: k === 0 ? t("live.now") : `${new Date(now + k * 3600000).getHours()}h` }));
+          h("span", { class: "pc-tl-h", textContent: `${new Date(now + k * 3600000).getHours()}h` }));
       }));
     };
     const renderLive = () => {
       const tracked = this.trackedInVoice(), coming = this.upcoming(12);
       this.isTracked("");
-      if (!this.trackedIds.size && !Object.keys(cfg.channels).length) {
-        liveHost.replaceChildren(h("div", { class: "pc-hero" }, h("span", { class: "pc-logo big" }, icon("radar", 34)), h("div", { class: "pc-desc", textContent: t("live.startDesc") }), btn(t("live.start"), "", () => { this.goTab("follow"); this.modal?.querySelector(".pc-add input")?.focus(); })));
+      const counts = { squads: Object.keys(cfg.squads).length, users: Object.keys(cfg.users).length, channels: Object.keys(cfg.channels).length }, total = counts.squads + counts.users + counts.channels;
+      const around = this.dock?.firstChild;
+      if (around) keepFocus(around, () => around.replaceChildren(
+        sect(t("live.around"), 0, radar(tracked, coming)),
+        sect(t("live.next"), 0, h("div", { class: "pc-desc", textContent: coming.length ? t("live.nextDesc") : [...this.trackedIds].some((u) => (this.habits.users[u]?.total ?? 0) >= HABIT_MIN_JOINS) ? t("live.nextEmpty") : t("live.nextNone", { n: HABIT_MIN_JOINS }) }), coming.length ? h("div", { class: "pc-chart" }, timeline(coming)) : null)));
+      const follow = btn(`＋ ${t("live.start")}`, "sm", () => this.openPalette());
+      if (!total) {
+        liveHost.replaceChildren(h("div", { class: "pc-onb" }, h("div", { class: "pc-onb-title", textContent: t("onb.title") }),
+          ...[1, 2, 3].map((n) => h("div", { class: "pc-onb-step" }, h("span", { textContent: String(n) }), h("div", { textContent: t(`onb.${n}`) }))),
+          h("div", { class: "pc-sub" }, follow, btn(`＋ ${t("squads.new")}`, "ghost sm", newSquad))));
         return;
       }
       // channels holding followed people, then followed channels that are not empty; the fullest first
       const byChannel = new Map();
       for (const uid of tracked) { const c = this.current.get(uid); (byChannel.get(c) ?? byChannel.set(c, []).get(c)).push(uid); }
       for (const cid of Object.keys(cfg.channels)) if (!byChannel.has(cid) && voiceCount(cid) > 0) byChannel.set(cid, []);
-      const chans = [...byChannel].sort((a, b) => b[1].length - a[1].length || voiceCount(b[0]) - voiceCount(a[0]));
+      const chans = [...byChannel].filter(([, uids]) => ui.filter !== "users" || uids.length).sort((a, b) => b[1].length - a[1].length || voiceCount(b[0]) - voiceCount(a[0]));
       const shownChans = ui.lvAll ? chans : chans.slice(0, 3);
-      const soon = coming.filter((f) => f.k < 2);
-      const soonRow = (f) => h("div", { class: "pc-hrow" }, personBtn(f.uid, avatarEl(f.uid, "pc-avatar", 28)),
-        h("span", { class: "pc-hrow-msg pc-stat-name", textContent: this.userName(f.uid) }), h("span", { class: "pc-mv-ab", textContent: t("habits.soonItem", { hour: hourLabel(f.hour), pct: f.pct }) }), msgBtn(f.uid));
       const missed = this.missed.list, missShown = missed.slice(0, ui.msAll ? MISSED_MAX : 4);
       const missRow = (m) => {
         const still = m.type === "join" && m.ids.some((u) => this.current.get(u) === m.cid);
         return opensRow(h("div", { class: `pc-hrow ${m.type}` }, h("span", { class: "pc-hdot" }), avatarEl(m.uid, "pc-avatar", 24),
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
-          still ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(m.cid, true); }) : null), () => (m.ids.length > 1 && m.cid ? this.openEntry("channel", m.cid, "profile") : this.openPerson(m.uid)));
+          still ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(m.cid, true); }) : null), () => (m.ids.length > 1 && m.cid ? this.openEntry("channel", m.cid) : this.openPerson(m.uid)));
       };
       const kept = rosters.get(`lvq|${ui.lvOpen}`), scrolled = kept?.list.scrollTop ?? 0; // taken off the page, a list goes back to its top
-      liveHost.replaceChildren(
-        h("div", { class: "pc-live-top" }, radar(tracked, coming),
-          h("div", { class: "pc-live-side" },
-            sect(t("live.title"), chans.length, chans.length ? h("div", { class: "pc-list" }, shownChans.map(([cid, uids]) => channelCard(cid, uids))) : h("div", { class: "pc-empty", textContent: t("live.none") }),
-              chans.length > 3 ? h("div", { class: "pc-more" }, btn(ui.lvAll ? t("list.showLess") : t("list.showAll", { n: chans.length }), "ghost sm", () => { ui.lvAll = !ui.lvAll; renderLive(); })) : null),
-            sect(t("live.soon"), soon.length, soon.length ? h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, soon.slice(0, 3).map(soonRow))) : h("div", { class: "pc-empty", textContent: t("live.soonNone") })))),
-        ...(missed.length ? [h("section", { class: "pc-sect" },
+      const all = ui.filter === "all", on = (k) => all || ui.filter === k, more = (ui.more ??= {}), CAP = 8;
+      /** A titled block of rows: the first 8 with every kind on screen, the rest on demand. */
+      const block = (key, title, rows, right, empty) => {
+        const fold = all && rows.length > CAP && !more[key];
+        return h("section", { class: "pc-sect" },
+          h("div", { class: "pc-sec-head" }, h("div", { class: "pc-sect-title" }, title, h("span", { class: "pc-count", textContent: String(rows.length) })), h("span", { class: "pc-grow" }), right),
+          rows.length ? h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, (fold ? rows.slice(0, CAP) : rows).map((make) => make()))) : h("div", { class: "pc-empty", textContent: empty }),
+          all && rows.length > CAP ? h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: rows.length }) : t("list.showLess"), "ghost sm", () => { more[key] = !more[key]; keepFocus(liveHost, renderLive); })) : null);
+      };
+      const byName = (a, b) => String(a).localeCompare(String(b)), expected = new Set(coming.map((f) => f.uid));
+      const away = Object.keys(cfg.users).filter((u) => !this.current.has(u) && !expected.has(u)).sort((a, b) => byName(this.userName(a), this.userName(b)));
+      const squads = Object.entries(cfg.squads).map(([id, sq]) => [id, sq, sq.members.some((m) => this.current.has(m))]).sort((a, b) => b[2] - a[2] || byName(a[1].name, b[1].name));
+      const channels = Object.entries(cfg.channels).sort((a, b) => (voiceCount(b[0]) > 0) - (voiceCount(a[0]) > 0) || byName(this.channelLabel(a[0]).title, this.channelLabel(b[0]).title));
+      const importBar = () => {
+        const input = h("input", { class: "pc-input", placeholder: t("squads.importPh"), autocomplete: "off", spellcheck: false, value: ui.impText ?? "", oninput: () => { ui.impText = input.value; } });
+        const go = () => {
+          const id = this.importSquad(input.value);
+          if (!id) return BdApi.UI.showToast(t("squads.importBad"), { type: "error" });
+          BdApi.UI.showToast(t("squads.importOk", { name: this.cfg.squads[id].name }), { type: "success" });
+          ui.impOpen = false; ui.impText = ""; renderLive(); this.openEntry("squad", id);
+        };
+        input.onkeydown = (e) => { if (e.key === "Enter") go(); };
+        return h("div", { class: "pc-import pc-sub" }, h("div", { class: "pc-grow" }, input), btn(t("squads.importGo"), "", go));
+      };
+      const squadBlock = () => {
+        const el = block("squads", t("flt.squads"), squads.map(([id, sq]) => () => squadRow(id, sq)), [
+          btn(t("squads.importShort"), "ghost sm", () => { ui.impOpen = !ui.impOpen; renderLive(); if (ui.impOpen) liveHost.querySelector(".pc-import input")?.focus(); }),
+          btn(`＋ ${t("squads.new")}`, "ghost sm", newSquad)], t("empty.squads"));
+        if (ui.impOpen) el.firstChild.after(importBar());
+        return el;
+      };
+      // what happens now, then soon, then the rest; a person stands once
+      liveHost.replaceChildren(...[
+        h("div", { class: "pc-filters" }, ["all", "squads", "users", "channels"].map((k) => h("button", { class: `pc-fchip${ui.filter === k ? " on" : ""}`, "aria-pressed": String(ui.filter === k), onclick: () => { ui.filter = k; keepFocus(liveHost, renderLive); } },
+          t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))), h("span", { class: "pc-grow" }), follow),
+        on("users") ? sect(t("live.title"), chans.length, chans.length ? h("div", { class: "pc-list" }, shownChans.map(([cid, uids]) => channelCard(cid, uids))) : h("div", { class: "pc-empty", textContent: t("live.none") }),
+          chans.length > 3 ? h("div", { class: "pc-more" }, btn(ui.lvAll ? t("list.showLess") : t("list.showAll", { n: chans.length }), "ghost sm", () => { ui.lvAll = !ui.lvAll; renderLive(); })) : null) : null,
+        all && missed.length ? h("section", { class: "pc-sect" },
           h("div", { class: "pc-sec-head" }, h("div", { class: "pc-sect-title" }, t("missed.title"), h("span", { class: "pc-count", textContent: String(missed.length) })), h("span", { class: "pc-grow" }),
             btn(t("missed.seen"), "ghost sm", () => { this.missed.list = []; this.dirty.add("missed"); this.flush(); renderLive(); })),
           h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, missShown.map(missRow))),
-          missed.length > 4 ? h("div", { class: "pc-more" }, btn(ui.msAll ? t("list.showLess") : t("list.showAll", { n: missed.length }), "ghost sm", () => { ui.msAll = !ui.msAll; renderLive(); })) : null)] : []),
-        sect(t("live.next"), 0, h("div", { class: "pc-desc", textContent: coming.length ? t("live.nextDesc") : [...this.trackedIds].some((u) => (this.habits.users[u]?.total ?? 0) >= HABIT_MIN_JOINS) ? t("live.nextEmpty") : t("live.nextNone", { n: HABIT_MIN_JOINS }) }), coming.length ? h("div", { class: "pc-chart" }, timeline(coming)) : null));
+          missed.length > 4 ? h("div", { class: "pc-more" }, btn(ui.msAll ? t("list.showLess") : t("list.showAll", { n: missed.length }), "ghost sm", () => { ui.msAll = !ui.msAll; renderLive(); })) : null) : null,
+        on("users") && coming.length ? block("soon", t("live.expected"), coming.map((f) => () => userRow(f.uid, { soon: f }))) : null,
+        on("squads") ? squadBlock() : null,
+        on("users") && away.length ? block("away", t("live.offline"), away.map((u) => () => userRow(u))) : null,
+        on("channels") && (channels.length || !all) ? block("channels", t("flt.channels"), channels.map(([id, rule]) => () => channelRow(id, rule)), null, t("empty.channels")) : null].filter(Boolean));
+      this.markEntry();
       if (kept?.el.isConnected) kept.list.scrollTop = scrolled;
       this.resolveUsers([...this.trackedIds, ...missed.map((m) => m.uid)], () => { if (liveHost.isConnected) renderLive(); });
     };
 
-    // ── side panel: one view per person, channel or squad, the same two tabs everywhere ──
+    // ── side panel: one view per person, channel or squad, alerts first, then what is known, on one scroll ──
     const sheetHead = (lead, name, handle, state, on) => h("div", { class: "pc-sheet-head" }, lead,
       h("div", { class: "pc-li-main" }, h("div", { class: "pc-sheet-name", textContent: name, title: name }), handle ? h("div", { class: "pc-li-meta", textContent: handle }) : null, h("div", { class: `pc-sheet-state${on ? " on" : ""}`, textContent: state })),
       h("button", { class: "pc-iconbtn", title: t("toast.close"), "aria-label": t("toast.close"), onclick: () => this.closeSheet() }, icon("x", 18)));
-    const sheetTabs = (tab, first = "profile") => {
-      const s_ = seg({ profile: t(`sheet.${first}`), alerts: t("sheet.alerts") }, tab, (v) => { this.sheet.entry.tab = v; this.drawSheet(); this.sheet.firstChild.scrollTop = 0; });
-      s_.classList.add("wide");
-      return s_;
+    /** The options set once and forgotten, folded; the count says that some are in use. */
+    const moreOptions = (inUse, rows) => {
+      const n = inUse.filter(Boolean).length;
+      return h("div", { class: "pc-sect" },
+        h("button", { class: `pc-fold${ui.shMore ? " open" : ""}`, "aria-expanded": String(!!ui.shMore), onclick: () => { ui.shMore = !ui.shMore; this.drawSheet(); } }, icon("chev", 16), h("span", { textContent: t("sheet.more") }), n ? h("span", { class: "pc-count", textContent: t("sheet.moreSet", { n }) }) : null),
+        ui.shMore ? group(null, rows.filter(Boolean)) : null);
     };
     const kpiOf = (value, label) => h("div", { class: "pc-kpi" }, h("b", { textContent: value }), h("span", { textContent: label }));
     const facts = (rows) => { const kv = rows.filter(([, v]) => v); return kv.length ? h("div", { class: "pc-group pc-pad" }, h("div", { class: "pc-kv" }, kv.flatMap(([k, v]) => [h("span", { class: "pc-kv-l", textContent: k }), h("span", { class: "pc-kv-v", textContent: v })]))) : null; };
@@ -5177,32 +5186,25 @@ module.exports = class VoiceRadar {
     const joinPair = (cid) => [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))];
     const hoursRows = (rule) => [
       row(t("hours.on"), t("hours.desc"), sw(!!rule.from, (v) => { rule.from = v ? "18:00" : ""; rule.to = v ? "23:59" : ""; sheetUpd(); })),
-      rule.from ? sub(row(t("quiet.range"), null, h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(rule.from, (v) => { rule.from = v; sheetUpd(); }), h("span", { class: "pc-desc", textContent: "→" }), time(rule.to, (v) => { rule.to = v; sheetUpd(); })))) : null];
+      rule.from ? sub(stack(t("quiet.range"), null, h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(rule.from, (v) => { rule.from = v; sheetUpd(); }), h("span", { class: "pc-desc", textContent: "→" }), time(rule.to, (v) => { rule.to = v; sheetUpd(); })))) : null];
     const foot = (id, ...actions) => h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, actions));
     const people = (ids, onRemove) => h("div", { class: "pc-members" }, ids.map((m) => h("div", { class: "pc-member" }, personBtn(m, [(() => { const a = avatarEl(m, "pc-avatar sm", 28); a.classList.toggle("live", this.current.has(m)); return a; })(), h("span", { textContent: this.userName(m) })], "plain"),
       onRemove ? h("button", { class: "pc-x", title: t("remove"), "aria-label": `${t("remove")} ${this.userName(m)}`, onclick: () => onRemove(m) }, icon("x", 12)) : null)));
 
-    /** Alerts tab of someone or something not followed yet: why it is empty, and the button that fills it. */
-    const followFirst = (key, follow) => h("div", { class: "pc-sect" }, h("div", { class: "pc-empty", textContent: t(key) }), h("div", { class: "pc-sub" }, btn(t("person.follow"), "sm", follow)));
-    const userSheet = (uid, tab) => {
+    const userSheet = (uid) => {
       const u = this.habits.users[uid], st = this.stats, o = st.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid), seen = this.lastSeen(u);
       const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username;
       const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
       const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid),
-        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule || tab === "alerts" ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid))),
-        sheetTabs(tab)];
-      if (tab === "alerts") {
-        if (!rule) return [...head, followFirst("sheet.unfollowed", follow)];
-        const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
-        return [...head,
-          group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
-            row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))]),
-          group(null, [...hoursRows(rule),
-            stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels)))].filter(Boolean)),
-          group(null, [stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound"))), row(t("vip.color"), null, swatches(rule.color, set_("color"), t("digest.off")))]),
-          foot(uid, armedBtn(`u${uid}`, t("menu.unfollow"), () => { delete cfg.users[uid]; delete cfg.watchOnce[uid]; this.save(); this.onFollowChange?.(); this.closeSheet(); }))];
-      }
+        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid)))];
+      const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
+      const alerts = !rule ? [] : [
+        group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
+          row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))]),
+        moreOptions([rule.from, rule.onlyChannel, rule.sound, rule.color], [...hoursRows(rule),
+          stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels))),
+          stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound"))), row(t("vip.color"), null, swatches(rule.color, set_("color"), t("digest.off")))])];
       const ready = u && u.total >= HABIT_MIN_JOINS, nx = ready && !cid ? this.nextLikely(u) : null, shift = ready ? this.activityShift(uid) : null, late = ready ? this.lateHour(uid, u) : null;
       const long = new Intl.DateTimeFormat(this.lang(), { weekday: "long" });
       const when = [nx ? t("habits.next", { when: nx.at.toDateString() === new Date().toDateString() ? t("habits.whenToday") : long.format(nx.at), hour: hourLabel(nx.at.getHours()), pct: nx.pct }) : "", habitMeta(u)].filter(Boolean).join(" · ");
@@ -5210,8 +5212,8 @@ module.exports = class VoiceRadar {
       const byTime = lastDays(14, (k) => rec(k)[1]).some((x) => x.v), days = lastDays(14, (k) => rec(k)[byTime ? 1 : 0]);
       const often = this.oftenWith(uid), events = this.history.filter((e) => e.uid === uid && !e.squad && (e.type === "join" || e.type === "leave")).slice(0, 5);
       const ms = st.together[uid] ?? 0, n = st.togetherN[uid] ?? 0, meet = Object.entries(st.togetherBy[uid] ?? {}).sort(([, a], [, b]) => b - a)[0], fav = this.favChannel(uid), streak = this.streak(uid);
-      this.resolveUsers([uid, ...often.map(([id]) => id)], () => this.drawSheet());
-      return [...head,
+      this.resolveUsers([uid, ...often.map(([id]) => id)], () => this.drawSheet(true));
+      return [...head, ...alerts,
         h("div", { class: "pc-kpis two" }, kpiOf(String(Math.max(o?.join ?? 0, u?.total ?? 0)), t("stats.joins")) /* statistics only count people whose alerts are on, habits count everyone */, kpiOf(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time")),
           kpiOf(o?.ms && o.leave ? this.fmtDur(o.ms / o.leave) : "-", t("stats.avg")), kpiOf(ms ? this.fmtDur(ms) : "-", t("person.withYou"))),
         h("input", { class: "pc-input pc-note", value: cfg.notes[uid] ?? "", placeholder: t("note.ph"), "aria-label": t("note.label"), title: t("note.label"), maxLength: 160, onchange: (e) => { const v = e.target.value.trim(); if (v) cfg.notes[uid] = v; else delete cfg.notes[uid]; this.save(); } }),
@@ -5225,36 +5227,35 @@ module.exports = class VoiceRadar {
           [t("stats.d.sessions"), n > 1 ? t("stats.d.sessionsVal", { n, t: this.fmtDur(ms / n) }) : ""], [t("stats.d.ofTheirs"), ms && o?.ms >= ms ? `${Math.round((ms / o.ms) * 100)} %` : ""], [t("stats.d.meet"), meet ? this.channelWhere(meet[0]) : ""]]);
           return f ? sect(t("sheet.about"), 0, f) : null; })(),
         often.length ? sect(t("person.often"), 0, h("div", { class: "pc-chan-who" }, often.map(([id, k]) => { const b = personBtn(id, [avatarEl(id, "pc-avatar", 26), h("span", { textContent: this.userName(id) }), h("b", { textContent: String(k) })], "pc-who"); b.title = t("person.oftenTip", { n: k }); return b; }))) : null,
-        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => e.channel ?? "?")) : null];
+        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => e.channel ?? "?")) : null,
+        rule ? foot(uid, armedBtn(`u${uid}`, t("menu.unfollow"), () => { delete cfg.users[uid]; delete cfg.watchOnce[uid]; this.save(); this.onFollowChange?.(); this.closeSheet(); })) : h("div", { class: "pc-desc", textContent: uid })];
     };
     const eventList = (events, label) => h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, events.map((e) => h("div", { class: `pc-hrow ${e.type}` }, h("span", { class: "pc-hdot", title: t(`history.k.${e.type}`) }), h("span", { class: "pc-hrow-msg", textContent: label(e) }), h("span", { class: "pc-mv-ab", textContent: [e.dur ? this.fmtDur(e.dur) : "", this.formatTime(e.ts)].filter(Boolean).join(" · ") })))));
 
-    const channelSheet = (cid, tab) => {
+    const channelSheet = (cid) => {
       const lbl = this.channelLabel(cid), rule = cfg.channels[cid], o = this.stats.byChannel[cid], seats = this.seats(cid);
       const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
       const follow = () => { cfg.channels[cid] = this.newChannelRule({ join: true }); sheetUpd(); };
       const head = [sheetHead(h("div", { class: "pc-sheet-av" }, channelEl(cid, 62)), lbl.title, lbl.sub.split(" · ")[0], inside.length ? (seats.max ? `${inside.length}/${seats.max}` : inside.length === 1 ? t("live.countOne") : t("live.count", { n: inside.length })) : t("sheet.nobody"), inside.length > 0),
-        h("div", { class: "pc-sub" }, joinPair(cid), rule || tab === "alerts" ? null : btn(t("person.follow"), "ghost sm", follow)),
-        sheetTabs(tab)];
-      if (tab === "alerts") {
-        if (!rule) return [...head, followFirst("sheet.channelOff", follow)];
-        const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
-        return [...head,
-          group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave")))]),
-          group(null, [row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers"))), ...hoursRows(rule),
-            stack(t("rule.filter"), null, h("div", { class: "pc-stackbox" }, select(labelled(FILTER_IDS, "filter"), rule.filterMode, set_("filterMode")),
-              rule.filterMode !== "off" ? [rule.filterUsers.length ? people(rule.filterUsers, (m) => { rule.filterUsers = rule.filterUsers.filter((x) => x !== m); sheetUpd(); }) : null, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); sheetUpd(); }, searchUsers)] : null)),
-            stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound")))].filter(Boolean)),
-          foot(cid, armedBtn(`c${cid}`, t("menu.unfollow"), () => { delete cfg.channels[cid]; this.save(); this.onFollowChange?.(); this.closeSheet(); }))];
-      }
+        h("div", { class: "pc-sub" }, joinPair(cid), rule ? null : btn(t("person.follow"), "ghost sm", follow))];
+      const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
+      const alerts = !rule ? [] : [
+        group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave"))),
+          row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers")))]),
+        moreOptions([rule.from, rule.filterMode !== "off", rule.sound], [...hoursRows(rule),
+          stack(t("rule.filter"), null, h("div", { class: "pc-stackbox" }, select(labelled(FILTER_IDS, "filter"), rule.filterMode, set_("filterMode")),
+            rule.filterMode !== "off" ? [rule.filterUsers.length ? people(rule.filterUsers, (m) => { rule.filterUsers = rule.filterUsers.filter((x) => x !== m); sheetUpd(); }) : null, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); sheetUpd(); }, searchUsers)] : null)),
+          stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound")))])];
       const events = this.history.filter((e) => e.cid === cid && !e.squad && (e.type === "join" || e.type === "leave")).slice(0, 8);
       return [...head,
         inside.length ? sect(t("live.title"), inside.length, roster(`shq|${cid}`, inside)) : null,
+        ...alerts,
         h("div", { class: "pc-kpis two" }, kpiOf(String(o?.join ?? 0), t("stats.joins")), kpiOf(o?.ms ? this.fmtDur(o.ms) : "-", t("stats.time"))),
-        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => this.userName(e.uid, e.name))) : null];
+        events.length ? sect(t("person.sessions"), 0, eventList(events, (e) => this.userName(e.uid, e.name))) : null,
+        rule ? foot(cid, armedBtn(`c${cid}`, t("menu.unfollow"), () => { delete cfg.channels[cid]; this.save(); this.onFollowChange?.(); this.closeSheet(); })) : h("div", { class: "pc-desc", textContent: cid })];
     };
 
-    const squadSheet = (sid, tab) => {
+    const squadSheet = (sid) => {
       const sq = cfg.squads[sid];
       if (!sq) return [];
       const touch = () => { this.save(); this.seedSquads(); sheetUpd(); }, set_ = (k) => (v) => { sq[k] = v; touch(); };
@@ -5262,49 +5263,54 @@ module.exports = class VoiceRadar {
       sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
       const step = (d) => set_("minPresent")(Math.min(maxN, Math.max(2, sq.minPresent + d)));
       const lead = h("span", { class: "pc-logo big" }, icon("users", 28)); lead.style.setProperty("--pc-accent", sq.color);
-      const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, joinPair(st.best.cid)) : null, sheetTabs(tab, "now")];
-      if (tab === "profile") return [...head, sq.members.length ? people(sq.members) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") })];
+      const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, joinPair(st.best.cid)) : null];
       return [...head,
         sect(t("squads.members", { n: sq.members.length }), 0,
           sq.members.length ? people(sq.members, (m) => { sq.members = sq.members.filter((x) => x !== m); touch(); }) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") }),
           addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); }, (q) => searchUsers(q).filter((x) => !sq.members.includes(x.id))),
           followed.length ? h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); })) : null),
-        group(null, [row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
-          row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { "aria-label": "-1", textContent: "−", onclick: () => step(-1) }), h("span", { class: "pc-step-val", textContent: String(sq.minPresent) }), h("button", { "aria-label": "+1", textContent: "+", onclick: () => step(1) }))),
-          stack(t("squads.scope"), t("squads.scopeDesc"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", set_("scope"))),
-          row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip"))), ...hoursRows(sq)].filter(Boolean)),
         group(null, [stack(t("squads.name"), null, h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32, onchange: (e) => set_("name")(e.target.value.trim() || sq.name) })),
-          row(t("squads.color"), null, swatches(sq.color, set_("color"))), stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound")))]),
+          row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
+          row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { "aria-label": "-1", textContent: "−", onclick: () => step(-1) }), h("span", { class: "pc-step-val", textContent: String(sq.minPresent) }), h("button", { "aria-label": "+1", textContent: "+", onclick: () => step(1) }))),
+          row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip")))]),
+        moreOptions([sq.from, sq.scope === "guild", sq.sound], [...hoursRows(sq),
+          stack(t("squads.scope"), t("squads.scopeDesc"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", set_("scope"))),
+          stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound"))), row(t("squads.color"), null, swatches(sq.color, set_("color")))]),
         h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
           try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
           catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
         }), armedBtn(`s${sid}`, t("squads.delete"), () => { delete cfg.squads[sid]; this.save(); this.seedSquads(); this.onFollowChange?.(); this.closeSheet(); }))];
     };
-    this.entryView = (kind, id, tab) => ({ user: userSheet, channel: channelSheet, squad: squadSheet })[kind](id, tab);
+    this.entryView = (kind, id) => ({ user: userSheet, channel: channelSheet, squad: squadSheet })[kind](id);
 
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "beh.skipOwn", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "recap.on"],
         smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["look.accent", "look.density", "look.motion"], general: ["lang.label", "btn.title", "btn.count", "upd.title", "sec.data", "sec.erase"] };
-      const pages = [["live"], ["follow"], ["activity", "overview"], ["activity", "trends"], ["activity", "habits"], ["activity", "history"], ["settings", "notif"], ["about"]];
-      const item = (label, sub_, lead, run) => ({ label, sub: sub_, lead, run });
+      const pages = [["live"], ["activity", "overview"], ["activity", "trends"], ["activity", "habits"], ["activity", "history"], ["settings", "notif"], ["about"]];
+      const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
-      const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id));
+      const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id), cfg.users[id] ? null : () => addEntry("user", id));
+      const channel = (c) => item(c.label, c.sub, icon("volume", 16), () => this.openEntry("channel", c.id), cfg.channels[c.id] ? null : () => addEntry("channel", c.id));
       const find = (q) => {
         const has = (...x) => x.some((y) => norm(y).includes(q));
         const actions = [
           ...this.trackedInVoice().map((id) => this.current.get(id)).filter((c, i, a) => a.indexOf(c) === i).map((c) => item(t("pal.join", { name: this.channelWhere(c) }), "", icon("volume", 16), () => this.joinChannel(c, true))),
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
-          item(t("squads.new"), "", icon("plus", 16), () => this.openEntry("squad", this.createSquad(), "alerts")),
+          item(t("squads.new"), "", icon("plus", 16), newSquad),
           item(t("about.nav.report"), "", icon("info", 16), () => this.goTab("about", "report"))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };
         if (!q) { add("pal.people", known().map(person), 5); add("pal.actions", actions, 5); return out; }
         const mine = known().filter((id) => userHit(q, id)), more = q.length > 1 ? searchUsers(q).map((x) => x.id).filter((id) => !mine.includes(id)) : [];
-        add("pal.people", [...mine, ...more].slice(0, 6).map(person), 6);
-        add("pal.squads", Object.entries(cfg.squads).filter(([, sq]) => has(sq.name)).map(([id, sq]) => item(sq.name, squadState(sq), icon("users", 16), () => this.openEntry("squad", id, "profile"))), 4);
-        add("pal.channels", searchVoiceChannels(q).slice(0, 4).map((c) => item(c.label, c.sub, icon("volume", 16), () => this.openEntry("channel", c.id, "profile"))), 4);
+        const chans = searchVoiceChannels(q), raw = input.value.trim();
+        add("pal.people", mine.map(person), 6);
+        add("pal.squads", Object.entries(cfg.squads).filter(([, sq]) => has(sq.name)).map(([id, sq]) => item(sq.name, squadState(sq), icon("users", 16), () => this.openEntry("squad", id))), 4);
+        add("pal.channels", chans.filter((c) => cfg.channels[c.id]).map(channel), 4);
+        const fresh = [...more.slice(0, 5).map(person), ...chans.filter((c) => !cfg.channels[c.id]).slice(0, 4).map(channel)];
+        if (!fresh.length && !mine.length && !chans.length && isId(raw)) fresh.push(item(raw, t("pal.id"), icon("user", 16), () => addEntry("user", raw), () => addEntry("user", raw))); // someone Discord has not met yet
+        add("pal.new", fresh, 9);
         add("pal.actions", actions.filter((a) => has(a.label)), 4);
         add("pal.pages", pages.map(([tab, sub_]) => item(tab === "activity" ? t(`act.${sub_}`) : t(`tab.${tab}`), "", icon("chev", 16), () => this.goTab(tab, sub_))).filter((p) => has(p.label)), 4);
         add("pal.settings", Object.entries(SETTINGS).flatMap(([cat, keys]) => keys.filter((k) => has(t(k), t(`set.cat.${cat}`))).map((k) => item(t(k), t(`set.cat.${cat}`), icon("settings", 16), () => { this.goTab("settings", cat); const r_ = [...document.querySelectorAll(".pc-settings .pc-row, .pc-settings .pc-group-h")].find((e) => e.textContent.startsWith(t(k))); r_?.scrollIntoView({ block: "center" }); r_?.classList.add("flash"); }))), 5);
@@ -5319,7 +5325,8 @@ module.exports = class VoiceRadar {
         rows = [];
         const q = norm(input.value.trim());
         list.replaceChildren(...find(q).flatMap(([title, items]) => [h("div", { class: "pc-opt-head", textContent: t(title) }), ...items.map((it) => {
-          const el = h("div", { class: "pc-opt", role: "option", onclick: () => run(it), onmousemove: () => { const k = rows.findIndex(([x]) => x === el); if (k !== at) mark(k); } }, h("span", { class: "pc-pal-lead" }, it.lead), h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: it.label }), it.sub ? h("div", { class: "pc-opt-sub", textContent: it.sub }) : null));
+          const el = h("div", { class: "pc-opt", role: "option", onclick: () => run(it), onmousemove: () => { const k = rows.findIndex(([x]) => x === el); if (k !== at) mark(k); } }, h("span", { class: "pc-pal-lead" }, it.lead), h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: it.label }), it.sub ? h("div", { class: "pc-opt-sub", textContent: it.sub }) : null),
+            it.follow ? h("button", { class: "pc-btn ghost sm", tabIndex: -1, textContent: t("person.follow"), onclick: (e) => { e.stopPropagation(); this.closePalette(); it.follow(); } }) : null);
           rows.push([el, it]);
           return el;
         })]));
@@ -5352,14 +5359,13 @@ module.exports = class VoiceRadar {
       if (root.isConnected) root.dataset.seen = "1";
       else if (root.dataset.seen) { this.liveListeners?.delete(refresh); return; }
       clearTimeout(liveTimer);
-      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); if (habitsHost.isConnected) keepFocus(habitsHost, renderHabits); if (statsHost.isConnected) keepFocus(statsHost, renderStats); if (historyHost.isConnected) keepFocus(historyHost, renderHistory); }, 400);
+      liveTimer = setTimeout(() => { if (!root.isConnected) return; liveFns.forEach((f) => f()); this.drawSheet(true); if (habitsHost.isConnected) keepFocus(habitsHost, renderHabits); if (statsHost.isConnected) keepFocus(statsHost, renderStats); if (historyHost.isConnected) keepFocus(historyHost, renderHistory); }, 400);
     };
     this.liveListeners?.add(refresh);
 
-    this.onFollowChange = () => { if (followHost.isConnected) renderFollow(); };
+    this.onFollowChange = () => { if (liveHost.isConnected) keepFocus(liveHost, renderLive); };
     // only the tab on screen is computed
     if (only === "live") { liveFns.push(() => keepFocus(liveHost, renderLive)); renderLive(); root.replaceChildren(liveHost); }
-    else if (only === "follow") { liveFns.push(() => keepFocus(listHost, renderList)); renderFollow(); root.replaceChildren(followHost); }
     else if (only === "activity") root.replaceChildren(activityView());
     else if (only === "about") root.replaceChildren(aboutView());
     else root.replaceChildren(settingsView());

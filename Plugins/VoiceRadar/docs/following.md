@@ -1,17 +1,17 @@
 # Following people and channels
 
-The **Following** page lists everything you follow, one line each: where the person is or when they were last seen, the alert chips, and *Join* or a message icon. The chips above it (*All, Squads, People, Channels*) filter it, with a count on each.
+Everything you follow is in the list of the [Radar](live.md) page.
 
 ## Add something
 
-The big box at the top adds a person or a voice channel. It accepts:
+Press **Follow someone**, `/` or `Ctrl+K`: one search for people and voice channels, followed or not. It accepts:
 
 - a **name**: display name or username for people, channel name for voice channels;
 - a **part of an ID**, or a **full ID** (enable Discord's developer mode to copy IDs).
 
-![Suggestions while typing "mi"](../screenshots/voiceradar-add.png)
+![Search with a Follow button on what is not followed yet](../screenshots/voiceradar-add.png)
 
-Suggestions appear as you type, friends first, with an icon telling people and channels apart. Pick one with the mouse, or press **Enter** to take the first suggestion. A full ID is added directly.
+What you already follow comes first, the rest is under *Not followed yet*. **Follow** starts following at once and shows the panel; a click on the line, or **Enter**, shows the panel without following. The full ID of someone Discord has not met yet can be followed too.
 
 ## Search by name or ID everywhere
 
@@ -19,26 +19,20 @@ The same name-or-ID search is available in every place where you pick someone or
 
 | Where | What you can type |
 | --- | --- |
-| The top add box | A person or a voice channel |
+| The search (`Ctrl+K` or `/`) | A person or a voice channel |
 | A squad's *Add a member* box | A person |
 | A channel's user filter | A person |
 | A person's *Only in this voice channel* | A voice channel |
 
-The lists also have their own **Search by name or ID** box: *Following*, *Habits* and *History*. They filter what is already there. The Following list matches names, usernames, server names and IDs; History also matches the channel and server of an event.
-
-![The Following list filtered by "raid"](../screenshots/voiceradar-search.png)
-
-## Who is in voice
-
-People in voice right now, with their Join buttons, are on the [Live](live.md) page. Click an avatar in Following to open that person's profile.
+*Habits* and *History* also have their own **Search by name or ID** box. It filters what is already there; History also matches the channel and server of an event.
 
 ## A person
 
-Click a person's row to open the **Alerts** tab of their panel:
+Click a person's line. The first four switches are always visible, the others are under **More options**, with the number of options in use:
 
 ![A person's options](../screenshots/voiceradar-person.png)
 
-- **Connections / Disconnections**, also as chips on the row: which events alert you, across every voice channel.
+- **Notify on join / Notify on leave**: which events alert you, across every voice channel. The bell on the line is the arrival alert.
 - **Sound**: a custom sound for this person (with a Test button).
 - **Only at certain hours**: alerts pop up between the two times only (a range running past midnight works). The history still records everything.
 - **Only in this voice channel**: alert only when this person is in one chosen voice channel. Search it by name or ID; remove it with the cross.
@@ -52,7 +46,7 @@ Click a person's row to open the **Alerts** tab of their panel:
 
 ![A channel's options](../screenshots/voiceradar-channel.png)
 
-- **Joins / Leaves**, also as chips on the row.
+- **Notify on joins / Notify on leaves**. The bell on the line is the arrival alert.
 - **Min. people**: only alert when at least N people are connected.
 - **Only at certain hours**: same as for a person.
 - **Sound**: a custom sound for this channel.

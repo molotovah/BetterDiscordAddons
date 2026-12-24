@@ -8,20 +8,17 @@ Radar button (top bar) ......... opens the window on the last page you used
 +- Search (Ctrl+K) ............. people, channels, squads, pages, settings, actions
 +- Pause alerts ................ 30 min, 1 h, 3 h or until 8:00; the same button resumes
 |
-+- Live
-|   +- Radar avatar ........... opens the person's panel
-|   +- In voice now ........... Join / Join muted; the channel name opens its panel
++- Radar
+|   +- Follow someone ......... opens the search, with a Follow button on each result
+|   +- Filters ................ All / Squads / People / Channels
+|   +- Line ................... shows the panel beside the list; the same line again closes it
+|   |   +- Bell ............... arrival alert on or off without opening anything
+|   |   +- Join or message .... the one action that makes sense now
+|   +- In voice now ........... Join / Join muted; the channel name shows its panel
 |   |   +- Tell me when there is room ... on a full channel, one alert when a place opens
 |   +- Missed alerts .......... Join if they are still there; Mark as seen empties the list
-|   +- Next 12 hours .......... an avatar opens the person's panel
-|
-+- Following
-|   +- Add box ................ adds a person or a voice channel, opens its panel
-|   +- Filters ................ All / Squads / People / Channels
-|   +- New squad, Import ...... creates a squad and opens its panel
-|   +- Row .................... Alerts tab of the panel; the avatar opens the Profile tab
-|       +- Chips, switch ...... turn alerts on or off without opening anything
-|       +- Join or message .... the one action that makes sense now
+|   +- New squad, Import ...... creates a squad and shows its panel
+|   +- Radar, next 12 hours ... an avatar shows the person's panel
 |
 +- Overview ................... rankings and records open the panel
 +- Trends ..................... Days / Weeks / Months, people open the panel
@@ -31,9 +28,10 @@ Radar button (top bar) ......... opens the window on the last page you used
 +- Settings ................... Notifications, Sounds, Quiet & focus, Smart alerts, Appearance, General
 +- About ...................... Changelog, Support, Credits and license
 
-Side panel
-  Profile ...................... figures, private note, habits, last 14 days, company, latest events
-  Alerts ....................... every option of this person, channel or squad, and Stop following
+Side panel (beside the list on Radar, over the page elsewhere)
+  Alerts ....................... the everyday switches, then More options
+  Figures and habits ........... private note, habits, last 14 days, company, latest events
+  Stop following ............... at the bottom, asks for a second click
 
 Alerts (toast / Windows notification)
   Join, Join muted ............. jumps to the channel
@@ -57,14 +55,14 @@ Unticking both alerts stops following. If you had set a sound, a colour, hours o
 
 ![Search](../screenshots/voiceradar-palette.png)
 
-Press `Ctrl+K` in the window, or click **Search**. Type a part of a name, an ID, a setting or an action (*Join*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens on its page and lights up for a moment.
+Press `Ctrl+K` in the window, or click **Search**. It is the only search box you need: people and channels you do not follow yet have a **Follow** button. Type a part of a name, an ID, a setting or an action (*Join*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens on its page and lights up for a moment.
 
 ## Keyboard
 
 | Key | What it does |
 | --- | --- |
 | `Ctrl+K` | Search |
-| `/` | Jump to the add box |
-| `1` to `8` | Open a page, in the order of the navigation |
+| `/` | Search, same as `Ctrl+K` |
+| `1` to `7` | Open a page, in the order of the navigation |
 | `Enter` | Open the focused row |
 | `Escape` | Close the top layer: menu, search, panel, then the window |
