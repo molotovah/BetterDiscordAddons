@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.46.0
+ * @version 0.47.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -285,12 +285,18 @@ const I18N = {
     "cl.news": "{n} new features",
     "cl.newsOne": "1 new feature",
     "cl.onlyNew": "Only new features are listed here.",
-    "stats.rhythm": "Weekly rhythm",
-    "stats.peakSlot": "peak {day} around {hour}h",
-    "stats.hourTip": "{hour}h: {n} joins",
-    "stats.dayTip": "{day}: {n} joins",
-    "stats.less": "Less",
-    "stats.more": "More",
+    "stats.rhythm": "When they come",
+    "rh.desc": "How many times the people you follow came into voice, since the start. Click a box, a day or a time to see who.",
+    "rh.empty": "Nobody has come yet. The map fills up with each join.",
+    "rh.total": "Total",
+    "rh.now": "Now",
+    "rh.best": "the busiest time",
+    "rh.at": "{day}, {time}",
+    "rh.day": "{day}, all day",
+    "rh.week": "Every day, {time}",
+    "rh.one": "1 join",
+    "rh.n": "{n} joins",
+    "rh.often": "{n}× · around {hour}h",
     "tr.avg": "average {v}",
     "tr.running": "in progress",
     "tr.new": "new",
@@ -376,7 +382,7 @@ const I18N = {
     "tour.search.tip": "Shortcut in this window: Ctrl+K or /.",
     "tour.activity": "Look back",
     "tour.activity.text": "Who came, how often and for how long, over 7 days, 30 days or everything. The history is on the same page.",
-    "tour.activity.tip": "These two switches change the figures, the chart and the ranking together.",
+    "tour.activity.tip": "Further down, a map of the week shows when they come: click a box to see who.",
     "tour.settings": "Choose how you are told",
     "tour.settings.text": "In Discord, through Windows, or both. The Test button of this block shows what an alert looks like.",
     "tour.settings.tip": "Every setting is on this page, in titled blocks.",
@@ -385,7 +391,7 @@ const I18N = {
     "tour.pause.tip": "Quiet hours and focus do it by themselves: Settings, Quiet & focus.",
     "tour.bye": "You are ready",
     "tour.bye.text": "Click the radar icon at the top of Discord to come back here. Point at it to see who is in voice without opening the window.",
-    "tour.bye.tip": "To see this tour again: Settings, About.",
+    "tour.bye.tip": "To see this tour again: Guided tour, at the bottom of the menu on the left.",
     "onb.title": "Get started",
     "onb.1": "Press Follow someone and type a name, or right-click a person or a voice channel in Discord.",
     "onb.2": "Click its line to choose sounds, priority and filters.",
@@ -841,12 +847,18 @@ const I18N = {
     "cl.news": "{n} nouveautés",
     "cl.newsOne": "1 nouveauté",
     "cl.onlyNew": "Seules les nouveautés sont listées ici.",
-    "stats.rhythm": "Rythme de la semaine",
-    "stats.peakSlot": "pic {day} vers {hour}h",
-    "stats.hourTip": "{hour}h : {n} connexions",
-    "stats.dayTip": "{day} : {n} connexions",
-    "stats.less": "Moins",
-    "stats.more": "Plus",
+    "stats.rhythm": "Quand ils viennent",
+    "rh.desc": "Combien de fois les personnes que tu suis sont arrivées en vocal, depuis le début. Clique sur une case, un jour ou une heure pour voir qui.",
+    "rh.empty": "Personne n'est encore venu. La carte se remplit à chaque connexion.",
+    "rh.total": "Total",
+    "rh.now": "Maintenant",
+    "rh.best": "le moment le plus actif",
+    "rh.at": "{day}, {time}",
+    "rh.day": "{day}, toute la journée",
+    "rh.week": "Tous les jours, {time}",
+    "rh.one": "1 connexion",
+    "rh.n": "{n} connexions",
+    "rh.often": "{n}× · vers {hour}h",
     "tr.avg": "moyenne {v}",
     "tr.running": "en cours",
     "tr.new": "nouveau",
@@ -932,7 +944,7 @@ const I18N = {
     "tour.search.tip": "Raccourci dans cette fenêtre : Ctrl+K ou /.",
     "tour.activity": "Regarde en arrière",
     "tour.activity.text": "Qui est venu, combien de fois et combien de temps, sur 7 jours, 30 jours ou tout. L'historique est sur la même page.",
-    "tour.activity.tip": "Ces deux sélecteurs changent ensemble les chiffres, le graphique et le classement.",
+    "tour.activity.tip": "Plus bas, une carte de la semaine montre quand ils viennent : clique sur une case pour voir qui.",
     "tour.settings": "Choisis comment être prévenu",
     "tour.settings.text": "Dans Discord, par Windows, ou les deux. Le bouton Tester de ce bloc montre à quoi ressemble une alerte.",
     "tour.settings.tip": "Tous les réglages sont sur cette page, en blocs titrés.",
@@ -941,7 +953,7 @@ const I18N = {
     "tour.pause.tip": "Les heures calmes et la concentration le font toutes seules : Réglages, Calme et concentration.",
     "tour.bye": "C'est prêt",
     "tour.bye.text": "Clique sur l'icône radar en haut de Discord pour revenir ici. Pointe-la pour voir qui est en vocal sans ouvrir la fenêtre.",
-    "tour.bye.tip": "Pour revoir cette visite : Réglages, À propos.",
+    "tour.bye.tip": "Pour revoir cette visite : Visite guidée, en bas du menu de gauche.",
     "onb.title": "Pour commencer",
     "onb.1": "Clique sur Suivre quelqu'un et tape un nom, ou fais un clic droit sur une personne ou un salon vocal dans Discord.",
     "onb.2": "Clique sur sa ligne pour choisir les sons, la priorité et les filtres.",
@@ -1405,17 +1417,35 @@ const CSS = `
 .pc-delta.up{color:var(--status-positive,#23a55a);background:color-mix(in srgb,var(--status-positive,#23a55a) 16%,transparent)}
 .pc-delta.down{color:var(--status-danger,#f23f43);background:color-mix(in srgb,var(--status-danger,#f23f43) 16%,transparent)}
 .pc-mv-ab{flex:none;font-size:12px;color:var(--text-muted,#949ba4);white-space:nowrap}
-.pc-rhythm{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr)) 64px;gap:3px 2px;align-items:center}
-.pc-rhythm .pc-cell{height:14px}
-.pc-rh-h{height:32px;display:flex;align-items:flex-end}
-.pc-rh-h i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--pc-accent);opacity:.45}
-.pc-rh-d{display:flex;align-items:center;gap:6px;padding-left:8px;min-width:0}
-.pc-rh-d i{flex:none;height:8px;border-radius:0 3px 3px 0;background:var(--pc-accent);opacity:.45}
-.pc-rh-h.peak i,.pc-rh-d.peak i{opacity:1}
-.pc-rh-d b{font-size:11px;font-weight:600;color:var(--text-muted,#949ba4)}
-.pc-legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:10px;font-size:10px;color:var(--text-muted,#949ba4)}
-.pc-legend .pc-cell{width:12px;height:12px}
-.pc-legend span:first-child{margin-right:3px}.pc-legend span:last-child{margin-left:3px}
+.pc-rh{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr)) 40px;gap:4px;align-items:center}
+.pc-rh button{border:0;font-family:inherit;cursor:pointer}
+.pc-rh-l{height:24px;padding:0;border-radius:6px;background:transparent;color:var(--text-muted,#949ba4);font-size:11px;line-height:24px;text-align:center;white-space:nowrap}
+.pc-rh-l.day{padding-left:4px;text-align:left}
+.pc-rh-l.today{color:var(--pc-text);font-weight:700}
+.pc-rh-l.on{background:color-mix(in srgb,var(--pc-accent) 20%,transparent);color:var(--pc-strong)}
+.pc-rh button.pc-rh-l:hover{background:var(--pc-hover);color:var(--pc-text)}
+.pc-rh-c{box-sizing:border-box;display:block;height:30px;padding:0;border-radius:6px;background:color-mix(in srgb,var(--pc-text) 6%,transparent);color:var(--pc-strong);font-size:13px;font-weight:700;line-height:30px;text-align:center}
+.pc-rh-c.l1{background:color-mix(in srgb,var(--pc-accent) 18%,transparent)}
+.pc-rh-c.l2{background:color-mix(in srgb,var(--pc-accent) 34%,transparent)}
+.pc-rh-c.l3{background:color-mix(in srgb,var(--pc-accent) 50%,transparent)}
+.pc-rh-c.l4{background:var(--pc-accent);color:var(--pc-on-accent,#fff)}
+.pc-rh button.pc-rh-c:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--pc-text) 45%,transparent)}
+.pc-rh-c.now{outline:1px dashed var(--pc-text);outline-offset:-1px}
+.pc-rh button.pc-rh-c.on{box-shadow:0 0 0 2px var(--pc-bg),0 0 0 4px var(--pc-text)}
+.pc-rh button:focus-visible{outline:2px solid var(--pc-accent);outline-offset:3px}
+.pc-rh-t{font-size:12px;font-weight:600;text-align:right;color:var(--text-muted,#949ba4)}
+.pc-chart.pc-rh-box{padding:12px}
+.pc-legend .pc-rh-c{width:14px;height:14px;border-radius:4px}
+.pc-rh-who{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--pc-edge)}
+.pc-rh-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.pc-rh-head b{font-size:14px;font-weight:600;color:var(--pc-strong)}
+.pc-rh-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}
+.pc-rh-p{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px;border:1px solid var(--pc-edge);border-radius:10px;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.pc-rh-p:hover{background:var(--pc-hover)}
+.pc-rh-n{display:flex;flex-direction:column;min-width:0}
+.pc-rh-n b{font-size:14px;font-weight:500;color:var(--pc-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-rh-n .pc-desc{font-size:12px}
+.pc-legend{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:10px;font-size:11px;color:var(--text-muted,#949ba4)}
 .pc-bars{position:relative}
 .pc-bar.partial{background:repeating-linear-gradient(-45deg,var(--pc-accent) 0 5px,color-mix(in srgb,var(--pc-accent) 55%,transparent) 5px 10px)}
 .pc-avg{position:absolute;left:0;right:0;border-top:1px dashed color-mix(in srgb,var(--pc-text) 45%,transparent);pointer-events:none}
@@ -1891,6 +1921,10 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.47.0", d: "2026-12-24", c: [
+    ["n", "Activity: the map of the week is now a readable table, with a figure in each box. Click a box, a day or a time to see who comes and around what hour", "Activité : la carte de la semaine est maintenant un tableau lisible, avec un chiffre dans chaque case. Clique sur une case, un jour ou une heure pour voir qui vient et vers quelle heure"],
+    ["f", "The map of the week mixed two counts: its bars, its boxes and its title could disagree", "La carte de la semaine mélangeait deux comptages : ses barres, ses cases et son titre pouvaient se contredire"],
+    ["i", "Guided tour: always at hand, above Support in the navigation", "Visite guidée : toujours sous la main, au-dessus de Soutenir dans la navigation"]] },
   { v: "0.46.0", d: "2026-12-24", c: [
     ["n", "Guided tour: the essentials in one minute, step by step on the real screens. It opens by itself the first time, and stays in Settings, About", "Visite guidée : l'essentiel en une minute, étape par étape sur les vrais écrans. Elle s'ouvre toute seule la première fois, et reste dans Réglages, À propos"]] },
   { v: "0.45.0", d: "2026-12-25", c: [
@@ -2101,6 +2135,7 @@ const ICONS = {
   moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
   sparkles: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   heart: '<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor"/><circle cx="11" cy="7.6" r="1" fill="currentColor"/><circle cx="15.6" cy="8.4" r="1" fill="currentColor"/>',
   save: '<path d="M12 3v11M7.5 10 12 14.5 16.5 10M4 16v3.5h16V16"/>',
@@ -2717,7 +2752,7 @@ module.exports = class VoiceRadar {
     this.refreshModal = () => {
       // the Support button opens a small menu: Patreon or PayPal
       const item = (key, href) => h("a", { class: "pc-sup-item", role: "menuitem", href, target: "_blank", rel: "noreferrer noopener", textContent: this.t(key) });
-      supBar.replaceChildren(dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL), h("div", { class: "pc-menu-note", textContent: this.t("sup.desc") })], "left"));
+      supBar.replaceChildren(h("button", { class: "pc-nav-i pc-nav-tour", title: this.t("tour.desc"), onclick: () => this.startTour() }, icon("compass", 18), h("span", { textContent: this.t("tour.name") })), dropdown(h("button", { class: "pc-nav-i pc-support", title: this.t("sup.bar") }, icon("heart", 18), h("span", { textContent: this.t("sup.barBtn") })), [item("sup.patreon", PATREON_URL), item("sup.paypal", PAYPAL_URL), h("div", { class: "pc-menu-note", textContent: this.t("sup.desc") })], "left"));
       const upd = this.updateAvailable();
       pill.title = upd ? this.t("upd.pillTip") : "";
       pill.textContent = upd ? this.t("upd.pill", { version: upd }) : "";
@@ -4912,35 +4947,68 @@ module.exports = class VoiceRadar {
         const about = avg > 0 ? ` · ${t("tr.avg", { v: fig(timed ? avg : avg >= 10 ? Math.round(avg) : Math.round(avg * 10) / 10) })}` : "";
         return section(`${t(all ? "act.chartAll" : "act.chart")}${about}`, h("div", { class: "pc-chart" }, bars, h("div", { class: "pc-axis ends" }, h("span", { textContent: label(buckets[0]) }), h("span", { textContent: N > 6 ? label(buckets[Math.floor(N / 2)]) : "" }), h("span", { textContent: all ? label(buckets[N - 1]) : t("habits.today") }))));
       };
-      // weekly rhythm: one weekday x hour map of every followed person, joins by hour on top and by day on the right
-      const grid = Array.from({ length: 7 }, () => Array(24).fill(0));
-      for (const [uid, u] of Object.entries(this.habits.users)) if (this.isTracked(uid)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); grid[d][hr] += n; }
-      const gmax = Math.max(...grid.flat());
+      // who came when: every figure of the map (boxes, totals, names) is a sum of the same counts, so they always add up
+      const visits = {}; // uid -> weekday -> hour -> times
+      const came = (uid, d, hr, n) => { const u = (visits[uid] ??= {}), x = (u[d] ??= Array(24).fill(0)); x[hr] += n; };
+      for (const [uid, u] of Object.entries(this.habits.users)) if (this.isTracked(uid)) for (const [k, n] of Object.entries(u.slots ?? {})) { const [d, hr] = k.split("-").map(Number); came(uid, d, hr, n); }
+      if (!Object.keys(visits).length) for (const ev of this.history) if (ev.type === "join" && this.isTracked(ev.uid)) { const at = new Date(ev.ts); came(ev.uid, at.getDay(), at.getHours(), 1); } // habits not learnt: what the history still holds
       const sum = (k) => Object.values(st.byUser).reduce((n, o) => n + (o[k] ?? 0), 0);
       const kpi = (value, label, a, b, title) => h("div", { class: "pc-kpi", title: title ?? "" }, h("div", { class: "pc-kpi-top" }, h("b", { textContent: String(value) }), a == null ? null : delta(a, b, pct(a, b))), h("span", { textContent: label }));
       // days of the week, Monday first (Date#getDay is 0 for Sunday)
       const dayOrder = [1, 2, 3, 4, 5, 6, 0];
       const dayFmt = new Intl.DateTimeFormat(this.lang(), { weekday: "short" });
       const dayName = (d) => dayFmt.format(new Date(2024, 0, 7 + d)); // 7 Jan 2024 is a Sunday
-      const hMax = Math.max(1, ...st.byHour), dMax = Math.max(1, ...st.byDay);
-      const peakHour = st.byHour.indexOf(Math.max(...st.byHour)), peakDay = st.byDay.indexOf(Math.max(...st.byDay));
-      // the busiest slot of the map, or the busiest day and hour when habits are not learnt
-      let pk = st.byHour.some(Boolean) ? { d: peakDay, hr: peakHour } : null;
-      if (gmax > 0) { let best = 0; for (let d = 0; d < 7; d++) for (let hr = 0; hr < 24; hr++) if (grid[d][hr] > best) { best = grid[d][hr]; pk = { d, hr }; } }
-      const level = (n) => (n > 0 ? Math.max(1, Math.ceil((n / gmax) * 4)) : 0); // four steps, so the legend can show them
-      const tint = (el, lv) => { if (lv) el.style.background = `color-mix(in srgb, var(--pc-accent) ${[0, 30, 50, 75, 100][lv]}%, transparent)`; return el; };
-      const rhythm = h("div", { class: "pc-rhythm" }, h("span"), ...st.byHour.map((n, hr) => {
-        const i = h("i"); i.style.height = n ? `${Math.max(8, Math.round((n / hMax) * 100))}%` : "1px";
-        return h("div", { class: `pc-rh-h${n && hr === peakHour ? " peak" : ""}`, title: t("stats.hourTip", { hour: hr, n }) }, i);
-      }), h("span"));
-      for (const d of dayOrder) {
-        rhythm.append(h("span", { class: `pc-heat-d${d === now.getDay() ? " today" : ""}`, textContent: dayName(d) }));
-        for (let hr = 0; hr < 24; hr++) rhythm.append(tint(h("span", { class: `pc-cell${d === now.getDay() && hr === now.getHours() ? " now" : ""}`, title: `${dayName(d)} ${hr} h: ${grid[d][hr]}` }), level(grid[d][hr])));
-        const i = h("i"); i.style.width = `${st.byDay[d] ? Math.max(3, Math.round((st.byDay[d] / dMax) * 36)) : 0}px`;
-        rhythm.append(h("div", { class: `pc-rh-d${st.byDay[d] && d === peakDay ? " peak" : ""}`, title: t("stats.dayTip", { day: dayName(d), n: st.byDay[d] }) }, i, h("b", { textContent: st.byDay[d] ? String(st.byDay[d]) : "" })));
-      }
-      rhythm.append(h("span"), ...Array.from({ length: 24 }, (_, hr) => h("span", { class: "pc-heat-h", textContent: hr % 3 === 0 ? String(hr) : "" })), h("span"));
-      const legend = gmax > 0 ? h("div", { class: "pc-legend" }, h("span", { textContent: t("stats.less") }), ...[0, 1, 2, 3, 4].map((lv) => tint(h("span", { class: "pc-cell" }), lv)), h("span", { textContent: t("stats.more") })) : null;
+      const rhythm = () => {
+        const BLOCK = 3, blocks = Array.from({ length: 24 / BLOCK }, (_, b) => b), span = (b) => `${b * BLOCK}-${(b + 1) * BLOCK} h`;
+        /** Who came on day `d` in the block `b`; null means every day, or the whole day. The most frequent first, with their usual hour. */
+        const who = (d, b) => Object.entries(visits).map(([uid, u]) => {
+          const hours = Array(24).fill(0);
+          for (const [day, x] of Object.entries(u)) if (d == null || Number(day) === d) x.forEach((n, hr) => { if (b == null || Math.floor(hr / BLOCK) === b) hours[hr] += n; });
+          return { uid, n: hours.reduce((p, c) => p + c, 0), hr: hours.indexOf(Math.max(...hours)) };
+        }).filter((x) => x.n).sort((p, c) => c.n - p.n);
+        const count = (d, b) => who(d, b).reduce((n, x) => n + x.n, 0);
+        const cells = dayOrder.flatMap((d) => blocks.map((b) => ({ d, b, n: count(d, b) }))), best = cells.reduce((p, c) => (c.n > p.n ? c : p));
+        if (!best.n) return h("div", { class: "pc-empty", textContent: t("rh.empty") });
+        const same = (p, c) => p.d === c.d && p.b === c.b;
+        const at = ui.rh && count(ui.rh.d, ui.rh.b) ? ui.rh : best; // the busiest box is open at first: the page answers before any click
+        const longDay = (d) => { const x = new Intl.DateTimeFormat(this.lang(), { weekday: "long" }).format(new Date(2024, 0, 7 + d)); return x[0].toUpperCase() + x.slice(1); };
+        const when = ({ d, b }) => (d == null ? t("rh.week", { time: span(b) }) : b == null ? t("rh.day", { day: longDay(d) }) : t("rh.at", { day: longDay(d), time: span(b) }));
+        const joins = (n) => t(n === 1 ? "rh.one" : "rh.n", { n });
+        const pick = (slot, n, cls, text, row, col) => {
+          const on = same(slot, at), tip = `${when(slot)}: ${joins(n)}`;
+          const el = n ? h("button", { class: `${cls}${on ? " on" : ""}`, textContent: text, title: tip, "aria-label": tip, "aria-pressed": String(on), tabIndex: on ? 0 : -1, onclick: () => { ui.rh = slot; ui.rhAll = false; redraw(); } }) : h("span", { class: `${cls} none`, textContent: text === "0" ? "" : text });
+          Object.assign(el.dataset, { row, col });
+          return el;
+        };
+        const map = h("div", { class: "pc-rh", role: "group", "aria-label": t("stats.rhythm") }, h("span"),
+          blocks.map((b) => pick({ d: null, b }, count(null, b), "pc-rh-l", span(b), 0, b + 1)), h("span", { class: "pc-rh-t", textContent: t("rh.total") }),
+          dayOrder.flatMap((d, r) => [
+            pick({ d, b: null }, count(d, null), `pc-rh-l day${d === now.getDay() ? " today" : ""}`, dayName(d), r + 1, 0),
+            ...blocks.map((b) => {
+              const { n } = cells[r * blocks.length + b], el = pick({ d, b }, n, `pc-rh-c${d === now.getDay() && b === Math.floor(now.getHours() / BLOCK) ? " now" : ""}`, String(n), r + 1, b + 1);
+              if (n) el.classList.add(`l${Math.ceil((n / best.n) * 4)}`); // four shades
+              return el;
+            }),
+            h("span", { class: "pc-rh-t", textContent: String(count(d, null)) })]));
+        // one Tab stop for the whole map, then the arrows go to the next box that holds something
+        map.onkeydown = (ev) => {
+          const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[ev.key], from = ev.target.dataset;
+          if (!step || !from.row) return;
+          ev.preventDefault();
+          for (let r = Number(from.row) + step[0], c = Number(from.col) + step[1]; r >= 0 && r <= 7 && c >= 0 && c <= blocks.length; r += step[0], c += step[1]) {
+            const next = map.querySelector(`button[data-row="${r}"][data-col="${c}"]`);
+            if (next) { ev.target.tabIndex = -1; next.tabIndex = 0; next.focus(); return; }
+          }
+        };
+        const people = who(at.d, at.b), CAP = 6, shown = ui.rhAll ? people : people.slice(0, CAP);
+        return h("div", { class: "pc-chart pc-rh-box" }, map,
+          h("div", { class: "pc-legend" }, h("span", { class: "pc-rh-c now" }), h("span", { textContent: t("rh.now") })),
+          h("div", { class: "pc-rh-who" },
+            h("div", { class: "pc-rh-head", role: "status" }, h("b", { textContent: when(at) }), h("span", { class: "pc-desc", textContent: `${joins(count(at.d, at.b))}${same(at, best) ? ` · ${t("rh.best")}` : ""}` })),
+            h("div", { class: "pc-rh-people" }, shown.map((x) => h("button", { class: "pc-rh-p", title: t("person.open"), onclick: (ev) => { ev.stopPropagation(); this.openPerson(x.uid); } },
+              avatarEl(x.uid, "pc-avatar", 28), h("span", { class: "pc-rh-n" }, h("b", { textContent: this.userName(x.uid, this.habits.users[x.uid]?.name) }), h("span", { class: "pc-desc", textContent: t("rh.often", { n: x.n, hour: x.hr }) }))))),
+            people.length > CAP ? h("div", { class: "pc-more" }, btn(ui.rhAll ? t("list.showLess") : t("list.showAll", { n: people.length }), "ghost sm", () => { ui.rhAll = !ui.rhAll; redraw(); })) : null));
+      };
       const section = (title, ...body) => h("div", { class: "pc-sect" }, h("div", { class: "pc-sect-title", textContent: title }), ...body);
       const mineBlock = () => {
         const mine = lastDays(14, (key) => this.mineOn(key));
@@ -4976,7 +5044,7 @@ module.exports = class VoiceRadar {
           h("div", { class: "pc-cols rk" }, section(t(mode === "you" ? "stats.together" : "stats.people"), ranking("user", people)), section(t(mode === "you" ? "stats.meet" : "stats.channels"), ranking("channel", places, mode === "you")))]),
         keys.length || Object.keys(st.byUser).length ? h("div", { class: "pc-desc", textContent: t("act.always") }) : null,
         ...(keys.length || Object.keys(st.byUser).length ? [
-          section(`${t("stats.rhythm")}${pk ? ` · ${t("stats.peakSlot", { day: dayName(pk.d), hour: pk.hr })}` : ""}`, h("div", { class: "pc-chart" }, rhythm, legend),
+          section(t("stats.rhythm"), h("div", { class: "pc-desc", textContent: t("rh.desc") }), rhythm(),
             cfg.habitLearn ? null : h("div", { class: "pc-sub" }, h("span", { class: "pc-desc", textContent: t("habits.off") }), btn(t("habits.openSet"), "ghost sm", () => this.goTab("settings", "smart")))),
           slots.length ? section(t("habits.together"), h("div", { class: "pc-soon slots" }, slots.map((c) => h("div", { class: "pc-soon-chip slot", textContent: t("habits.togetherItem", { day: dayName(c.d), hour: c.hr, n: c.n }) })))) : null,
           h("div", { class: "pc-cols" }, section(t("mine.title"), ...mineBlock()), section(t("rec.title"), recordsBlock()))] : []),
@@ -5508,7 +5576,7 @@ module.exports = class VoiceRadar {
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
           item(t("squads.new"), "", icon("plus", 16), newSquad),
-          item(t("tour.name"), t("set.cat.about"), icon("sparkles", 16), () => this.startTour()),
+          item(t("tour.name"), t("set.cat.about"), icon("compass", 16), () => this.startTour()),
           ...Object.entries(HELP).map(([id, key]) => item(t(key), t("set.cat.about"), icon("info", 16), () => this.openHelp(id)))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };

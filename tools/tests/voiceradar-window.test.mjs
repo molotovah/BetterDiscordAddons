@@ -263,6 +263,35 @@ test("title bar preview: opens on hover, joins, closes", async () => {
   await done(page);
 });
 
+test("map of the week: every total adds up, and a click shows who comes", async () => {
+  const page = await voiceRadar();
+  const seen = await page.evaluate(() => {
+    i.goTab("activity");
+    const num = (e) => Number(e.textContent) || 0, sum = (x) => x.reduce((a, b) => a + b, 0), out = [];
+    const people = () => { const more = [...all(".pc-rh-who .pc-more .pc-btn")].find((b) => !i.ui.rhAll); more?.click(); return sum(all(".pc-rh-p .pc-desc").map((e) => parseInt(e.textContent))); };
+    const known = sum(Object.entries(i.habits.users).filter(([id]) => i.isTracked(id)).flatMap(([, u]) => Object.values(u.slots)));
+    if (sum(all(".pc-rh .pc-rh-c").map(num)) !== known) out.push("boxes and habits differ");
+    for (let r = 1; r <= 7; r++) { const row = all(`.pc-rh .pc-rh-c[data-row="${r}"]`); if (sum(row.map(num)) !== num(row.at(-1).nextElementSibling)) out.push(`total of row ${r}`); }
+    if (num(one(".pc-rh .pc-rh-c.on")) !== Math.max(...all(".pc-rh .pc-rh-c").map(num))) out.push("the busiest box is not the one open at first");
+    for (let k = 0; k < all(".pc-rh button").length; k++) {
+      const name = all(".pc-rh button")[k].getAttribute("aria-label");
+      all(".pc-rh button")[k].click();
+      if (all(".pc-rh .on").length !== 1 || all(".pc-rh button")[k] !== one(".pc-rh .on")) out.push(`${name}: not selected`);
+      if (people() !== Number(/(\d+) joins?$/.exec(name)[1])) out.push(`${name}: people do not add up`);
+    }
+    return { out, buttons: all(".pc-rh button").length };
+  });
+  assert.deepEqual(seen.out, []);
+  assert.ok(seen.buttons > 15);
+  await page.locator(".pc-rh .on").focus(); await page.keyboard.press("ArrowUp"); await page.keyboard.press("Enter");
+  assert.deepEqual(await page.evaluate(() => [document.activeElement === one(".pc-rh .on"), all('.pc-rh [tabindex="0"]').length]), [true, 1], "keyboard");
+  await page.locator(".pc-rh-p").first().click();
+  assert.equal(await page.evaluate(() => i.sheet?.entry.kind), "user");
+  await page.evaluate(() => { i.closeSheet(); i.habits = { users: {} }; i.goTab("activity"); });
+  assert.ok(await page.evaluate(() => all(".pc-rh button").length) > 0, "without habits, the history fills it");
+  await done(page);
+});
+
 /** What is wrong with the step on screen: card out of the window, over its target, or a target that is not lit. */
 const tourStep = () => {
   const box = (e) => e.getBoundingClientRect(), app = box(one(".pc-app")), card = box(one(".pc-tour-card")), light = box(one(".pc-tour-light")), title = one(".pc-tour-title").textContent, out = [];
@@ -294,6 +323,15 @@ for (const [name, fill, count] of [["usual", () => {}, 10], ["fullest", crowd, 1
     await done(page);
   });
 }
+
+test("guided tour: one click away on every page, above Support", async () => {
+  const page = await voiceRadar();
+  for (const tab of ["live", "activity", "settings"]) {
+    const seen = await page.evaluate((tab) => { i.goTab(tab); const b = one(".pc-nav-tour"), above = b.getBoundingClientRect().bottom <= one(".pc-support").getBoundingClientRect().top; b.click(); const on = !!i.tour; i.endTour(); return [above, on]; }, tab);
+    assert.deepEqual(seen, [true, true], tab);
+  }
+  await done(page);
+});
 
 test("guided tour: opens by itself once, only when nothing is followed", async () => {
   const page = await voiceRadar(), click = () => page.evaluate(() => { i.closeModal?.(); i.button.click(); return !!i.tour; });

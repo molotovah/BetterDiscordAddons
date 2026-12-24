@@ -22,14 +22,14 @@ Each step lights up the real control it talks about, with a short explanation an
 | Read the radar | What the distance from the centre means |
 | Click a line for its options | The side panel, shown once you follow someone |
 | Find anything | The search and its shortcut |
-| Look back | The Activity page and its two switches |
+| Look back | The Activity page, and the map that shows when they come |
 | Choose how you are told | Alerts in Discord or Windows, and the *Test* button |
 | Take a break | The pause button, quiet hours and focus |
 | You are ready | How to come back, and the preview on the radar icon |
 
 Move with **Next** and **Back** or the arrow keys, leave with **Skip** or `Escape`. The tour changes no setting and follows nobody for you. In a narrow window the radar is not shown, so its step is left out.
 
-To see it again: *Settings → About → Guided tour*, or type "tour" in the search (`Ctrl+K`).
+To see it again: **Guided tour** at the bottom of the navigation, above *Support*. It is also in *Settings → About*, or type "tour" in the search (`Ctrl+K`).
 
 ## Follow your first channel
 
@@ -46,7 +46,7 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | Page | What it is for |
 | --- | --- |
 | **Radar** | Who is in voice, who is expected, missed alerts and everything you follow, see [Radar](live.md) |
-| **Activity** | Figures, chart and ranking by period, the weekly rhythm and the history, see [Activity](activity.md) |
+| **Activity** | Figures, chart and ranking by period, when they come and the history, see [Activity](activity.md) |
 | **Settings** | Every setting on one page, backup, updates, release notes and problem reports, see [Settings](settings-and-data.md) |
 
 Tips:

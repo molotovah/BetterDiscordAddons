@@ -25,10 +25,12 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- 7 days / 30 days / All .. applies to the figures, the chart and the ranking
 |   +- Joins / Duration / With you .. same
 |   +- Ranking, records ........ a row shows the panel in the right column
+|   +- When they come .......... a box, a day or a time shows who comes; a person shows their panel
 |   +- History ................. right column: search, filters, Join while they are there
 |
 +- Settings ................... one page: Notifications, Sounds, Quiet & focus, Title bar, Smart alerts, Appearance, Data
 |   +- About .................. updates; Guided tour; Release notes, Report a problem and Credits open in the side panel
++- Guided tour ................ the essentials in one minute, on the real screens
 +- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)

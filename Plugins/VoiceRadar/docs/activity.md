@@ -26,9 +26,12 @@ The daily record starts with version 0.30.0 and is kept for up to a year. Channe
 
 Below the ranking, whatever the period:
 
-![Weekly rhythm, best times, your time and records](../screenshots/voiceradar-rhythm.png)
+![When they come, best times, your time and records](../screenshots/voiceradar-rhythm.png)
 
-- **Weekly rhythm**: a weekday × hour map of every followed person (from the learned habits), joins per hour above it and per day on its right. The title names the busiest slot, today is in bold and the current hour is outlined.
+- **When they come**: a table of the week, one line per day and one column per 3 hours. The figure in a box is how many times the people you follow came into voice then; the stronger the colour, the busier. *Total* adds up the line, today is in bold and the dashed box is now.
+  - Click a **box**, a **day** or a **time** to see who came, how often and around what hour. The busiest box is open at first.
+  - Click a person to open their panel. With the keyboard, move with the arrows and press `Enter`.
+  - It counts what the plugin has learned about habits. With learning off and nothing learned, it uses the joins of the history.
 - **Best times to find people**: up to three weekday and hour slots where several followed people are usually in voice together.
 - **Your voice time**: your own time in voice over the last 14 days, counted from version 0.34.0 on.
 - **Records**: the longest session (from version 0.34.0 on), the busiest day and the longest run of days in a row still going.

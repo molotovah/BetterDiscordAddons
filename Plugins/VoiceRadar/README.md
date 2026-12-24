@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.46.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.47.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -27,7 +27,7 @@ you who is expected tonight and draws the rhythm of your week. Everything runs l
 - 🎯 **Never miss the session**: toast with *Join* and *Join muted*, Windows notification, sound, a global Join shortcut.
 - 👥 **Squads**: one alert when enough friends are together, shareable with a code.
 - 🧠 **Habits and forecasts**: *"Likely today around 21:00"*, *"later than usual"*, best times to find people.
-- 📊 **Insights**: weekly rhythm map, trends by day, week or month with green and red changes, history grouped by day.
+- 📊 **Insights**: a map of the week that shows who comes when, trends by day, week or month with green and red changes, history grouped by day.
 - ⚡ **One click everywhere**: Join and Message buttons wherever a person or a join appears.
 - 🌙 **Calm when you need it**: one-click pause with a recap of what you missed, quiet hours, focus mode while gaming or in voice, priority people, anti-spam.
 
@@ -53,7 +53,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
 | **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, a pause button, quiet hours, a recap of missed alerts, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
-| **Insights**: one Activity page over 7 days, 30 days or everything, with what changed since the period before, a weekly rhythm map, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
+| **Insights**: one Activity page over 7 days, 30 days or everything, with what changed since the period before, a clickable map of the week that shows who comes when, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Quick actions**: point at the radar icon to join without opening the window; Join, Join muted and Message in one click from alerts, the Radar page, a person's panel and the history, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |
 | **Yours**: accent colour, density, backup, CSV export, in-app update, English and French | [Settings and data](docs/settings-and-data.md) |
 
@@ -68,7 +68,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | ![A squad's options](screenshots/voiceradar-squad.png) | ![Toasts with Join and Join muted](screenshots/voiceradar-toast.png) |
 | **The last 30 days** | **Habits, in the panel** |
 | ![Time in voice per day and who is more or less active](screenshots/voiceradar-trends.png) | ![When a person usually connects and what is expected](screenshots/voiceradar-habits.png) |
-| **Weekly rhythm and records** | **History, always in view** |
+| **When they come, and records** | **History, always in view** |
 | ![Weekday by hour map with totals](screenshots/voiceradar-rhythm.png) | ![History grouped by day with Join and Message](screenshots/voiceradar-history.png) |
 
 <sub>Pictures are rendered by GitHub Actions from the plugin itself, with invented people and channels.</sub>
