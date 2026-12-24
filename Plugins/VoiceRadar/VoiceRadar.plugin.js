@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.42.0
+ * @version 0.42.1
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -1649,7 +1649,7 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-link:hover{text-decoration:underline}
 /* side panel */
 .pc-seg.wide{align-self:stretch}
-.pc-seg.wide button{flex:1}
+.pc-seg.wide button{flex:1;padding:5px 4px}
 .pc-sheet .pc-row{padding:11px 14px}
 .pc-stackrow{flex-direction:column;align-items:stretch!important;gap:8px}
 .pc-stackbox{display:flex;flex-direction:column;gap:8px}
@@ -1754,6 +1754,8 @@ const scrub = (text, names = []) => {
 const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new )?([\w$.<>]*)[^\n]*VoiceRadar\.plugin\.js:(\d+):\d+/g)].slice(0, 4).map((m) => `${m[1].replace(/^VoiceRadar\./, "") || "?"}:${m[2]}`).join(" < ");
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i"
+  { v: "0.42.1", d: "2026-12-24", c: [
+    ["f", "Activity: in French, the filter of the history could be slightly wider than its column in a narrow window", "Activité : en français, le filtre de l'historique pouvait dépasser un peu de sa colonne dans une fenêtre étroite"]] },
   { v: "0.42.0", d: "2026-12-24", c: [
     ["n", "Point at the radar icon of the title bar to see who is in voice and join them, without opening the window", "Survole l'icône radar de la barre de titre pour voir qui est en vocal et rejoindre, sans ouvrir la fenêtre"],
     ["n", "Every setting is on one page, in two columns when the window is wide enough", "Tous les réglages tiennent sur une page, sur deux colonnes quand la fenêtre est assez large"],
