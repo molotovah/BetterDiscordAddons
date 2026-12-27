@@ -102,7 +102,7 @@
     { ts: Date.now() - 35 * 60e3, uid: uids[6], ids: [uids[6]], cid: chanList[1][0], type: "leave", msg: "Tango left Game Night (Night Owls)", reason: "snooze" }] };
   // games with invented names: two people already in voice, two who are not
   for (const [n, name, mins] of [[1, "Star Harbor", 70], [3, "Star Harbor", 64], [5, "Star Harbor", 25], [7, "Iron Valley", 48]]) window.__fake.games[uids[n]] = { name, created_at: Date.now() - mins * 60e3 };
-  Object.assign(cfg.squads.sqdemo1, { game: true, games: ["Star Harbor"] });
+  Object.assign(cfg.squads.sqdemo1, { near: true, game: true, games: ["Star Harbor"] });
   Object.assign(cfg.users[uids[3]], { game: true, games: ["Star Harbor", "Iron Valley"] });
   inst.trackedIds = null;
   inst.ui = undefined;

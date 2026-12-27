@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.50.0
+ * @version 0.51.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -396,6 +396,16 @@ const I18N = {
     "row.leavesOnly": "leaves only",
     "sheet.alerts": "Alerts",
     "squads.looks": "Name and colour",
+    "squads.when": "When they are usually there",
+    "squads.whenDesc": "Chance that {n} members or more are in voice around the same time, from the habits of {known} of {total}.",
+    "squads.whenNone": "No regular time yet. It shows once {n} members come often enough around the same hour.",
+    "near.row": "Notify when one is missing",
+    "near.desc": "One alert at {n} of {need}, with who is online to message.",
+    "near.title": "{name}: one missing",
+    "near.msg": "{squad}, one missing: {names} in {where}.",
+    "near.online": "Online: {names}",
+    "near.nobody": "No other member is online",
+    "near.ask": "Message {name}",
     "sheet.more": "More options",
     "sheet.moreSet": "{n} in use",
     "pal.new": "Not followed yet",
@@ -1020,6 +1030,16 @@ const I18N = {
     "row.leavesOnly": "départs seulement",
     "sheet.alerts": "Alertes",
     "squads.looks": "Nom et couleur",
+    "squads.when": "Quand le groupe est là d'habitude",
+    "squads.whenDesc": "Probabilité que {n} membres ou plus soient en vocal vers la même heure, d'après les habitudes de {known} sur {total}.",
+    "squads.whenNone": "Pas encore de moment régulier. Il s'affiche quand {n} membres viennent assez souvent vers la même heure.",
+    "near.row": "Prévenir quand il manque 1 personne",
+    "near.desc": "Une alerte à {n} sur {need}, avec qui est en ligne pour lui écrire.",
+    "near.title": "{name} : il manque 1 personne",
+    "near.msg": "{squad}, il manque 1 personne : {names} dans {where}.",
+    "near.online": "En ligne : {names}",
+    "near.nobody": "Aucun autre membre en ligne",
+    "near.ask": "Écrire à {name}",
     "sheet.more": "Plus d'options",
     "sheet.moreSet": "{n} en place",
     "pal.new": "Pas encore suivis",
@@ -1362,6 +1382,8 @@ const SYNC_MAPS = ["users", "channels", "squads", "notes", "watchOnce"];
 const SYNC_LOCAL = ["volume", "snoozeUntil", "lastVersion", "newsSeen", "updateCheck", "autoUpdate", "quietUpdate", "tourSeen", "syncOn", "syncDir", "syncFollows", "syncPrefs", "syncStats"];
 const SYNC_PREFS = Object.keys(DEFAULTS).filter((k) => !SYNC_MAPS.includes(k) && !SYNC_LOCAL.includes(k));
 const SYNC_KINDS = ["syncFollows", "syncPrefs", "syncStats"];
+const NEAR_WAIT = 20000, NEAR_GAP = 30 * 60000; // "one missing" waits a moment, the last person may be on their way, and is not repeated within NEAR_GAP
+const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 const GAME_GAP = 30 * 60000, GAME_FRESH = 10 * 60000, GAMES_MAX = 20; // a game left for less than GAME_GAP is not a new one; one started more than GAME_FRESH ago is no news
 /** A game name to compare: Discord and the games themselves do not write it the same way every time. */
 const gameKey = (name) => String(name ?? "").replace(/[™®©]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -1387,7 +1409,7 @@ const cleanFollow = (map, id, r) => {
   if (map === "channels") return { join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off", filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
     minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound, ...hoursOf(r) };
   return { name: String(r.name ?? "").slice(0, 100), color: color || SQUAD_COLORS[0], members: Array.isArray(r.members) ? [...new Set(r.members.filter(isId))] : [], minPresent: Math.max(2, Number(r.minPresent) | 0), sound,
-    enabled: r.enabled !== false, scope: r.scope === "guild" ? "guild" : "channel", vip: r.vip === true, ...hoursOf(r), ...cleanGames(r) };
+    enabled: r.enabled !== false, scope: r.scope === "guild" ? "guild" : "channel", vip: r.vip === true, ...(r.near === true ? { near: true } : {}), ...hoursOf(r), ...cleanGames(r) };
 };
 const SETTING_IDS = { language: ["auto", "en", "fr"], mode: MODE_IDS, soundSource: ["discord", "builtin"], soundJoin: SOUND_IDS, soundLeave: SOUND_IDS, quietAction: QUIET_ACTIONS, focusAction: QUIET_ACTIONS, digest: ["off", "daily", "weekly"],
   toastPos: TOAST_POS, accent: ["", ...SQUAD_COLORS], density: ["cosy", "dense"] };
@@ -1719,7 +1741,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-history .pc-hrow-time{width:auto;min-width:44px;white-space:nowrap}
 .pc-hdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--status-positive,#23a55a)}
 .pc-hrow.leave .pc-hdot{background:var(--status-danger,#da373c)}
-.pc-hrow:is(.absence,.digest,.game) .pc-hdot{background:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game,.near) .pc-hdot{background:var(--pc-accent)}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
@@ -1735,7 +1757,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-dg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:13px;color:var(--pc-text)}
 .pc-dg-insight{font-weight:600}
 .pc-dg .pc-heart{display:inline-flex;color:var(--pc-accent)}
-.pc-hrow:is(.absence,.digest,.game){border-left-color:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game,.near){border-left-color:var(--pc-accent)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;width:76px;font-variant-numeric:tabular-nums}
 .pc-hrow .pc-ph{width:24px;height:24px;flex:none}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
@@ -1745,7 +1767,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-toasts.tl{right:auto;left:16px;bottom:auto;top:56px}
 .pc-toast{--tc:var(--status-positive,#23a55a);--tk:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;column-gap:12px;align-items:start;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 15px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
 .pc-toast.leave{--tc:var(--status-danger,#da373c);--tk:var(--status-danger,#da373c)}
-.pc-toast:is(.info,.game){--tc:var(--pc-accent);--tk:var(--pc-accent)}
+.pc-toast:is(.info,.game,.near){--tc:var(--pc-accent);--tk:var(--pc-accent)}
 .pc-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);transform-origin:left;animation:pc-left linear forwards}
 .pc-toast.held .pc-toast-bar{animation-play-state:paused}
 @keyframes pc-left{to{transform:scaleX(0)}}
@@ -1772,6 +1794,9 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-sheet .pc-gameline{font-size:13px}
 .pc-toast-actions{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
 .pc-toast-actions .pc-btn{flex:1 1 auto;min-height:30px;white-space:nowrap}
+.pc-toast.near .pc-toast-actions{flex-wrap:nowrap}
+.pc-toast.near .pc-btn{flex:0 0 auto}
+.pc-toast.near .pc-btn.ask{display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pc-toast-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -4px 0 0;justify-self:end;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
 .pc-toast :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
 .pc-toast-x:hover{color:var(--pc-strong);background:var(--pc-hover,color-mix(in srgb,var(--pc-text) 10%,transparent))}
@@ -2162,6 +2187,9 @@ const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new 
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
   // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.51.0", d: "2026-12-27", c: [
+    ["n", "One missing: be told when a squad is one person short, with who is online and a button to message them. Turn it on in the panel of the squad", "Il manque 1 personne : sois prévenu quand il ne manque qu'une personne à un groupe, avec qui est en ligne et un bouton pour lui écrire. À activer dans la fiche du groupe", "squads"],
+    ["n", "Best times of a squad: its panel shows the days and hours when enough members are usually there", "Meilleurs moments d'un groupe : sa fiche montre les jours et les heures où assez de membres sont là d'habitude", "squads"]] },
   { v: "0.50.0", d: "2026-12-27", c: [
     ["n", "Games: see what everyone plays, in the list, the panels, the preview and the alerts. A new block shows who is in a game without being in voice", "Jeux : vois à quoi chacun joue, dans la liste, les fiches, l'aperçu et les alertes. Un nouveau bloc montre qui est en jeu sans être en vocal", "radar"],
     ["n", "Game alerts: be told when someone starts a game, or when enough of a squad are on the same one. Choose the games in their panel; off until you turn it on", "Alertes de jeu : sois prévenu quand quelqu'un lance un jeu, ou quand assez de membres d'un groupe sont sur le même. Choisis les jeux dans leur fiche ; désactivé au départ", "alerts"],
@@ -2567,7 +2595,7 @@ module.exports = class VoiceRadar {
     if (kind === "look" || kind === "other") head.push(`Display: ${cls.contains("theme-light") ? "light" : "dark"}, language ${this.lang()}, window ${innerWidth}x${innerHeight} at ${Math.round(devicePixelRatio * 100)}%, accent ${c.accent ? "custom" : "theme"}, title bar button ${this.button?.isConnected ? "shown" : "absent"}`);
     if (kind === "alert") {
       const rules = [...Object.values(c.users), ...Object.values(c.channels)];
-      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${[...rules, ...Object.values(c.squads)].filter((x) => x.game).length} on game, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
+      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${[...rules, ...Object.values(c.squads)].filter((x) => x.game).length} on game, ${Object.values(c.squads).filter((x) => x.near).length} on one missing, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
       head.push(`Windows notifications: ${globalThis.Notification?.permission ?? "unavailable"}`);
     }
     if (kind === "stats") head.push(`Data: ${this.history.length} history lines, ${size(this.trends.days)} days, habits of ${size(this.habits.users)} people`);
@@ -2733,6 +2761,7 @@ module.exports = class VoiceRadar {
     this.gameNow = null; // userId -> game at the last look
     this.gameLeft = new Map(); // "userId|game" or "squadId|game" -> when it was left
     this.squadGames = new Set(); // "squadId|game" already gathered
+    this.nearLast = new Map(); // squadId -> when "one missing" was last told
     const look = this.guard("games", () => { this.gameTimer = null; this.checkGames(); });
     this.onPresence = () => { this.gameTimer ??= setTimeout(look, 1500); };
     this.PresenceStore?.addChangeListener?.(this.onPresence);
@@ -3306,6 +3335,8 @@ module.exports = class VoiceRadar {
     this.liveRefresh = null;
     this.PresenceStore?.removeChangeListener?.(this.onPresence);
     clearTimeout(this.gameTimer); this.gameTimer = null;
+    for (const timer of this.nearTimers?.values() ?? []) clearTimeout(timer);
+    this.nearTimers = null;
     this.flush();
     BdApi.ContextMenu.unpatch("channel-context", this.channelPatch);
     BdApi.ContextMenu.unpatch("user-context", this.userPatch);
@@ -3824,7 +3855,9 @@ module.exports = class VoiceRadar {
   /** Remember the gatherings that already exist at startup, so only new ones raise an alert. */
   seedSquads() {
     this.squadActive = new Set();
+    this.squadNear = new Set(); // squads told, or gathered, since somebody was last in voice
     for (const [id, sq] of Object.entries(this.cfg.squads)) {
+      if ((this.squadStatus(sq).best?.scoped ?? 0) >= sq.minPresent - 1) this.squadNear.add(id);
       for (const cid of new Set(sq.members.map((m) => this.current.get(m)).filter(Boolean))) {
         if (this.squadPresent(sq, cid).length >= sq.minPresent) this.squadActive.add(`${id}|${this.squadScopeKey(sq, cid)}`);
       }
@@ -3833,6 +3866,7 @@ module.exports = class VoiceRadar {
 
   squadLeft(channelId) {
     for (const [id, sq] of Object.entries(this.cfg.squads)) {
+      if (!sq.members.some((m) => this.current.has(m))) this.squadNear.delete(id);
       const key = `${id}|${this.squadScopeKey(sq, channelId)}`;
       if (this.squadActive.has(key) && this.squadPresent(sq, channelId).length < sq.minPresent) this.squadActive.delete(key);
     }
@@ -3842,6 +3876,8 @@ module.exports = class VoiceRadar {
     for (const [id, sq] of this.squadsOf(uid)) {
       const present = this.squadPresent(sq, channelId);
       const key = `${id}|${this.squadScopeKey(sq, channelId)}`;
+      if (present.length >= sq.minPresent) this.squadNear.add(id); // complete: somebody leaving later is no news
+      else if (sq.near && present.length === sq.minPresent - 1) this.waitNear(id);
       if (present.length < sq.minPresent || this.squadActive.has(key)) continue;
       this.squadActive.add(key);
       // a gathering that keeps breaking up and re-forming must not flood: reuse the anti-repeat delay
@@ -3861,6 +3897,55 @@ module.exports = class VoiceRadar {
       this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, sid: id, msg });
       if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip, figure: `${present.length}/${sq.members.length}`, place: perChannel.size > 1 ? where : "" });
     }
+  }
+
+  /** A squad is one person short: look again in a moment. */
+  waitNear(id) {
+    const timers = (this.nearTimers ??= new Map());
+    if (timers.has(id) || this.squadNear.has(id)) return;
+    timers.set(id, setTimeout(this.guard("one missing", () => { timers.delete(id); this.tellNear(id); }), NEAR_WAIT));
+  }
+
+  /** Tell once that one person is missing, with the members who could come. */
+  tellNear(id) {
+    const sq = this.cfg.squads[id], best = sq && this.squadStatus(sq).best, now = Date.now();
+    if (!sq?.near || sq.enabled === false || this.squadNear.has(id) || best?.scoped !== sq.minPresent - 1) return;
+    this.squadNear.add(id);
+    if (now - (this.nearLast.get(id) ?? 0) < NEAR_GAP) return this.trace("alert", "one missing skipped: told a moment ago");
+    if (!this.hoursOk(sq)) return this.trace("alert", "one missing skipped: outside its hours");
+    this.nearLast.set(id, now);
+    const present = this.squadPresent(sq, best.cid), online = this.couldCome(sq, present), names = this.formatNames(present);
+    const note = online.length ? this.t("near.online", { names: this.formatNames(online) }) : this.t("near.nobody");
+    this.deliver(present, best.cid, "near", sq.sound || "", { msg: `${this.t("near.msg", { squad: sq.name, names, where: this.channelWhere(best.cid) })} ${note}`,
+      title: this.t("near.title", { name: sq.name }), color: sq.color, avatars: present, vip: !!sq.vip, note, ask: online.slice(0, 2) });
+  }
+
+  /** Members who are not there and could come: online first, then idle, then those in another channel. Never the user, nor someone who does not want to be disturbed. */
+  couldCome(sq, present) {
+    const me = this.UserStore?.getCurrentUser()?.id, rank = (id) => {
+      let status = null;
+      try { status = this.PresenceStore?.getStatus(id); } catch {}
+      const n = ["online", "idle"].indexOf(status);
+      return n < 0 ? -1 : n + (this.current.has(id) ? 2 : 0);
+    };
+    return sq.members.filter((id) => id !== me && !present.includes(id)).map((id) => [id, rank(id)]).filter(([, r]) => r >= 0).sort((a, b) => a[1] - b[1]).map(([id]) => id);
+  }
+
+  /** The hours (one per day, three at most) when the squad is likely to be complete, from what is known of each member: { slots: [{ d, hr, pct }], known }. */
+  squadSlots(sq) {
+    const people = sq.members.map((id) => this.habits.users[id]).filter((u) => u && u.total >= HABIT_MIN_JOINS).map((u) => [u, this.habitDays(u)]);
+    const perDay = new Map();
+    if (people.length >= sq.minPresent) for (let d = 0; d < 7; d++) for (let hr = 0; hr < 24; hr++) {
+      const d0 = hr ? d : (d + 6) % 7, h0 = (hr + 23) % 24;
+      let odds = [1]; // odds[k]: chance that exactly k members are there
+      for (const [u, days] of people) {
+        const p = 1 - (1 - (this.slotProb(u, days, d, hr) ?? 0)) * (1 - (this.slotProb(u, days, d0, h0) ?? 0)); // habits count arrivals: who came an hour ago is most likely still there
+        odds = [...odds, 0].map((x, k) => x * (1 - p) + (odds[k - 1] ?? 0) * p);
+      }
+      const chance = odds.slice(sq.minPresent).reduce((a, b) => a + b, 0);
+      if (chance >= 0.35 && chance > (perDay.get(d)?.chance ?? 0) + 1e-9) perDay.set(d, { d, hr, chance });
+    }
+    return { known: people.length, slots: [...perDay.values()].sort((a, b) => b.chance - a.chance).slice(0, 3).map(({ d, hr, chance }) => ({ d, hr, pct: Math.round(chance * 100) })) };
   }
 
   // ───────────────────────── games ─────────────────────────
@@ -4783,7 +4868,8 @@ module.exports = class VoiceRadar {
     const actions = [
       extra.action ? h("button", { class: "pc-btn sm", textContent: extra.action.label, onclick: () => { extra.action.run(); dismiss(); } }) : null,
       canJoin ? button("", "toast.join", () => this.joinChannel(channelId, true)) : null,
-      canJoin ? button("ghost ", "toast.joinMuted", () => this.joinChannel(channelId, true, true)) : null,
+      ...(extra.ask ?? []).map((id) => h("button", { class: "pc-btn ghost sm ask", textContent: t("near.ask", { name: short(this.userName(id), 14) }), title: `${this.userName(id)}: ${t("msg.tip")}`, onclick: () => { this.openDM(id); dismiss(); } })),
+      canJoin && !extra.ask?.length ? button("ghost ", "toast.joinMuted", () => this.joinChannel(channelId, true, true)) : null,
       // a message button for alerts about one person (not a squad, not the summary)
       firstUid && extra.single ? button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip")) : null].filter(Boolean);
     const { n, max } = channelId ? this.seats(channelId) : { n: 0, max: 0 };
@@ -4796,7 +4882,8 @@ module.exports = class VoiceRadar {
           extra.unusual ? h("span", { class: "pc-badge warn", textContent: t("badge.unusual"), title: t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: extra.names || msg, title: extra.tip ?? "" }),
         extra.game ? gameLine(extra.game) : null,
-        channelId && where ? h("div", { class: "pc-toast-where", textContent: where, title: where }) : null),
+        channelId && where ? h("div", { class: "pc-toast-where", textContent: where, title: where }) : null,
+        extra.note ? h("div", { class: "pc-toast-where", textContent: extra.note, title: extra.note }) : null),
       h("button", { class: "pc-toast-x", title: t("toast.close"), "aria-label": t("toast.close"), onclick: dismiss }, icon("x", 16)),
       actions.length ? h("div", { class: "pc-toast-actions" }, actions) : null);
     if (extra.color) toast.style.setProperty("--tc", extra.color);
@@ -5110,7 +5197,6 @@ module.exports = class VoiceRadar {
     if (!user) return;
     const t = this.t.bind(this), uid = user.id, rule = this.cfg.users[uid], me = this.UserStore?.getCurrentUser()?.id;
     const cid = this.current.get(uid), where = cid ? this.ChannelStore?.getChannel(cid)?.name ?? "" : "";
-    const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
     const flip = (list) => { const i = list.indexOf(uid); if (i >= 0) list.splice(i, 1); else list.push(uid); this.save(); };
     const flag = (k, label) => ({ type: "toggle", id: `pc-u-${k}`, label: t(label), checked: !!rule?.[k], action: () => this.setUserFlag(uid, k) });
     const squads = Object.entries(this.cfg.squads);
@@ -6235,7 +6321,7 @@ module.exports = class VoiceRadar {
       const shownChans = ui.lvAll ? chans : chans.slice(0, 3);
       const missed = this.missed.list, missShown = missed.slice(0, ui.msAll ? MISSED_MAX : 4);
       const missRow = (m) => {
-        const still = m.type === "join" && m.ids.some((u) => this.current.get(u) === m.cid);
+        const still = (m.type === "join" || m.type === "near") && m.ids.some((u) => this.current.get(u) === m.cid);
         return opensRow(h("div", { class: `pc-hrow ${m.type}` }, h("span", { class: "pc-hdot" }), avatarEl(m.uid, "pc-avatar", 24),
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
           still ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(m.cid, true); }) : null), () => (m.ids.length > 1 && m.cid ? this.openEntry("channel", m.cid) : this.openPerson(m.uid)));
@@ -6415,14 +6501,20 @@ module.exports = class VoiceRadar {
       const alerts = [
         sect(t("sheet.alerts"), 0, group(null, [row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
           row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { "aria-label": "-1", textContent: "−", onclick: () => step(-1) }), h("span", { class: "pc-step-val", textContent: String(sq.minPresent) }), h("button", { "aria-label": "+1", textContent: "+", onclick: () => step(1) }))),
+          row(t("near.row"), t("near.desc", { n: sq.minPresent - 1, need: sq.minPresent }), sw(!!sq.near, set_("near"))),
           ...gameRows(sq, t("game.squad"), t("game.squadDesc", { n: sq.minPresent }), touch),
           row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip")))])),
         moreOptions([sq.from, sq.scope === "guild", sq.sound], [...hoursRows(sq),
           stack(t("squads.scope"), t("squads.scopeDesc"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", set_("scope"))),
           stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound")))])];
+      const { slots, known } = this.squadSlots(sq), day = new Intl.DateTimeFormat(this.lang(), { weekday: "long" });
+      const when = sq.members.length < 2 ? null : sect(t("squads.when"), 0,
+        h("div", { class: "pc-desc", textContent: slots.length ? t("squads.whenDesc", { n: sq.minPresent, known, total: sq.members.length }) : t("squads.whenNone", { n: sq.minPresent }) }),
+        facts(slots.map((c) => { const name = day.format(new Date(2024, 0, 7 + c.d)); return [`${name[0].toUpperCase()}${name.slice(1)} ${hourLabel(c.hr)}`, t("live.chance", { pct: c.pct })]; })),
+        cfg.habitLearn ? null : h("div", { class: "pc-sub" }, h("span", { class: "pc-desc", textContent: t("habits.off") }), btn(t("habits.openSet"), "ghost sm", () => this.goTab("settings", "smart"))));
       // a squad still being made asks for its members first, and keeps that order while the panel stays open
       const fresh = ((this.sheet?.entry ?? {}).fresh ??= sq.members.length < 2);
-      return [...head, ...(fresh ? [members, looks, ...alerts] : [...alerts, members, looks]),
+      return [...head, ...(fresh ? [members, looks, ...alerts, when] : [...alerts, when, members, looks]),
         h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
           try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
           catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }

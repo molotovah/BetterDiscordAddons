@@ -23,6 +23,7 @@ Click the row to open its panel. The alerts come first, then the members, the na
 | **Name** | The squad's name, used in alerts |
 | **Colour** | Colours the squad's toast and its row |
 | **Alert from** | The number of members that must be together before you are alerted |
+| **Notify when one is missing** | One alert when a single person is missing, see [One missing](#one-missing); off by default |
 | **Notify when they play together** | One alert when that many members are on the same game, even outside voice; off by default, see [Game alerts](following.md#game-alerts) |
 | **Count members** | *In the same channel* (default), or *on the same server*: the alert then names every channel and **Join** goes to the fullest one |
 | **Priority** | Gets through a pause, quiet hours, focus mode and Do Not Disturb |
@@ -39,5 +40,18 @@ Open a squad and press **Copy share code**. Send the code (a line starting with 
 With *in the same channel*, three of your four squad members in the same voice channel triggers the alert (if *Alert from* is 3). With *on the same server*, members in different channels of one server count together.
 
 You are not alerted again while the squad stays gathered; the alert comes back after the group has dropped below the threshold and reached it again.
+
+## One missing
+
+Turn on **Notify when one is missing** in the panel of a squad. When *Alert from* is 3 and two members are together, one alert says who is there and which other members are online. **Message** opens your private conversation with one of them: nothing is sent, you write the message yourself.
+
+- The alert waits 20 seconds, in case the last person is already on their way.
+- It comes once per gathering, and at most once every 30 minutes. It says nothing when a complete squad loses someone.
+- Members on *Do Not Disturb*, invisible or offline are not suggested. Up to two people have a button: online first, then idle, then those in another voice channel.
+- A pause, quiet hours, focus mode, *Only at certain hours* and *Priority* work as for the other alerts.
+
+## Best times
+
+The panel shows up to three moments of the week, one per day, when enough members (*Alert from*) are usually in voice around the same time, with how likely that is. It comes from the [habits](activity.md) already learned for each member, on your PC only, and does not know which channel they were in. Nothing shows until enough members have been seen at least 5 times.
 
 Next: [Notifications](notifications.md).
