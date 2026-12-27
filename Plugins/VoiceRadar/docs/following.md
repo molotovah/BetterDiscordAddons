@@ -28,11 +28,12 @@ The history of the *Activity* page also has its own **Search by name or ID** box
 
 ## A person
 
-Click a person's line. The first four switches are always visible, the others are under **More options**, with the number of options in use:
+Click a person's line. The first five switches are always visible, the others are under **More options**, with the number of options in use:
 
 ![A person's options](../screenshots/voiceradar-person.png)
 
 - **Notify on join / Notify on leave**: which events alert you, across every voice channel. The bell on the line is the arrival alert.
+- **Notify on game start**: off by default, see [Game alerts](#game-alerts).
 - **Sound**: a custom sound for this person (with a Test button).
 - **Only at certain hours**: alerts pop up between the two times only (a range running past midnight works). The history still records everything.
 - **Only in this voice channel**: alert only when this person is in one chosen voice channel. Search it by name or ID; remove it with the cross.
@@ -41,6 +42,17 @@ Click a person's line. The first four switches are always visible, the others ar
 - **Notify once**: one alert on their next connection within 12 hours, whatever your other rules. Also in the user context menu.
 - **Message**: opens your private conversation with this person. Nothing is sent: you write the message yourself.
 - **Stop following**: asks for a second click.
+
+## Game alerts
+
+<a id="game-alerts"></a>
+
+Turn on **Notify on game start** in the panel of a person, or **Notify when they play together** in the panel of a [squad](squads.md). Both are off by default. The alert comes even when nobody is in voice.
+
+- **Only these games**: type a name and pick a game, up to 20. Games being played now come first; a name that is not in the list can be added as typed. With none chosen, any game counts.
+- **One alert per game**: a game started again within 30 minutes, after a crash for example, says nothing. Neither does a game that was already running when Discord started.
+- Quiet hours, focus mode, a pause, *Only at certain hours* and *Priority* work as for the other alerts.
+- Discord decides what you can see: nothing comes from someone invisible, who hides their activity, or who shares neither a friendship nor a server with you.
 
 ## A voice channel
 

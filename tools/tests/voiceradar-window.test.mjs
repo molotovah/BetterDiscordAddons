@@ -68,7 +68,7 @@ test("Settings: controls, titles and blocks are lined up, everything on or off",
     await page.setViewportSize({ width, height: 900 });
     found.push(...await page.evaluate(([width, full, lang, density]) => {
       i.closeModal?.();
-      for (const k of ["sound", "quietOn", "quietWeekend", "focusGame", "focusVoice", "habitLearn", "absenceOn", "showButton", "hotkeyOn"]) i.cfg[k] = full;
+      for (const k of ["sound", "quietOn", "quietWeekend", "focusGame", "focusVoice", "habitLearn", "absenceOn", "showButton", "hotkeyOn", "syncOn"]) i.cfg[k] = full;
       Object.assign(i.cfg, { mode: "both", digest: full ? "weekly" : "off", language: lang, density });
       i.goTab("settings");
       const where = `${width} ${lang} ${density} ${full ? "on" : "off"}`, out = [], box = (e) => e.getBoundingClientRect(), name = (r) => r.querySelector(".pc-row-title").textContent;
@@ -250,7 +250,7 @@ test("title bar preview: opens on hover, joins, closes", async () => {
   await page.evaluate(() => { window.joined = []; i.joinChannel = (...a) => joined.push(a); });
   const hover = async () => { await page.mouse.move(600, 600); await page.clock.runFor(500); await page.locator(".pc-bar-btn").hover(); await page.clock.runFor(400); };
   await hover();
-  assert.equal(await page.evaluate(() => all(".pc-peek-row").length), 2);
+  assert.equal(await page.evaluate(() => all(".pc-peek-row").length), 3, "two channels and the people in a game");
   assert.deepEqual(await page.evaluate(() => misfits()), []);
   await page.locator(".pc-peek-row .pc-btn").first().click();
   assert.deepEqual(await page.evaluate(() => [joined, !!i.peek, !!i.modal]), [[["800000000000000003", true]], false, false]);
@@ -346,7 +346,7 @@ const published = () => {
   window.did = []; window.offline = false;
   const js = `/**\n * @name VoiceRadar\n * @version 99.0.0\n */\nconst CHANGELOG = [\n  { v: "99.0.0", d: "2099-01-01", c: [\n    ["n", "Moon mode: alerts from the moon", "Mode lune : des alertes depuis la lune", "alerts"],\n    ["f", "Hidden fix", "Correction"]] },\n  { v: "0.1.0", d: "2020-01-01", c: [\n    ["n", "Old thing", "Vieux truc", "radar"]] },\n];\nmodule.exports = class {\n};\n`;
   BdApi.Net.fetch = async () => { if (window.offline) throw new Error("offline"); return { ok: true, text: async () => js }; };
-  window.require = (m) => (m === "fs" ? { writeFileSync: (file, text) => did.push([file, text === js]) } : { join: (...x) => x.filter(Boolean).join("/") });
+  window.require = (m) => (m === "fs" ? { writeFileSync: (file, text) => did.push([file, text === js]) } : { join: (...x) => x.filter(Boolean).join("/"), basename: (p) => p.split(/[\\/]/).pop() });
 };
 
 test("updates: What's new says it, shows what it brings and installs it on a click", async () => {

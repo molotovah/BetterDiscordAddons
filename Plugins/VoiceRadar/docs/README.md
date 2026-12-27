@@ -13,12 +13,13 @@ This guide explains every part of the plugin. All pictures are rendered from the
 | [Notifications](notifications.md) | Toasts, Join and Join muted, Windows notifications, sounds, the Join shortcut |
 | [Quiet hours, focus and anti-spam](quiet-and-focus.md) | Keep alerts useful and silent when you need it |
 | [Activity: figures, chart, ranking and history](activity.md) | One page by period, and what the plugin learns about habits |
-| [Settings, what's new, backup and updates](settings-and-data.md) | The Settings page: general options, what's new, problem reports, export/import, CSV, privacy, updating |
+| [Settings, sync, what's new, backup and updates](settings-and-data.md) | The Settings page: general options, sync between PCs, what's new, problem reports, export/import, CSV, privacy, updating |
 
 ## Quick answers
 
 - **I do not know where to start.** Take the [guided tour](getting-started.md#the-guided-tour): one minute, on the real screens. It is at the bottom of the navigation, with *What's new* and *Support*.
 - **How do I update, or stop being asked?** The [What's new](settings-and-data.md#updates) page installs a version in one click; *Settings → About* can do it by itself or stop looking.
+- **I use Discord on several PCs.** [Sync](settings-and-data.md#sync) keeps what you follow, your settings and your activity the same through OneDrive.
 - **Nothing happens right after enabling the plugin.** Events during the first 5 seconds are ignored on purpose, so a burst of false alerts does not appear while Discord loads voice states.
 - **The Discord sound is silent.** Set *Sound source* to **Built-in beep** in *Settings → Sounds*.
 - **I only want alerts from some people in a channel.** Use the channel's [user filter](following.md#only-some-people-in-a-channel).

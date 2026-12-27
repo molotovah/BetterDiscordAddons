@@ -14,13 +14,16 @@ A squad groups friends. Instead of one alert per person, you get **one alert whe
 
 On the row you see the live state ("3/4 in Raid Room"), the **Join** button and a bell that turns its alerts on or off. When members are spread over several channels the row says so ("2 in Lounge · 1 in Chill").
 
-Click the row to open its panel and set:
+When nobody is in voice but members play together, it says so too ("2/4 on Star Harbor").
+
+Click the row to open its panel. The alerts come first, then the members, the name and the colour; a new squad asks for its members first:
 
 | Option | What it does |
 | --- | --- |
 | **Name** | The squad's name, used in alerts |
 | **Colour** | Colours the squad's toast and its row |
 | **Alert from** | The number of members that must be together before you are alerted |
+| **Notify when they play together** | One alert when that many members are on the same game, even outside voice; off by default, see [Game alerts](following.md#game-alerts) |
 | **Count members** | *In the same channel* (default), or *on the same server*: the alert then names every channel and **Join** goes to the fullest one |
 | **Priority** | Gets through a pause, quiet hours, focus mode and Do Not Disturb |
 | **Only at certain hours** | Alerts between the two times only |

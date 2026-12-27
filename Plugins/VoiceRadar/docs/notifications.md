@@ -29,7 +29,8 @@ Every toast has the same layout:
 - the avatar of the person, a group of avatars for several people, or an icon for a notice;
 - **what happened**, with a green dot for an arrival, a red one for a departure and the accent colour for a notice. A squad shows its name and how many members are there, a star marks a priority alert;
 - **who**: point at the names to read the full list;
-- **where**: the channel, the server and how many people are inside.
+- **the game**, when the people who joined are playing;
+- **where**: the channel, the server and how many people are inside. A game alert shows it, and **Join**, only when everyone in it is in the same voice channel.
 
 `Escape` closes the toast that has the keyboard focus.
 

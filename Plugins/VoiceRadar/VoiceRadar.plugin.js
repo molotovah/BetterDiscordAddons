@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.48.0
+ * @version 0.50.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -90,7 +90,9 @@ const I18N = {
     "live.blipNow": "{name}: {where}",
     "live.blipSoon": "{name}: around {hour}, {pct}%",
     "live.start": "Follow someone",
-    "st.live": "{n} in voice · {m} expected soon",
+    "st.voice": "{n} in voice",
+    "st.game": "{n} in a game",
+    "st.soon": "{n} expected soon",
     "st.snooze": "Alerts paused until {time}",
     "st.quiet": "Quiet hours: alerts are held back",
     "st.focus": "Focus mode: alerts are held back",
@@ -235,6 +237,24 @@ const I18N = {
     "stats.d.meet": "Where you meet",
     "stats.d.sessions": "Sessions together",
     "stats.d.sessionsVal": "{n} · {t} on average",
+    "sync.on": "Sync between my PCs",
+    "sync.desc": "Through a folder that OneDrive copies.",
+    "sync.dir": "Shared folder",
+    "sync.choose": "Choose…",
+    "sync.follows": "What I follow",
+    "sync.followsDesc": "People, channels, squads and notes.",
+    "sync.prefs": "My settings",
+    "sync.prefsDesc": "Except volume, pause and updates.",
+    "sync.stats": "My activity",
+    "sync.statsDesc": "Statistics, habits and history.",
+    "sync.state": "Status",
+    "sync.now": "Sync now",
+    "sync.with": "Synced at {time} with {names}",
+    "sync.alone": "Ready at {time}. Now turn it on on your other PC.",
+    "sync.noDir": "No OneDrive on this PC: choose a folder.",
+    "sync.missing": "Folder not found. Choose it again.",
+    "sync.fail": "This folder cannot be used right now.",
+    "erase.descSync": "Erasing cannot be undone and applies to all your synced PCs. Everything you follow is kept.",
     "erase.desc": "Erasing cannot be undone. Everything you follow is kept.",
     "erase.stats": "Erase statistics",
     "erase.habits": "Erase habits",
@@ -374,10 +394,29 @@ const I18N = {
     "row.bellOff": "Alert on arrival: off",
     "row.leaves": "leaves too",
     "row.leavesOnly": "leaves only",
+    "sheet.alerts": "Alerts",
+    "squads.looks": "Name and colour",
     "sheet.more": "More options",
     "sheet.moreSet": "{n} in use",
     "pal.new": "Not followed yet",
     "pal.id": "Follow this ID",
+    "game.on": "playing {game}",
+    "game.now": "Playing {game}",
+    "game.row": "Notify on game start",
+    "game.rowDesc": "One alert when they start a game, even outside voice.",
+    "game.rowFar": "Not your friend: only when Discord shows you what they play.",
+    "game.squad": "Notify when they play together",
+    "game.squadDesc": "One alert when {n} members are on the same game, even outside voice.",
+    "game.which": "Only these games",
+    "game.any": "None chosen: any game.",
+    "game.ph": "Name of a game",
+    "game.playedNow": "Being played now",
+    "game.typed": "Add as typed",
+    "live.playing": "In a game",
+    "squads.playing": "{n}/{total} on {game}",
+    "toast.k.game": "Started a game",
+    "msg.game.one": "{names} started {game}",
+    "msg.game.many": "{names} are on {game}",
     "tour.name": "Guided tour",
     "tour.desc": "The essentials in one minute, on the real screens.",
     "tour.step": "Step {n} of {total}",
@@ -392,14 +431,14 @@ const I18N = {
     "tour.follow.text": "Press this button, then type the name of a person or a voice channel. You are only told about what you follow.",
     "tour.follow.tip": "Even faster: right-click a person or a voice channel in Discord, then VoiceRadar.",
     "tour.now": "See who is in voice",
-    "tour.now.text": "Whoever is in voice comes first, then whoever is expected soon. Join takes you to their channel.",
+    "tour.now.text": "Whoever is in voice comes first, then whoever is in a game, then whoever is expected soon. Join takes you to their channel.",
     "tour.now.tip": "The bell at the end of a line turns the arrival alert on or off.",
     "tour.radar": "Read the radar",
     "tour.radar.text": "The closer to the centre, the sooner: in voice now, then within 2 hours, then within 12 hours.",
     "tour.radar.tip": "Forecasts come from habits: they show after a few joins.",
     "tour.panel": "Click a line for its options",
     "tour.panel.text": "Everything about a person, a channel or a squad is in this panel: alerts first, then figures and habits.",
-    "tour.panel.tip": "Click the same line again to close the panel.",
+    "tour.panel.tip": "It can also tell you when they start a game: turn on Notify on game start.",
     "tour.search": "Find anything",
     "tour.search.text": "One search for people, channels, squads, settings and actions. It is also where you follow someone new.",
     "tour.search.tip": "Shortcut in this window: Ctrl+K or /.",
@@ -408,7 +447,7 @@ const I18N = {
     "tour.activity.tip": "Further down, a map of the week shows when they come: click a box to see who.",
     "tour.settings": "Choose how you are told",
     "tour.settings.text": "In Discord, through Windows, or both. The Test button of this block shows what an alert looks like.",
-    "tour.settings.tip": "Every setting is on this page, in titled blocks.",
+    "tour.settings.tip": "Discord on several PCs? Further down, in Data, sync keeps them alike through OneDrive.",
     "tour.pause": "Take a break",
     "tour.pause.text": "This button holds every alert for a while. What you missed waits for you on the Radar page.",
     "tour.pause.tip": "Quiet hours and focus do it by themselves: Settings, Quiet & focus.",
@@ -675,7 +714,9 @@ const I18N = {
     "live.blipNow": "{name} : {where}",
     "live.blipSoon": "{name} : vers {hour}, {pct} %",
     "live.start": "Suivre quelqu'un",
-    "st.live": "{n} en vocal · {m} à venir bientôt",
+    "st.voice": "{n} en vocal",
+    "st.game": "{n} en jeu",
+    "st.soon": "{n} à venir bientôt",
     "st.snooze": "Alertes en pause jusqu'à {time}",
     "st.quiet": "Heures calmes : alertes retenues",
     "st.focus": "Mode concentration : alertes retenues",
@@ -820,6 +861,24 @@ const I18N = {
     "stats.d.meet": "Salon commun",
     "stats.d.sessions": "Sessions ensemble",
     "stats.d.sessionsVal": "{n} · {t} en moyenne",
+    "sync.on": "Synchroniser mes PC",
+    "sync.desc": "Par un dossier que OneDrive recopie.",
+    "sync.dir": "Dossier partagé",
+    "sync.choose": "Choisir…",
+    "sync.follows": "Ce que je suis",
+    "sync.followsDesc": "Personnes, salons, groupes et notes.",
+    "sync.prefs": "Mes réglages",
+    "sync.prefsDesc": "Sauf volume, pause et mises à jour.",
+    "sync.stats": "Mon activité",
+    "sync.statsDesc": "Statistiques, habitudes et historique.",
+    "sync.state": "État",
+    "sync.now": "Synchroniser",
+    "sync.with": "Synchronisé à {time} avec {names}",
+    "sync.alone": "Prêt à {time}. Active-la aussi sur ton autre PC.",
+    "sync.noDir": "Pas de OneDrive sur ce PC : choisis un dossier.",
+    "sync.missing": "Dossier introuvable. Choisis-le de nouveau.",
+    "sync.fail": "Ce dossier est inutilisable pour l'instant.",
+    "erase.descSync": "Effacer est définitif et vaut pour tous tes PC synchronisés. Tout ce que tu suis est gardé.",
     "erase.desc": "Effacer est définitif. Tout ce que tu suis est gardé.",
     "erase.stats": "Effacer les statistiques",
     "erase.habits": "Effacer les habitudes",
@@ -959,10 +1018,29 @@ const I18N = {
     "row.bellOff": "Alerte à l'arrivée : inactive",
     "row.leaves": "départs aussi",
     "row.leavesOnly": "départs seulement",
+    "sheet.alerts": "Alertes",
+    "squads.looks": "Nom et couleur",
     "sheet.more": "Plus d'options",
     "sheet.moreSet": "{n} en place",
     "pal.new": "Pas encore suivis",
     "pal.id": "Suivre cet ID",
+    "game.on": "joue à {game}",
+    "game.now": "Joue à {game}",
+    "game.row": "Prévenir au lancement d'un jeu",
+    "game.rowDesc": "Une alerte au lancement d'un jeu, même hors vocal.",
+    "game.rowFar": "Pas dans tes amis : seulement si Discord te montre son activité.",
+    "game.squad": "Prévenir quand ils jouent ensemble",
+    "game.squadDesc": "Une alerte quand {n} membres sont sur le même jeu, même hors vocal.",
+    "game.which": "Seulement ces jeux",
+    "game.any": "Aucun choisi : tous les jeux.",
+    "game.ph": "Nom d'un jeu",
+    "game.playedNow": "En cours en ce moment",
+    "game.typed": "Ajouter tel quel",
+    "live.playing": "En jeu",
+    "squads.playing": "{n}/{total} sur {game}",
+    "toast.k.game": "Jeu lancé",
+    "msg.game.one": "{names} a lancé {game}",
+    "msg.game.many": "{names} sont sur {game}",
     "tour.name": "Visite guidée",
     "tour.desc": "L'essentiel en une minute, sur les vrais écrans.",
     "tour.step": "Étape {n} sur {total}",
@@ -977,14 +1055,14 @@ const I18N = {
     "tour.follow.text": "Clique sur ce bouton, puis tape le nom d'une personne ou d'un salon vocal. Seul ce que tu suis te prévient.",
     "tour.follow.tip": "Encore plus vite : clic droit sur une personne ou un salon vocal dans Discord, puis VoiceRadar.",
     "tour.now": "Vois qui est en vocal",
-    "tour.now.text": "Les personnes en vocal sont en premier, puis celles attendues bientôt. Rejoindre t'emmène dans leur salon.",
+    "tour.now.text": "Les personnes en vocal sont en premier, puis celles en jeu, puis celles attendues bientôt. Rejoindre t'emmène dans leur salon.",
     "tour.now.tip": "La cloche au bout d'une ligne active ou coupe l'alerte d'arrivée.",
     "tour.radar": "Lis le radar",
     "tour.radar.text": "Plus c'est près du centre, plus c'est tôt : en vocal maintenant, puis d'ici 2 heures, puis d'ici 12 heures.",
     "tour.radar.tip": "Les prévisions viennent des habitudes : elles apparaissent après quelques connexions.",
     "tour.panel": "Clique sur une ligne pour ses options",
     "tour.panel.text": "Tout sur une personne, un salon ou un groupe est dans ce panneau : les alertes d'abord, puis les chiffres et les habitudes.",
-    "tour.panel.tip": "Clique encore sur la même ligne pour fermer le panneau.",
+    "tour.panel.tip": "Il peut aussi te prévenir au lancement d'un jeu : active Prévenir au lancement d'un jeu.",
     "tour.search": "Trouve tout",
     "tour.search.text": "Une seule recherche pour les personnes, les salons, les groupes, les réglages et les actions. C'est aussi là que tu suis quelqu'un de nouveau.",
     "tour.search.tip": "Raccourci dans cette fenêtre : Ctrl+K ou /.",
@@ -993,7 +1071,7 @@ const I18N = {
     "tour.activity.tip": "Plus bas, une carte de la semaine montre quand ils viennent : clique sur une case pour voir qui.",
     "tour.settings": "Choisis comment être prévenu",
     "tour.settings.text": "Dans Discord, par Windows, ou les deux. Le bouton Tester de ce bloc montre à quoi ressemble une alerte.",
-    "tour.settings.tip": "Tous les réglages sont sur cette page, en blocs titrés.",
+    "tour.settings.tip": "Discord sur plusieurs PC ? Plus bas, dans Données, la synchronisation les garde identiques par OneDrive.",
     "tour.pause": "Fais une pause",
     "tour.pause.text": "Ce bouton retient toutes les alertes pendant un moment. Ce que tu as manqué t'attend sur la page Radar.",
     "tour.pause.tip": "Les heures calmes et la concentration le font toutes seules : Réglages, Calme et concentration.",
@@ -1220,7 +1298,7 @@ const comboOf = (e) => {
 
 const DEFAULTS = {
   channels: {}, // channelId -> { join, leave, filterMode, filterUsers[] }
-  users: {}, // userId -> { join, leave }
+  users: {}, // userId -> { join, leave, game: tell when they play, games: only these names }
   language: "auto", // "auto" | "en" | "fr"
   mode: "both",
   sound: true,
@@ -1269,6 +1347,86 @@ const DEFAULTS = {
   showCount: true, // number of followed people in voice on the title bar button
   tourSeen: false, // the guided tour opens by itself once, when nothing is followed yet
   btnPeek: true, // pointing at the title bar button shows who is in voice
+  syncOn: false, // keep several PCs alike through a shared folder
+  syncDir: "", // "" is the OneDrive folder of this PC
+  syncFollows: true, // people, channels, squads and notes
+  syncPrefs: true, // settings, except those of SYNC_LOCAL
+  syncStats: true, // statistics, habits and history
+};
+
+// ── sync between PCs: what is shared, and how text from a shared file is checked before it is used ──
+const SYNC_FORMAT = 1, SYNC_DAYS = 30, SYNC_MAX = 4000;
+const SYNC_NEAR = 90000; // the same event seen by two PCs: their clocks can differ a little
+const SYNC_MAPS = ["users", "channels", "squads", "notes", "watchOnce"];
+// what stays on each PC: its speakers, its pause, its updates and what was read in its window
+const SYNC_LOCAL = ["volume", "snoozeUntil", "lastVersion", "newsSeen", "updateCheck", "autoUpdate", "quietUpdate", "tourSeen", "syncOn", "syncDir", "syncFollows", "syncPrefs", "syncStats"];
+const SYNC_PREFS = Object.keys(DEFAULTS).filter((k) => !SYNC_MAPS.includes(k) && !SYNC_LOCAL.includes(k));
+const SYNC_KINDS = ["syncFollows", "syncPrefs", "syncStats"];
+const GAME_GAP = 30 * 60000, GAME_FRESH = 10 * 60000, GAMES_MAX = 20; // a game left for less than GAME_GAP is not a new one; one started more than GAME_FRESH ago is no news
+/** A game name to compare: Discord and the games themselves do not write it the same way every time. */
+const gameKey = (name) => String(name ?? "").replace(/[™®©]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+const cleanGames = (r) => {
+  const games = (Array.isArray(r.games) ? r.games : []).filter((x) => typeof x === "string" && gameKey(x)).slice(0, GAMES_MAX).map((x) => x.slice(0, 100));
+  return { ...(r.game === true ? { game: true } : {}), ...(games.length ? { games } : {}) };
+};
+const syncKind = (path) => (path.startsWith("set:") ? "syncPrefs" : "syncFollows");
+const ENV = () => globalThis.process?.env ?? {};
+const hostName = () => ENV().COMPUTERNAME || ENV().HOSTNAME || "PC";
+const isId = (v) => /^\d{15,22}$/.test(v);
+const isHour = (v) => /^\d\d:\d\d$/.test(v);
+const hoursOf = (x) => (isHour(x.from) && isHour(x.to) ? { from: x.from, to: x.to } : {});
+
+/** A rule, a squad or a note read from a file or a pasted text: known fields only. Undefined when it is not valid. */
+const cleanFollow = (map, id, r) => {
+  if (map === "squads" ? !/^sq\w{1,20}$/.test(id) : !isId(id)) return undefined;
+  if (map === "notes") return typeof r === "string" && r ? r.slice(0, 160) : undefined;
+  if (map === "watchOnce") return Number.isFinite(r) ? r : undefined;
+  if (typeof r !== "object" || !r) return undefined;
+  const sound = SOUND_IDS.includes(r.sound) ? r.sound : "", color = SQUAD_COLORS.includes(r.color) ? r.color : "";
+  if (map === "users") return { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound, vip: r.vip === true, color, ...hoursOf(r), ...cleanGames(r) };
+  if (map === "channels") return { join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off", filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
+    minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound, ...hoursOf(r) };
+  return { name: String(r.name ?? "").slice(0, 100), color: color || SQUAD_COLORS[0], members: Array.isArray(r.members) ? [...new Set(r.members.filter(isId))] : [], minPresent: Math.max(2, Number(r.minPresent) | 0), sound,
+    enabled: r.enabled !== false, scope: r.scope === "guild" ? "guild" : "channel", vip: r.vip === true, ...hoursOf(r), ...cleanGames(r) };
+};
+const SETTING_IDS = { language: ["auto", "en", "fr"], mode: MODE_IDS, soundSource: ["discord", "builtin"], soundJoin: SOUND_IDS, soundLeave: SOUND_IDS, quietAction: QUIET_ACTIONS, focusAction: QUIET_ACTIONS, digest: ["off", "daily", "weekly"],
+  toastPos: TOAST_POS, accent: ["", ...SQUAD_COLORS], density: ["cosy", "dense"] };
+const cleanSetting = (key, v) => {
+  if (typeof v !== typeof DEFAULTS[key]) return undefined;
+  if (typeof v === "number") return Number.isFinite(v) ? Math.min(3600, Math.max(0, v)) : undefined;
+  if (typeof v === "boolean") return v;
+  return (SETTING_IDS[key]?.includes(v) ?? (key.startsWith("quiet") ? isHour(v) : v.length <= 40)) ? v : undefined;
+};
+
+/** Data from a file, cut to a known shape: 0 is a number, "" a text, [..] a list of that length, { "*": x } a table by ID, date or hour. */
+const fit = (v, shape) => {
+  if (shape === 0) return Number.isFinite(v) && v > 0 ? v : 0;
+  if (shape === "") return typeof v === "string" ? v.slice(0, 400) : "";
+  if (Array.isArray(shape)) return shape.map((x, i) => fit(v?.[i], x));
+  const out = {}, has = v && typeof v === "object";
+  if ("*" in shape) { for (const k of Object.keys(has ? v : {})) if (/^\d[\d|-]{0,60}$/.test(k)) out[k] = fit(v[k], shape["*"]); }
+  else for (const k of Object.keys(shape)) if (typeof shape[k] !== "object" || (has && v[k] != null)) out[k] = fit(has ? v[k] : null, shape[k]);
+  return out;
+};
+const COUNT_SHAPE = { "*": { name: "", join: 0, leave: 0, ms: 0 } }, SUM_SHAPE = { "*": 0 }, PAIR_SHAPE = { "*": [0, 0] };
+const STATS_SHAPE = { since: 0, byUser: COUNT_SHAPE, byChannel: COUNT_SHAPE, byHour: Array(24).fill(0), byDay: Array(7).fill(0), time: { ms: 0, n: 0 }, together: SUM_SHAPE, togetherBy: { "*": SUM_SHAPE }, togetherN: SUM_SHAPE, pairs: SUM_SHAPE, mine: SUM_SHAPE, best: { uid: "", cid: "", ms: 0, ts: 0 } };
+const DAYS_SHAPE = { "*": { j: 0, ms: 0, u: PAIR_SHAPE, c: PAIR_SHAPE, w: { "*": SUM_SHAPE } } };
+const HABITS_SHAPE = { "*": { name: "", since: 0, total: 0, slots: SUM_SHAPE, last: SUM_SHAPE, lastSeen: 0, lastLeft: 0, absentFor: 0 } };
+/** The larger of two records of the same shape, figure by figure. Tables are completed in place. */
+const most = (a, b) => {
+  if (typeof b === "number") return Math.max(a ?? 0, b);
+  if (typeof b !== "object") return a || b;
+  if (Array.isArray(b)) return b.map((x, i) => Math.max(a?.[i] ?? 0, x));
+  a ??= {};
+  for (const k of Object.keys(b)) a[k] = k in a ? most(a[k], b[k]) : b[k];
+  return a;
+};
+/** The part of [from, to] that no known stretch of the same kind covers. */
+const uncovered = (list, k, u, c, from, to) => {
+  const over = list.filter((e) => e.k === k && e.u === u && e.c === c).map((e) => [Math.max(from, e.t), Math.min(to, e.t + e.d)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let ms = to - from, at = from;
+  for (const [a, b] of over) { if (b > at) { ms -= b - Math.max(a, at); at = b; } }
+  return { ms, first: !over.length };
 };
 
 const CSS = `
@@ -1561,7 +1719,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-history .pc-hrow-time{width:auto;min-width:44px;white-space:nowrap}
 .pc-hdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--status-positive,#23a55a)}
 .pc-hrow.leave .pc-hdot{background:var(--status-danger,#da373c)}
-.pc-hrow.absence .pc-hdot,.pc-hrow.digest .pc-hdot{background:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game) .pc-hdot{background:var(--pc-accent)}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
@@ -1577,7 +1735,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-dg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:13px;color:var(--pc-text)}
 .pc-dg-insight{font-weight:600}
 .pc-dg .pc-heart{display:inline-flex;color:var(--pc-accent)}
-.pc-hrow.absence,.pc-hrow.digest{border-left-color:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game){border-left-color:var(--pc-accent)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;width:76px;font-variant-numeric:tabular-nums}
 .pc-hrow .pc-ph{width:24px;height:24px;flex:none}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
@@ -1587,7 +1745,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-toasts.tl{right:auto;left:16px;bottom:auto;top:56px}
 .pc-toast{--tc:var(--status-positive,#23a55a);--tk:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;column-gap:12px;align-items:start;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 15px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
 .pc-toast.leave{--tc:var(--status-danger,#da373c);--tk:var(--status-danger,#da373c)}
-.pc-toast.info{--tc:var(--pc-accent);--tk:var(--pc-accent)}
+.pc-toast:is(.info,.game){--tc:var(--pc-accent);--tk:var(--pc-accent)}
 .pc-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);transform-origin:left;animation:pc-left linear forwards}
 .pc-toast.held .pc-toast-bar{animation-play-state:paused}
 @keyframes pc-left{to{transform:scaleX(0)}}
@@ -1608,6 +1766,10 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-toast-msg{font-size:14px;font-weight:600;line-height:1.3;color:var(--pc-strong);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .pc-toast.info .pc-toast-msg{font-weight:500;-webkit-line-clamp:4}
 .pc-toast-where{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-gameline{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;color:var(--pc-text)}
+.pc-gameline>.pc-ico{flex:none}
+.pc-gameline>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-sheet .pc-gameline{font-size:13px}
 .pc-toast-actions{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
 .pc-toast-actions .pc-btn{flex:1 1 auto;min-height:30px;white-space:nowrap}
 .pc-toast-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -4px 0 0;justify-self:end;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
@@ -1770,6 +1932,9 @@ button.pc-sup-item{border:0;background:transparent;text-align:left;cursor:pointe
 .pc-settings .pc-num .pc-input{height:100%}
 .pc-settings .pc-row{min-height:58px}
 .pc-settings .pc-group-note{font-size:12px}
+.pc-tag{max-width:100%;box-sizing:border-box;min-width:0}
+.pc-tag>.pc-cut{min-width:0}
+:is(.pc-settings,.pc-tag) .pc-cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-settings .pc-row.clickable>.pc-ico:last-child{margin-right:-5px} /* the drawing of the arrow, not its box, ends on the edge of the controls */
 .pc-settings .pc-group-b>:empty{display:none}
 .pc-settings.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:none}
@@ -1943,6 +2108,9 @@ const h = (tag, props = {}, ...kids) => {
   return e;
 };
 
+/** A game with its icon, on one line. */
+const gameLine = (text) => h("div", { class: "pc-gameline", title: text }, icon("game", 13), h("span", { textContent: text }));
+
 // Shared title bar toolbar: every molotovah plugin adds its button here, so the buttons sit side by side
 const getToolbar = () => {
   let bar = document.getElementById("molotovah-toolbar");
@@ -1971,7 +2139,7 @@ const REPORT_KEYS = {
   sound: ["mode", "sound", "soundSource", "volume", "quietAction", "focusAction"],
   look: ["toastPos", "density", "motion", "showButton", "showCount", "btnPeek"],
   action: ["mode", "hotkeyOn", "toastSecs"],
-  stats: ["habitLearn", "habitUnusual", "absenceOn", "absenceDays", "digest", "digestHour"],
+  stats: ["habitLearn", "habitUnusual", "absenceOn", "absenceDays", "digest", "digestHour", "syncOn", "syncFollows", "syncPrefs", "syncStats"],
 };
 const REPORT_KINDS = { alert: "Alerts", sound: "Sound", look: "Display", action: "Join or message", stats: "Statistics", other: "Other", idea: "Idea" };
 // events worth reading for each kind of problem; errors are always kept
@@ -1994,6 +2162,14 @@ const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new 
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
   // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.50.0", d: "2026-12-27", c: [
+    ["n", "Games: see what everyone plays, in the list, the panels, the preview and the alerts. A new block shows who is in a game without being in voice", "Jeux : vois à quoi chacun joue, dans la liste, les fiches, l'aperçu et les alertes. Un nouveau bloc montre qui est en jeu sans être en vocal", "radar"],
+    ["n", "Game alerts: be told when someone starts a game, or when enough of a squad are on the same one. Choose the games in their panel; off until you turn it on", "Alertes de jeu : sois prévenu quand quelqu'un lance un jeu, ou quand assez de membres d'un groupe sont sur le même. Choisis les jeux dans leur fiche ; désactivé au départ", "alerts"],
+    ["i", "Panels of people, channels and squads now start with the same Alerts block; the members, name and colour of a squad follow", "Les fiches des personnes, des salons et des groupes commencent par le même bloc Alertes ; les membres, le nom et la couleur d'un groupe suivent"],
+    ["i", "Radar: what happens now stays together at the top, missed alerts come right after", "Radar : ce qui se passe maintenant reste ensemble en haut, les alertes manquées viennent juste après"],
+    ["f", "Panels: after adding someone with Enter, the box keeps the keyboard and nothing else is pressed", "Fiches : après un ajout avec Entrée, le champ garde le clavier et rien d'autre n'est activé"]] },
+  { v: "0.49.0", d: "2026-12-27", c: [
+    ["n", "Sync between PCs: what you follow, your settings and your activity stay the same on all of them, through your OneDrive folder or any shared one. Turn it on in Settings, Data", "Synchronisation entre PC : ce que tu suis, tes réglages et ton activité restent les mêmes partout, par ton dossier OneDrive ou un autre dossier partagé. Active-la dans Réglages, Données", "window"]] },
   { v: "0.48.0", d: "2026-12-24", c: [
     ["n", "Updates from What's new: a card says when a version is available and what it brings, and installs it in one click. It can also install by itself: Settings, About", "Mises à jour depuis Nouveautés : une carte dit quand une version est disponible et ce qu'elle apporte, et l'installe en un clic. Elle peut aussi s'installer toute seule : Réglages, À propos", "window"],
     ["i", "What's new is a page of its own, above Support: every version on one page, a contents list, topics and a search", "Nouveautés a sa propre page, au-dessus de Soutenir : toutes les versions sur une page, un sommaire, des thèmes et une recherche"]] },
@@ -2191,6 +2367,7 @@ const NEWS_TOPICS = { radar: ["radar", "live"], alerts: ["bell", "settings", "no
 const HELP = { report: "about.nav.report", credits: "about.nav.credits" }; // pages of the About block, shown in the side panel
 const ICONS = {
   radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5.5-4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17.5" cy="7.5" r="1.1" fill="currentColor"/>',
+  game: '<path d="M8 7h8a5 5 0 0 1 4.9 4l1 4.6a2.6 2.6 0 0 1-4.5 2.3L15.5 16h-7l-1.9 1.9a2.6 2.6 0 0 1-4.5-2.3l1-4.6A5 5 0 0 1 8 7z"/><path d="M8.5 10v3.4M6.8 11.7h3.4M15 10.6h.01M17.2 12.8h.01"/>',
   bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -2262,6 +2439,8 @@ module.exports = class VoiceRadar {
     this.stats.pairs ??= {}; // "idA|idB" (sorted) -> times one joined a channel where the other was
     this.missed = load("missed") ?? { list: [], recapAt: 0 }; // alerts held back by a pause, quiet hours, focus or Do Not Disturb
 
+    this.loadSync(BdApi.Data.load("VoiceRadarSync", "state")); // in a file of its own: it changes with every event
+
     // migrate settings from older versions
     if (!load("cfg")) {
       const oldCh = load("channels");
@@ -2288,8 +2467,11 @@ module.exports = class VoiceRadar {
 
   save() {
     this.trackedIds = null; // followed people or squads may have changed
-    BdApi.Data.save("VoiceRadar", "cfg", this.cfg);
+    this.syncNote();
+    this.writeCfg();
   }
+
+  writeCfg() { BdApi.Data.save("VoiceRadar", "cfg", this.cfg); }
 
   // history and stats change on every matching event: writes are coalesced (flushed on stop)
   saveStats() {
@@ -2309,6 +2491,7 @@ module.exports = class VoiceRadar {
   flush() {
     clearTimeout(this.flushTimer);
     this.flushTimer = null;
+    if (this.dirty.delete("sync")) BdApi.Data.save("VoiceRadarSync", "state", this.sync);
     for (const key of this.dirty) BdApi.Data.save("VoiceRadar", key, { stats: this.stats, history: this.history, habits: this.habits, digest: this.digest, trends: this.trends, missed: this.missed, errors: this.errors }[key]);
     this.dirty.clear();
   }
@@ -2384,7 +2567,7 @@ module.exports = class VoiceRadar {
     if (kind === "look" || kind === "other") head.push(`Display: ${cls.contains("theme-light") ? "light" : "dark"}, language ${this.lang()}, window ${innerWidth}x${innerHeight} at ${Math.round(devicePixelRatio * 100)}%, accent ${c.accent ? "custom" : "theme"}, title bar button ${this.button?.isConnected ? "shown" : "absent"}`);
     if (kind === "alert") {
       const rules = [...Object.values(c.users), ...Object.values(c.channels)];
-      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
+      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${[...rules, ...Object.values(c.squads)].filter((x) => x.game).length} on game, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
       head.push(`Windows notifications: ${globalThis.Notification?.permission ?? "unavailable"}`);
     }
     if (kind === "stats") head.push(`Data: ${this.history.length} history lines, ${size(this.trends.days)} days, habits of ${size(this.habits.users)} people`);
@@ -2523,7 +2706,7 @@ module.exports = class VoiceRadar {
         if (!next) {
           this.voiceSince.delete(uid);
           const hu = this.habits.users[uid];
-          if (hu && prev && !settling) { hu.lastLeft = Date.now(); this.dirty.add("habits"); this.scheduleFlush(); } // "last seen"
+          if (hu && prev && !settling) { hu.lastLeft = Date.now(); this.dirty.add("habits"); this.scheduleFlush(); this.syncDirty = true; } // "last seen"
         }
 
         if (uid === me && prev !== next) { if (prev) this.bankMine(); if (next) { this.mineSince = Date.now(); this.roomWatch.delete(next); } }
@@ -2546,6 +2729,15 @@ module.exports = class VoiceRadar {
     });
     this.Dispatcher.subscribe("VOICE_STATE_UPDATES", this.handler);
 
+    // games: Discord tells about presences in bursts, one look a moment later is enough
+    this.gameNow = null; // userId -> game at the last look
+    this.gameLeft = new Map(); // "userId|game" or "squadId|game" -> when it was left
+    this.squadGames = new Set(); // "squadId|game" already gathered
+    const look = this.guard("games", () => { this.gameTimer = null; this.checkGames(); });
+    this.onPresence = () => { this.gameTimer ??= setTimeout(look, 1500); };
+    this.PresenceStore?.addChangeListener?.(this.onPresence);
+    this.onPresence();
+
     this.channelPatch = this.guard("channel menu", (tree, props) => this.patchChannelMenu(tree, props));
     this.userPatch = this.guard("person menu", (tree, props) => this.patchUserMenu(tree, props));
     BdApi.ContextMenu.patch("channel-context", this.channelPatch);
@@ -2566,6 +2758,11 @@ module.exports = class VoiceRadar {
     this.updStart = setTimeout(checkUpdate, 15000);
     this.updTimer = setInterval(checkUpdate, 6 * 3600000);
 
+    // several PCs: read what changed on the others now, then with the minute timer; write once more when Discord closes
+    if (this.cfg.syncOn) { if (this.sync.gen) this.syncRun(); else this.syncJoin(...SYNC_KINDS); }
+    this.onUnload = () => { this.syncLast(); if (this.dirty.size) this.flush(); };
+    window.addEventListener("beforeunload", this.onUnload);
+
     // after an update, show what changed
     const cur = this.localVersion(), prev = this.cfg.lastVersion;
     if (prev !== cur) {
@@ -2583,7 +2780,7 @@ module.exports = class VoiceRadar {
     this.tickStart = setTimeout(tick, 30000);
     this.tickTimer = setInterval(tick, 10 * 60000);
     // a pause, quiet hours or focus can end at any minute: refresh the button and send the recap then
-    this.minuteTimer = setInterval(() => { this.checkRecap(); this.syncButton(); this.autoInstall(); }, 60000);
+    this.minuteTimer = setInterval(() => { this.checkRecap(); this.syncButton(); this.autoInstall(); this.syncRun(); }, 60000);
     this.recapStart = setTimeout(() => this.checkRecap(), 20000);
   }
 
@@ -2694,12 +2891,13 @@ module.exports = class VoiceRadar {
     const box = this.peek.firstChild, t = this.t.bind(this), CAP = 4;
     const why = this.muteReason(), chans = this.busyChannels(), soon = this.upcoming(12), upd = this.updateAvailable(), missed = this.missed.list.length;
     const mine = this.current.get(this.UserStore?.getCurrentUser()?.id);
-    const status = why ? t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : t("st.live", { n: this.trackedInVoice().length, m: this.upcoming(2).length });
+    const status = why ? t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : this.liveLine();
     const rows = chans.slice(0, CAP).map(([cid, uids]) => {
       const n = Math.max(this.voiceCount(cid), uids.length), max = this.ChannelStore?.getChannel(cid)?.userLimit ?? 0;
-      return { cid, uids, where: this.channelWhere(cid), full: max > 0 && n >= max, meta: [uids.length ? this.formatNames(uids) : "", max ? `${n}/${max}` : n === 1 ? t("live.countOne") : t("live.count", { n })].filter(Boolean).join(" · ") };
+      return { cid, uids, where: this.channelWhere(cid), full: max > 0 && n >= max, game: this.gamesLine(uids), meta: [uids.length ? this.formatNames(uids) : "", max ? `${n}/${max}` : n === 1 ? t("live.countOne") : t("live.count", { n })].filter(Boolean).join(" · ") };
     });
-    const key = JSON.stringify([status, rows, chans.length, soon[0], upd, missed, mine, this.trackedIds.size, this.snoozed(), this.lang()]);
+    const game = this.byGame(this.trackedPlaying())[0];
+    const key = JSON.stringify([status, game?.name, game?.uids, rows, chans.length, soon[0], upd, missed, mine, this.trackedIds.size, this.snoozed(), this.lang()]);
     if (box.dataset.key === key) return; // called for every voice event: nothing is rebuilt under the pointer without a reason
     box.dataset.key = key;
     const all = () => [...box.querySelectorAll("button")], at = all().indexOf(document.activeElement);
@@ -2707,14 +2905,16 @@ module.exports = class VoiceRadar {
     const go = (...to) => () => { this.closePeek(); this.goTab(...to); };
     box.replaceChildren(...[
       h("div", { class: `pc-head-status${why ? " held" : ""}`, textContent: status, title: status }),
-      ...rows.map(({ cid, uids, where, meta, full }) => h("div", { class: "pc-peek-row" },
+      ...rows.map(({ cid, uids, where, meta, game: on, full }) => h("div", { class: "pc-peek-row" },
         uids.length ? h("div", { class: "pc-mini-stack" }, uids.slice(0, 2).map((u) => this.avatarOf(u))) : h("span", { class: "pc-peek-ico" }, icon("volume", 16)),
-        h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: where, title: where }), h("div", { class: "pc-opt-sub", textContent: meta, title: meta })),
+        h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: where, title: where }), h("div", { class: "pc-opt-sub", textContent: meta, title: meta }), on ? gameLine(on) : null),
         cid === mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") })
           : full ? h("span", { class: "pc-badge warn", textContent: t("room.full") })
           : btn(t("toast.join"), "", () => { this.closePeek(); this.joinChannel(cid, true); }))),
       chans.length > CAP ? btn(t("list.showAll", { n: chans.length }), "ghost", go("live")) : null,
       chans.length ? null : h("div", { class: "pc-desc", textContent: t("live.none") }),
+      game ? h("div", { class: "pc-peek-row" }, h("div", { class: "pc-mini-stack" }, game.uids.slice(0, 2).map((u) => this.avatarOf(u))),
+        h("div", { class: "pc-opt-text" }, h("div", { class: "pc-opt-name", textContent: this.formatNames(game.uids), title: this.formatNames(game.uids) }), gameLine(t("game.on", { game: game.name })))) : null,
       soon.length ? h("div", { class: "pc-opt-sub", textContent: t("peek.next", { name: this.userName(soon[0].uid), hour: `${String(soon[0].hour).padStart(2, "0")}:00` }) }) : null,
       h("div", { class: "pc-peek-foot" },
         this.snoozed() ? btn(t("pause.resume"), "ghost", () => this.snooze(0)) : btn(t("peek.pause"), "ghost", () => this.snooze(Date.now() + 3600000)),
@@ -2830,7 +3030,7 @@ module.exports = class VoiceRadar {
     /** The line under the title (who is around, or why alerts are held back) and the pause menu. */
     this.refreshHeader = () => {
       const why = this.muteReason(), paused = this.snoozed();
-      status.textContent = why ? this.t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : this.t("st.live", { n: this.trackedInVoice().length, m: this.upcoming(2).length });
+      status.textContent = why ? this.t(`st.${why}`, { time: this.clock(this.cfg.snoozeUntil) }) : this.liveLine();
       status.classList.toggle("held", !!why);
       const n = this.trackedInVoice().length, dot = nav.querySelector(".pc-nav-n");
       if (dot) { dot.textContent = n ? String(n) : ""; dot.classList.toggle("missed", this.missed.list.length > 0); }
@@ -2940,12 +3140,12 @@ module.exports = class VoiceRadar {
     if (!card) return;
     if (idle && this.sheet.entry.kind === "help") return; // nothing live in there
     if (idle && card.contains(document.activeElement) && document.activeElement.matches("input:not([type=checkbox]),textarea,select")) return;
-    const top = card.scrollTop, all = () => [...card.querySelectorAll("button,input,select,textarea")], at = all().indexOf(document.activeElement);
+    const top = card.scrollTop, all = () => [...card.querySelectorAll("button,input,select,textarea")], at = all().indexOf(document.activeElement), box = document.activeElement?.placeholder;
     const { kind, id } = this.sheet.entry;
     card.setAttribute("aria-label", kind === "help" ? this.t(HELP[id]) : kind === "user" ? this.userName(id) : kind === "channel" ? this.channelLabel(id).title : this.cfg.squads[id]?.name ?? "");
     card.replaceChildren(...this.entryView(kind, id).filter(Boolean));
     card.scrollTop = top;
-    if (at >= 0) all()[at]?.focus({ preventScroll: true });
+    if (at >= 0) ((box && all().find((e) => e.placeholder === box)) || all()[at])?.focus({ preventScroll: true }); // a box stays ready for the next name, even with one more line above it
   }
 
   closeSheet() {
@@ -3098,9 +3298,14 @@ module.exports = class VoiceRadar {
     document.removeEventListener("keydown", this.keyHandler, true);
     window.removeEventListener("error", this.onError);
     window.removeEventListener("unhandledrejection", this.onError);
+    window.removeEventListener("beforeunload", this.onUnload);
+    clearTimeout(this.syncSoon);
     this.closeSessions?.();
+    this.syncLast();
     this.Dispatcher?.unsubscribe("VOICE_STATE_UPDATES", this.handler);
     this.liveRefresh = null;
+    this.PresenceStore?.removeChangeListener?.(this.onPresence);
+    clearTimeout(this.gameTimer); this.gameTimer = null;
     this.flush();
     BdApi.ContextMenu.unpatch("channel-context", this.channelPatch);
     BdApi.ContextMenu.unpatch("user-context", this.userPatch);
@@ -3202,9 +3407,9 @@ module.exports = class VoiceRadar {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
-  /** Today's long-term record, about to be changed. Records older than a year are dropped. */
-  today() {
-    const days = this.trends.days, key = this.dayKey();
+  /** Long-term record of a day (today), about to be changed. Records older than a year are dropped. */
+  today(ts = Date.now()) {
+    const days = this.trends.days, key = this.dayKey(ts);
     if (!days[key]) {
       days[key] = { j: 0, ms: 0, u: {} };
       const keep = Object.keys(days).sort().slice(-400);
@@ -3215,9 +3420,9 @@ module.exports = class VoiceRadar {
     return days[key];
   }
 
-  /** Add to today's long-term record: field 0 = joins, 1 = time in voice (ms), for a person and the channel they are in. */
-  bumpTrend(uid, cid, field, amount) {
-    const day = this.today();
+  /** Add to the long-term record of a day (today): field 0 = joins, 1 = time in voice (ms), for a person and the channel they are in. */
+  bumpTrend(uid, cid, field, amount, ts) {
+    const day = this.today(ts);
     if (field === 0) day.j += amount; else day.ms += amount;
     (day.u[uid] ??= [0, 0])[field] += amount;
     ((day.c ??= {})[cid] ??= [0, 0])[field] += amount;
@@ -3225,11 +3430,68 @@ module.exports = class VoiceRadar {
 
   /** Cumulative counters behind the Statistics card. */
   recordStats(uid, channelId, type) {
-    const st = this.stats;
+    const ts = Date.now();
+    if (this.notePoint(type === "join" ? "j" : "l", uid, channelId, ts)) this.addEvent(uid, channelId, type, ts);
+  }
+
+  // The four below add one event to the figures, seen here or on another PC. `daily` is false when only the erased statistics are counted again.
+
+  addEvent(uid, cid, type, ts, daily = true) {
+    const st = this.stats, at = new Date(ts);
+    if (type === "join" && daily) this.bumpTrend(uid, cid, 0, 1, ts);
+    if (ts <= (this.sync.erased.stats ?? 0)) return;
     this.statUser(uid)[type]++;
-    this.statChannel(channelId)[type]++;
-    if (type === "join") { const now = new Date(); st.byHour[now.getHours()]++; st.byDay[now.getDay()]++; this.bumpTrend(uid, channelId, 0, 1); }
+    this.statChannel(cid)[type]++;
+    if (type === "join") { st.byHour[at.getHours()]++; st.byDay[at.getDay()]++; }
     this.saveStats();
+  }
+
+  /** `ms` to add for a stretch that ended at `ts`: "s" a session of someone, "w" time with me, "m" my own time. `dur` is its whole length. */
+  addSpan(k, uid, cid, ms, first, ts, dur, daily = true) {
+    const st = this.stats;
+    if (k === "s" && daily) this.bumpTrend(uid, cid, 1, ms, ts);
+    if (k === "w" && cid && daily) { const by = ((this.today(ts).w ??= {})[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
+    if (ts <= (this.sync.erased.stats ?? 0)) return;
+    if (k === "s") {
+      st.time.ms += ms; if (first) st.time.n++;
+      this.statUser(uid).ms += ms;
+      this.statChannel(cid).ms += ms;
+      if (dur > (st.best?.ms ?? 0)) st.best = { uid, cid, ms: dur, ts };
+    } else if (k === "w") {
+      st.together[uid] = (st.together[uid] ?? 0) + ms;
+      if (first) st.togetherN[uid] = (st.togetherN[uid] ?? 0) + 1;
+      if (cid) { const by = (st.togetherBy[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
+    } else {
+      const key = this.dayKey(ts);
+      st.mine[key] = (st.mine[key] ?? 0) + ms;
+      for (const x of Object.keys(st.mine).sort().slice(0, -400)) delete st.mine[x];
+    }
+    this.saveStats();
+  }
+
+  addPair(key, ts) {
+    if (ts <= (this.sync.erased.stats ?? 0)) return;
+    this.stats.pairs[key] = (this.stats.pairs[key] ?? 0) + 1;
+    this.saveStats();
+  }
+
+  /** One observation per person, weekday, hour and calendar day: a rejoin storm is one observation. */
+  addHabit(uid, ts) {
+    if (!this.cfg.habitLearn || ts <= Math.max(this.sync.erased.habits ?? 0, this.sync.forgot[uid] ?? 0)) return;
+    const slot = (x) => { const d = new Date(x); return [`${d.getDay()}-${d.getHours()}`, Math.floor((x - d.getTimezoneOffset() * 60000) / 864e5)]; };
+    const [key, day] = slot(ts);
+    const u = (this.habits.users[uid] ??= { name: this.userName(uid), since: ts, total: 0, slots: {}, last: {} });
+    u.name = this.userName(uid, u.name);
+    u.since = Math.min(u.since, ts);
+    u.lastSeen = Math.max(u.lastSeen ?? 0, ts); // for the absence alert
+    this.dirty.add("habits");
+    this.scheduleFlush();
+    if (u.last[key] === day) return;
+    // an older day, from another PC: `last` only knows the latest one
+    if (u.last[key] > day && this.sync.log.some((e) => { if (e.k !== "h" || e.u !== uid || e.t === ts) return false; const [k, d] = slot(e.t); return k === key && d === day; })) return;
+    u.last[key] = Math.max(u.last[key] ?? 0, day);
+    u.slots[key] = (u.slots[key] ?? 0) + 1;
+    u.total++;
   }
 
   // ───────────────────────── voice sessions ─────────────────────────
@@ -3252,25 +3514,19 @@ module.exports = class VoiceRadar {
     this.sessions.delete(uid);
     const dur = Date.now() - s.start;
     if (dur < 2000) return 0;
-    const st = this.stats;
-    st.time.ms += dur; st.time.n++;
-    this.statUser(uid).ms += dur;
-    if (dur > (st.best?.ms ?? 0)) st.best = { uid, cid, ms: dur, ts: Date.now() };
-    this.statChannel(cid).ms += dur;
-    this.bumpTrend(uid, cid, 1, dur);
-    this.saveStats();
+    const now = Date.now(), { ms, first } = this.noteSpan("s", uid, cid, s.start, now);
+    if (ms > 0) this.addSpan("s", uid, cid, ms, first, now, dur);
     return dur;
   }
 
   /** Add my running voice session to the day it ends on. */
   bankMine() {
     if (!this.mineSince) return;
-    const ms = Date.now() - this.mineSince, days = this.stats.mine, key = this.dayKey();
+    const now = Date.now(), from = this.mineSince;
     this.mineSince = 0;
-    if (ms < 2000) return;
-    days[key] = (days[key] ?? 0) + ms;
-    for (const k of Object.keys(days).sort().slice(0, -400)) delete days[k];
-    this.saveStats();
+    if (now - from < 2000) return;
+    const { ms, first } = this.noteSpan("m", "", "", from, now);
+    if (ms > 0) this.addSpan("m", "", "", ms, first, now, now - from);
   }
 
   /** Voice time of mine on a day, the running session included. */
@@ -3319,12 +3575,8 @@ module.exports = class VoiceRadar {
   /** Add one shared session (`ms` long, in channel `cid`) to the "time with you" figures. */
   bankTogether(uid, ms, cid) {
     if (ms < 2000) return;
-    const st = this.stats;
-    st.together[uid] = (st.together[uid] ?? 0) + ms;
-    st.togetherN[uid] = (st.togetherN[uid] ?? 0) + 1;
-    if (cid) { const by = (st.togetherBy[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
-    if (cid) { const by = ((this.today().w ??= {})[uid] ??= {}); by[cid] = (by[cid] ?? 0) + ms; }
-    this.saveStats();
+    const now = Date.now(), fresh = this.noteSpan("w", uid, cid ?? "", now - ms, now);
+    if (fresh.ms > 0) this.addSpan("w", uid, cid ?? "", fresh.ms, fresh.first, now, ms);
   }
 
   /** Time spent in the same voice channel as me, for the people I follow. */
@@ -3468,6 +3720,12 @@ module.exports = class VoiceRadar {
 
   // ───────────────────────── who is around ─────────────────────────
 
+  /** "2 in voice · 3 in a game · 1 expected soon", under the title of the window and in the preview. */
+  liveLine() {
+    const n = this.trackedInVoice().length, p = this.trackedPlaying().length;
+    return [this.t("st.voice", { n }), p ? this.t("st.game", { n: p }) : "", this.t("st.soon", { n: this.upcoming(2).length })].filter(Boolean).join(" · ");
+  }
+
   /** Followed people and squad members in voice right now. */
   trackedInVoice() {
     this.isTracked(""); // builds the set after a config change
@@ -3503,9 +3761,8 @@ module.exports = class VoiceRadar {
     if (!this.isTracked(uid)) return;
     for (const other of this.trackedIds) {
       if (other === uid || this.current.get(other) !== cid) continue;
-      const key = [uid, other].sort().join("|");
-      this.stats.pairs[key] = (this.stats.pairs[key] ?? 0) + 1;
-      this.saveStats();
+      const key = [uid, other].sort().join("|"), ts = Date.now();
+      if (this.notePoint("p", key, "", ts)) this.addPair(key, ts);
     }
   }
 
@@ -3604,6 +3861,96 @@ module.exports = class VoiceRadar {
       this.pushHistory({ ts: Date.now(), uid: present[0], name: sq.name, cid: target, channel: channel?.name ?? null, guild: guild?.name ?? null, type: "join", squad: sq.name, sid: id, msg });
       if (this.hoursOk(sq)) this.deliver(present, target, "join", sq.sound || "", { msg, title: sq.name, color: sq.color, avatars: present, vip: !!sq.vip, figure: `${present.length}/${sq.members.length}`, place: perChannel.size > 1 ? where : "" });
     }
+  }
+
+  // ───────────────────────── games ─────────────────────────
+  // Read from what Discord shows of the people followed, never kept: only an alert that was asked for goes in the history.
+
+  /** The game someone plays right now as { name, key, since }, or null. `since` is 0 when Discord does not say. */
+  gameOf(uid) {
+    let list = [];
+    try { list = this.UserStore?.getUser(uid)?.bot ? [] : this.PresenceStore?.getActivities?.(uid) ?? []; } catch {} // bots only pretend to play
+    const a = list.find((x) => x?.type === 0 && typeof x.name === "string" && gameKey(x.name)); // 0 is a game; music, streams and custom statuses have other numbers
+    if (!a) return null;
+    const now = Date.now(), starts = [a.timestamps?.start, a.created_at].map(Number).filter((x) => x > now - 2 * 864e5 && x < now + 60000);
+    return { name: a.name.trim().slice(0, 100), key: gameKey(a.name), since: starts.length ? Math.min(...starts) : 0 };
+  }
+
+  /** "playing X" for one person or when everyone plays the same, else the games with how many play each, the most played first. */
+  gamesLine(uids) {
+    const by = this.byGame(uids);
+    if (!by.length) return "";
+    return by.length === 1 && by[0].uids.length === uids.length ? this.t("game.on", { game: by[0].name }) : by.slice(0, 2).map((g) => `${g.name} (${g.uids.length})`).join(", ");
+  }
+
+  /** People grouped by the game they play: [{ name, key, since, uids }], `since` being the last one to start. */
+  byGame(uids) {
+    const by = new Map();
+    for (const uid of uids) {
+      const g = this.gameOf(uid);
+      if (!g) continue;
+      const x = by.get(g.key);
+      if (x) { x.uids.push(uid); x.since = Math.max(x.since, g.since); } else by.set(g.key, { ...g, uids: [uid] });
+    }
+    return [...by.values()].sort((a, b) => b.uids.length - a.uids.length || a.name.localeCompare(b.name));
+  }
+
+  /** Followed people and squad members who play without being in voice, those on the same game together. */
+  trackedPlaying() {
+    this.isTracked("");
+    return this.byGame([...this.trackedIds].filter((uid) => !this.current?.has(uid))).flatMap((g) => g.uids.sort((a, b) => this.userName(a).localeCompare(this.userName(b))));
+  }
+
+  /** Discord's own list of games, as [{ name, k }], read once. */
+  knownGames() {
+    if (this.gameList?.length) return this.gameList;
+    let all = [];
+    try { all = (BdApi.Webpack.getStore("DetectableGameStore") ?? BdApi.Webpack.getStore("GameStore"))?.games ?? []; } catch {}
+    return (this.gameList = [...all].filter((g) => typeof g?.name === "string").map((g) => ({ name: g.name, k: gameKey(g.name) })));
+  }
+
+  /** Does the alert of a person or a squad cover this game? An empty list means any game. */
+  wantsGame(rule, key) { return !!rule?.game && (!rule.games?.length || rule.games.some((g) => gameKey(g) === key)); }
+
+  /** Discord's presences changed: who started a game? Someone who was already playing (Discord just started, status shown again) or who restarts a game raises nothing. */
+  checkGames() {
+    this.isTracked("");
+    const now = Date.now(), first = !this.gameNow, before = this.gameNow ?? new Map(), playing = new Map();
+    for (const uid of this.trackedIds) { const g = this.gameOf(uid); if (g) playing.set(uid, g); }
+    this.gameNow = playing;
+    for (const [uid, g] of before) if (playing.get(uid)?.key !== g.key) this.gameLeft.set(`${uid}|${g.key}`, now);
+    for (const [k, ts] of this.gameLeft) if (now - ts > GAME_GAP) this.gameLeft.delete(k);
+    const recent = (g) => !first && now - (g.since || now) < GAME_FRESH;
+
+    for (const [uid, g] of playing) {
+      const rule = this.cfg.users[uid];
+      if (before.get(uid)?.key === g.key || !recent(g) || this.gameLeft.has(`${uid}|${g.key}`) || !this.wantsGame(rule, g.key)) continue;
+      this.alertGame([uid], g, rule, { name: this.userName(uid) });
+    }
+    for (const [sid, sq] of Object.entries(this.cfg.squads)) {
+      const groups = sq.enabled !== false && sq.game ? this.byGame(sq.members).filter((g) => g.uids.length >= sq.minPresent && this.wantsGame(sq, g.key)) : [];
+      for (const key of this.squadGames) if (key.startsWith(`${sid}|`) && !groups.some((g) => key === `${sid}|${g.key}`)) { this.squadGames.delete(key); this.gameLeft.set(key, now); }
+      for (const g of groups) {
+        const key = `${sid}|${g.key}`;
+        if (this.squadGames.has(key)) continue;
+        this.squadGames.add(key);
+        if (recent(g) && !this.gameLeft.has(key)) this.alertGame(g.uids, g, sq, { name: sq.name, title: sq.name, squad: sq.name, sid, figure: `${g.uids.length}/${sq.members.length}` });
+      }
+    }
+    const shown = JSON.stringify([...playing].map(([uid, g]) => [uid, g.key]));
+    if (shown !== this.gameShown) { this.gameShown = shown; this.liveRefresh?.(); }
+  }
+
+  alertGame(ids, g, rule, { name, title, squad, sid, figure }) {
+    const rooms = new Set(ids.map((id) => this.current.get(id))), cid = rooms.size === 1 ? [...rooms][0] ?? null : null; // Join only when they are all in one channel
+    if (cid && this.cfg.skipOwnChannel && this.SelectedChannelStore?.getVoiceChannelId?.() === cid) return this.trace("alert", "game skipped: my own channel");
+    const names = this.formatNames(ids), msg = this.t(ids.length > 1 ? "msg.game.many" : "msg.game.one", { names, game: g.name });
+    this.pushHistory({ ts: Date.now(), uid: ids[0], name, type: "game", msg, ...(squad ? { squad, sid } : {}) });
+    if (!this.hoursOk(rule)) return this.trace("alert", "game skipped: outside its hours");
+    const held = rule.vip ? null : this.muteReason();
+    if (held) { this.trace("alert", `game held back: ${held}`); return this.addMissed(ids, cid, "game", msg, held); }
+    this.emit(msg, cid, "game", ids[0], { names, tip: ids.map((id) => this.userName(id)).join(", "), avatars: ids, single: ids.length === 1, game: g.name, title, figure, color: rule.color || "", vip: !!rule.vip,
+      sound: rule.sound || "", silent: !rule.vip && this.quietState() === "silent" });
   }
 
   // ───────────────────────── one-shot watch, absence, summary ─────────────────────────
@@ -3806,21 +4153,12 @@ module.exports = class VoiceRadar {
     return this.trackedIds.has(uid);
   }
 
-  /** Count one join per person and per (weekday, hour) slot and calendar day: a rejoin storm is one observation. */
+  /** Learn from one join of someone followed. */
   learn(uid) {
     if (!this.cfg.habitLearn || !this.isTracked(uid)) return;
-    const d = new Date();
-    const key = `${d.getDay()}-${d.getHours()}`;
-    const day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
-    const u = (this.habits.users[uid] ??= { name: this.userName(uid), since: d.getTime(), total: 0, slots: {}, last: {} });
-    u.name = this.userName(uid, u.name);
-    u.lastSeen = d.getTime(); // for the absence alert
-    if (u.last[key] === day) return;
-    u.last[key] = day;
-    u.slots[key] = (u.slots[key] ?? 0) + 1;
-    u.total++;
-    this.dirty.add("habits");
-    this.scheduleFlush();
+    const ts = Date.now();
+    this.notePoint("h", uid, "", ts);
+    this.addHabit(uid, ts);
   }
 
   /** How many times each weekday occurred since the person was first observed (at least 1). */
@@ -3939,6 +4277,396 @@ module.exports = class VoiceRadar {
     return { from, to: from + 3, days: days.join(", ") };
   }
 
+  // ───────────────────────── sync between PCs ─────────────────────────
+  // Each PC writes its own files in a folder that OneDrive (or any other service) copies, and only reads those of the others:
+  // two PCs never write to the same file, so the service never has a conflict to solve.
+  // `<id>.json`: settings and follows with the date of their last change, and the events of the last 30 days seen by this PC.
+  // `<id>.base.json`: the whole record, refreshed once a day, read by a PC that joins or was away for too long.
+  // Settings and follows: the latest change of each item wins. Activity: each event is counted once, whoever saw it.
+
+  loadSync(raw) {
+    const s = { id: "", host: hostName(), gen: 0, seq: 0, stamp: {}, shadow: {}, join: {}, log: [], peers: {}, erased: {}, forgot: {}, baseAt: 0, baseSeq: -1, ...(raw ?? {}) };
+    if (s.host !== hostName()) Object.assign(s, { id: "", host: hostName(), gen: 0 }); // the BetterDiscord folder was copied to another PC: this one is a PC of its own
+    s.id ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    this.sync = s;
+    this.syncFiles = {}; // file name -> date and size when it was last read
+    this.syncPeers = new Map(); // id -> { name, at }
+    this.syncState = "busy"; // "busy" | "ok" | "missing" | "fail"
+    this.syncDirty = true; // say that this PC is there
+  }
+
+  /** Is sync on, for one kind of data ("syncFollows", "syncPrefs", "syncStats") or at all? */
+  syncing(kind) { return !!this.cfg.syncOn && (!kind || !!this.cfg[kind]); }
+
+  /** The folder of the user (chosen, else OneDrive), and the one of the plugin in it. */
+  syncRoot() { return this.cfg.syncDir || ["OneDrive", "OneDriveConsumer", "OneDriveCommercial"].map((k) => ENV()[k]).find(Boolean) || ""; }
+
+  syncFolder() {
+    const root = this.syncRoot();
+    if (!root) return "";
+    const path = require("path");
+    return path.basename(root).toLowerCase() === "voiceradar" ? root : path.join(root, "VoiceRadar");
+  }
+
+  syncTouch() { this.syncDirty = true; this.dirty.add("sync"); this.scheduleFlush(); }
+
+  /** Everything shared from the options, one entry per setting, person, channel, squad and note. */
+  flatCfg() {
+    const out = {};
+    if (this.syncing("syncPrefs")) for (const k of SYNC_PREFS) out[`set:${k}`] = this.cfg[k];
+    if (this.syncing("syncFollows")) for (const map of SYNC_MAPS) for (const [id, v] of Object.entries(this.cfg[map])) out[`${map}:${id}`] = v;
+    return out;
+  }
+
+  /** Called at each save: date what changed since the last one. */
+  syncNote() {
+    if (!this.syncing()) return;
+    const s = this.sync, now = this.flatCfg();
+    let changed = false;
+    for (const p of new Set([...Object.keys(now), ...Object.keys(s.shadow)])) {
+      if (!this.syncing(syncKind(p))) continue;
+      const json = JSON.stringify(now[p]);
+      if (json === s.shadow[p]) continue;
+      if (json === undefined) delete s.shadow[p]; else s.shadow[p] = json;
+      s.stamp[p] = Math.max(Date.now(), (s.stamp[p] ?? 0) + 1);
+      changed = true;
+    }
+    if (!changed) return;
+    this.syncTouch();
+    clearTimeout(this.syncSoon);
+    this.syncSoon = setTimeout(() => this.syncRun(), 5000);
+  }
+
+  /** Sync, or one kind of data, was just turned on. What is already in the folder wins; lists are put together. */
+  syncJoin(...kinds) {
+    const s = this.sync, now = Date.now(), flat = this.flatCfg();
+    kinds = kinds.filter((k) => this.syncing(k));
+    for (const p of Object.keys(s.stamp)) if (kinds.includes(syncKind(p))) { delete s.stamp[p]; delete s.shadow[p]; }
+    // before any real change, and the PC that joined first comes before the next ones
+    for (const [p, v] of Object.entries(flat)) if (kinds.includes(syncKind(p))) { s.stamp[p] = 1e10 - Math.floor(now / 1000); s.shadow[p] = JSON.stringify(v); }
+    for (const k of kinds) s.join[k] = now;
+    s.gen ||= now;
+    this.syncFiles = {};
+    this.syncState = "busy";
+    this.syncTouch();
+    return this.syncRun();
+  }
+
+  // ── events: kept 30 days with the PCs that saw each one, `by`: { id: when } ("" is this PC), 3 days while sync is off so that turning it on counts nothing twice ──
+
+  /** An event at one moment. False when another PC already reported it: it is counted already. */
+  notePoint(k, u, c, t, by = "") {
+    const s = this.sync;
+    let near = null;
+    for (const e of s.log) {
+      if (e.k !== k || e.u !== u || e.c !== c) continue;
+      if (by in e.by) { if (by && e.by[by] === t) return false; continue; } // read before; two events of one PC are always two events
+      const gap = Math.abs(e.t - t);
+      if (gap < SYNC_NEAR && !(near && Math.abs(near.t - t) <= gap)) near = e;
+    }
+    const known = !!near;
+    if (near) near.by[by] = t; else s.log.push(near = { k, u, c, t, d: 0, by: { [by]: t } });
+    if (!by) near.n = ++s.seq;
+    this.logTouch();
+    return !known;
+  }
+
+  /** A stretch of time. Returns the part that no other PC has counted, and whether it is a session of its own. */
+  noteSpan(k, u, c, from, to, by = "") {
+    const s = this.sync;
+    if (by && s.log.some((e) => e.k === k && e.u === u && e.c === c && e.by[by] === from && e.d === to - from)) return { ms: 0, first: false };
+    const out = uncovered(s.log, k, u, c, from, to);
+    s.log.push({ k, u, c, t: from, d: to - from, by: { [by]: from }, ...(by ? {} : { n: ++s.seq }) });
+    this.logTouch();
+    return out;
+  }
+
+  logTouch() {
+    if (this.syncing("syncStats")) return this.syncTouch();
+    const s = this.sync, limit = Date.now() - 3 * 864e5;
+    if (s.log[0]?.t < limit) s.log = s.log.filter((e) => e.t + e.d > limit);
+    this.dirty.add("sync");
+    this.scheduleFlush();
+  }
+
+  /** One line of another PC's record. `count` is false when the figures already hold it: it is only remembered. */
+  applyRow([, k, u, c, t, d], by, count) {
+    if (k === "s" || k === "w" || k === "m") {
+      const { ms, first } = this.noteSpan(k, u, c, t, t + d, by);
+      if (count && ms > 0) this.addSpan(k, u, c, ms, first, t + d, d);
+    } else if (this.notePoint(k, u, c, t, by) && count) {
+      if (k === "h") this.addHabit(u, t); else if (k === "p") this.addPair(u, t); else this.addEvent(u, c, k === "j" ? "join" : "leave", t);
+    }
+  }
+
+  // ── reading and writing ──
+
+  /** One round: read what the others changed, then write what changed here. Runs every minute, and soon after a change. */
+  async syncRun() {
+    if (!this.syncing() || this.syncBusy) return;
+    this.syncBusy = true;
+    const was = this.syncState, gone = () => window.VoiceRadarLive !== this || !this.syncing();
+    try {
+      const fs = require("fs"), path = require("path"), root = this.syncRoot(), dir = this.syncFolder();
+      if (!root || !fs.existsSync(root)) { this.syncState = "missing"; return; }
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      const done = { prefs: false, follows: false, stats: false };
+      for (const f of fs.readdirSync(dir)) {
+        if (!/^[a-z0-9]{8,24}\.json$/.test(f) || f === `${this.sync.id}.json`) continue; // copies made by OneDrive are left out
+        const st = fs.statSync(path.join(dir, f)), key = `${st.mtimeMs}|${st.size}`;
+        if (this.syncFiles[f] === key) continue;
+        const p = await this.readShared(path.join(dir, f));
+        if (gone()) return;
+        if (p?.id !== f.slice(0, -5)) continue; // not complete yet: next round
+        this.syncPeers.set(p.id, { name: fit(p.name, "").slice(0, 40), at: fit(p.at, 0) });
+        if (p.f !== SYNC_FORMAT) { this.syncFiles[f] = key; continue; } // written by a later version of the plugin
+        this.applyCfg(p, done);
+        const all = !this.syncing("syncStats") || !Array.isArray(p.log) || await this.applyStats(p, path.join(dir, `${p.id}.base.json`), done);
+        if (gone()) return;
+        if (all) this.syncFiles[f] = key;
+      }
+      this.syncShow(done);
+      if (this.syncDirty) this.syncWrite();
+      this.syncState = "ok";
+      this.syncedAt = Date.now();
+    } catch (e) {
+      this.syncState = "fail";
+      if (was !== "fail") this.warn("sync failed", e);
+    } finally {
+      this.syncBusy = false;
+      this.drawSyncState?.();
+    }
+  }
+
+  /** What is not written yet, when the plugin or Discord stops. */
+  syncLast() {
+    if (!this.syncing() || !this.syncDirty || this.syncState !== "ok") return;
+    try { this.syncWrite(); } catch (e) { this.warn("sync failed", e); }
+  }
+
+  /** A file of the folder, or null while OneDrive is still bringing it. */
+  readShared(file) {
+    return new Promise((done) => {
+      setTimeout(() => done(null), 20000);
+      require("fs").readFile(file, "utf8", (e, text) => { try { const x = e ? null : JSON.parse(text); done(x?.app === "VoiceRadar" ? x : null); } catch { done(null); } });
+    });
+  }
+
+  /** The two files of this PC. */
+  syncWrite() {
+    const s = this.sync, fs = require("fs"), path = require("path"), dir = this.syncFolder(), now = Date.now(), stats = this.syncing("syncStats");
+    const put = (name, data) => fs.writeFileSync(path.join(dir, name), JSON.stringify({ app: "VoiceRadar", f: SYNC_FORMAT, v: this.localVersion(), id: s.id, at: now, ...data }));
+    const end = (e) => e.t + e.d;
+    s.log = s.log.filter((e) => end(e) > now - SYNC_DAYS * 864e5).sort((a, b) => end(a) - end(b)).slice(-SYNC_MAX);
+    for (const [p, ts] of Object.entries(s.stamp)) if (!(p in s.shadow) && ts < now - 400 * 864e5) delete s.stamp[p]; // removed long ago
+    const rows = s.log.filter((e) => e.n).sort((a, b) => a.n - b.n).map((e) => [e.n, e.k, e.u, e.c, e.by[""], e.d]);
+    if (stats && (s.baseSeq < 0 || now - s.baseAt > 864e5 || (rows[0]?.[0] ?? s.seq + 1) > s.baseSeq + 1)) {
+      put(`${s.id}.base.json`, { gen: s.gen, seq: s.seq, peers: s.peers, erased: s.erased, forgot: s.forgot, stats: this.stats, days: this.trends.days, cs: this.trends.cs, habits: this.habits.users });
+      s.baseAt = now; s.baseSeq = s.seq;
+    }
+    put(`${s.id}.json`, {
+      name: s.host,
+      cfg: Object.fromEntries(Object.entries(s.stamp).filter(([p]) => this.syncing(syncKind(p))).map(([p, ts]) => [p, [ts, p in s.shadow ? JSON.parse(s.shadow[p]) : null]])),
+      ...(stats ? { gen: s.gen, seq: s.seq, log: rows, erased: s.erased, forgot: s.forgot,
+        history: this.history.filter((e) => e.type === "join" || e.type === "leave"),
+        seen: Object.fromEntries(Object.entries(this.habits.users).map(([uid, u]) => [uid, [u.lastSeen ?? 0, u.lastLeft ?? 0, u.absentFor ?? 0]])) } : {}),
+    });
+    this.syncDirty = false;
+    this.dirty.add("sync");
+    this.scheduleFlush();
+  }
+
+  /** Settings and follows of another PC: what changed there after its last change here. */
+  applyCfg(p, done) {
+    const s = this.sync, now = Date.now();
+    for (const [key, entry] of Object.entries(p.cfg ?? {})) {
+      const at = key.indexOf(":"), map = key.slice(0, at), id = key.slice(at + 1), kind = syncKind(key), ts = entry?.[0];
+      if (!this.syncing(kind) || !(map === "set" ? SYNC_PREFS : SYNC_MAPS).includes(map === "set" ? id : map)) continue;
+      if (!Number.isFinite(ts) || ts <= (s.stamp[key] ?? 0) || ts > now + 864e5) continue;
+      if (entry[1] == null) {
+        if (map === "set") continue;
+        if (key in s.shadow && ts < s.join[kind]) { s.stamp[key] = now; this.syncTouch(); continue; } // removed there before this PC joined: lists are put together, so it stays
+        delete this.cfg[map][id];
+        delete s.shadow[key];
+      } else {
+        const v = map === "set" ? cleanSetting(id, entry[1]) : cleanFollow(map, id, entry[1]);
+        if (v === undefined) continue;
+        const old = map === "set" ? null : this.cfg[map][id];
+        if (map === "set") this.cfg[id] = v;
+        else if (old && typeof old === "object") { for (const k of Object.keys(old)) delete old[k]; Object.assign(old, v); } // an open panel holds this very object
+        else this.cfg[map][id] = v;
+        s.shadow[key] = JSON.stringify(v);
+      }
+      s.stamp[key] = ts;
+      done[map === "set" ? "prefs" : "follows"] = true;
+      this.syncTouch(); // a PC that only sees this one gets it too
+    }
+  }
+
+  /** Activity of another PC. False when its record has not arrived yet. */
+  async applyStats(p, baseFile, done) {
+    const s = this.sync, now = Date.now();
+    const rows = p.log.filter((r) => Array.isArray(r) && Number.isInteger(r[0]) && /^[jlspwmh]$/.test(r[1]) && /^[\d|]{0,50}$/.test(r[2]) && /^\d{0,22}$/.test(r[3]) && r[4] > 0 && r[4] < now + 864e5 && r[5] >= 0 && r[5] < 30 * 864e5);
+    const seq = fit(p.seq, 0), known = s.peers[p.id]?.gen === p.gen ? s.peers[p.id] : null;
+    let from = known ? known.seq : -1, mark = !known?.marked;
+    if (from < 0 || (rows[0]?.[0] ?? seq + 1) > from + 1) {
+      const b = await this.readShared(baseFile);
+      if (!b || b.gen !== p.gen || window.VoiceRadarLive !== this || !this.syncing("syncStats")) return false;
+      this.applyErased(b);
+      this.mergeBase(b);
+      from = Math.max(from, fit(b.seq, 0)); mark = true; done.stats = true;
+      // that record already holds what it had read from the others
+      for (const [id, x] of Object.entries(b.peers ?? {})) {
+        const cur = s.peers[id];
+        if (id !== s.id && id !== p.id && /^[a-z0-9]{8,24}$/.test(id) && (!cur || x.gen > cur.gen || (x.gen === cur.gen && x.seq > cur.seq))) s.peers[id] = { gen: x.gen, seq: x.seq, marked: false };
+      }
+    }
+    if (this.applyErased(p)) done.stats = true;
+    for (const r of rows) if (mark || r[0] > from) { this.applyRow(r, p.id, r[0] > from); if (r[0] > from) done.stats = true; }
+    s.peers[p.id] = { gen: p.gen, seq: Math.max(from, seq), marked: true };
+    if (this.mergeHistory(p.history)) done.stats = true;
+    for (const [uid, x] of Object.entries(p.seen ?? {})) {
+      const u = isId(uid) ? this.habits.users[uid] : null, [seen, left, absent] = fit(x, [0, 0, 0]);
+      if (!u) continue;
+      if (seen > (u.lastSeen ?? 0)) { u.lastSeen = seen; done.stats = true; }
+      if (left > (u.lastLeft ?? 0)) { u.lastLeft = left; done.stats = true; }
+      if (absent > (u.absentFor ?? 0)) u.absentFor = absent; // the other PC already told about this absence
+    }
+    this.dirty.add("sync");
+    if (done.stats) for (const k of ["stats", "trends", "habits", "history", "digest"]) this.dirty.add(k);
+    this.scheduleFlush();
+    return true;
+  }
+
+  /** Put the whole record of another PC with this one. The same evenings may be in both: the larger figure is kept, never the sum. */
+  mergeBase(b) {
+    const before = this.digest ? this.digestSnapshot() : null, same = (k) => fit(b.erased?.[k], 0) === (this.sync.erased[k] ?? 0), sum = (o, f) => Object.values(o).reduce((n, x) => n + f(x), 0);
+    if (same("stats")) {
+      const { since, best, ...rest } = fit(b.stats, STATS_SHAPE), st = most(this.stats, rest);
+      if (since) st.since = Math.min(st.since, since);
+      if (best?.ms > (st.best?.ms ?? 0)) st.best = best;
+      st.time.ms = sum(st.byUser, (o) => o.ms ?? 0);
+    }
+    const days = this.trends.days;
+    for (const [key, day] of Object.entries(fit(b.days, DAYS_SHAPE))) {
+      const d = days[key] = most(days[key] ?? { j: 0, ms: 0, u: {} }, day);
+      d.j = sum(d.u, (x) => x[0]); d.ms = sum(d.u, (x) => x[1]); // the total is the one of its people
+    }
+    if (/^\d{4}-\d\d-\d\d$/.test(b.cs) && b.cs < this.trends.cs) this.trends.cs = b.cs;
+    if (same("habits")) for (const [uid, x] of Object.entries(fit(b.habits, HABITS_SHAPE))) {
+      if (!isId(uid) || (this.sync.forgot[uid] ?? 0) !== fit(b.forgot?.[uid], 0)) continue;
+      const mine = this.habits.users[uid], since = Math.min(mine?.since || Infinity, x.since || Date.now());
+      const u = this.habits.users[uid] = most(mine ?? { name: "", slots: {}, last: {} }, x);
+      u.since = since; u.total = sum(u.slots, (n) => n);
+    }
+    // the next summary tells what is new, not what was merged
+    if (before) {
+      const after = this.digestSnapshot(), g = this.digest;
+      for (const k of ["join", "leave", "ms"]) g[k] = (g[k] ?? 0) + after[k] - before[k];
+      for (const k of ["byHour", "byDay"]) if (g[k]) g[k] = g[k].map((n, x) => n + after[k][x] - before[k][x]);
+      for (const k of ["byUser", "byChannel"]) for (const [id, o] of Object.entries(after[k])) {
+        const x = ((g[k] ??= {})[id] ??= { name: o.name, join: 0, ms: 0 }), y = before[k][id];
+        x.join += o.join - (y?.join ?? 0); x.ms = (x.ms ?? 0) + o.ms - (y?.ms ?? 0);
+      }
+    }
+  }
+
+  /** Lines of history that this PC does not have. The same event seen by both is a few moments apart. */
+  mergeHistory(list) {
+    const since = this.sync.erased.history ?? 0, key = (e) => [e.type, e.sid ? `s${e.sid}` : e.uid, e.cid, e.msg ? 1 : 0].join("|");
+    const theirs = (Array.isArray(list) ? list : []).slice(0, HISTORY_MAX).filter((e) => (e?.type === "join" || e?.type === "leave") && isId(e.uid) && isId(e.cid) && e.ts > since && e.ts < Date.now() + 864e5);
+    const left = new Map();
+    for (const e of this.history) { const k = key(e); (left.get(k) ?? left.set(k, []).get(k)).push(e.ts); }
+    const take = (e, ok) => { const at = left.get(key(e)) ?? [], x = at.findIndex((ts) => ok(Math.abs(ts - e.ts))); if (x >= 0) at.splice(x, 1); return x >= 0; };
+    const fresh = theirs.filter((e) => !take(e, (gap) => gap === 0)).filter((e) => !take(e, (gap) => gap < SYNC_NEAR));
+    if (!fresh.length) return false;
+    const last = this.history.length >= HISTORY_MAX ? this.history[this.history.length - 1].ts : 0;
+    const add = fresh.filter((e) => e.ts > last).map((e) => ({ ts: e.ts, uid: e.uid, name: fit(e.name, ""), cid: e.cid, channel: fit(e.channel, "") || null, guild: fit(e.guild, "") || null, type: e.type,
+      ...(e.dur > 0 ? { dur: fit(e.dur, 0) } : {}), ...(e.squad ? { squad: fit(e.squad, ""), sid: fit(e.sid, "") } : {}), ...(e.msg ? { msg: fit(e.msg, "") } : {}) }));
+    if (!add.length) return false;
+    this.history = [...this.history, ...add].sort((a, b) => b.ts - a.ts).slice(0, HISTORY_MAX);
+    return true;
+  }
+
+  // ── erasing goes to every PC: otherwise the others would bring the data back ──
+
+  /** "stats", "habits" or "history", from the buttons of Settings > Data. */
+  eraseData(kind) {
+    const now = Date.now();
+    if (this.syncing("syncStats")) { this.sync.erased[kind] = now; this.syncTouch(); }
+    this.wipe(kind, now);
+    this.flush();
+  }
+
+  forgetHabits(list) {
+    for (const uid of list) {
+      delete this.habits.users[uid];
+      if (this.syncing("syncStats")) { this.sync.forgot[uid] = Date.now(); this.syncTouch(); }
+    }
+    this.dirty.add("habits");
+    this.flush();
+  }
+
+  /** Empty one kind of data up to a date; what was seen after it is counted again from the events. */
+  wipe(kind, until) {
+    const later = this.sync.log.filter((e) => e.t + e.d > until).sort((a, b) => a.t - b.t);
+    if (kind === "history") this.history = this.history.filter((e) => e.ts > until);
+    if (kind === "habits") { this.habits = { users: {} }; for (const e of later) if (e.k === "h") this.addHabit(e.u, e.t); }
+    if (kind === "stats") {
+      this.stats = this.emptyStats();
+      this.stats.since = until;
+      const done = [];
+      for (const e of later) {
+        if (e.k === "j" || e.k === "l") this.addEvent(e.u, e.c, e.k === "j" ? "join" : "leave", e.t, false);
+        else if (e.k === "p") this.addPair(e.u, e.t);
+        else if (e.k !== "h") { const { ms, first } = uncovered(done, e.k, e.u, e.c, e.t, e.t + e.d); done.push(e); if (ms > 0) this.addSpan(e.k, e.u, e.c, ms, first, e.t + e.d, e.d, false); }
+      }
+    }
+    this.dirty.add(kind);
+    this.scheduleFlush();
+  }
+
+  /** What another PC erased since. */
+  applyErased(p) {
+    const s = this.sync, limit = Date.now() + 864e5;
+    let any = false;
+    for (const kind of ["stats", "habits", "history"]) {
+      const ts = fit(p.erased?.[kind], 0);
+      if (ts <= (s.erased[kind] ?? 0) || ts > limit) continue;
+      s.erased[kind] = ts; this.wipe(kind, ts); any = true;
+    }
+    for (const [uid, x] of Object.entries(p.forgot ?? {})) {
+      const ts = fit(x, 0);
+      if (!isId(uid) || ts <= (s.forgot[uid] ?? 0) || ts > limit) continue;
+      s.forgot[uid] = ts;
+      delete this.habits.users[uid];
+      for (const e of s.log) if (e.k === "h" && e.u === uid && e.t > ts) this.addHabit(uid, e.t);
+      this.dirty.add("habits"); any = true;
+    }
+    if (any) this.syncTouch();
+    return any;
+  }
+
+  /** After a round that changed something: save it and show it, without closing or moving what is open. */
+  syncShow({ prefs, follows, stats }) {
+    if (!prefs && !follows && !stats) return;
+    if (prefs || follows) { this.trackedIds = null; this.writeCfg(); this.seedSquads(); }
+    if (prefs) { this.renderButton(); this.syncLook(); }
+    const e = this.sheet?.entry;
+    if (e?.kind === "squad" && !this.cfg.squads[e.id]) this.closeSheet();
+    const typing = this.modal?.contains(document.activeElement) && document.activeElement.matches("input:not([type=checkbox]),textarea,select");
+    if (prefs && this.modal && !this.sheet && !this.palette && !this.tour && !typing) this.refreshModal?.(); else this.liveRefresh?.();
+  }
+
+  /** One line for Settings > Data. */
+  syncStatus() {
+    if (this.syncState === "missing") return this.t(this.syncRoot() ? "sync.missing" : "sync.noDir");
+    if (this.syncState === "fail") return this.t("sync.fail");
+    if (this.syncState !== "ok") return this.t("upd.busy");
+    const names = [...new Set([...this.syncPeers.values()].filter((p) => p.at > Date.now() - 30 * 864e5).map((p) => p.name || "PC"))];
+    return this.t(names.length ? "sync.with" : "sync.alone", { time: this.clock(this.syncedAt), names: names.join(", ") });
+  }
+
   // ───────────────────────── notifications helpers ─────────────────────────
 
   pushHistory(entry) {
@@ -4003,7 +4731,7 @@ module.exports = class VoiceRadar {
     if (held) this.trace("alert", `${type} held back: ${held}`);
     if (held) return this.addMissed(ids, channelId, type, msg, held);
 
-    this.emit(msg, channelId, type, ids[0], { names: ids.length ? this.formatNames(ids) : "", tip: ids.map((id) => this.userName(id)).join(", "), avatars: ids, ...extra, sound, silent: !extra.vip && this.quietState() === "silent", single: ids.length === 1 && !extra.avatars?.length });
+    this.emit(msg, channelId, type, ids[0], { names: ids.length ? this.formatNames(ids) : "", tip: ids.map((id) => this.userName(id)).join(", "), avatars: ids, game: type === "join" ? this.gamesLine(ids) : "", ...extra, sound, silent: !extra.vip && this.quietState() === "silent", single: ids.length === 1 && !extra.avatars?.length });
   }
 
   /** A notice that is not about a voice channel (absence, summary): same filters, no Join button. */
@@ -4019,7 +4747,7 @@ module.exports = class VoiceRadar {
     if (channelId) this.lastAlert = { cid: channelId, ts: Date.now() };
     this.trace("alert", `${type} shown: ${this.cfg.mode}${silent ? ", silent" : ""}`);
     if (this.cfg.mode === "discord" || this.cfg.mode === "both") this.showToast(msg, channelId, type, firstUid, extra);
-    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows(extra.unusual ? `${msg} · ${this.t("badge.unusual")}` : msg, channelId, extra.title, extra.action?.run);
+    if (this.cfg.mode === "windows" || this.cfg.mode === "both") this.showWindows([msg, type === "join" && extra.game, extra.unusual && this.t("badge.unusual")].filter(Boolean).join(" · "), channelId, extra.title, extra.action?.run);
     if (this.cfg.sound && !silent) this.playSound(type, sound);
   }
 
@@ -4067,6 +4795,7 @@ module.exports = class VoiceRadar {
           extra.figure ? h("b", { textContent: extra.figure }) : null,
           extra.unusual ? h("span", { class: "pc-badge warn", textContent: t("badge.unusual"), title: t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: extra.names || msg, title: extra.tip ?? "" }),
+        extra.game ? gameLine(extra.game) : null,
         channelId && where ? h("div", { class: "pc-toast-where", textContent: where, title: where }) : null),
       h("button", { class: "pc-toast-x", title: t("toast.close"), "aria-label": t("toast.close"), onclick: dismiss }, icon("x", 16)),
       actions.length ? h("div", { class: "pc-toast-actions" }, actions) : null);
@@ -4285,7 +5014,7 @@ module.exports = class VoiceRadar {
   setUserFlag(id, flag) {
     const rule = (this.cfg.users[id] ??= { join: false, leave: false });
     rule[flag] = !rule[flag];
-    if (!rule.join && !rule.leave && !rule.vip && !rule.sound && !rule.color && !rule.from && !rule.onlyChannel) delete this.cfg.users[id];
+    if (!rule.join && !rule.leave && !rule.vip && !rule.sound && !rule.color && !rule.from && !rule.onlyChannel && !rule.game) delete this.cfg.users[id];
     this.save();
   }
 
@@ -4341,7 +5070,7 @@ module.exports = class VoiceRadar {
   }
 
   /** Followed, alerts off (a rule that keeps its settings) or not followed. */
-  ruleState(rule) { return this.t(rule?.join || rule?.leave ? "menu.stFollowing" : rule ? "menu.stOff" : "menu.stNone"); }
+  ruleState(rule) { return this.t(rule?.join || rule?.leave || rule?.game ? "menu.stFollowing" : rule ? "menu.stOff" : "menu.stNone"); }
 
   patchChannelMenu(tree, props) {
     const channel = props?.channel;
@@ -4581,7 +5310,6 @@ module.exports = class VoiceRadar {
     };
     // opens the conversation with a person (never sends anything); stops the click so a clickable row does not toggle
     const msgBtn = (uid) => h("button", { class: "pc-iconbtn", title: `${t("msg.open")}: ${t("msg.tip")}`, "aria-label": t("msg.open"), onclick: (e) => { e.stopPropagation(); this.openDM(uid); } }, icon("message", 16));
-    const isId = (v) => /^\d{15,22}$/.test(v);
     const norm = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     /** Name-or-ID match for the list filters: `q` is already normalised; an ID matches on any part of it. */
     const hit = (q, id, ...names) => !q || String(id ?? "").includes(q) || names.some((n) => norm(n).includes(q));
@@ -4692,7 +5420,7 @@ module.exports = class VoiceRadar {
       input.onblur = () => { pop.style.display = "none"; };
       // no `&&` shortcut here: a handler returning false cancels the keystroke and nothing could be typed
       input.onkeydown = (e) => {
-        if (e.key === "Enter") go();
+        if (e.key === "Enter") { e.preventDefault(); go(); } // what was added redraws the panel: the same key must not press the button that takes the focus
         else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) { e.preventDefault(); setActive(active + (e.key === "ArrowDown" ? 1 : -1)); }
       };
       return h("div", { class: "pc-sub" }, h("div", { class: "pc-grow pc-combo" }, input, pop), btn(t("add"), "", go));
@@ -4743,21 +5471,19 @@ module.exports = class VoiceRadar {
       try { data = JSON.parse(text); } catch { data = null; }
       if (!data || data.app !== "VoiceRadar" || typeof data.channels !== "object" || typeof data.users !== "object") return BdApi.UI.showToast(t("data.invalid"), { type: "error" });
       let c = 0, u = 0;
-      const hoursOf = (x) => (/^\d\d:\d\d$/.test(x.from) && /^\d\d:\d\d$/.test(x.to) ? { from: x.from, to: x.to } : {});
       const have = new Set(Object.values(cfg.squads).map((sq) => this.squadCode(sq)));
       for (const code of Array.isArray(data.squads) ? data.squads.slice(0, 50) : []) if (!have.has(code)) this.importSquad(code);
       for (const [id, text] of Object.entries(data.notes ?? {})) if (isId(id) && typeof text === "string") cfg.notes[id] = text.slice(0, 160);
       for (const [id, r] of Object.entries(data.channels ?? {})) {
-        if (!isId(id) || typeof r !== "object" || !r) continue;
-        cfg.channels[id] = this.newChannelRule({
-          join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off",
-          filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
-          minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound: SOUND_IDS.includes(r.sound) ? r.sound : "", ...hoursOf(r) });
+        const rule = cleanFollow("channels", id, r);
+        if (!rule) continue;
+        cfg.channels[id] = rule;
         c++;
       }
       for (const [id, r] of Object.entries(data.users ?? {})) {
-        if (!isId(id) || typeof r !== "object" || !r) continue;
-        cfg.users[id] = { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound: SOUND_IDS.includes(r.sound) ? r.sound : "", vip: r.vip === true, color: SQUAD_COLORS.includes(r.color) ? r.color : "", ...hoursOf(r) };
+        const rule = cleanFollow("users", id, r);
+        if (!rule) continue;
+        cfg.users[id] = rule;
         u++;
       }
       this.save(); this.onFollowChange?.();
@@ -4904,7 +5630,7 @@ module.exports = class VoiceRadar {
     const formerRows = () => {
       const ids = Object.keys(this.habits.users).filter((uid) => !this.isTracked(uid));
       if (!ids.length) return [];
-      const forget = (list) => { for (const uid of list) delete this.habits.users[uid]; this.dirty.add("habits"); this.flush(); resetView(); };
+      const forget = (list) => { this.forgetHabits(list); resetView(); };
       const fold = h("button", { class: `pc-fold${ui.hFormer ? " open" : ""}`, "aria-expanded": String(!!ui.hFormer), onclick: () => { ui.hFormer = !ui.hFormer; resetView(); } }, icon("chev", 16), h("span", { textContent: t("act.formerN", { n: ids.length }) }));
       return [row(t("habits.former"), t("habits.formerDesc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, fold, armedBtn("former", t("habits.formerClear"), () => forget(ids)))),
         ...(ui.hFormer ? ids.map((uid) => sub(row(this.userName(uid, this.habits.users[uid].name), habitMeta(this.habits.users[uid]), armedBtn(`hab${uid}`, t("remove"), () => forget([uid]))))) : [])];
@@ -4926,15 +5652,37 @@ module.exports = class VoiceRadar {
           sub(row(t("btn.count"), t("btn.countDesc"), sw(cfg.showCount, (v) => { cfg.showCount = v; this.save(); this.syncButton(); })))] : []),
     ];
 
+    /** Turned on: this PC joins with what is already in the folder. Before save(), which would date every setting as just changed. */
+    const syncTurn = (key) => (v) => { cfg[key] = v; if (v) this.syncJoin(...(key === "syncOn" ? SYNC_KINDS : [key])); else this.syncTouch(); this.save(); resetView(); };
+    const syncRows = () => {
+      const cut = (el) => { const d = el.querySelector(".pc-desc"); d.classList.add("pc-cut"); d.title = d.textContent; return sub(el); };
+      const choose = async () => {
+        try {
+          const r = await BdApi.UI.openDialog({ mode: "open", openDirectory: true, openFile: false, title: t("sync.dir"), defaultPath: this.syncRoot() || undefined });
+          if (r?.canceled || !r?.filePaths?.[0]) return;
+          cfg.syncDir = r.filePaths[0];
+          this.syncJoin(...SYNC_KINDS); this.save(); resetView();
+        } catch (e) { this.warn("folder choice failed", e); BdApi.UI.showToast(t("sync.fail"), { type: "error" }); }
+      };
+      const state = cut(row(t("sync.state"), this.syncStatus(), btn(t("sync.now"), "ghost sm", () => { this.syncTouch(); this.syncRun(); })));
+      this.drawSyncState = () => { if (!state.isConnected) return; const d = state.querySelector(".pc-desc"); d.title = d.textContent = this.syncStatus(); };
+      return [cut(row(t("sync.dir"), this.syncFolder() || t("sync.noDir"), btn(t("sync.choose"), "ghost sm", choose))),
+        sub(row(t("sync.follows"), t("sync.followsDesc"), sw(cfg.syncFollows, syncTurn("syncFollows")))),
+        sub(row(t("sync.prefs"), t("sync.prefsDesc"), sw(cfg.syncPrefs, syncTurn("syncPrefs")))),
+        sub(row(t("sync.stats"), t("sync.statsDesc"), sw(cfg.syncStats, syncTurn("syncStats")))), state];
+    };
+
     const catData = () => [
+      row(t("sync.on"), t("sync.desc"), sw(cfg.syncOn, syncTurn("syncOn"))),
+      ...(cfg.syncOn ? syncRows() : []),
       row(t("data.follows"), t("data.desc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.export"), "ghost sm", exportData), btn(t("data.import"), "ghost sm", openImport))),
       importBox, // empty, so not shown, until Import is pressed
       row(t("data.csv"), t("data.csvDesc"), h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, btn(t("data.csvStats"), "ghost sm", statsCsv), btn(t("data.csvHistory"), "ghost sm", historyCsv))),
-      note(t("erase.desc")),
-      row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => { this.stats = this.emptyStats(); this.saveStats(); })),
-      row(t("erase.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.habits = { users: {} }; this.dirty.add("habits"); this.flush(); })),
+      note(t(this.syncing("syncStats") ? "erase.descSync" : "erase.desc")),
+      row(t("erase.stats"), t("erase.statsDesc"), armedBtn("stats", t("erase.go"), () => this.eraseData("stats"))),
+      row(t("erase.habits"), t("erase.habitsDesc"), armedBtn("habits", t("erase.go"), () => { this.eraseData("habits"); resetView(); })),
       ...formerRows(),
-      row(t("erase.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => { this.history = []; this.saveHistory(); })),
+      row(t("erase.history"), t("erase.historyDesc"), armedBtn("history", t("erase.go"), () => this.eraseData("history"))),
     ];
 
     const catAbout = () => {
@@ -5320,12 +6068,13 @@ module.exports = class VoiceRadar {
     const userRow = (id, { inChannel, soon } = {}) => {
       const rule = cfg.users[id], cid = this.current.get(id), since = this.voiceSince.get(id), seen = this.lastSeen(this.habits.users[id]);
       const time = since ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : "";
-      const state = cid ? (inChannel ? time || t("habits.inVoice") : [this.channelWhere(cid), time].filter(Boolean).join(" · ")) : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
+      const game = this.gameOf(id), playing = game ? t("game.on", { game: game.name }) : "", from = game?.since ? t("live.for", { t: this.fmtDur(Date.now() - game.since) }) : "";
+      const state = !cid && game ? [t("game.now", { game: game.name }), from].filter(Boolean).join(" · ") : cid ? (inChannel ? time || t("habits.inVoice") : [this.channelWhere(cid), time].filter(Boolean).join(" · ")) : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const late = !cid && this.lateHour(id, this.habits.users[id]) != null ? t("habits.late") : "";
       const lead = avatarEl(id, "pc-avatar", 42);
       lead.classList.toggle("live", !!cid);
       return frow({ kind: "user", id, live: !!cid && !inChannel, color: rule?.color, title: this.userName(id), lead, hour: soon ? hourLabel(soon.hour) : "",
-        meta: [state, soon ? t("live.chance", { pct: soon.pct }) : "", rule?.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "", late, leaveNote(rule)].filter(Boolean).join(" · "),
+        meta: [state, cid ? playing : "", soon ? t("live.chance", { pct: soon.pct }) : "", rule?.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "", late, leaveNote(rule)].filter(Boolean).join(" · "),
         tags: [rule?.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
         actions: [cid ? null : msgBtn(id), bell(!!rule?.join, (v) => { (cfg.users[id] ??= { join: false, leave: false }).join = v; })] }); // a squad member may not be followed yet
     };
@@ -5340,6 +6089,8 @@ module.exports = class VoiceRadar {
     /** "2/3 in Wardogs", or "2 in Wardogs · 1 in General" when the members are spread out. */
     const squadState = (sq, st = this.squadStatus(sq)) => {
       const name = (cid) => this.ChannelStore.getChannel(cid)?.name ?? cid;
+      const play = st.best ? null : this.byGame(sq.members)[0];
+      if (play?.uids.length > 1) return t("squads.playing", { n: play.uids.length, total: sq.members.length, game: play.name });
       return !st.best ? t("squads.liveNone") : st.groups.length === 1 ? t("squads.liveAt", { n: st.best.members.length, total: sq.members.length, where: name(st.best.cid) })
         : st.groups.map((g) => t("squads.part", { n: g.members.length, where: name(g.cid) })).join(" · ");
     };
@@ -5465,7 +6216,7 @@ module.exports = class VoiceRadar {
       }));
     };
     const renderLive = () => {
-      const tracked = this.trackedInVoice(), coming = this.upcoming(12);
+      const tracked = this.trackedInVoice(), coming = this.upcoming(12), playing = this.trackedPlaying();
       this.isTracked("");
       const counts = { squads: Object.keys(cfg.squads).length, users: Object.keys(cfg.users).length, channels: Object.keys(cfg.channels).length }, total = counts.squads + counts.users + counts.channels;
       const around = this.dock?.firstChild;
@@ -5500,7 +6251,8 @@ module.exports = class VoiceRadar {
           all && rows.length > CAP ? h("div", { class: "pc-more" }, btn(fold ? t("list.showAll", { n: rows.length }) : t("list.showLess"), "ghost sm", () => { more[key] = !more[key]; keepFocus(liveHost, renderLive); })) : null);
       };
       const byName = (a, b) => String(a).localeCompare(String(b)), expected = new Set(coming.map((f) => f.uid));
-      const away = Object.keys(cfg.users).filter((u) => !this.current.has(u) && !expected.has(u)).sort((a, b) => byName(this.userName(a), this.userName(b)));
+      const soon = coming.filter((f) => !playing.includes(f.uid));
+      const away = Object.keys(cfg.users).filter((u) => !this.current.has(u) && !expected.has(u) && !playing.includes(u)).sort((a, b) => byName(this.userName(a), this.userName(b)));
       const squads = Object.entries(cfg.squads).map(([id, sq]) => [id, sq, sq.members.some((m) => this.current.has(m))]).sort((a, b) => b[2] - a[2] || byName(a[1].name, b[1].name));
       const channels = Object.entries(cfg.channels).sort((a, b) => (voiceCount(b[0]) > 0) - (voiceCount(a[0]) > 0) || byName(this.channelLabel(a[0]).title, this.channelLabel(b[0]).title));
       const importBar = () => {
@@ -5527,12 +6279,13 @@ module.exports = class VoiceRadar {
           t(`flt.${k}`), h("b", { textContent: String(k === "all" ? total : counts[k]) }))), h("span", { class: "pc-grow" }), follow),
         on("users") ? sect(t("live.title"), chans.length, chans.length ? h("div", { class: "pc-list" }, shownChans.map(([cid, uids]) => channelCard(cid, uids))) : h("div", { class: "pc-empty", textContent: t("live.none") }),
           chans.length > 3 ? h("div", { class: "pc-more" }, btn(ui.lvAll ? t("list.showLess") : t("list.showAll", { n: chans.length }), "ghost sm", () => { ui.lvAll = !ui.lvAll; renderLive(); })) : null) : null,
+        on("users") && playing.length ? block("game", t("live.playing"), playing.map((u) => () => userRow(u))) : null,
         all && missed.length ? h("section", { class: "pc-sect" },
           h("div", { class: "pc-sec-head" }, h("div", { class: "pc-sect-title" }, t("missed.title"), h("span", { class: "pc-count", textContent: String(missed.length) })), h("span", { class: "pc-grow" }),
             btn(t("missed.seen"), "ghost sm", () => { this.missed.list = []; this.dirty.add("missed"); this.flush(); renderLive(); })),
           h("div", { class: "pc-group" }, h("div", { class: "pc-group-b" }, missShown.map(missRow))),
           missed.length > 4 ? h("div", { class: "pc-more" }, btn(ui.msAll ? t("list.showLess") : t("list.showAll", { n: missed.length }), "ghost sm", () => { ui.msAll = !ui.msAll; renderLive(); })) : null) : null,
-        on("users") && coming.length ? block("soon", t("live.expected"), coming.map((f) => () => userRow(f.uid, { soon: f }))) : null,
+        on("users") && soon.length ? block("soon", t("live.expected"), soon.map((f) => () => userRow(f.uid, { soon: f }))) : null,
         on("squads") ? squadBlock() : null,
         on("users") && away.length ? block("away", t("live.offline"), away.map((u) => () => userRow(u))) : null,
         on("channels") && (channels.length || !all) ? block("channels", t("flt.channels"), channels.map(([id, rule]) => () => channelRow(id, rule)), null, t("empty.channels")) : null].filter(Boolean));
@@ -5542,8 +6295,8 @@ module.exports = class VoiceRadar {
     };
 
     // ── side panel: one view per person, channel or squad, alerts first, then what is known, on one scroll ──
-    const sheetHead = (lead, name, handle, state, on) => h("div", { class: "pc-sheet-head" }, lead,
-      h("div", { class: "pc-li-main" }, h("div", { class: "pc-sheet-name", textContent: name, title: name }), handle ? h("div", { class: "pc-li-meta", textContent: handle }) : null, h("div", { class: `pc-sheet-state${on ? " on" : ""}`, textContent: state })),
+    const sheetHead = (lead, name, handle, state, on, game) => h("div", { class: "pc-sheet-head" }, lead,
+      h("div", { class: "pc-li-main" }, h("div", { class: "pc-sheet-name", textContent: name, title: name }), handle ? h("div", { class: "pc-li-meta", textContent: handle }) : null, h("div", { class: `pc-sheet-state${on ? " on" : ""}`, textContent: state }), game ? gameLine(game) : null),
       h("button", { class: "pc-iconbtn", title: t("toast.close"), "aria-label": t("toast.close"), onclick: () => this.closeSheet() }, icon("x", 18)));
     /** The options set once and forgotten, folded; the count says that some are in use. */
     const moreOptions = (inUse, rows) => {
@@ -5560,21 +6313,37 @@ module.exports = class VoiceRadar {
     const hoursRows = (rule) => [
       row(t("hours.on"), t("hours.desc"), sw(!!rule.from, (v) => { rule.from = v ? "18:00" : ""; rule.to = v ? "23:59" : ""; sheetUpd(); })),
       rule.from ? sub(stack(t("quiet.range"), null, h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(rule.from, (v) => { rule.from = v; sheetUpd(); }), h("span", { class: "pc-desc", textContent: "→" }), time(rule.to, (v) => { rule.to = v; sheetUpd(); })))) : null];
+    /** Games Discord knows and those being played, by name; what was typed can be added as it is. */
+    const searchGames = (rule) => (q) => {
+      const had = new Set((rule.games ?? []).map(gameKey)), out = new Map(), add = (name, rank, sub_) => { const k = gameKey(name); if (k && k.includes(q) && !had.has(k) && !out.has(k)) out.set(k, { id: name, label: name, sub: sub_, rank: rank + (k === q ? -9 : k.startsWith(q) ? 0 : 3) }); };
+      for (const g of this.byGame([...this.trackedIds])) add(g.name, 0, t("game.playedNow"));
+      if (q.length > 1) for (const g of this.knownGames()) if (g.k.includes(q)) add(g.name, 1, "");
+      const best = [...out.values()].sort((a, b) => a.rank - b.rank || a.label.length - b.label.length).slice(0, 7);
+      if (!out.has(q) && !had.has(q)) best.push({ id: q, label: q, sub: t("game.typed") });
+      return best;
+    };
+    /** The game alert of a person or a squad: a switch, then the games it is limited to. */
+    const gameRows = (rule, title, desc, done) => [
+      row(title, desc, sw(!!rule.game, (v) => { rule.game = v; done(); })),
+      ...(rule.game ? [sub(stack(t("game.which"), rule.games?.length ? null : t("game.any"), h("div", { class: "pc-stackbox" },
+        rule.games?.length ? h("div", { class: "pc-sub" }, rule.games.map((g) => h("span", { class: "pc-tag" }, h("span", { class: "pc-cut", textContent: g, title: g }), h("button", { class: "pc-x", title: t("remove"), "aria-label": `${t("remove")} ${g}`, onclick: () => { rule.games = rule.games.filter((x) => x !== g); done(); } }, icon("x", 12))))) : null,
+        (rule.games?.length ?? 0) < GAMES_MAX ? addRow(t("game.ph"), (name) => { if (!rule.games?.some((x) => gameKey(x) === gameKey(name))) (rule.games ??= []).push(name); done(); }, searchGames(rule)) : null)))] : [])];
     const foot = (id, ...actions) => h("div", { class: "pc-li-foot" }, h("span", { class: "pc-desc", textContent: id }), h("div", { class: "pc-sub" }, actions));
     const people = (ids, onRemove) => h("div", { class: "pc-members" }, ids.map((m) => h("div", { class: "pc-member" }, personBtn(m, [(() => { const a = avatarEl(m, "pc-avatar sm", 28); a.classList.toggle("live", this.current.has(m)); return a; })(), h("span", { textContent: this.userName(m) })], "plain"),
       onRemove ? h("button", { class: "pc-x", title: t("remove"), "aria-label": `${t("remove")} ${this.userName(m)}`, onclick: () => onRemove(m) }, icon("x", 12)) : null)));
 
     const userSheet = (uid) => {
       const u = this.habits.users[uid], st = this.stats, o = st.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid), seen = this.lastSeen(u);
-      const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username;
+      const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username, game = this.gameOf(uid), friend = (this.RelationshipStore?.getFriendIDs?.() ?? []).includes(uid);
       const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
-      const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid),
+      const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid, game && [t("game.now", { game: game.name }), game.since ? t("live.for", { t: this.fmtDur(Date.now() - game.since) }) : ""].filter(Boolean).join(" · ")),
         h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid)))];
       const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
       const alerts = !rule ? [] : [
-        group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
-          row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))]),
+        sect(t("sheet.alerts"), 0, group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
+          ...gameRows(rule, t("game.row"), t(friend ? "game.rowDesc" : "game.rowFar"), sheetUpd),
+          row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))])),
         moreOptions([rule.from, rule.onlyChannel, rule.sound, rule.color], [...hoursRows(rule),
           stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels))),
           stack(t("rule.sound"), null, soundPick(rule.sound, set_("sound"))), row(t("vip.color"), null, swatches(rule.color, set_("color"), t("digest.off")))])];
@@ -5613,8 +6382,8 @@ module.exports = class VoiceRadar {
         h("div", { class: "pc-sub" }, joinPair(cid), rule ? null : btn(t("person.follow"), "ghost sm", follow))];
       const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
       const alerts = !rule ? [] : [
-        group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave"))),
-          row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers")))]),
+        sect(t("sheet.alerts"), 0, group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave"))),
+          row(t("rule.minShort"), t("rule.minUsersDesc"), plain(rule.minUsers ?? 0, 0, 99, set_("minUsers")))])),
         moreOptions([rule.from, rule.filterMode !== "off", rule.sound], [...hoursRows(rule),
           stack(t("rule.filter"), null, h("div", { class: "pc-stackbox" }, select(labelled(FILTER_IDS, "filter"), rule.filterMode, set_("filterMode")),
             rule.filterMode !== "off" ? [rule.filterUsers.length ? people(rule.filterUsers, (m) => { rule.filterUsers = rule.filterUsers.filter((x) => x !== m); sheetUpd(); }) : null, addRow(t("ph.filterUser"), (v) => { if (!rule.filterUsers.includes(v)) rule.filterUsers.push(v); sheetUpd(); }, searchUsers)] : null)),
@@ -5637,18 +6406,23 @@ module.exports = class VoiceRadar {
       const step = (d) => set_("minPresent")(Math.min(maxN, Math.max(2, sq.minPresent + d)));
       const lead = h("span", { class: "pc-logo big" }, icon("users", 28)); lead.style.setProperty("--pc-accent", sq.color);
       const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, joinPair(st.best.cid)) : null];
-      return [...head,
-        sect(t("squads.members", { n: sq.members.length }), 0,
-          sq.members.length ? people(sq.members, (m) => { sq.members = sq.members.filter((x) => x !== m); touch(); }) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") }),
-          addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); }, (q) => searchUsers(q).filter((x) => !sq.members.includes(x.id))),
-          followed.length ? h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); })) : null),
-        group(null, [stack(t("squads.name"), null, h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32, onchange: (e) => set_("name")(e.target.value.trim() || sq.name) })),
-          row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
+      const members = sect(t("squads.members", { n: sq.members.length }), 0,
+        sq.members.length ? people(sq.members, (m) => { sq.members = sq.members.filter((x) => x !== m); touch(); }) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") }),
+        addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); }, (q) => searchUsers(q).filter((x) => !sq.members.includes(x.id))),
+        followed.length ? h("div", { class: "pc-sub" }, btn(t("squads.fromFollowed"), "ghost sm", () => { sq.members.push(...followed); touch(); })) : null);
+      const looks = sect(t("squads.looks"), 0, group(null, [stack(t("squads.name"), null, h("input", { class: "pc-input", value: sq.name, placeholder: t("squads.namePh"), maxLength: 32, onchange: (e) => set_("name")(e.target.value.trim() || sq.name) })),
+        row(t("squads.color"), null, swatches(sq.color, set_("color")))]));
+      const alerts = [
+        sect(t("sheet.alerts"), 0, group(null, [row(t("squads.enabled"), null, sw(sq.enabled !== false, set_("enabled"))),
           row(t("squads.threshold"), t("squads.thresholdUnit"), h("div", { class: "pc-stepper" }, h("button", { "aria-label": "-1", textContent: "−", onclick: () => step(-1) }), h("span", { class: "pc-step-val", textContent: String(sq.minPresent) }), h("button", { "aria-label": "+1", textContent: "+", onclick: () => step(1) }))),
-          row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip")))]),
+          ...gameRows(sq, t("game.squad"), t("game.squadDesc", { n: sq.minPresent }), touch),
+          row(t("vip.label"), t("vip.desc"), sw(!!sq.vip, set_("vip")))])),
         moreOptions([sq.from, sq.scope === "guild", sq.sound], [...hoursRows(sq),
           stack(t("squads.scope"), t("squads.scopeDesc"), select({ channel: t("squads.scope.channel"), guild: t("squads.scope.guild") }, sq.scope ?? "channel", set_("scope"))),
-          stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound"))), row(t("squads.color"), null, swatches(sq.color, set_("color")))]),
+          stack(t("rule.sound"), null, soundPick(sq.sound, set_("sound")))])];
+      // a squad still being made asks for its members first, and keeps that order while the panel stays open
+      const fresh = ((this.sheet?.entry ?? {}).fresh ??= sq.members.length < 2);
+      return [...head, ...(fresh ? [members, looks, ...alerts] : [...alerts, members, looks]),
         h("div", { class: "pc-li-foot" }, btn(t("squads.share"), "ghost sm", async () => {
           try { await navigator.clipboard.writeText(this.squadCode(sq)); BdApi.UI.showToast(t("squads.shared"), { type: "success" }); }
           catch (e) { BdApi.UI.showToast(String(e), { type: "error" }); }
@@ -5659,11 +6433,11 @@ module.exports = class VoiceRadar {
     // ── search over everything: pages, people, channels, squads, settings, actions ──
     this.paletteView = () => {
       const SETTINGS = { notif: ["notif.type", "toast.pos", "beh.toastSecs", "hotkey.on", "beh.cooldown", "beh.batch"], sound: ["sound.enable", "sound.source", "sound.volume"], calm: ["sec.quiet", "focus.game", "focus.voice", "beh.skipDnd", "beh.skipOwn", "recap.on"],
-        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], data: ["data.follows", "data.csv", "erase.stats", "erase.habits", "erase.history"], about: ["upd.title", "upd.auto", ...(cfg.updateCheck ? ["upd.now"] : [])] };
+        smart: ["habits.learn", "habits.unusual", "absence.on", "digest.label"], look: ["lang.label", "look.accent", "look.density", "look.motion"], bar: ["btn.title", "btn.peek", "btn.count"], data: ["sync.on", ...(cfg.syncOn ? ["sync.dir", "sync.follows", "sync.prefs", "sync.stats", "sync.state"] : []), "data.follows", "data.csv", "erase.stats", "erase.habits", "erase.history"], about: ["upd.title", "upd.auto", ...(cfg.updateCheck ? ["upd.now"] : [])] };
       const pages = ["live", "activity", "settings", "news"];
       const item = (label, sub_, lead, run, follow) => ({ label, sub: sub_, lead, run, follow }); // follow: what the Follow button of the line does
       const known = () => [...new Set([...this.trackedInVoice(), ...Object.keys(cfg.users), ...this.trackedIds])];
-      const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id), cfg.users[id] ? null : () => addEntry("user", id));
+      const person = (id) => item(this.userName(id), this.current.has(id) ? this.channelWhere(this.current.get(id)) : this.gameOf(id) ? t("game.now", { game: this.gameOf(id).name }) : (this.UserStore?.getUser(id)?.username ? `@${this.UserStore.getUser(id).username}` : ""), avatarEl(id, "pc-avatar", 30), () => this.openPerson(id), cfg.users[id] ? null : () => addEntry("user", id));
       const channel = (c) => item(c.label, c.sub, icon("volume", 16), () => this.openEntry("channel", c.id), cfg.channels[c.id] ? null : () => addEntry("channel", c.id));
       const find = (q) => {
         const has = (...x) => x.some((y) => norm(y).includes(q));

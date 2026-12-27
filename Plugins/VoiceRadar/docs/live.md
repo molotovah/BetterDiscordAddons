@@ -34,6 +34,12 @@ Click **+3 others** to see who they are. The list opens inside the card, followe
 
 When a channel has a user limit and is **full**, *Tell me when there is room* sends one alert as soon as a place opens, within the next two hours.
 
+## In a game
+
+Followed people and squad members who play without being in voice, those on the same game together, with the game and since when. For someone in voice, the game is written on their line. It comes from what Discord shows on their profile: nothing appears for someone invisible or who hides their activity. Music, streams and custom statuses are left out, and games are not recorded.
+
+To be told when someone starts to play, see [Game alerts](following.md#game-alerts).
+
 ## Missed alerts
 
 Whatever was held back by a pause, quiet hours, focus mode or Do Not Disturb is listed here with the reason, and a **Join** button while the person is still in that channel. **Mark as seen** empties the list; the events stay in the history. See [Pause and recap](quiet-and-focus.md#pause-and-recap).
@@ -51,6 +57,7 @@ Click a line of the list, an avatar anywhere, or right-click a person in Discord
 Everything is on one page, from the most to the least used:
 
 - where they are now, or when they were last seen, with Join, Join muted and Message;
+- the game they play, if any;
 - the **alerts**, with the less common choices under *More options*, see [Following](following.md#a-person);
 - joins, time in voice, average session and time with you;
 - a **private note**, kept on your PC and never sent;
@@ -70,6 +77,7 @@ Everything is on one page, from the most to the least used:
 Point at the **radar icon** in the title bar: a small preview opens, without the window.
 
 - The channels where people you follow are, the fullest first, with **Join**. *Full* replaces the button when there is no place left, and *You are here* marks your own channel. Up to four channels, then **Show all**.
+- The game, under the channel, and the people **in a game** without being in voice (the most played game).
 - **Next**: the person expected first, from their habits.
 - **Pause for 1 h**, or **Resume alerts** while they are paused, and **Missed alerts** when there are some.
 

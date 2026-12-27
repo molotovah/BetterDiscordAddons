@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.48.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.50.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -21,14 +21,16 @@
 
 Follow a voice or stage channel, a friend, or a whole **squad**, and get an in-app toast, a Windows notification and/or a sound as soon
 as they connect or disconnect, with **Join** one click away. Then let it learn: VoiceRadar knows when your friends usually show up, tells
-you who is expected tonight and draws the rhythm of your week. Everything runs locally and nothing about you is sent anywhere: the only network request looks for a newer version, and you can switch it off.
+you who is expected tonight and draws the rhythm of your week. Everything runs locally and nothing about you is sent anywhere: the only network request looks for a newer version, and you can switch it off. If you turn sync on, a copy goes in your own OneDrive folder.
 
 - 📡 **A real radar**: who is in voice in the centre, who is expected further out, and Join on every active channel.
 - 🎯 **Never miss the session**: toast with *Join* and *Join muted*, Windows notification, sound, a global Join shortcut.
 - 👥 **Squads**: one alert when enough friends are together, shareable with a code.
+- 🎮 **Games**: see what your friends play, in voice or not, and be told when they start a game you chose.
 - 🧠 **Habits and forecasts**: *"Likely today around 21:00"*, *"later than usual"*, best times to find people.
 - 📊 **Insights**: a map of the week that shows who comes when, trends by day, week or month with green and red changes, history grouped by day.
 - ⚡ **One click everywhere**: Join and Message buttons wherever a person or a join appears.
+- 🔄 **Same on all your PCs**: what you follow, your settings and your activity, through your OneDrive folder.
 - 🌙 **Calm when you need it**: one-click pause with a recap of what you missed, quiet hours, focus mode while gaming or in voice, priority people, anti-spam.
 
 > Formerly *PresenceChecker*. Your settings are migrated automatically; delete the old `PresenceChecker.plugin.js` from your plugins folder.
@@ -56,6 +58,8 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Insights**: one Activity page over 7 days, 30 days or everything, with what changed since the period before, a clickable map of the week that shows who comes when, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Quick actions**: point at the radar icon to join without opening the window; Join, Join muted and Message in one click from alerts, the Radar page, a person's panel and the history, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |
 | **What's new**: an update card that says what the next version brings and installs it, then every new feature by version, with contents, topics and search | [What's new](docs/settings-and-data.md#whats-new) · [Updates](docs/settings-and-data.md#updates) |
+| **Game alerts** for a person or a squad, any game or only those you choose, off by default | [Game alerts](docs/following.md#game-alerts) |
+| **Sync between PCs**: what you follow, settings and activity stay the same through OneDrive or any shared folder, each part optional, and nothing is counted twice | [Sync](docs/settings-and-data.md#sync) |
 | **Yours**: every setting on one page, accent colour, density, backup, CSV export, English and French | [Settings and data](docs/settings-and-data.md) |
 
 <div align="center">
@@ -85,6 +89,8 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 **The figures show no comparison.** The daily record starts when you update to 0.30.0 and fills in as people join voice. A period is compared with the one before once both are on record: after 14 days for *7 days*, 60 for *30 days*.
 
 **How do I share a squad?** Open the squad and press *Copy share code*, send the code to a friend, and they press *Import* on the Radar page. The code holds only user IDs.
+
+**I use Discord on two PCs.** Turn on *Settings → Data → Sync between my PCs* on both. It goes through your OneDrive folder, or another one you choose. [How it works](docs/settings-and-data.md#sync).
 
 **How do I update?** Open **What's new** and press *Update now*. To have it done for you, turn on *Settings → About → Install updates automatically*: it waits until the VoiceRadar window is closed. Your settings are kept.
 

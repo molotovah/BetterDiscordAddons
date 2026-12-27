@@ -18,12 +18,12 @@ Each step lights up the real control it talks about, with a short explanation an
 | --- | --- |
 | Welcome | What VoiceRadar does |
 | Choose who to follow | Where to add a person or a voice channel |
-| See who is in voice | How the Radar page is ordered, *Join* and the bell |
+| See who is in voice | How the Radar page is ordered (in voice, in a game, expected), *Join* and the bell |
 | Read the radar | What the distance from the centre means |
-| Click a line for its options | The side panel, shown once you follow someone |
+| Click a line for its options | The side panel, shown once you follow someone, and its [game alerts](following.md#game-alerts) |
 | Find anything | The search and its shortcut |
 | Look back | The Activity page, and the map that shows when they come |
-| Choose how you are told | Alerts in Discord or Windows, and the *Test* button |
+| Choose how you are told | Alerts in Discord or Windows, the *Test* button, and where to [sync several PCs](settings-and-data.md#sync) |
 | Take a break | The pause button, quiet hours and focus |
 | You are ready | How to come back, where to find this tour and what's new, and the preview on the radar icon |
 
@@ -47,7 +47,7 @@ Click the **radar icon** in the title bar (next to the EclipseSwitch button, if 
 | --- | --- |
 | **Radar** | Who is in voice, who is expected, missed alerts and everything you follow, see [Radar](live.md) |
 | **Activity** | Figures, chart and ranking by period, when they come and the history, see [Activity](activity.md) |
-| **Settings** | Every setting on one page, backup, updates and problem reports, see [Settings](settings-and-data.md) |
+| **Settings** | Every setting on one page, sync between PCs, backup, updates and problem reports, see [Settings](settings-and-data.md) |
 | **What's new** | The update when there is one, and every new feature by version, see [What's new](settings-and-data.md#whats-new) |
 
 Tips:
@@ -57,6 +57,7 @@ Tips:
 - Point at the radar icon to see who is in voice and [join them](live.md#preview) without opening the window.
 - The green number on the radar icon is how many people you follow are in voice. Right-click the icon to pause alerts for an hour.
 - Click a line to see its options beside the list.
+- Discord on several PCs? [Sync](settings-and-data.md#sync) keeps them alike through OneDrive.
 - A **red dot on the radar icon** means a newer version of the plugin is published, see [updates](settings-and-data.md#updates).
 
 ## What an alert looks like

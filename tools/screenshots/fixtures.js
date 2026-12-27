@@ -22,6 +22,10 @@
     sqdemo2: { name: "Night owls", color: "#23a55a", members: [uids[0], uids[2], uids[5]], minPresent: 2, sound: "", enabled: true, scope: "server" },
   };
   cfg.watchOnce = {};
+  // sync with an invented second PC, as it looks once both are linked
+  Object.assign(cfg, { syncOn: true });
+  Object.assign(inst, { syncState: "ok", syncedAt: Date.now() - 120e3, syncRun: () => {}, syncLast: () => {} });
+  inst.syncPeers.set("laptop00", { name: "LAPTOP", at: Date.now() });
   // switch on a few options so their sub-settings show up in the pictures
   Object.assign(cfg, { quietOn: true, quietWeekend: true, focusGame: true, focusVoice: true, absenceOn: true, digest: "weekly" });
 
@@ -96,6 +100,10 @@
   inst.missed = { recapAt: Date.now(), list: [
     { ts: Date.now() - 11 * 60e3, uid: uids[4], ids: [uids[4]], cid: chanList[2][0], type: "join", msg: "Rook joined Raid Room (Sunday Raid)", reason: "focus" },
     { ts: Date.now() - 35 * 60e3, uid: uids[6], ids: [uids[6]], cid: chanList[1][0], type: "leave", msg: "Tango left Game Night (Night Owls)", reason: "snooze" }] };
+  // games with invented names: two people already in voice, two who are not
+  for (const [n, name, mins] of [[1, "Star Harbor", 70], [3, "Star Harbor", 64], [5, "Star Harbor", 25], [7, "Iron Valley", 48]]) window.__fake.games[uids[n]] = { name, created_at: Date.now() - mins * 60e3 };
+  Object.assign(cfg.squads.sqdemo1, { game: true, games: ["Star Harbor"] });
+  Object.assign(cfg.users[uids[3]], { game: true, games: ["Star Harbor", "Iron Valley"] });
   inst.trackedIds = null;
   inst.ui = undefined;
 })();

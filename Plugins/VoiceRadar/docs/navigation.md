@@ -19,6 +19,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   |   +- Join or message .... the one action that makes sense now
 |   +- In voice now ........... Join / Join muted; the channel name shows its panel
 |   |   +- Tell me when there is room ... on a full channel, one alert when a place opens
+|   +- In a game .............. who plays without being in voice; a click shows their panel
 |   +- Missed alerts .......... Join if they are still there; Mark as seen empties the list
 |   +- New squad, Import ...... creates a squad and shows its panel
 |   +- Radar, next 12 hours ... an avatar shows the person's panel
@@ -37,7 +38,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 +- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)
-  Alerts ....................... the everyday switches, then More options
+  Alerts ....................... the everyday switches, game alerts included, then More options
   Figures and habits ........... private note, habits, last 14 days, company, latest events
   Stop following ............... at the bottom, asks for a second click
 
