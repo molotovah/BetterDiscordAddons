@@ -13,6 +13,20 @@
 
 ---
 
+<div align="center">
+
+| Off | On |
+| :---: | :---: |
+| <img src="screenshots/fakedeafen-off.png" width="360" alt="The FakeDeafen button in Discord's user panel, off: grey headphones with a question mark"> | <img src="screenshots/fakedeafen-on.png" width="360" alt="The FakeDeafen button on: red headphones, microphone muted"> |
+
+**Right-click the button: every option in one place**
+
+<img src="screenshots/fakedeafen-options.png" width="376" alt="FakeDeafen options above the user panel: fake deafen, mute my microphone, shortcut">
+
+<sub>Pictures drawn with an invented account.</sub>
+
+</div>
+
 ## How to use it
 
 - Click the headphones with a question mark, before your microphone at the bottom left. Red means on.
