@@ -2,7 +2,7 @@
  * @name FakeDeafen
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 1.2.0
+ * @version 1.2.1
  * @license GPL-3.0-only
  * @description Look deafened in voice while you still hear everyone: one button next to your microphone, or a shortcut. Short readable code, no network request, no library. / Parais en sourdine en vocal tout en continuant d'entendre tout le monde : un bouton à côté de ton micro, ou un raccourci. Code court et lisible, aucune requête réseau, aucune bibliothèque.
  * @donate https://paypal.me/molotovah
@@ -50,7 +50,8 @@ const I18N = {
 
 const DEFAULTS = { mute: true, keys: ["Control", "Alt", "f"] };
 
-const ICON = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/><path d="M10 13.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.4M12 20h.01"/></svg>`;
+// headphones wearing a mask
+const ICON = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13v-1.5a9 9 0 0 1 18 0V13" fill="none" stroke="currentColor" stroke-width="2"/><rect x=".8" y="10.5" width="4.4" height="10" rx="2"/><rect x="18.8" y="10.5" width="4.4" height="10" rx="2"/><path fill-rule="evenodd" d="M5 10.8c2.6-1 5-.8 7 .4 2-1.2 4.4-1.4 7-.4v3.7c-.6 2.4-2 3.7-3.8 3.7-1.5 0-2.2-1.5-3.2-1.5s-1.7 1.5-3.2 1.5C7 18.2 5.6 16.9 5 14.5zM6.5 12.9c.6 2.3 2.5 2.9 4.5 1.9-.6-2.3-2.5-2.9-4.5-1.9zM17.5 12.9c-2-1-3.9-.4-4.5 1.9 2 1 3.9.4 4.5-1.9z"/></svg>`;
 
 const CSS = `
 .fd-btn{display:flex;align-items:center;justify-content:center}

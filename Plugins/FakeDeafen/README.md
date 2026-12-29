@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that shows you as deafened in voice while you keep hearing everyone. A clean remake of a plugin that disappeared.**
 
-![Version](https://img.shields.io/badge/version-1.2.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/FakeDeafen/FakeDeafen.plugin.js)
@@ -17,7 +17,7 @@
 
 | Off | On |
 | :---: | :---: |
-| <img src="screenshots/fakedeafen-off.png" width="360" alt="The FakeDeafen button in Discord's user panel, off: grey headphones with a question mark"> | <img src="screenshots/fakedeafen-on.png" width="360" alt="The FakeDeafen button on: red headphones, microphone muted"> |
+| <img src="screenshots/fakedeafen-off.png" width="360" alt="The FakeDeafen button in Discord's user panel, off: grey masked headphones"> | <img src="screenshots/fakedeafen-on.png" width="360" alt="The FakeDeafen button on: red masked headphones, microphone muted"> |
 
 **Right-click the button: every option in one place**
 
@@ -29,7 +29,7 @@
 
 ## How to use it
 
-- Click the headphones with a question mark, before your microphone at the bottom left. Red means on.
+- Click the masked headphones, before your microphone at the bottom left. Red means on.
 - **Right-click it for the options**: on or off, microphone, shortcut. The same ones are in *Settings → Plugins*.
 - Or press `Ctrl+Alt+F` while Discord is the active window. To change it, click the shortcut in the options and press the new keys; Backspace clears it.
 - Turned on outside a call, it applies when you join one.
