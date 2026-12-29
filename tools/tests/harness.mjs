@@ -60,3 +60,12 @@ export async function eclipseSwitch({ saved = null, enabled = false, ...options 
   await page.addScriptTag({ content: `{const module={exports:{}};${read("Plugins/EclipseSwitch/EclipseSwitch.plugin.js")}\nwindow.i=new module.exports();i.start();}` });
   return page;
 }
+
+/** FakeDeafen beside an invented user panel, in a call. */
+export async function fakeDeafen({ locale = "en-US", ...options } = {}) {
+  const page = await blank(options);
+  await page.evaluate((l) => { window.__locale = l; }, locale);
+  await page.addScriptTag({ content: read("tools/screenshots/fakedeafen-stage.js") });
+  await page.addScriptTag({ content: `{const module={exports:{}};${read("Plugins/FakeDeafen/FakeDeafen.plugin.js")}\nwindow.i=new module.exports();i.start();}` });
+  return page;
+}

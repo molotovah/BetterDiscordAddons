@@ -29,7 +29,7 @@ function setup({ channel = "10", broken = false } = {}) {
     },
   };
   const element = () => ({ setAttribute() {}, addEventListener() {}, remove() {} });
-  const document = { createElement: element, querySelector: () => null, addEventListener: (_, fn) => keys.push(fn), removeEventListener: (_, fn) => keys.splice(keys.indexOf(fn), 1) };
+  const document = { createElement: element, querySelector: () => null, querySelectorAll: () => [], addEventListener: (_, fn) => keys.push(fn), removeEventListener: (_, fn) => keys.splice(keys.indexOf(fn), 1) };
   const module = { exports: {} };
   vm.runInNewContext(src, { module, BdApi, document });
   const plugin = new module.exports();
