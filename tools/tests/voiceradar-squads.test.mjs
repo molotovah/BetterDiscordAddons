@@ -91,18 +91,18 @@ test("one missing: a pause and the hours of the squad hold it back", async () =>
   await q.done();
 });
 
-test("one missing: the toast has at most three buttons, and Message only opens the conversation", async () => {
+test("one missing: the toast has three buttons with words and the eye, and Message only opens the conversation", async () => {
   const p = await start();
   await p.page.evaluate(() => { seen[u[2]] = seen[u[3]] = "online"; window.dm = []; i.openDM = (id) => dm.push(u.indexOf(id)); });
   await p.move(0, RAID); await p.move(1, RAID); await p.wait(30);
   const toast = await p.page.evaluate(() => { i.toastHost.replaceChildren(); const s = sent.at(-1); i.showToast(s.msg, s.cid, s.type, u[0], s.x); const e = one(".pc-toast"), tops = new Set(all(".pc-toast-actions .pc-btn").map((b) => b.offsetTop)); return { text: e.innerText, buttons: all(".pc-toast-actions .pc-btn").map((b) => b.textContent), rows: tops.size }; });
-  assert.deepEqual(toast.buttons, ["Join", "Message Juno", "Message Pixel"]);
+  assert.deepEqual(toast.buttons, ["Join", "Message Juno", "Message Pixel", ""]);
   assert.equal(toast.rows, 1);
   assert.match(toast.text, /Crew: one missing[\s\S]*Online: Juno and Pixel/);
   assert.deepEqual(await p.page.evaluate(() => {
     i.toastHost.replaceChildren(); i.cfg.language = "fr"; const name = i.userName; i.userName = () => "InvincibleWarriorWWWW"; const s = sent.at(-1); i.showToast(s.msg, s.cid, s.type, u[0], s.x); i.userName = name;
     const b = all(".pc-toast-actions .pc-btn").map((e) => e.getBoundingClientRect()), edge = one(".pc-toast").getBoundingClientRect().right;
-    return [new Set(b.map((r) => r.top)).size, b.every((r) => r.right <= edge && r.width > 60)];
+    return [new Set(b.map((r) => r.top)).size, b.every((r) => r.right <= edge) && b.slice(0, 3).every((r) => r.width > 60)];
   }), [1, true], "long names stay on one row");
   await p.page.evaluate(() => all(".pc-toast-actions .pc-btn")[1].click());
   assert.deepEqual(await p.page.evaluate(() => [dm, all(".pc-toast").length]), [[2], 0]);

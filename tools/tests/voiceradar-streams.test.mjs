@@ -62,16 +62,16 @@ test("a pause, hours, the chosen channel and priority apply", async () => {
   }
 });
 
-test("the toast of a stream has three buttons on one row, and View does not join", async () => {
+test("the toast of a stream has its actions on one row, and the eye does not join", async () => {
   const page = await start();
-  for (const [lang, labels] of [["en", ["Join", "Join muted", "View"]], ["fr", ["Rejoindre", "Rejoindre muet", "Voir"]]]) {
+  for (const [lang, labels] of [["en", ["Join", "Join muted", "View", "Message"]], ["fr", ["Rejoindre", "Rejoindre muet", "Voir", "Message"]]]) {
     const seen = await page.evaluate(([lang, c]) => {
       i.cfg.language = lang; sent.length = 0; i.streamLeft.clear(); voice(0, c); i.streamLeft.clear(); voice(0, c, { selfStream: true });
       const s = sent.at(-1), went = [], joined = [];
       i.Transition = { transitionTo: (to) => went.push(to) }; i.ChannelActions = { selectVoiceChannel: (id) => joined.push(id) };
       i.toastHost.replaceChildren(); i.showToast(s.msg, s.cid, s.type, s.uid, s.x);
-      const b = all(".pc-toast-actions .pc-btn"), out = { labels: b.map((e) => e.textContent), rows: new Set(b.map((e) => e.offsetTop)).size };
-      b.at(-1).click();
+      const b = all(".pc-toast-actions .pc-btn"), out = { labels: b.map((e) => e.textContent || e.title.split(":")[0]), rows: new Set(b.map((e) => e.offsetTop)).size };
+      b[2].click();
       return { ...out, went: went.length, joined: joined.length };
     }, [lang, RAID]);
     assert.deepEqual(seen, { labels, rows: 1, went: 1, joined: 0 });

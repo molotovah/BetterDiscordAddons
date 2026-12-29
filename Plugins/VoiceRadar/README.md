@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.53.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.54.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -53,7 +53,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **Radar**: one page with who is in voice, who is expected and everyone you follow, active channels with Join and View, missed alerts, the next 12 hours, and an alert when a full channel has room | [Radar](docs/live.md) |
 | **One side panel** beside the list for each person, channel and squad: every alert option, figures, habits and private note | [Radar](docs/live.md#the-side-panel) |
 | **Follow** channels, people and **squads** (shareable with a code), with search by name or ID everywhere | [Following](docs/following.md) · [Squads](docs/squads.md) |
-| **Alerts** with **Join** and **Join muted** buttons, a **Message** button on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
+| **Alerts** that say who is already there, with **Join** and **Join muted** buttons, an eye to look at the channel first, **Message** on alerts about one person, Windows notifications, sounds, a Join shortcut | [Notifications](docs/notifications.md) |
 | **Filters and quiet**: per-channel user filters, a pause button, quiet hours, a recap of missed alerts, focus mode, priority people, anti-spam | [Quiet hours and focus](docs/quiet-and-focus.md) |
 | **Insights**: one Activity page over 7 days, 30 days or everything, with what changed since the period before, a clickable map of the week that shows who comes when, learned habits with forecasts that explain themselves ("later than usual", "more or less active"), history grouped by day with filters, absence alerts, activity summary | [Activity](docs/activity.md) |
 | **Quick actions**: point at the radar icon to join without opening the window; **View** a channel without joining it; Join, Join muted and Message in one click from alerts, the Radar page, a person's panel and the history, and **search everything with Ctrl+K** | [Navigation](docs/navigation.md) |

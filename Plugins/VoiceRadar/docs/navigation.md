@@ -45,6 +45,7 @@ Side panel (right column of Radar and Activity, over the page elsewhere)
 
 Alerts (toast / Windows notification)
   Join, Join muted ............. jumps to the channel
+  Eye .......................... shows the channel without joining it; the toast stays
   Message ...................... opens the private conversation (alerts about one person only)
   View ......................... shows the channel without joining it (live alerts only)
   View summary ................. opens the activity report

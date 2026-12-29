@@ -59,7 +59,7 @@ Turn on **Notify on game start** in the panel of a person, or **Notify when they
 
 <a id="live-alerts"></a>
 
-Turn on **Notify when they go live** in the panel of a person: one alert when they share their screen or a game in a voice channel. The toast has **Join**, **Join muted** and **View**, which shows the channel without joining it. To watch the stream itself, Discord asks you to join.
+Turn on **Notify when they go live** in the panel of a person: one alert when they share their screen or a game in a voice channel. The toast has **Join**, **Join muted**, an eye that shows the channel without joining it, and **Message**. To watch the stream itself, Discord asks you to join.
 
 - A stream restarted within 10 minutes says nothing. Neither does one that was already running when Discord started.
 - Quiet hours, focus mode, a pause, *Only at certain hours*, *Only in this voice channel* and *Priority* work as for the other alerts.

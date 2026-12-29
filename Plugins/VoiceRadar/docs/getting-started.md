@@ -64,6 +64,6 @@ Tips:
 
 ![Alerts: a person joining, a squad, a leave](../screenshots/voiceradar-toast.png)
 
-Every join alert has a **Join** button and a **Join muted** button. See [Notifications](notifications.md).
+Every join alert says who is already there and has a **Join** button, a **Join muted** button and an eye to look at the channel first. See [Notifications](notifications.md).
 
 Next: [Radar](live.md), then [Following people and channels](following.md).

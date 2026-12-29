@@ -6,7 +6,7 @@ In *Settings → Notifications* choose **In Discord**, **Windows** or **Both**.
 
 ![Notification settings](../screenshots/voiceradar-settings.png)
 
-- **In Discord** shows a toast in the corner of the app, with **Join** and **Join muted** buttons, and a **Message** button when the alert is about one person (it opens the private conversation and sends nothing). A [live alert](following.md#live-alerts) has **View** in its place.
+- **In Discord** shows a toast in the corner of the app, with **Join** and **Join muted** buttons, an **eye** that [shows the channel](#is-it-worth-going) without joining it, and a **Message** icon when the alert is about one person (it opens the private conversation and sends nothing).
 - **Windows** shows a native notification. Clicking it opens the channel **without** joining it (a web notification cannot carry buttons).
 
 The toast never connects you by itself: you join only when you press the button.
@@ -14,6 +14,18 @@ The toast never connects you by itself: you join only when you press the button.
 ![Toasts](../screenshots/voiceradar-toast.png)
 
 Toasts sit in the corner you choose (*Toast position*), four at most. A thin bar shows the time left; it stops while you point at the toast or reach it with the keyboard.
+
+## Is it worth going?
+
+An alert says who is already in the channel, so you can decide without leaving what you are reading:
+
+- **With Juno, Pixel and Rook**: the people you follow come first, bots are left out. Point at the line to read the full list.
+- **Nobody else for now**: the person is on their own.
+- **No longer there**: they left since the alert.
+
+The line follows who comes and goes while the toast is on screen.
+
+The **eye** shows the channel in Discord without joining it. The toast then stays, with no time limit, so that you can still press **Join**. It goes away when you join, when you close it, or when the channel empties.
 
 ## Join and Join muted
 
@@ -30,7 +42,8 @@ Every toast has the same layout:
 - **what happened**, with a green dot for an arrival, a red one for a departure and the accent colour for a notice. A squad shows its name and how many members are there, a star marks a priority alert;
 - **who**: point at the names to read the full list;
 - **the game**, when the people who joined are playing;
-- **where**: the channel, the server and how many people are inside. A game alert shows it, and **Join**, only when everyone in it is in the same voice channel.
+- **where**: the channel, the server and, when the channel has a limit, how many places are taken. A game alert shows it, and **Join**, only when everyone in it is in the same voice channel;
+- **who else is there**, except on a departure.
 
 `Escape` closes the toast that has the keyboard focus.
 

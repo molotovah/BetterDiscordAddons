@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.53.0
+ * @version 0.54.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -169,6 +169,12 @@ const I18N = {
     "toast.joinMuted": "Join muted",
     "view.open": "View",
     "view.tip": "Show the channel without joining it",
+    "who.with": "With {names}",
+    "who.more": "and {n} others",
+    "who.moreOne": "and 1 other",
+    "who.alone": "Nobody else for now",
+    "who.gone": "No longer there",
+    "who.still": "Still there: {names}",
     "squads.new": "New squad",
     "squads.defaultName": "Squad {n}",
     "squads.namePh": "Squad name",
@@ -818,6 +824,12 @@ const I18N = {
     "toast.joinMuted": "Rejoindre muet",
     "view.open": "Voir",
     "view.tip": "Afficher le salon sans le rejoindre",
+    "who.with": "Avec {names}",
+    "who.more": "et {n} autres",
+    "who.moreOne": "et 1 autre",
+    "who.alone": "Personne d'autre pour l'instant",
+    "who.gone": "N'y est plus",
+    "who.still": "Encore là : {names}",
     "squads.new": "Nouveau groupe",
     "squads.defaultName": "Groupe {n}",
     "squads.namePh": "Nom du groupe",
@@ -1819,13 +1831,18 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-toast-msg{font-size:14px;font-weight:600;line-height:1.3;color:var(--pc-strong);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .pc-toast.info .pc-toast-msg{font-weight:500;-webkit-line-clamp:4}
 .pc-toast-where{font-size:12px;color:var(--text-muted,#949ba4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-toast-who{display:flex;gap:4px;min-width:0;font-size:12px;color:var(--pc-text);white-space:nowrap}
+.pc-toast-who>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pc-toast-who>span+span{flex:none}
+.pc-toast-who:empty,.pc-toast-where:empty{display:none}
 .pc-gameline{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;color:var(--pc-text)}
 .pc-gameline>.pc-ico{flex:none}
 .pc-gameline>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-sheet .pc-gameline{font-size:13px}
 .pc-toast-actions{grid-column:2/-1;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
 .pc-toast-actions .pc-btn{flex:1 1 auto;min-height:30px;white-space:nowrap}
-.pc-toast.near .pc-toast-actions{flex-wrap:nowrap}
+.pc-toast-actions .pc-btn.pc-toast-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;padding:0}
+.pc-toast.near .pc-toast-actions{grid-column:1/-1;flex-wrap:nowrap}
 .pc-toast.near .pc-btn{flex:0 0 auto}
 .pc-toast.near .pc-btn.ask{display:block;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pc-toast-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -4px 0 0;justify-self:end;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted,#949ba4);cursor:pointer}
@@ -2218,6 +2235,9 @@ const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new 
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
   // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.54.0", d: "2026-12-29", c: [
+    ["n", "Who is there: an alert names the people already in the channel and follows who comes and goes. The eye shows the channel without joining it, and the alert then stays so that you can still join", "Qui est là : une alerte nomme les personnes déjà dans le salon et suit les arrivées et les départs. L'œil affiche le salon sans le rejoindre, et l'alerte reste ensuite pour que tu puisses encore rejoindre", "alerts"],
+    ["i", "Alerts: Message is now an icon beside the eye, on live alerts too", "Alertes : Message est maintenant une icône à côté de l'œil, aussi sur les alertes de direct"]] },
   { v: "0.53.0", d: "2026-12-29", c: [
     ["n", "Live alerts: be told when someone shares their screen in voice, with View to go and see. Turn it on in their panel; off at first", "Alertes de direct : sois prévenu quand quelqu'un partage son écran en vocal, avec Voir pour aller regarder. À activer dans sa fiche ; désactivé au départ", "alerts"],
     ["n", "Really available: see who is live, muted, deafened, in the AFK channel or on their own for 10 minutes, on the Radar page and in the panels", "Vraiment disponible : vois qui est en direct, micro ou casque coupé, dans le salon AFK ou sans personne depuis 10 minutes, sur la page Radar et dans les fiches", "radar"]] },
@@ -4941,6 +4961,19 @@ module.exports = class VoiceRadar {
 
   // ───────────────────────── notifications ─────────────────────────
 
+  /** Who else is in the channel of an alert about `about`: the names, what is left to count, and the full list. Bots are left out, followed people come first. */
+  whoIsThere(cid, about) {
+    const inside = [...this.current].filter(([uid, c]) => c === cid && !this.UserStore?.getUser(uid)?.bot).map(([uid]) => uid);
+    const known = (uid) => !!this.UserStore?.getUser(uid), rank = (uid) => (this.isTracked(uid) ? 0 : known(uid) ? 1 : 2);
+    const others = inside.filter((uid) => !about.includes(uid)).sort((a, b) => rank(a) - rank(b)), gone = about.length === 1 && !inside.includes(about[0]);
+    if (!others.length) return { inside, others, text: gone ? this.t("who.gone") : about.length === 1 ? this.t("who.alone") : "", more: "" };
+    const shown = others.filter(known).slice(0, others.length < 4 ? 3 : others.length === 4 ? 2 : 3), rest = others.length - shown.length;
+    const names = rest ? shown.map((uid) => this.userName(uid)).join(", ") : this.formatNames(shown);
+    return { inside, others, tip: others.filter(known).map((uid) => this.userName(uid)).join(", "),
+      text: !shown.length ? (rest === 1 ? this.t("live.countOne") : this.t("live.count", { n: rest })) : this.t(gone ? "who.still" : "who.with", { names }),
+      more: !rest || !shown.length ? "" : rest === 1 ? this.t("who.moreOne") : this.t("who.more", { n: rest }) };
+  }
+
   showToast(msg, channelId, type, firstUid, extra = {}) {
     this.syncAccentInk();
     // every alert has the same four parts: a 44px lead, what happened, who, where; then its buttons on one row
@@ -4953,8 +4986,9 @@ module.exports = class VoiceRadar {
         people.length > 4 ? h("div", { class: "pc-avatar rest", textContent: `+${Math.min(99, people.length - 3)}` }) : null);
 
     let timer = null;
-    const dismiss = () => { clearTimeout(timer); toast.remove(); };
+    const dismiss = () => { clearTimeout(timer); this.liveListeners?.delete(draw); toast.remove(); };
     const button = (cls, key, run, tip) => h("button", { class: `pc-btn ${cls}sm`, textContent: t(key), title: tip ?? "", onclick: () => { run(); dismiss(); } });
+    const glyph = (name, key, tip, run) => h("button", { class: "pc-btn ghost sm pc-toast-ic", title: `${t(key)}: ${t(tip)}`, "aria-label": `${t(key)}: ${t(tip)}`, onclick: run }, icon(name, 16));
     const channel = channelId ? this.ChannelStore?.getChannel(channelId) : null, guild = channel?.guild_id ? this.GuildStore?.getGuild(channel.guild_id) : null;
     // the toast body is deliberately not clickable: joining requires an explicit click on a button
     const canJoin = channelId && !extra.noJoin && type !== "leave" && this.SelectedChannelStore?.getVoiceChannelId?.() !== channelId;
@@ -4963,11 +4997,35 @@ module.exports = class VoiceRadar {
       canJoin ? button("", "toast.join", () => this.joinChannel(channelId, true)) : null,
       ...(extra.ask ?? []).map((id) => h("button", { class: "pc-btn ghost sm ask", textContent: t("near.ask", { name: short(this.userName(id), 14) }), title: `${this.userName(id)}: ${t("msg.tip")}`, onclick: () => { this.openDM(id); dismiss(); } })),
       canJoin && !extra.ask?.length ? button("ghost ", "toast.joinMuted", () => this.joinChannel(channelId, true, true)) : null,
-      type === "stream" && channelId ? button("ghost ", "view.open", () => this.viewChannel(channelId), t("view.tip")) : null, // takes the place of Message: three buttons at most
-      // a message button for alerts about one person (not a squad, not the summary)
-      firstUid && extra.single && type !== "stream" ? button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip")) : null].filter(Boolean);
-    const { n, max } = channelId ? this.seats(channelId) : { n: 0, max: 0 };
-    const where = [extra.place || (channel?.name !== extra.names && channel?.name), extra.place ? "" : guild?.name, max ? `${n}/${max}` : n > 1 ? t("live.count", { n }) : ""].filter(Boolean).join(" · ");
+      // looking first must not cost the Join button: the toast stays
+      channelId && type !== "leave" ? glyph("eye", "view.open", "view.tip", () => { keep(); this.viewChannel(channelId); }) : null,
+      // a message button for alerts about one person (not a squad, not the summary); an icon beside Join, where two more words would not fit
+      !firstUid || !extra.single ? null : canJoin ? glyph("message", "msg.open", "msg.tip", () => { this.openDM(firstUid); dismiss(); }) : button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip"))].filter(Boolean);
+    const whereEl = h("div", { class: "pc-toast-where" }), whoEl = h("div", { class: "pc-toast-who", "aria-live": "off" }), withWho = channelId && type !== "leave";
+    /** Where and who, again at every arrival and departure while the toast is on screen. */
+    const draw = () => {
+      if (toast.dataset.in && !toast.isConnected) return this.liveListeners?.delete(draw); // pushed out by newer alerts
+      const { n, max } = channelId ? this.seats(channelId) : { n: 0, max: 0 };
+      const where = !channelId ? "" : [extra.place || (channel?.name !== extra.names && channel?.name), extra.place ? "" : guild?.name, max ? `${n}/${max}` : n > 1 && !withWho ? t("live.count", { n }) : ""].filter(Boolean).join(" · ");
+      if (whereEl.textContent !== where) whereEl.textContent = whereEl.title = where;
+      if (!withWho) return;
+      const who = this.whoIsThere(channelId, people);
+      // looked at, then joined or emptied: nothing left to decide
+      if (toast.dataset.kept && (!who.inside.length || who.inside.includes(this.UserStore?.getCurrentUser()?.id))) return dismiss();
+      const key = JSON.stringify([who.text, who.more, who.tip]);
+      if (whoEl.dataset.key === key) return;
+      whoEl.dataset.key = key;
+      whoEl.title = who.tip || who.text;
+      whoEl.replaceChildren(...[who.text, who.more].filter(Boolean).map((textContent) => h("span", { textContent })));
+      this.resolveUsers(who.others, () => draw());
+    };
+    /** After a look at the channel, the toast waits for an answer: no countdown, and one per channel. */
+    const keep = () => {
+      clearTimeout(timer);
+      for (const other of [...this.toastHost.children]) if (other !== toast && other.dataset.kept === channelId) other.remove();
+      toast.dataset.kept = channelId;
+      toast.querySelector(".pc-toast-bar")?.remove();
+    };
     const toast = h("div", { class: `pc-toast ${type}`, role: "status", onkeydown: (e) => { if (e.key === "Escape") { e.stopPropagation(); dismiss(); } } },
       lead,
       h("div", { class: "pc-toast-body" },
@@ -4976,22 +5034,25 @@ module.exports = class VoiceRadar {
           extra.unusual ? h("span", { class: "pc-badge warn", textContent: t("badge.unusual"), title: t("badge.unusualTip") }) : null),
         h("div", { class: "pc-toast-msg", textContent: extra.names || msg, title: extra.tip ?? "" }),
         extra.game ? gameLine(extra.game) : null,
-        channelId && where ? h("div", { class: "pc-toast-where", textContent: where, title: where }) : null,
+        whereEl, whoEl,
         extra.note ? h("div", { class: "pc-toast-where", textContent: extra.note, title: extra.note }) : null),
       h("button", { class: "pc-toast-x", title: t("toast.close"), "aria-label": t("toast.close"), onclick: dismiss }, icon("x", 16)),
       actions.length ? h("div", { class: "pc-toast-actions" }, actions) : null);
     if (extra.color) toast.style.setProperty("--tc", extra.color);
     this.toastHost.className = `pc-toasts ${TOAST_POS.includes(this.cfg.toastPos) ? this.cfg.toastPos : "br"}`;
+    draw();
     this.toastHost.append(toast);
-    // a burst of alerts must not fill the screen: the oldest ones leave first (they stay in the history)
-    while (this.toastHost.children.length > TOASTS_MAX) this.toastHost.firstChild.remove();
+    toast.dataset.in = "1";
+    if (channelId) this.liveListeners?.add(draw);
+    // a burst of alerts must not fill the screen: the oldest ones leave first (they stay in the history), those looked at last
+    while (this.toastHost.children.length > TOASTS_MAX) ([...this.toastHost.children].slice(0, -1).find((e) => !e.dataset.kept) ?? this.toastHost.firstChild).remove();
     // the bar shows the time left; pointing at the toast or tabbing into it holds it
     let left = this.cfg.toastSecs * 1000, since = 0;
     if (left <= 0) return;
     const line = h("i", { class: "pc-toast-bar" });
     line.style.animationDuration = `${left}ms`;
     toast.append(line);
-    const run = () => { clearTimeout(timer); since = Date.now(); timer = setTimeout(dismiss, left); toast.classList.remove("held"); };
+    const run = () => { clearTimeout(timer); toast.classList.remove("held"); if (toast.dataset.kept) return; since = Date.now(); timer = setTimeout(dismiss, left); };
     const hold = () => { if (toast.classList.contains("held")) return; clearTimeout(timer); left = Math.max(1000, left - (Date.now() - since)); toast.classList.add("held"); };
     const free = () => { if (toast.classList.contains("held") && !toast.matches(":hover") && !toast.contains(document.activeElement)) run(); };
     toast.addEventListener("mouseenter", hold);
