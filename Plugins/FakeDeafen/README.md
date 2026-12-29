@@ -2,9 +2,9 @@
 
 # 🎧 FakeDeafen: look deafened on Discord, and still hear
 
-**A BetterDiscord plugin that shows you as deafened in voice while you keep hearing and talking. A clean remake of a plugin that disappeared.**
+**A BetterDiscord plugin that shows you as deafened in voice while you keep hearing everyone. A clean remake of a plugin that disappeared.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/FakeDeafen/FakeDeafen.plugin.js)
@@ -20,11 +20,11 @@
 - Turned on outside a call, it applies when you join one.
 - It is always off when Discord starts.
 
-**Look muted too** (on by default) also crosses out your microphone, as a real deafen does. Turn it off to cross out the headphones only.
+**Mute my microphone** (on by default) really mutes you, so nobody hears you, and gives your microphone back when you turn the plugin off. If you were already muted, you stay muted. Turn the option off to keep talking: only the headphones look crossed out.
 
 ## Good to know
 
-- Your microphone stays as it was. If it is open, people hear you, and the green ring shows when you talk. Mute yourself for real to stay silent.
+- You can unmute yourself with Discord's own button at any time: people then hear you, and still see you deafened.
 - Your own name in the channel looks deafened to you too. The red button tells you it is fake.
 - If you turn the plugin on during a call, join the channel again if clips or recording permissions look wrong to the others: Discord sends them again at that moment.
 - Changing what Discord sends is against its terms of service, like every client mod. Use it at your own risk.
@@ -37,7 +37,7 @@ Many copies of this plugin found online steal accounts, so do not take anyone's 
 - no access to your token, your messages or your files; it saves only its two settings;
 - no minified or encoded code. A [test](../../tools/tests/fakedeafen.test.mjs) refuses any of this on every change.
 
-It changes one thing: the "muted" and "deafened" values Discord sends to its own server when your voice state changes. Download it from this repository only.
+It does two things: it changes the "deafened" value Discord sends to its own server, and it presses Discord's own mute for you. Download it from this repository only.
 
 ## Install
 
