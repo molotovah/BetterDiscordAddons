@@ -42,17 +42,35 @@
 - You can unmute yourself with Discord's own button at any time: people then hear you, and still see you deafened.
 - Your own name in the channel looks deafened to you too. The red button tells you it is fake.
 - If you turn the plugin on during a call, join the channel again if clips or recording permissions look wrong to the others: Discord sends them again at that moment.
-- Changing what Discord sends is against its terms of service, like every client mod. Use it at your own risk.
+- **Discord can tell.** Its app looks for BetterDiscord and reports that the client is modified, whatever the plugins. A fake deafen could also be worked out, because Discord's own deafen button was not used. Client mods are against its terms of service: use this at your own risk.
 
-## Is it safe?
+## 🔍 Why you can check that it is not malware
 
-Many copies of this plugin found online steal accounts, so do not take anyone's word for it, mine included. This one is a single short file you can read in a few minutes:
+Many copies of this plugin found online steal accounts. Do not take anyone's word for it, mine included: everything below can be checked in [the file itself](FakeDeafen.plugin.js), about 300 lines with comments.
 
-- no network request, no download, no library, no automatic update;
-- no access to your token, your messages or your files; it saves only its two settings;
-- no minified or encoded code. A [test](../../tools/tests/fakedeafen.test.mjs) refuses any of this on every change.
+| What an account stealer needs | In FakeDeafen |
+| --- | --- |
+| Send your data somewhere | No network request of its own. The only message it sends is Discord's normal voice state, through Discord's own connection |
+| Read your token or password | Never read |
+| Read your files, or start a program | No access to files or programs. BetterDiscord saves its two settings: microphone and shortcut |
+| Hide what it does | No minified, encoded or downloaded code, and no library |
+| Change after you trusted it | **No automatic update** |
 
-It does two things: it changes the "deafened" value Discord sends to its own server, and it presses Discord's own mute for you. Download it from this repository only.
+**No automatic update is a choice.** An updater can replace a clean file with another one without you seeing it. Here, the file you read is the file that runs, until you replace it yourself. Anyone can audit it once, then compare the next version line by line in the [history](https://github.com/molotovah/BetterDiscordAddons/commits/main/Plugins/FakeDeafen/FakeDeafen.plugin.js).
+
+**What it really does**, and nothing more:
+
+1. It sets "deafened" to true in the voice state Discord sends to its server (`disguise`).
+2. It presses Discord's own mute, and gives your microphone back after (`microphone`).
+3. It draws the button and its options, and listens for your shortcut without recording what you type.
+
+**Check it yourself.** In PowerShell, from the folder of the file, this looks for the usual tools of a stealer. No result means none was found:
+
+```powershell
+Select-String -Path FakeDeafen.plugin.js -Pattern 'fetch','XMLHttpRequest','WebSocket','sendBeacon','require\(','eval','Function\(','getToken','localStorage','atob','fromCharCode','BdApi\.Net'
+```
+
+A search like this is a first look, not a proof: reading the code is. A [test](../../tools/tests/fakedeafen.test.mjs) runs a similar search on every change. Download the plugin from this repository only: a copy found elsewhere may have been changed.
 
 ## Install
 
