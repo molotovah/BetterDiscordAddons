@@ -18,7 +18,7 @@ Each step lights up the real control it talks about, with a short explanation an
 | --- | --- |
 | Welcome | What VoiceRadar does |
 | Choose who to follow | Where to add a person or a voice channel |
-| See who is in voice | How the Radar page is ordered (in voice, in a game, expected), *Join* and the bell |
+| See who is in voice | How the Radar page is ordered (in voice, in a game, expected), *Join*, the eye that shows a channel without joining it, and the bell |
 | Read the radar | What the distance from the centre means |
 | Click a line for its options | The side panel, shown once you follow someone, and its [game alerts](following.md#game-alerts) |
 | Find anything | The search and its shortcut |

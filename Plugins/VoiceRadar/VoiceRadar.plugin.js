@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.51.0
+ * @version 0.52.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -167,6 +167,8 @@ const I18N = {
     "toast.join": "Join",
     "toast.close": "Close",
     "toast.joinMuted": "Join muted",
+    "view.open": "View",
+    "view.tip": "Show the channel without joining it",
     "squads.new": "New squad",
     "squads.defaultName": "Squad {n}",
     "squads.namePh": "Squad name",
@@ -441,7 +443,7 @@ const I18N = {
     "tour.follow.text": "Press this button, then type the name of a person or a voice channel. You are only told about what you follow.",
     "tour.follow.tip": "Even faster: right-click a person or a voice channel in Discord, then VoiceRadar.",
     "tour.now": "See who is in voice",
-    "tour.now.text": "Whoever is in voice comes first, then whoever is in a game, then whoever is expected soon. Join takes you to their channel.",
+    "tour.now.text": "Whoever is in voice comes first, then whoever is in a game, then whoever is expected soon. Join takes you to their channel, the eye shows it without joining.",
     "tour.now.tip": "The bell at the end of a line turns the arrival alert on or off.",
     "tour.radar": "Read the radar",
     "tour.radar.text": "The closer to the centre, the sooner: in voice now, then within 2 hours, then within 12 hours.",
@@ -612,6 +614,8 @@ const I18N = {
     "menu.joins": "Notify on joins",
     "menu.leaves": "Notify on leaves",
     "menu.joinCh": "Join {channel}",
+    "menu.viewCh": "View {channel}",
+    "menu.view": "View without joining",
     "menu.conn": "Notify on join",
     "menu.disc": "Notify on leave",
     "menu.once": "Notify once (12 h)",
@@ -801,6 +805,8 @@ const I18N = {
     "toast.join": "Rejoindre",
     "toast.close": "Fermer",
     "toast.joinMuted": "Rejoindre muet",
+    "view.open": "Voir",
+    "view.tip": "Afficher le salon sans le rejoindre",
     "squads.new": "Nouveau groupe",
     "squads.defaultName": "Groupe {n}",
     "squads.namePh": "Nom du groupe",
@@ -1075,7 +1081,7 @@ const I18N = {
     "tour.follow.text": "Clique sur ce bouton, puis tape le nom d'une personne ou d'un salon vocal. Seul ce que tu suis te prévient.",
     "tour.follow.tip": "Encore plus vite : clic droit sur une personne ou un salon vocal dans Discord, puis VoiceRadar.",
     "tour.now": "Vois qui est en vocal",
-    "tour.now.text": "Les personnes en vocal sont en premier, puis celles en jeu, puis celles attendues bientôt. Rejoindre t'emmène dans leur salon.",
+    "tour.now.text": "Les personnes en vocal sont en premier, puis celles en jeu, puis celles attendues bientôt. Rejoindre t'emmène dans leur salon, l'œil le montre sans te connecter.",
     "tour.now.tip": "La cloche au bout d'une ligne active ou coupe l'alerte d'arrivée.",
     "tour.radar": "Lis le radar",
     "tour.radar.text": "Plus c'est près du centre, plus c'est tôt : en vocal maintenant, puis d'ici 2 heures, puis d'ici 12 heures.",
@@ -1246,6 +1252,8 @@ const I18N = {
     "menu.joins": "Prévenir aux arrivées",
     "menu.leaves": "Prévenir aux départs",
     "menu.joinCh": "Rejoindre {channel}",
+    "menu.viewCh": "Voir {channel}",
+    "menu.view": "Voir sans rejoindre",
     "menu.conn": "Prévenir à l'arrivée",
     "menu.disc": "Prévenir au départ",
     "menu.once": "Prévenir une fois (12 h)",
@@ -2187,6 +2195,9 @@ const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new 
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
   // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.52.0", d: "2026-12-29", c: [
+    ["n", "View a channel: go and see the voice channel someone is in without joining it. Use the eye on the Radar page, or View in a panel, in the search and in the right-click menu", "Voir un salon : affiche le salon vocal où se trouve quelqu'un, sans le rejoindre. Utilise l'œil sur la page Radar, ou Voir dans une fiche, dans la recherche et dans le menu du clic droit", "radar"],
+    ["i", "Right-click menu of a person: Priority is now only in their panel, so that the menu fits without scrolling", "Menu du clic droit d'une personne : Priorité est maintenant seulement dans sa fiche, pour que le menu tienne sans défiler"]] },
   { v: "0.51.0", d: "2026-12-27", c: [
     ["n", "One missing: be told when a squad is one person short, with who is online and a button to message them. Turn it on in the panel of the squad", "Il manque 1 personne : sois prévenu quand il ne manque qu'une personne à un groupe, avec qui est en ligne et un bouton pour lui écrire. À activer dans la fiche du groupe", "squads"],
     ["n", "Best times of a squad: its panel shows the days and hours when enough members are usually there", "Meilleurs moments d'un groupe : sa fiche montre les jours et les heures où assez de membres sont là d'habitude", "squads"]] },
@@ -2407,6 +2418,7 @@ const ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   chev: '<path d="m9 6 6 6-6 6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   message: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.8A8 8 0 1 1 21 12z"/>',
   bellOff: '<path d="M8.7 3.7A6 6 0 0 1 18 8c0 3.1.6 5 1.3 6.3M17 17H3s3-1 3-8c0-.6.1-1.2.3-1.7"/><path d="M10.3 20a2 2 0 0 0 3.4 0M3 3l18 18"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -4938,6 +4950,15 @@ module.exports = class VoiceRadar {
     } catch (e) { this.warn("navigation failed", e); }
   }
 
+  /** Go and see a channel without connecting to it: what covers Discord closes, the voice call stays as it is. */
+  viewChannel(channelId) {
+    this.trace("action", `view: ${this.Transition ? "opened" : "navigation not found"}`);
+    this.closePeek();
+    this.closeModal?.();
+    this.openChannel(channelId);
+    this.focusApp();
+  }
+
   /** Show the window on the channel; when `voice` is true also connect to it (optionally muted). */
   /** Open the private conversation with a person. It never sends anything: writing is up to the user. */
   async openDM(uid) {
@@ -5183,9 +5204,10 @@ module.exports = class VoiceRadar {
     });
     this.addMenu(tree, "presence-checker-channel", [inside.length === 1 ? t("live.countOne") : inside.length ? t("live.count", { n: inside.length }) : "", this.ruleState(rule)], [
       // a click on the channel already joins it: only what Discord does not offer
-      inside.includes(me) ? [] : this.seats(cid).full
-        ? [{ type: "text", id: "pc-ch-room", label: t(this.roomWatch.has(cid) ? "menu.roomOff" : "room.notify"), action: () => this.toggleRoom(cid) }]
-        : [{ type: "text", id: "pc-ch-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) }],
+      inside.includes(me) ? [] : [this.seats(cid).full
+        ? { type: "text", id: "pc-ch-room", label: t(this.roomWatch.has(cid) ? "menu.roomOff" : "room.notify"), action: () => this.toggleRoom(cid) }
+        : { type: "text", id: "pc-ch-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) },
+      { type: "text", id: "pc-ch-view", label: t("menu.view"), action: () => this.viewChannel(cid) }],
       [flag("join", "menu.joins"), flag("leave", "menu.leaves")],
       !here.length ? [] : [squads.length ? { type: "submenu", id: "pc-ch-squads", label: t("menu.addAll", { n: here.length }), items: [...squads, { type: "separator" }, newSquad] } : newSquad],
       [{ type: "text", id: "pc-ch-card", label: t("menu.channelCard"), action: () => this.openEntry("channel", cid) }],
@@ -5204,10 +5226,10 @@ module.exports = class VoiceRadar {
     this.addMenu(tree, "presence-checker-user", [short(where, 24), this.ruleState(rule)], [
       cid && cid !== this.current.get(me) ? [
         { type: "text", id: "pc-u-join-now", label: where ? t("menu.joinCh", { channel: short(where, 24) }) : t("toast.join"), action: () => this.joinChannel(cid, true) },
-        { type: "text", id: "pc-u-join-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) }] : [],
+        { type: "text", id: "pc-u-join-muted", label: t("toast.joinMuted"), action: () => this.joinChannel(cid, true, true) },
+        { type: "text", id: "pc-u-view", label: where ? t("menu.viewCh", { channel: short(where, 24) }) : t("menu.view"), action: () => this.viewChannel(cid) }] : [],
       [flag("join", "menu.conn"), flag("leave", "menu.disc"),
-        { type: "toggle", id: "pc-u-watch", label: t("menu.once"), checked: this.watchActive(uid), action: () => this.toggleWatch(uid) },
-        { type: "toggle", id: "pc-u-vip", label: t("vip.label"), disabled: !rule, checked: !!rule?.vip, action: () => { const now = this.cfg.users[uid]; if (now) { now.vip = !now.vip; this.save(); } } }],
+        { type: "toggle", id: "pc-u-watch", label: t("menu.once"), checked: this.watchActive(uid), action: () => this.toggleWatch(uid) }],
       [squads.length ? { type: "submenu", id: "pc-u-squads", label: t("menu.squad"), items: [
         ...squads.map(([sid, sq]) => ({ type: "toggle", id: `pc-sq-${sid}`, label: sq.name, checked: sq.members.includes(uid), action: () => { flip(sq.members); this.seedSquads(); } })), { type: "separator" }, newSquad] } : newSquad],
       [{ type: "text", id: "pc-u-card", label: t("person.open"), action: () => this.openPerson(uid) }],
@@ -5396,6 +5418,8 @@ module.exports = class VoiceRadar {
     };
     // opens the conversation with a person (never sends anything); stops the click so a clickable row does not toggle
     const msgBtn = (uid) => h("button", { class: "pc-iconbtn", title: `${t("msg.open")}: ${t("msg.tip")}`, "aria-label": t("msg.open"), onclick: (e) => { e.stopPropagation(); this.openDM(uid); } }, icon("message", 16));
+    // shows a voice channel in Discord without connecting to it
+    const viewBtn = (cid) => h("button", { class: "pc-iconbtn", title: `${t("view.open")}: ${t("view.tip")}`, "aria-label": t("view.tip"), onclick: (e) => { e.stopPropagation(); this.viewChannel(cid); } }, icon("eye", 18));
     const norm = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     /** Name-or-ID match for the list filters: `q` is already normalised; an ID matches on any part of it. */
     const hit = (q, id, ...names) => !q || String(id ?? "").includes(q) || names.some((n) => norm(n).includes(q));
@@ -6283,7 +6307,7 @@ module.exports = class VoiceRadar {
           h("div", { class: "pc-li-main" },
             h("button", { class: "pc-link", textContent: ch?.name ?? cid, title: ch?.name ?? cid, onclick: () => this.toggleEntry("channel", cid) }),
             h("div", { class: "pc-chan-meta", textContent: [g?.name, seats.max ? `${n}/${seats.max}` : n === 1 ? t("live.countOne") : t("live.count", { n }), Number.isFinite(since) ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : ""].filter(Boolean).join(" · ") })),
-          mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") }) : h("div", { class: "pc-li-act" }, btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)))),
+          h("div", { class: "pc-li-act" }, mine ? h("span", { class: "pc-badge ok", textContent: t("live.here") }) : [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))], viewBtn(cid))),
         seats.full && !mine ? h("div", { class: "pc-sub" }, h("span", { class: "pc-badge warn", textContent: t("room.full") }), chip(waiting ? t("room.on") : t("room.notify"), waiting, () => { this.toggleRoom(cid); renderLive(); })) : null,
         uids.length ? h("div", { class: "pc-chan-rows" }, uids.slice(0, 6).map((u) => userRow(u, { inChannel: true }))) : null,
         hidden.length ? h("div", { class: "pc-chan-who" }, h("button", { class: "pc-av-btn pc-who more", title: t("live.whoTip"), "aria-expanded": String(open), onclick: () => { ui.lvOpen = open ? null : cid; keepFocus(liveHost, renderLive); if (!open) this.resolveUsers(hidden, () => { if (liveHost.isConnected) keepFocus(liveHost, renderLive); }); } },
@@ -6395,7 +6419,7 @@ module.exports = class VoiceRadar {
     const facts = (rows) => { const kv = rows.filter(([, v]) => v); return kv.length ? h("div", { class: "pc-group pc-pad" }, h("div", { class: "pc-kv" }, kv.flatMap(([k, v]) => [h("span", { class: "pc-kv-l", textContent: k }), h("span", { class: "pc-kv-v", textContent: v })]))) : null; };
     const stack = (title, desc, control) => h("div", { class: "pc-row pc-stackrow" }, h("div", { class: "pc-row-label" }, h("div", { class: "pc-row-title", textContent: title }), desc && h("div", { class: "pc-desc", textContent: desc })), control);
     const sheetUpd = () => { this.save(); this.onFollowChange?.(); this.drawSheet(); };
-    const joinPair = (cid) => [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true))];
+    const goBtns = (cid) => { const view = btn(t("view.open"), "ghost sm", () => this.viewChannel(cid)); view.title = t("view.tip"); return [btn(t("toast.join"), "sm", () => this.joinChannel(cid, true)), btn(t("toast.joinMuted"), "ghost sm", () => this.joinChannel(cid, true, true)), view]; };
     const hoursRows = (rule) => [
       row(t("hours.on"), t("hours.desc"), sw(!!rule.from, (v) => { rule.from = v ? "18:00" : ""; rule.to = v ? "23:59" : ""; sheetUpd(); })),
       rule.from ? sub(stack(t("quiet.range"), null, h("div", { class: "pc-sub", style: "flex-wrap:nowrap" }, time(rule.from, (v) => { rule.from = v; sheetUpd(); }), h("span", { class: "pc-desc", textContent: "→" }), time(rule.to, (v) => { rule.to = v; sheetUpd(); })))) : null];
@@ -6424,7 +6448,7 @@ module.exports = class VoiceRadar {
       const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
       const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid, game && [t("game.now", { game: game.name }), game.since ? t("live.for", { t: this.fmtDur(Date.now() - game.since) }) : ""].filter(Boolean).join(" · ")),
-        h("div", { class: "pc-sub" }, cid ? joinPair(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid)))];
+        h("div", { class: "pc-sub" }, cid ? goBtns(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid)))];
       const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
       const alerts = !rule ? [] : [
         sect(t("sheet.alerts"), 0, group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
@@ -6465,7 +6489,7 @@ module.exports = class VoiceRadar {
       const inside = Object.keys(this.VoiceStateStore?.getVoiceStatesForChannel?.(cid) ?? {});
       const follow = () => { cfg.channels[cid] = this.newChannelRule({ join: true }); sheetUpd(); };
       const head = [sheetHead(h("div", { class: "pc-sheet-av" }, channelEl(cid, 62)), lbl.title, lbl.sub.split(" · ")[0], inside.length ? (seats.max ? `${inside.length}/${seats.max}` : inside.length === 1 ? t("live.countOne") : t("live.count", { n: inside.length })) : t("sheet.nobody"), inside.length > 0),
-        h("div", { class: "pc-sub" }, joinPair(cid), rule ? null : btn(t("person.follow"), "ghost sm", follow))];
+        h("div", { class: "pc-sub" }, goBtns(cid), rule ? null : btn(t("person.follow"), "ghost sm", follow))];
       const set_ = (k) => (v) => { rule[k] = v; sheetUpd(); };
       const alerts = !rule ? [] : [
         sect(t("sheet.alerts"), 0, group(null, [row(t("menu.joins"), null, sw(rule.join, set_("join"))), row(t("menu.leaves"), null, sw(rule.leave, set_("leave"))),
@@ -6491,7 +6515,7 @@ module.exports = class VoiceRadar {
       sq.minPresent = Math.min(Math.max(2, sq.minPresent || 2), maxN);
       const step = (d) => set_("minPresent")(Math.min(maxN, Math.max(2, sq.minPresent + d)));
       const lead = h("span", { class: "pc-logo big" }, icon("users", 28)); lead.style.setProperty("--pc-accent", sq.color);
-      const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, joinPair(st.best.cid)) : null];
+      const head = [sheetHead(lead, sq.name, t("squads.members", { n: sq.members.length }), squadState(sq, st), !!st.best), st.best ? h("div", { class: "pc-sub" }, goBtns(st.best.cid)) : null];
       const members = sect(t("squads.members", { n: sq.members.length }), 0,
         sq.members.length ? people(sq.members, (m) => { sq.members = sq.members.filter((x) => x !== m); touch(); }) : h("div", { class: "pc-empty", textContent: t("squads.noMembers") }),
         addRow(t("squads.addPh"), (id) => { if (!sq.members.includes(id)) sq.members.push(id); touch(); }, (q) => searchUsers(q).filter((x) => !sq.members.includes(x.id))),
@@ -6533,13 +6557,15 @@ module.exports = class VoiceRadar {
       const channel = (c) => item(c.label, c.sub, icon("volume", 16), () => this.openEntry("channel", c.id), cfg.channels[c.id] ? null : () => addEntry("channel", c.id));
       const find = (q) => {
         const has = (...x) => x.some((y) => norm(y).includes(q));
+        const live = [...new Set(this.trackedInVoice().map((id) => this.current.get(id)))];
         const actions = [
-          ...this.trackedInVoice().map((id) => this.current.get(id)).filter((c, i, a) => a.indexOf(c) === i).map((c) => item(t("pal.join", { name: this.channelWhere(c) }), "", icon("volume", 16), () => this.joinChannel(c, true))),
+          ...live.map((c) => item(t("pal.join", { name: this.channelWhere(c) }), "", icon("volume", 16), () => this.joinChannel(c, true))),
           this.snoozed() ? item(t("pause.resume"), "", icon("bell", 16), () => this.snooze(0)) : item(`${t("pause.title")}: ${t("pause.60")}`, "", icon("bellOff", 16), () => this.snooze(Date.now() + 3600000)),
           item(t("notif.test"), "", icon("bell", 16), () => this.testNotification()),
           item(t("squads.new"), "", icon("plus", 16), newSquad),
           item(t("tour.name"), t("set.cat.about"), icon("compass", 16), () => this.startTour()),
-          ...Object.entries(HELP).map(([id, key]) => item(t(key), t("set.cat.about"), icon("info", 16), () => this.openHelp(id)))];
+          ...Object.entries(HELP).map(([id, key]) => item(t(key), t("set.cat.about"), icon("info", 16), () => this.openHelp(id))),
+          ...live.map((c) => item(t("menu.viewCh", { channel: this.channelWhere(c) }), t("view.tip"), icon("eye", 16), () => this.viewChannel(c)))];
         const out = [];
         const add = (title, list, cap) => { if (list.length) out.push([title, list.slice(0, cap)]); };
         if (!q) { add("pal.people", known().map(person), 5); add("pal.actions", actions, 5); return out; }

@@ -17,7 +17,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 |   +- Line ................... shows the panel beside the list; the same line again closes it
 |   |   +- Bell ............... arrival alert on or off without opening anything
 |   |   +- Join or message .... the one action that makes sense now
-|   +- In voice now ........... Join / Join muted; the channel name shows its panel
+|   +- In voice now ........... Join / Join muted; the eye shows the channel without joining; its name shows its panel
 |   |   +- Tell me when there is room ... on a full channel, one alert when a place opens
 |   +- In a game .............. who plays without being in voice; a click shows their panel
 |   +- Missed alerts .......... Join if they are still there; Mark as seen empties the list
@@ -38,6 +38,7 @@ Radar button (top bar) ......... opens the window on the last page you used
 +- Support .................... Patreon or PayPal
 
 Side panel (right column of Radar and Activity, over the page elsewhere)
+  Join, Join muted, View ....... View shows the channel in Discord without joining it
   Alerts ....................... the everyday switches, game alerts included, then More options
   Figures and habits ........... private note, habits, last 14 days, company, latest events
   Stop following ............... at the bottom, asks for a second click
@@ -48,15 +49,15 @@ Alerts (toast / Windows notification)
   View summary ................. opens the activity report
 
 Discord right-click menus
-  Member ....................... Join, Join muted | alerts, priority | squads | See their card
-  Voice channel ................ Join muted, or tell me when there is room | alerts | squads | See its card
+  Member ....................... Join, Join muted, View | alerts | squads | See their card
+  Voice channel ................ Join muted, or tell me when there is room; View | alerts | squads | See its card
 ```
 
 ## Right-click menus
 
 Right-click a person or a voice channel in Discord: everything is under one **VoiceRadar** line. The small text on that line already says where the person is (or how many people are in the channel) and whether you follow them.
 
-The entries always come in the same order: **join**, **alerts**, **squads**, then the **card** with every other option. What does not apply is left out: no Join for someone who is not in voice, for example. *Priority* is greyed out until you follow the person.
+The entries always come in the same order: **join**, **alerts**, **squads**, then the **card** with every other option. What does not apply is left out: no Join for someone who is not in voice, for example. **View** shows the voice channel in Discord without joining it, which a click on the channel cannot do. *Priority* is in the panel.
 
 Unticking both alerts stops following. If you had set a sound, a colour, hours or priority, these are kept and the line says *Alerts off*; use **Stop following** in the panel to remove them.
 
@@ -64,7 +65,7 @@ Unticking both alerts stops following. If you had set a sound, a colour, hours o
 
 ![Search](../screenshots/voiceradar-palette.png)
 
-Press `Ctrl+K` in the window, or click **Search**. It is the only search box you need: people and channels you do not follow yet have a **Follow** button. Type a part of a name, an ID, a setting or an action (*Join*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens the Settings page at the right place and lights up for a moment.
+Press `Ctrl+K` in the window, or click **Search**. It is the only search box you need: people and channels you do not follow yet have a **Follow** button. Type a part of a name, an ID, a setting or an action (*Join*, *View*, *Pause alerts*, *New squad*), move with the arrows and press `Enter`. A setting opens the Settings page at the right place and lights up for a moment.
 
 ## Keyboard
 

@@ -263,6 +263,38 @@ test("title bar preview: opens on hover, joins, closes", async () => {
   await done(page);
 });
 
+test("View shows the channel without joining it, from the page, the panel, the search and the menus", async () => {
+  const page = await voiceRadar();
+  const seen = await page.evaluate(() => {
+    const out = {}, went = [], joined = [];
+    i.Transition = { transitionTo: (to) => went.push(to) };
+    i.ChannelActions = { selectVoiceChannel: (id) => joined.push(id) };
+    const [cid, uids] = i.busyChannels()[0], uid = uids[0], path = `/channels/${i.ChannelStore.getChannel(cid).guild_id}/${cid}`;
+    const check = (name, press) => { went.length = 0; press(); out[name] = [went.join() === path, !!i.modal]; };
+    i.goTab("live");
+    const eyes = all('.pc-chan .pc-iconbtn[aria-label="Show the channel without joining it"]');
+    out.cards = eyes.length === all(".pc-chan").length && eyes.length > 0;
+    check("card", () => eyes[0].click());
+    const panel = (kind, id) => () => { i.openEntry(kind, id); [...all(".pc-sheet .pc-btn")].find((b) => b.textContent === "View").click(); };
+    check("person", panel("user", uid));
+    check("channel", panel("channel", cid));
+    const sid = Object.keys(i.cfg.squads)[0];
+    i.cfg.squads[sid].members = uids; i.trackedIds = null;
+    check("squad", panel("squad", sid));
+    check("search", () => { i.goTab("live"); i.openPalette(); const box = one(".pc-pal input"); box.value = "view"; box.dispatchEvent(new Event("input", { bubbles: true })); [...all(".pc-pal-list [role=option]")].find((e) => e.querySelector(".pc-opt-name").textContent === `View ${i.channelWhere(cid)}`).click(); });
+    const menus = {};
+    i.addMenu = (tree, id, state, sections) => { menus[id] = sections.flat(); };
+    i.patchUserMenu({}, { user: { id: uid } });
+    i.patchChannelMenu({}, { channel: { id: cid, type: 2 } });
+    check("user menu", () => menus["presence-checker-user"].find((x) => x.id === "pc-u-view").action());
+    check("channel menu", () => menus["presence-checker-channel"].find((x) => x.id === "pc-ch-view").action());
+    return { out, joined };
+  });
+  const ok = [true, false];
+  assert.deepEqual(seen, { out: { cards: true, card: ok, person: ok, channel: ok, squad: ok, search: ok, "user menu": ok, "channel menu": ok }, joined: [] });
+  await done(page);
+});
+
 test("map of the week: every total adds up, and a click shows who comes", async () => {
   const page = await voiceRadar();
   const seen = await page.evaluate(() => {

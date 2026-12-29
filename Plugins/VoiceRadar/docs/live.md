@@ -26,7 +26,7 @@ Point at an avatar to read where the person is, or at what time they are expecte
 
 ## In voice now
 
-One card per active channel: the server, how many people are inside, since when, then one line for each person you follow. **Join** and **Join muted** connect you; if you are already there, the card says so. Followed channels show up even when nobody you follow is inside.
+One card per active channel: the server, how many people are inside, since when, then one line for each person you follow. **Join** and **Join muted** connect you; if you are already there, the card says so. The **eye** (*View*) closes the window and shows the channel in Discord **without joining it**: you see who is there, and a call you are in goes on. Followed channels show up even when nobody you follow is inside.
 
 Click **+3 others** to see who they are. The list opens inside the card, followed people first, then everyone else in alphabetical order. It scrolls in place, and channels with more than 12 people get a search by name. Click a person to open their panel, where you can follow them.
 
@@ -56,7 +56,7 @@ Click a line of the list, an avatar anywhere, or right-click a person in Discord
 
 Everything is on one page, from the most to the least used:
 
-- where they are now, or when they were last seen, with Join, Join muted and Message;
+- where they are now, or when they were last seen, with Join, Join muted, View and Message;
 - the game they play, if any;
 - the **alerts**, with the less common choices under *More options*, see [Following](following.md#a-person);
 - joins, time in voice, average session and time with you;
