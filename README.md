@@ -63,6 +63,8 @@
 </tr>
 </table>
 
+**Also here: 🎧 [FakeDeafen](Plugins/FakeDeafen)**, to look deafened in voice while you still hear. A clean remake in one short file: no network request, no library, nothing hidden.
+
 <div align="center">
 
 <img src="Plugins/EclipseSwitch/screenshots/eclipseswitch-stats.png" alt="EclipseSwitch statistics: light on the fixed areas of Discord with and without the plugin, and the last 14 days" width="620">
@@ -82,6 +84,7 @@
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.1.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 | [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.5.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
+| [**FakeDeafen**](Plugins/FakeDeafen) | Plugin | Look deafened in voice while you still hear and talk: one button next to your microphone, or a shortcut. Short readable code, no network request, no library. | `1.0.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/FakeDeafen/FakeDeafen.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.53.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
@@ -104,7 +107,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button, a
 
 4. Enable it in Discord: *Settings → Plugins* or *Themes*.
 
-**Updating:** the table above always lists the latest versions. VoiceRadar and EclipseSwitch say when a version is available on their *What's new* page and install it in one click, or by themselves if you turn that on; EclipseSwitch does the same for the Eclipse theme. By hand: download the file again and replace the old one. Your options are kept.
+**Updating:** the table above always lists the latest versions. VoiceRadar and EclipseSwitch say when a version is available on their *What's new* page and install it in one click, or by themselves if you turn that on; EclipseSwitch does the same for the Eclipse theme. FakeDeafen never goes online, so it is updated by hand. By hand: download the file again and replace the old one. Your options are kept.
 
 ## 💬 Feedback & support
 
