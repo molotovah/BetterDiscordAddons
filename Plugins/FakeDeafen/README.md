@@ -42,7 +42,18 @@
 - You can unmute yourself with Discord's own button at any time: people then hear you, and still see you deafened.
 - Your own name in the channel looks deafened to you too. The red button tells you it is fake.
 - If you turn the plugin on during a call, join the channel again if clips or recording permissions look wrong to the others: Discord sends them again at that moment.
-- **Discord can tell.** Its app looks for BetterDiscord and reports that the client is modified, whatever the plugins. A fake deafen could also be worked out, because Discord's own deafen button was not used. Client mods are against its terms of service: use this at your own risk.
+
+## ⚠️ The risk for your account
+
+Client mods are against Discord's terms of service, and **Discord can tell**: its app looks for BetterDiscord and reports that the client is modified, whatever the plugins. A fake deafen could also be worked out, because Discord's own deafen button was not used. What Discord does with this is not public, so nobody can promise you that there is no risk.
+
+FakeDeafen hides nothing from Discord, on purpose. It acts only when you click or press the shortcut.
+
+To keep the risk low:
+
+- **Leave *Mute my microphone* on.** Talking while you look deafened is what people notice first, and may report.
+- **Do not use it to trick or harass anyone.**
+- **Do not use BetterDiscord on an account you cannot afford to lose.** The only way to avoid this risk completely is not to use a modified client.
 
 ## 🔍 Why you can check that it is not malware
 
