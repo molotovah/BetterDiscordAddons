@@ -39,13 +39,14 @@ Radar button (top bar) ......... opens the window on the last page you used
 
 Side panel (right column of Radar and Activity, over the page elsewhere)
   Join, Join muted, View ....... View shows the channel in Discord without joining it
-  Alerts ....................... the everyday switches, game alerts included, then More options
+  Alerts ....................... the everyday switches, game and live alerts included, then More options
   Figures and habits ........... private note, habits, last 14 days, company, latest events
   Stop following ............... at the bottom, asks for a second click
 
 Alerts (toast / Windows notification)
   Join, Join muted ............. jumps to the channel
   Message ...................... opens the private conversation (alerts about one person only)
+  View ......................... shows the channel without joining it (live alerts only)
   View summary ................. opens the activity report
 
 Discord right-click menus

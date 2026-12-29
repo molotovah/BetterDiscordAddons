@@ -4,7 +4,7 @@
 
 **A BetterDiscord plugin that tells you the moment someone joins or leaves a voice channel, even when you are not in it.**
 
-![Version](https://img.shields.io/badge/version-0.52.0-5865F2?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.53.0-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
 
 [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js)
@@ -60,6 +60,7 @@ Each line links to the part of the [guide](docs/README.md) that explains it.
 | **What's new**: an update card that says what the next version brings and installs it, then every new feature by version, with contents, topics and search | [What's new](docs/settings-and-data.md#whats-new) · [Updates](docs/settings-and-data.md#updates) |
 | **One missing**: an alert when a squad is one person short, with who is online to message, and the **best times** of each squad | [Squads](docs/squads.md#one-missing) |
 | **Game alerts** for a person or a squad, any game or only those you choose, off by default | [Game alerts](docs/following.md#game-alerts) |
+| **Live alerts** when someone shares their screen in voice, and who is **really available**: live, muted, deafened, AFK or on their own | [Live alerts](docs/following.md#live-alerts) · [Radar](docs/live.md#in-voice-now) |
 | **Sync between PCs**: what you follow, settings and activity stay the same through OneDrive or any shared folder, each part optional, and nothing is counted twice | [Sync](docs/settings-and-data.md#sync) |
 | **Yours**: every setting on one page, accent colour, density, backup, CSV export, English and French | [Settings and data](docs/settings-and-data.md) |
 

@@ -6,7 +6,7 @@ In *Settings → Notifications* choose **In Discord**, **Windows** or **Both**.
 
 ![Notification settings](../screenshots/voiceradar-settings.png)
 
-- **In Discord** shows a toast in the corner of the app, with **Join** and **Join muted** buttons, and a **Message** button when the alert is about one person (it opens the private conversation and sends nothing).
+- **In Discord** shows a toast in the corner of the app, with **Join** and **Join muted** buttons, and a **Message** button when the alert is about one person (it opens the private conversation and sends nothing). A [live alert](following.md#live-alerts) has **View** in its place.
 - **Windows** shows a native notification. Clicking it opens the channel **without** joining it (a web notification cannot carry buttons).
 
 The toast never connects you by itself: you join only when you press the button.

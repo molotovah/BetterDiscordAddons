@@ -20,7 +20,7 @@ Each step lights up the real control it talks about, with a short explanation an
 | Choose who to follow | Where to add a person or a voice channel |
 | See who is in voice | How the Radar page is ordered (in voice, in a game, expected), *Join*, the eye that shows a channel without joining it, and the bell |
 | Read the radar | What the distance from the centre means |
-| Click a line for its options | The side panel, shown once you follow someone, and its [game alerts](following.md#game-alerts) |
+| Click a line for its options | The side panel, shown once you follow someone, and its [game](following.md#game-alerts) and [live](following.md#live-alerts) alerts |
 | Find anything | The search and its shortcut |
 | Look back | The Activity page, and the map that shows when they come |
 | Choose how you are told | Alerts in Discord or Windows, the *Test* button, and where to [sync several PCs](settings-and-data.md#sync) |

@@ -28,6 +28,15 @@ Point at an avatar to read where the person is, or at what time they are expecte
 
 One card per active channel: the server, how many people are inside, since when, then one line for each person you follow. **Join** and **Join muted** connect you; if you are already there, the card says so. The **eye** (*View*) closes the window and shows the channel in Discord **without joining it**: you see who is there, and a call you are in goes on. Followed channels show up even when nobody you follow is inside.
 
+The line of a person also says whether they are really available:
+
+- **Live**, in red: they share their screen. See [Live alerts](following.md#live-alerts) to be told when it starts.
+- **muted** or **deafened**: they may not hear or answer you.
+- **in the AFK channel**: the one the server sets aside for people who are away.
+- **nobody else for 25 min**: they have been on their own for 10 minutes or more. The time is left out when it started before Discord was opened.
+
+This is what Discord shows right now; none of it is recorded.
+
 Click **+3 others** to see who they are. The list opens inside the card, followed people first, then everyone else in alphabetical order. It scrolls in place, and channels with more than 12 people get a search by name. Click a person to open their panel, where you can follow them.
 
 ![Everyone in a crowded channel](../screenshots/voiceradar-live-people.png)

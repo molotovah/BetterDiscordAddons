@@ -2,7 +2,7 @@
  * @name VoiceRadar
  * @author molotovah
  * @authorLink https://github.com/molotovah
- * @version 0.52.0
+ * @version 0.53.0
  * @license GPL-3.0-only
  * @description Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. / Sache dès qu'un ami rejoint un vocal, même sans y être : alertes avec Rejoindre en un clic, groupes, habitudes apprises et prévisions, statistiques et tendances.
  * @donate https://paypal.me/molotovah
@@ -427,6 +427,17 @@ const I18N = {
     "live.playing": "In a game",
     "squads.playing": "{n}/{total} on {game}",
     "toast.k.game": "Started a game",
+    "toast.k.stream": "Went live",
+    "msg.stream.one": "{names} is live in {where}",
+    "stream.on": "Live",
+    "stream.tip": "Sharing their screen",
+    "stream.row": "Notify when they go live",
+    "stream.desc": "One alert when they share their screen in voice.",
+    "av.deaf": "deafened",
+    "av.mute": "muted",
+    "av.afk": "in the AFK channel",
+    "av.alone": "nobody else",
+    "av.aloneFor": "nobody else for {t}",
     "msg.game.one": "{names} started {game}",
     "msg.game.many": "{names} are on {game}",
     "tour.name": "Guided tour",
@@ -450,7 +461,7 @@ const I18N = {
     "tour.radar.tip": "Forecasts come from habits: they show after a few joins.",
     "tour.panel": "Click a line for its options",
     "tour.panel.text": "Everything about a person, a channel or a squad is in this panel: alerts first, then figures and habits.",
-    "tour.panel.tip": "It can also tell you when they start a game: turn on Notify on game start.",
+    "tour.panel.tip": "It can also tell you when they start a game or go live: two switches, off at first.",
     "tour.search": "Find anything",
     "tour.search.text": "One search for people, channels, squads, settings and actions. It is also where you follow someone new.",
     "tour.search.tip": "Shortcut in this window: Ctrl+K or /.",
@@ -1065,6 +1076,17 @@ const I18N = {
     "live.playing": "En jeu",
     "squads.playing": "{n}/{total} sur {game}",
     "toast.k.game": "Jeu lancé",
+    "toast.k.stream": "En direct",
+    "msg.stream.one": "{names} est en direct dans {where}",
+    "stream.on": "En direct",
+    "stream.tip": "Partage son écran",
+    "stream.row": "Prévenir au début d'un direct",
+    "stream.desc": "Une alerte au partage d'écran en vocal.",
+    "av.deaf": "casque coupé",
+    "av.mute": "micro coupé",
+    "av.afk": "dans le salon AFK",
+    "av.alone": "personne d'autre",
+    "av.aloneFor": "personne d'autre depuis {t}",
     "msg.game.one": "{names} a lancé {game}",
     "msg.game.many": "{names} sont sur {game}",
     "tour.name": "Visite guidée",
@@ -1088,7 +1110,7 @@ const I18N = {
     "tour.radar.tip": "Les prévisions viennent des habitudes : elles apparaissent après quelques connexions.",
     "tour.panel": "Clique sur une ligne pour ses options",
     "tour.panel.text": "Tout sur une personne, un salon ou un groupe est dans ce panneau : les alertes d'abord, puis les chiffres et les habitudes.",
-    "tour.panel.tip": "Il peut aussi te prévenir au lancement d'un jeu : active Prévenir au lancement d'un jeu.",
+    "tour.panel.tip": "Il peut aussi te prévenir quand un jeu ou un direct commence : deux options, coupées au départ.",
     "tour.search": "Trouve tout",
     "tour.search.text": "Une seule recherche pour les personnes, les salons, les groupes, les réglages et les actions. C'est aussi là que tu suis quelqu'un de nouveau.",
     "tour.search.tip": "Raccourci dans cette fenêtre : Ctrl+K ou /.",
@@ -1392,7 +1414,7 @@ const SYNC_PREFS = Object.keys(DEFAULTS).filter((k) => !SYNC_MAPS.includes(k) &&
 const SYNC_KINDS = ["syncFollows", "syncPrefs", "syncStats"];
 const NEAR_WAIT = 20000, NEAR_GAP = 30 * 60000; // "one missing" waits a moment, the last person may be on their way, and is not repeated within NEAR_GAP
 const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
-const GAME_GAP = 30 * 60000, GAME_FRESH = 10 * 60000, GAMES_MAX = 20; // a game left for less than GAME_GAP is not a new one; one started more than GAME_FRESH ago is no news
+const GAME_GAP = 30 * 60000, GAME_FRESH = 10 * 60000, GAMES_MAX = 20, STREAM_GAP = 10 * 60000, ALONE_MIN = 10 * 60000; // a stream back within STREAM_GAP is the same one; a game left for less than GAME_GAP is not a new one; one started more than GAME_FRESH ago is no news
 /** A game name to compare: Discord and the games themselves do not write it the same way every time. */
 const gameKey = (name) => String(name ?? "").replace(/[™®©]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 const cleanGames = (r) => {
@@ -1413,7 +1435,7 @@ const cleanFollow = (map, id, r) => {
   if (map === "watchOnce") return Number.isFinite(r) ? r : undefined;
   if (typeof r !== "object" || !r) return undefined;
   const sound = SOUND_IDS.includes(r.sound) ? r.sound : "", color = SQUAD_COLORS.includes(r.color) ? r.color : "";
-  if (map === "users") return { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound, vip: r.vip === true, color, ...hoursOf(r), ...cleanGames(r) };
+  if (map === "users") return { join: !!r.join, leave: !!r.leave, onlyChannel: isId(r.onlyChannel) ? r.onlyChannel : "", sound, vip: r.vip === true, color, ...(r.stream === true ? { stream: true } : {}), ...hoursOf(r), ...cleanGames(r) };
   if (map === "channels") return { join: !!r.join, leave: !!r.leave, filterMode: FILTER_IDS.includes(r.filterMode) ? r.filterMode : "off", filterUsers: Array.isArray(r.filterUsers) ? r.filterUsers.filter(isId) : [],
     minUsers: Math.min(99, Math.max(0, Number(r.minUsers) || 0)), sound, ...hoursOf(r) };
   return { name: String(r.name ?? "").slice(0, 100), color: color || SQUAD_COLORS[0], members: Array.isArray(r.members) ? [...new Set(r.members.filter(isId))] : [], minPresent: Math.max(2, Number(r.minPresent) | 0), sound,
@@ -1693,6 +1715,7 @@ const CSS = `
 .pc-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:none;background:var(--pc-line);color:var(--pc-text)}
 .pc-badge.warn{background:#f0b232;color:#1a1300}
 .pc-badge.ok{background:#23a55a;color:#fff}
+.pc-badge.live{background:#c9303a;color:#fff}
 .pc-badge.soft{background:color-mix(in srgb,var(--pc-accent) 30%,transparent);color:var(--pc-text)}
 .pc-opt{display:flex;align-items:center;gap:10px;padding:7px 12px;margin:2px 6px;border-radius:6px;cursor:pointer;font-size:14px}
 .pc-opt.on,.pc-opt:hover{background:var(--pc-hover)}
@@ -1749,7 +1772,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-history .pc-hrow-time{width:auto;min-width:44px;white-space:nowrap}
 .pc-hdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--status-positive,#23a55a)}
 .pc-hrow.leave .pc-hdot{background:var(--status-danger,#da373c)}
-.pc-hrow:is(.absence,.digest,.game,.near) .pc-hdot{background:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game,.near,.stream) .pc-hdot{background:var(--pc-accent)}
 .pc-hrow{display:flex;align-items:center;gap:10px;background:var(--pc-card);border-radius:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--status-positive,#23a55a)}
 .pc-hrow.leave{border-left-color:var(--status-danger,#da373c)}
 .pc-dg{height:auto;max-height:90vh;width:min(640px,92vw)}
@@ -1765,7 +1788,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-dg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:13px;color:var(--pc-text)}
 .pc-dg-insight{font-weight:600}
 .pc-dg .pc-heart{display:inline-flex;color:var(--pc-accent)}
-.pc-hrow:is(.absence,.digest,.game,.near){border-left-color:var(--pc-accent)}
+.pc-hrow:is(.absence,.digest,.game,.near,.stream){border-left-color:var(--pc-accent)}
 .pc-hrow-time{color:var(--text-muted,#949ba4);font-size:12px;flex:none;width:76px;font-variant-numeric:tabular-nums}
 .pc-hrow .pc-ph{width:24px;height:24px;flex:none}
 .pc-hrow-msg{flex:1;min-width:0;font-size:13px;word-break:break-word}
@@ -1775,7 +1798,7 @@ a.pc-btn.ghost{color:var(--pc-text)}
 .pc-toasts.tl{right:auto;left:16px;bottom:auto;top:56px}
 .pc-toast{--tc:var(--status-positive,#23a55a);--tk:var(--status-positive,#23a55a);--pc-ease:cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;column-gap:12px;align-items:start;width:384px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 15px;border-radius:14px;background:var(--pc-float);color:var(--pc-text);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--pc-edge));box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pc-in .22s var(--pc-ease)}
 .pc-toast.leave{--tc:var(--status-danger,#da373c);--tk:var(--status-danger,#da373c)}
-.pc-toast:is(.info,.game,.near){--tc:var(--pc-accent);--tk:var(--pc-accent)}
+.pc-toast:is(.info,.game,.near,.stream){--tc:var(--pc-accent);--tk:var(--pc-accent)}
 .pc-toast-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc);transform-origin:left;animation:pc-left linear forwards}
 .pc-toast.held .pc-toast-bar{animation-play-state:paused}
 @keyframes pc-left{to{transform:scaleX(0)}}
@@ -2195,6 +2218,9 @@ const frames = (e) => [...String(e?.stack ?? "").matchAll(/at (?:async )?(?:new 
 
 const CHANGELOG = [ // t: n new, i improved, f fixed. Release notes show only user-facing new features ("n"); keep app chrome (About, Support, release notes) as "i".
   // A new feature ends with its topic (NEWS_TOPICS). "Title: details" or "Title. Details" is shown as a title and its text
+  { v: "0.53.0", d: "2026-12-29", c: [
+    ["n", "Live alerts: be told when someone shares their screen in voice, with View to go and see. Turn it on in their panel; off at first", "Alertes de direct : sois prévenu quand quelqu'un partage son écran en vocal, avec Voir pour aller regarder. À activer dans sa fiche ; désactivé au départ", "alerts"],
+    ["n", "Really available: see who is live, muted, deafened, in the AFK channel or on their own for 10 minutes, on the Radar page and in the panels", "Vraiment disponible : vois qui est en direct, micro ou casque coupé, dans le salon AFK ou sans personne depuis 10 minutes, sur la page Radar et dans les fiches", "radar"]] },
   { v: "0.52.0", d: "2026-12-29", c: [
     ["n", "View a channel: go and see the voice channel someone is in without joining it. Use the eye on the Radar page, or View in a panel, in the search and in the right-click menu", "Voir un salon : affiche le salon vocal où se trouve quelqu'un, sans le rejoindre. Utilise l'œil sur la page Radar, ou Voir dans une fiche, dans la recherche et dans le menu du clic droit", "radar"],
     ["i", "Right-click menu of a person: Priority is now only in their panel, so that the menu fits without scrolling", "Menu du clic droit d'une personne : Priorité est maintenant seulement dans sa fiche, pour que le menu tienne sans défiler"]] },
@@ -2607,7 +2633,7 @@ module.exports = class VoiceRadar {
     if (kind === "look" || kind === "other") head.push(`Display: ${cls.contains("theme-light") ? "light" : "dark"}, language ${this.lang()}, window ${innerWidth}x${innerHeight} at ${Math.round(devicePixelRatio * 100)}%, accent ${c.accent ? "custom" : "theme"}, title bar button ${this.button?.isConnected ? "shown" : "absent"}`);
     if (kind === "alert") {
       const rules = [...Object.values(c.users), ...Object.values(c.channels)];
-      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${[...rules, ...Object.values(c.squads)].filter((x) => x.game).length} on game, ${Object.values(c.squads).filter((x) => x.near).length} on one missing, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
+      head.push(`Rules: ${rules.filter((x) => x.join).length} on join, ${rules.filter((x) => x.leave).length} on leave, ${[...rules, ...Object.values(c.squads)].filter((x) => x.game).length} on game, ${rules.filter((x) => x.stream).length} on stream, ${Object.values(c.squads).filter((x) => x.near).length} on one missing, ${rules.filter((x) => x.onlyChannel).length} limited to a channel, ${rules.filter((x) => x.minUsers > 0).length} with a minimum, ${rules.filter((x) => (x.filterMode ?? "off") !== "off").length} filtered`);
       head.push(`Windows notifications: ${globalThis.Notification?.permission ?? "unavailable"}`);
     }
     if (kind === "stats") head.push(`Data: ${this.history.length} history lines, ${size(this.trends.days)} days, habits of ${size(this.habits.users)} people`);
@@ -2707,13 +2733,18 @@ module.exports = class VoiceRadar {
     // userId -> current voice channelId
     this.current = new Map();
     this.voiceSince = new Map(); // userId -> when they entered voice (null if unknown)
+    this.streaming = new Set(); // who shares their screen
+    this.streamLeft = new Map(); // userId -> when their last stream stopped
+    this.aloneSince = new Map(); // channelId -> since when one person is on their own in it (null if unknown)
     try {
       const all = this.VoiceStateStore?.getAllVoiceStates?.() ?? {};
       for (const users of Object.values(all)) {
         for (const [userId, st] of Object.entries(users)) {
           if (st?.channelId) { this.current.set(userId, st.channelId); this.voiceSince.set(userId, null); } // null: already there when the plugin started
+          if (st?.channelId && st.selfStream) this.streaming.add(userId);
         }
       }
+      this.trackAlone(new Set(this.current.values()), null);
     } catch (e) {
       this.warn("could not seed voice states", e);
     }
@@ -2734,7 +2765,7 @@ module.exports = class VoiceRadar {
       this.voiceEventAt = Date.now();
       const me = this.UserStore.getCurrentUser()?.id;
       const settling = Date.now() - this.startedAt < 5000; // ignore the initial burst of events
-      const changed = new Set();
+      const changed = new Set(), touched = new Set();
       for (const s of voiceStates ?? []) {
         const uid = s.userId;
         changed.add(uid);
@@ -2750,6 +2781,9 @@ module.exports = class VoiceRadar {
         }
 
         if (uid === me && prev !== next) { if (prev) this.bankMine(); if (next) { this.mineSince = Date.now(); this.roomWatch.delete(next); } }
+        if (prev !== next) for (const c of [prev, next]) if (c) touched.add(c);
+        const wentLive = this.trackStream(uid, !!next && !!s.selfStream);
+        if (wentLive && uid !== me && !settling) this.alertStream(uid, next);
         if (uid === me || prev === next) continue;
         if (settling) continue;
         if (prev) this.checkRoom(prev);
@@ -2764,6 +2798,7 @@ module.exports = class VoiceRadar {
           this.countPairs(uid, next);
         }
       }
+      this.trackAlone(touched);
       this.syncTogether(changed);
       this.liveRefresh?.();
     });
@@ -4050,6 +4085,52 @@ module.exports = class VoiceRadar {
       sound: rule.sound || "", silent: !rule.vip && this.quietState() === "silent" });
   }
 
+  // ───────────────────────── streams and availability ─────────────────────────
+  // Read from Discord's voice states, never kept: only an alert that was asked for goes in the history.
+
+  /** Note whether someone shares their screen. True when it is a new stream, not one restarted a moment ago. */
+  trackStream(uid, on) {
+    if (on === this.streaming.has(uid)) return false;
+    if (on) this.streaming.add(uid);
+    else { this.streaming.delete(uid); this.streamLeft.set(uid, Date.now()); }
+    return on && Date.now() - (this.streamLeft.get(uid) ?? 0) > STREAM_GAP;
+  }
+
+  alertStream(uid, cid) {
+    const rule = this.cfg.users[uid];
+    if (!rule?.stream || (rule.onlyChannel && rule.onlyChannel !== cid)) return;
+    this.record(uid, cid, "stream");
+    if (!this.hoursOk(rule)) return this.trace("alert", "stream skipped: outside its hours");
+    this.deliver([uid], cid, "stream", rule.sound || "", { vip: !!rule.vip, color: rule.color || "", game: this.gamesLine([uid]) });
+  }
+
+  /** People came or left: which of these channels now hold one person only (bots do not count)? */
+  trackAlone(cids, since = Date.now()) {
+    if (!cids.size) return;
+    const count = new Map();
+    for (const [uid, cid] of this.current) if (cids.has(cid) && !this.UserStore?.getUser(uid)?.bot) count.set(cid, (count.get(cid) ?? 0) + 1);
+    for (const cid of cids) {
+      if (count.get(cid) !== 1) this.aloneSince.delete(cid);
+      else if (!this.aloneSince.has(cid)) this.aloneSince.set(cid, since);
+    }
+  }
+
+  voiceState(uid) {
+    try { return this.current.has(uid) ? this.VoiceStateStore?.getVoiceStateForUser?.(uid) ?? null : null; } catch { return null; }
+  }
+
+  isLive(uid) { return !!this.voiceState(uid)?.selfStream; }
+
+  /** Why someone in voice may not answer, or would like company: "deafened · nobody else for 25 min". Empty when there is nothing to say. */
+  voiceNote(uid) {
+    const cid = this.current.get(uid), s = this.voiceState(uid);
+    if (!cid) return "";
+    const ch = this.ChannelStore?.getChannel(cid), afk = !!ch?.guild_id && this.GuildStore?.getGuild(ch.guild_id)?.afkChannelId === cid;
+    const since = this.aloneSince.get(cid), alone = !afk && this.aloneSince.has(cid) && (since === null || Date.now() - since >= ALONE_MIN);
+    return [afk ? this.t("av.afk") : "", s?.selfDeaf || s?.deaf ? this.t("av.deaf") : s?.selfMute || s?.mute ? this.t("av.mute") : "",
+      !alone ? "" : since === null ? this.t("av.alone") : this.t("av.aloneFor", { t: this.fmtDur(Date.now() - since) })].filter(Boolean).join(" · ");
+  }
+
   // ───────────────────────── one-shot watch, absence, summary ─────────────────────────
 
   watchActive(uid) {
@@ -4882,8 +4963,9 @@ module.exports = class VoiceRadar {
       canJoin ? button("", "toast.join", () => this.joinChannel(channelId, true)) : null,
       ...(extra.ask ?? []).map((id) => h("button", { class: "pc-btn ghost sm ask", textContent: t("near.ask", { name: short(this.userName(id), 14) }), title: `${this.userName(id)}: ${t("msg.tip")}`, onclick: () => { this.openDM(id); dismiss(); } })),
       canJoin && !extra.ask?.length ? button("ghost ", "toast.joinMuted", () => this.joinChannel(channelId, true, true)) : null,
+      type === "stream" && channelId ? button("ghost ", "view.open", () => this.viewChannel(channelId), t("view.tip")) : null, // takes the place of Message: three buttons at most
       // a message button for alerts about one person (not a squad, not the summary)
-      firstUid && extra.single ? button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip")) : null].filter(Boolean);
+      firstUid && extra.single && type !== "stream" ? button("ghost ", "msg.open", () => this.openDM(firstUid), t("msg.tip")) : null].filter(Boolean);
     const { n, max } = channelId ? this.seats(channelId) : { n: 0, max: 0 };
     const where = [extra.place || (channel?.name !== extra.names && channel?.name), extra.place ? "" : guild?.name, max ? `${n}/${max}` : n > 1 ? t("live.count", { n }) : ""].filter(Boolean).join(" · ");
     const toast = h("div", { class: `pc-toast ${type}`, role: "status", onkeydown: (e) => { if (e.key === "Escape") { e.stopPropagation(); dismiss(); } } },
@@ -5122,7 +5204,7 @@ module.exports = class VoiceRadar {
   setUserFlag(id, flag) {
     const rule = (this.cfg.users[id] ??= { join: false, leave: false });
     rule[flag] = !rule[flag];
-    if (!rule.join && !rule.leave && !rule.vip && !rule.sound && !rule.color && !rule.from && !rule.onlyChannel && !rule.game) delete this.cfg.users[id];
+    if (!rule.join && !rule.leave && !rule.vip && !rule.sound && !rule.color && !rule.from && !rule.onlyChannel && !rule.game && !rule.stream) delete this.cfg.users[id];
     this.save();
   }
 
@@ -5178,7 +5260,7 @@ module.exports = class VoiceRadar {
   }
 
   /** Followed, alerts off (a rule that keeps its settings) or not followed. */
-  ruleState(rule) { return this.t(rule?.join || rule?.leave || rule?.game ? "menu.stFollowing" : rule ? "menu.stOff" : "menu.stNone"); }
+  ruleState(rule) { return this.t(rule?.join || rule?.leave || rule?.game || rule?.stream ? "menu.stFollowing" : rule ? "menu.stOff" : "menu.stNone"); }
 
   patchChannelMenu(tree, props) {
     const channel = props?.channel;
@@ -6184,8 +6266,8 @@ module.exports = class VoiceRadar {
       const lead = avatarEl(id, "pc-avatar", 42);
       lead.classList.toggle("live", !!cid);
       return frow({ kind: "user", id, live: !!cid && !inChannel, color: rule?.color, title: this.userName(id), lead, hour: soon ? hourLabel(soon.hour) : "",
-        meta: [state, cid ? playing : "", soon ? t("live.chance", { pct: soon.pct }) : "", rule?.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "", late, leaveNote(rule)].filter(Boolean).join(" · "),
-        tags: [rule?.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
+        meta: [state, this.voiceNote(id), cid ? playing : "", soon ? t("live.chance", { pct: soon.pct }) : "", rule?.onlyChannel ? `#${this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel}` : "", late, leaveNote(rule)].filter(Boolean).join(" · "),
+        tags: [this.isLive(id) ? h("span", { class: "pc-badge live", textContent: t("stream.on"), title: t("stream.tip") }) : null, rule?.vip ? tag("star", t("vip.label")) : null, this.watchActive(id) ? tag("bell", t("watch.row")) : null, hoursTag(rule)],
         actions: [cid ? null : msgBtn(id), bell(!!rule?.join, (v) => { (cfg.users[id] ??= { join: false, leave: false }).join = v; })] }); // a squad member may not be followed yet
     };
 
@@ -6345,7 +6427,7 @@ module.exports = class VoiceRadar {
       const shownChans = ui.lvAll ? chans : chans.slice(0, 3);
       const missed = this.missed.list, missShown = missed.slice(0, ui.msAll ? MISSED_MAX : 4);
       const missRow = (m) => {
-        const still = (m.type === "join" || m.type === "near") && m.ids.some((u) => this.current.get(u) === m.cid);
+        const still = ["join", "near", "stream"].includes(m.type) && m.ids.some((u) => this.current.get(u) === m.cid && (m.type !== "stream" || this.isLive(u)));
         return opensRow(h("div", { class: `pc-hrow ${m.type}` }, h("span", { class: "pc-hdot" }), avatarEl(m.uid, "pc-avatar", 24),
           h("span", { class: "pc-hrow-time", textContent: this.formatTime(m.ts) }), h("span", { class: "pc-hrow-msg", textContent: m.msg }), h("span", { class: "pc-badge", textContent: t(`missed.${m.reason}`) }),
           still ? btn(t("toast.join"), "ghost sm", (ev) => { ev.stopPropagation(); this.joinChannel(m.cid, true); }) : null), () => (m.ids.length > 1 && m.cid ? this.openEntry("channel", m.cid) : this.openPerson(m.uid)));
@@ -6445,7 +6527,7 @@ module.exports = class VoiceRadar {
     const userSheet = (uid) => {
       const u = this.habits.users[uid], st = this.stats, o = st.byUser[uid], rule = cfg.users[uid], cid = this.current.get(uid), since = this.voiceSince.get(uid), seen = this.lastSeen(u);
       const name = this.userName(uid, u?.name ?? o?.name), handle = this.UserStore?.getUser(uid)?.username, game = this.gameOf(uid), friend = (this.RelationshipStore?.getFriendIDs?.() ?? []).includes(uid);
-      const state = cid ? `${this.channelWhere(cid)}${since ? ` · ${t("live.for", { t: this.fmtDur(Date.now() - since) })}` : ""}` : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
+      const state = cid ? [this.isLive(uid) ? t("stream.on") : "", this.channelWhere(cid), since ? t("live.for", { t: this.fmtDur(Date.now() - since) }) : "", this.voiceNote(uid)].filter(Boolean).join(" · ") : seen ? t("habits.seen", { ago: this.agoText(seen) }) : t("habits.neverSeen");
       const follow = () => { cfg.users[uid] = { join: true, leave: false }; sheetUpd(); };
       const head = [sheetHead(h("div", { class: `pc-sheet-av${cid ? " on" : ""}` }, avatarEl(uid, "pc-avatar", 64)), name, handle ? `@${handle}` : "", state, !!cid, game && [t("game.now", { game: game.name }), game.since ? t("live.for", { t: this.fmtDur(Date.now() - game.since) }) : ""].filter(Boolean).join(" · ")),
         h("div", { class: "pc-sub" }, cid ? goBtns(cid) : null, rule ? null : btn(t("person.follow"), cid ? "ghost sm" : "sm", follow), btn(t("msg.open"), "ghost sm", () => this.openDM(uid)))];
@@ -6453,6 +6535,7 @@ module.exports = class VoiceRadar {
       const alerts = !rule ? [] : [
         sect(t("sheet.alerts"), 0, group(null, [row(t("menu.conn"), null, sw(rule.join, set_("join"))), row(t("menu.disc"), null, sw(rule.leave, set_("leave"))),
           ...gameRows(rule, t("game.row"), t(friend ? "game.rowDesc" : "game.rowFar"), sheetUpd),
+          row(t("stream.row"), t("stream.desc"), sw(!!rule.stream, set_("stream"))),
           row(t("watch.row"), t("watch.rowDesc"), sw(this.watchActive(uid), () => { this.toggleWatch(uid); sheetUpd(); })), row(t("vip.label"), t("vip.desc"), sw(!!rule.vip, set_("vip")))])),
         moreOptions([rule.from, rule.onlyChannel, rule.sound, rule.color], [...hoursRows(rule),
           stack(t("rule.only"), null, h("div", { class: "pc-stackbox" }, rule.onlyChannel ? h("div", { class: "pc-sub" }, h("span", { class: "pc-tag" }, this.ChannelStore?.getChannel(rule.onlyChannel)?.name ?? rule.onlyChannel, h("button", { class: "pc-x", title: t("remove"), "aria-label": t("remove"), onclick: () => set_("onlyChannel")("") }, icon("x", 12)))) : addRow(t("ph.channelId"), set_("onlyChannel"), searchVoiceChannels))),

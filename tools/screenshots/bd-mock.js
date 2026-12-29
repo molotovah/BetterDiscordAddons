@@ -23,6 +23,7 @@
   const channels = Object.fromEntries(chanList.map(([id, name, guild_id]) => [id, { id, name, guild_id, type: 2 }]));
   const live = { [chanList[0][0]]: [uids[0], uids[2]], [chanList[2][0]]: [uids[1], uids[3], uids[4]] };
 
+  const voice = {}; // userId -> { selfStream, selfMute, selfDeaf }
   const games = {}; // userId -> { name, created_at }: what each one plays
 
   const stores = {
@@ -32,7 +33,7 @@
     ChannelStore: { getChannel: (id) => channels[id] ?? null,
       getMutableGuildChannelsForGuild: (gid) => Object.fromEntries(Object.values(channels).filter((c) => c.guild_id === gid).map((c) => [c.id, c])) },
     SelectedChannelStore: { getVoiceChannelId: () => null, getChannelId: () => null },
-    VoiceStateStore: { getAllVoiceStates: () => ({}), getVoiceStatesForChannel: (cid) => Object.fromEntries((live[cid] ?? []).map((u) => [u, {}])), getVoiceStateForUser: () => null },
+    VoiceStateStore: { getAllVoiceStates: () => ({}), getVoiceStatesForChannel: (cid) => Object.fromEntries((live[cid] ?? []).map((u) => [u, {}])), getVoiceStateForUser: (id) => { const channelId = Object.keys(live).find((c) => live[c].includes(id)); return channelId ? { userId: id, channelId, ...voice[id] } : null; } },
     PresenceStore: { getStatus: () => "online", getActivities: (id) => (games[id] ? [{ type: 0, ...games[id] }] : []), addChangeListener() {}, removeChangeListener() {} },
     GameStore: { games: ["Star Harbor", "Iron Valley", "Star Harbor II"].map((name) => ({ name })) },
     RelationshipStore: { getFriendIDs: () => uids.slice(0, 6) },
@@ -66,5 +67,5 @@
   window.require = (m) => (m === "fs" ? fs : { join: (...x) => x.filter(Boolean).join("\\"), basename: base });
   window.__disk = disk;
 
-  window.__fake = { games, users, uids, channels, chanList, guilds, live, svg, me };
+  window.__fake = { games, voice, users, uids, channels, chanList, guilds, live, svg, me };
 })();

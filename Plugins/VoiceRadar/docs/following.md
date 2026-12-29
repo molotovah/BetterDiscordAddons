@@ -28,12 +28,13 @@ The history of the *Activity* page also has its own **Search by name or ID** box
 
 ## A person
 
-Click a person's line. The first five switches are always visible, the others are under **More options**, with the number of options in use:
+Click a person's line. The first six switches are always visible, the others are under **More options**, with the number of options in use:
 
 ![A person's options](../screenshots/voiceradar-person.png)
 
 - **Notify on join / Notify on leave**: which events alert you, across every voice channel. The bell on the line is the arrival alert.
 - **Notify on game start**: off by default, see [Game alerts](#game-alerts).
+- **Notify when they go live**: off by default, see [Live alerts](#live-alerts).
 - **Sound**: a custom sound for this person (with a Test button).
 - **Only at certain hours**: alerts pop up between the two times only (a range running past midnight works). The history still records everything.
 - **Only in this voice channel**: alert only when this person is in one chosen voice channel. Search it by name or ID; remove it with the cross.
@@ -53,6 +54,16 @@ Turn on **Notify on game start** in the panel of a person, or **Notify when they
 - **One alert per game**: a game started again within 30 minutes, after a crash for example, says nothing. Neither does a game that was already running when Discord started.
 - Quiet hours, focus mode, a pause, *Only at certain hours* and *Priority* work as for the other alerts.
 - Discord decides what you can see: nothing comes from someone invisible, who hides their activity, or who shares neither a friendship nor a server with you.
+
+## Live alerts
+
+<a id="live-alerts"></a>
+
+Turn on **Notify when they go live** in the panel of a person: one alert when they share their screen or a game in a voice channel. The toast has **Join**, **Join muted** and **View**, which shows the channel without joining it. To watch the stream itself, Discord asks you to join.
+
+- A stream restarted within 10 minutes says nothing. Neither does one that was already running when Discord started.
+- Quiet hours, focus mode, a pause, *Only at certain hours*, *Only in this voice channel* and *Priority* work as for the other alerts.
+- You only see streams in the servers and channels you have access to.
 
 ## A voice channel
 
