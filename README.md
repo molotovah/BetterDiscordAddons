@@ -2,7 +2,7 @@
 
 # 🌑 BetterDiscord Addons
 
-**Free [BetterDiscord](https://betterdiscord.app) addons that make Discord yours: never miss a voice call again, a true-black OLED theme that takes the colour of each server, dark mode that follows the sun, and a fake deafen you can audit yourself.**
+**Free [BetterDiscord](https://betterdiscord.app) addons that make Discord yours: never miss a voice call again, a true-black OLED theme that takes the colour of each server, and dark mode that follows the sun.**
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-5865F2?style=for-the-badge)](LICENSE)
 [![BetterDiscord](https://img.shields.io/badge/BetterDiscord-addons-3E82E5?style=for-the-badge)](https://betterdiscord.app)
@@ -63,25 +63,7 @@
 </tr>
 </table>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🎭 FakeDeafen
-**Fake deafen on Discord: look deafened, still hear everyone.** A clean remake of a BetterDiscord plugin that disappeared, and whose copies often steal accounts.
-- One button next to your microphone, or a shortcut
-- Really mutes your microphone, and gives it back after
-- Right-click for every option
-- One short file you can read: no network request, no library, no automatic update
-
-[See FakeDeafen →](Plugins/FakeDeafen) · [Why it is not malware →](Plugins/FakeDeafen#-why-you-can-check-that-it-is-not-malware)
-</td>
-<td width="50%" align="center" valign="middle">
-
-<img src="Plugins/FakeDeafen/screenshots/fakedeafen-options.png" width="360" alt="FakeDeafen: the masked headphones button in the user panel, and its three options">
-</td>
-</tr>
-</table>
+**Also by me:** 🎭 [FakeDeafen](https://github.com/molotovah/BetterDiscord-FakeDeafen), a fake deafen plugin for BetterDiscord, in its own repository.
 
 <div align="center">
 
@@ -102,7 +84,6 @@
 | --- | --- | --- | :---: | :---: |
 | [**Eclipse**](Themes/Eclipse) | Theme | Discord for OLED and AMOLED screens: every panel is real #000000 black at night, shapes are drawn with thin outlines instead of lit fills, and the day mode is a calm paper. Burn-in guard, warm night, text brightness and image dimming with EclipseSwitch. Follows Discord's Dark, Light or Sync with computer setting. | `2.1.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Themes/Eclipse/Eclipse.theme.css) |
 | [**EclipseSwitch**](Plugins/EclipseSwitch) | Plugin | OLED care and day/night switch for Discord: burn-in guard, black screen when you are away, warm night, text brightness, image dimming and a live measure of how much of Discord is pure black. Switches by schedule, real sunrise and sunset, system or hotkey. Made for the Eclipse theme. | `2.5.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/EclipseSwitch/EclipseSwitch.plugin.js) |
-| [**FakeDeafen**](Plugins/FakeDeafen) | Plugin | Look deafened in voice while you still hear everyone: one button next to your microphone, or a shortcut. Short readable code, no network request, no library. | `1.2.1` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/FakeDeafen/FakeDeafen.plugin.js) |
 | [**VoiceRadar**](Plugins/VoiceRadar) | Plugin | Know the moment friends join voice, even when you are not in it: alerts with one-click Join, squads, learned habits and forecasts, statistics and trends. | `0.53.0` | [⬇ Download](https://raw.githubusercontent.com/molotovah/BetterDiscordAddons/main/Plugins/VoiceRadar/VoiceRadar.plugin.js) |
 <!-- ADDONS:END -->
 
@@ -125,7 +106,7 @@ Eclipse and EclipseSwitch work together: the plugin adds the day/night button, a
 
 4. Enable it in Discord: *Settings → Plugins* or *Themes*.
 
-**Updating:** the table above always lists the latest versions. VoiceRadar and EclipseSwitch say when a version is available on their *What's new* page and install it in one click, or by themselves if you turn that on; EclipseSwitch does the same for the Eclipse theme. FakeDeafen never updates itself, so that the file you checked is the one that runs. By hand: download the file again and replace the old one. Your options are kept.
+**Updating:** the table above always lists the latest versions. VoiceRadar and EclipseSwitch say when a version is available on their *What's new* page and install it in one click, or by themselves if you turn that on; EclipseSwitch does the same for the Eclipse theme. By hand: download the file again and replace the old one. Your options are kept.
 
 ## 💬 Feedback & support
 
@@ -136,7 +117,7 @@ Bug reports and ideas: open an [issue](https://github.com/molotovah/BetterDiscor
 - Plugins live in `Plugins/<Name>/<Name>.plugin.js`, themes in `Themes/<Name>/<Name>.theme.css`.
 - Every addon starts with a meta header (`@name`, `@author`, `@version`, `@description`, `@source`). Bump `@version` on every release.
 - The addon table above is generated: run `node scripts/update-readme.js`, or let the GitHub Action do it. `--check` validates the headers.
-- The screenshots of VoiceRadar, EclipseSwitch and FakeDeafen are rendered by a workflow (`tools/screenshots`) with invented data; see its header for how.
+- The screenshots of VoiceRadar and EclipseSwitch are rendered by a workflow (`tools/screenshots`) with invented data; see its header for how.
 - Tests run on every push and pull request, on the same invented data. To run them: `npm ci` then `npx playwright install chromium` in `tools/screenshots`, and `node --test tools/tests/*.test.mjs` from the root.
 - A change to a feature or to the interface updates the addon's README and guide in the same commit.
 - Code comments are in English; user-facing text exists in English and French.
