@@ -68,7 +68,7 @@
 <td width="50%" valign="top">
 
 ### 🎭 FakeDeafen
-**Look deafened, still hear everyone.** A clean remake of a plugin that disappeared, and whose copies often steal accounts.
+**Fake deafen on Discord: look deafened, still hear everyone.** A clean remake of a BetterDiscord plugin that disappeared, and whose copies often steal accounts.
 - One button next to your microphone, or a shortcut
 - Really mutes your microphone, and gives it back after
 - Right-click for every option

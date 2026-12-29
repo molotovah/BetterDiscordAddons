@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🎧 FakeDeafen: look deafened on Discord, and still hear
+# 🎭 FakeDeafen: fake deafen plugin for BetterDiscord
 
-**A BetterDiscord plugin that shows you as deafened in voice while you keep hearing everyone. A clean remake of a plugin that disappeared.**
+**Look deafened in a Discord voice channel while you still hear everyone. A clean remake of a plugin that disappeared.**
 
 ![Version](https://img.shields.io/badge/version-1.2.1-5865F2?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20FR-23a55a?style=flat-square)
